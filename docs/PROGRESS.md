@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1 and 2 complete.** No DSA implementation, model selection, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2 and 3a complete.** No DSA implementation, model selection, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -21,12 +21,13 @@
 - User reported `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, `list_landmarks_align_celeba`; all four corresponding CSVs are present in the extracted directory. No identity annotation was found there.
 - The search contract uses stable Face IDs and 128-D embeddings with optional verified Person IDs kept separately for identity-dependent evaluation. The C++ search contract is dataset-independent; the selected project dataset remains the CelebA slice. Valid labels may be joined later without changing the search interface.
 - D-028/D-029 select installed MinGW.org g++ 6.3.0 targeting `mingw32`, C++14, `mingw32-make` and a narrow C++ facility allowlist for initial independent builds. The final dataset-scale suitability of this 32-bit target is unverified.
+- D-030 specifies the custom Dynamic Array API, growth, bounds, ownership, failure and complexity contract; no Dynamic Array source exists yet.
 
 ## Blocking facts/questions
 
 1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1; subsequent implementation tasks still need separate approval. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
 2. Confirm embedding model/detector/preprocessing and dependencies.
-3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. Structure APIs and ownership/error policies remain open.
+3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. Hash Table, Max Heap and Union-Find structure APIs remain open; the Dynamic Array contract is recorded but its implementation awaits Stage 2 approval.
 4. Approve random hyperplane distribution (recommend `N(0,I_128)`), K/L grid, seeds and timing/metric protocol.
 5. Approve Union-Find pair generation/union rule/threshold and group display details.
 6. Approve known/unknown validation and rejection criterion, including an empty-LSH-candidate retrieval method; verified identity labels are needed for false-identification evaluation.
@@ -36,8 +37,8 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1 and 2 complete: D-026/D-027 label contract; D-028/D-029 C++14 toolchain/allowlist and passing build smoke. Further tasks require separate approval; no DSA implementation. |
-| 2 — custom C++ DSA structures | BLOCKED | Dynamic Array, Hash Table, Max Heap and Union-Find APIs require approval. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2 and 3a complete: label contract, C++14 toolchain/allowlist and Dynamic Array contract (D-030). Further tasks require separate approval; no DSA implementation. |
+| 2 — custom C++ DSA structures | BLOCKED | Dynamic Array contract approved; Hash Table, Max Heap and Union-Find contracts and the Stage 1 gate remain open. No structure implementation approved. |
 | 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
 | 4 — Python embedding pipeline | BLOCKED | Model, detector, identity metadata and split not finalized. |
 | 5 — Python/C++ integration | BLOCKED | Persistent subprocess/pipes approved; framing/data format open. |
@@ -47,6 +48,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-17 — Stage 1 Task 3a: Dynamic Array contract
+
+- User approved the proposed Dynamic Array contract. Appended D-030 and specified API signatures, invariants, 1-then-doubling growth, exact reserve, null invalid access, copy/move ownership, failure behavior and complexity in `DSA_DESIGN.md`.
+- Updated DA-01..DA-08 with concrete future test expectations, including non-default-constructible elements, self-append at growth, deep copy, move ownership, clear/destruction, stress and injected failures. These tests are specified but cannot run until the separately approved Stage 2 implementation exists.
+- Only Markdown specifications/control records changed. A read-only PowerShell contract check passed 8/8 assertions for D-030, API/growth/ownership/failure terms, DA-01..08, question 10 status and five-file scope. Its first regex-based question-status assertion failed due to the check's Unicode matching; a literal-match correction passed without a documentation change. `git diff --check` passed. Task-level checks: 8 passed, 0 remaining failures, 0 skipped; implementation tests DA-01..08: 0 run, all pending Stage 2. AC-1-03 is partly satisfied for Dynamic Array only; other structure contracts and the Stage 1 gate remain pending.
 
 ### 2026-12-17 — Stage 1 Task 2: C++ toolchain and facility boundary
 

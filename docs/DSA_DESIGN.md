@@ -8,7 +8,13 @@ All required project structures must be implemented by the project, with source/
 
 Purpose: contiguous growable storage for gallery records, buckets or other approved sequences. The user explicitly gave a Dynamic Array instead of `std::vector` as an example.
 
-Open contract: generic `DynamicArray<T>` or concrete type; capacity growth; append/access/insert/remove/clear; bounds policy; copy/move semantics; ownership/destruction; iterator policy; exception policy.
+**Approved Stage 1 contract (D-030; implementation waits for Stage 2):**
+
+- `DynamicArray<T>` owns contiguous raw storage. `T` must be copy-constructible and have a non-throwing destructor; it need not be default-constructible. Only indices `[0, size)` contain constructed elements. An empty array has `size = capacity = 0`.
+- Public API: default constructor; copy constructor/assignment; `noexcept` move constructor/assignment; destructor; `std::size_t size() const`, `std::size_t capacity() const`, `bool reserve(std::size_t minimum_capacity)`, `bool push_back(const T& value)`, `T* get(std::size_t index)` plus `const T* get(std::size_t index) const`, and `void clear()`. `get` returns `nullptr` for an invalid index. `reserve` never shrinks; `clear` destroys stored elements, sets size to zero and retains capacity. No insert, erase, iterator or unchecked indexing API is approved.
+- `push_back` starts at capacity 1 and doubles capacity when full, checking arithmetic overflow before allocation. `reserve(n)` sets capacity to `n` when `n` exceeds current capacity. Capacity is never less than size. A successful append increases size by one and preserves the old values, including when the appended value aliases an existing element.
+- `reserve` and `push_back` return `false` for capacity overflow, allocation failure or element-copy failure; on failure, size, capacity and existing values remain unchanged and no memory leaks. No exception-library type is introduced. Copy construction and copy assignment make independent deep copies; if allocation or element copying throws, the exception propagates, the source and assignment target stay unchanged, and temporary storage is cleaned up. Self-copy assignment is safe. Move construction and move assignment transfer ownership in O(1), leave the source empty, and do not copy elements. Destruction releases all constructed elements and storage exactly once.
+- Expected costs: `size`, `capacity`, `get` and move ownership are O(1); `clear`, copy and growing `reserve` are O(n); `push_back` is amortized O(1), worst-case O(n) on growth. Storage is O(capacity × sizeof(T)) plus constant metadata. Use only D-029 facilities and project-owned memory logic; do not wrap an STL container.
 
 ### 2. Custom Hash Table
 

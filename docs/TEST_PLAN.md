@@ -45,14 +45,14 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 
 | ID | Test | Expected |
 |---|---|---|
-| DA-01 | Construct empty | Approved size/capacity invariant |
-| DA-02 | Append one | Correct value and size |
-| DA-03 | Append across capacity boundaries | Existing/new values preserved; approved growth policy |
-| DA-04 | First/last valid index | Correct access |
-| DA-05 | Invalid index | Approved bounds behavior; no undefined access |
-| DA-06 | Copy/move/assignment | Correct ownership; no leaks/double free/alias bugs |
-| DA-07 | Clear/reuse/destruct | Correct empty state/lifetime |
-| DA-08 | Large append stress | Integrity and measured growth behavior |
+| DA-01 | Construct empty, including a copy-constructible type without a default constructor | `size() == 0`, `capacity() == 0`; no `T` object is constructed. |
+| DA-02 | Append one value | `push_back` returns true; size becomes 1, capacity becomes 1, `get(0)` has the value. |
+| DA-03 | Append across growth boundaries and append an existing element by reference while full; reserve explicitly | Automatic capacities follow 1, 2, 4, 8; all values, including self-appended value, survive. `reserve(n)` grows to exactly `n` when needed, never shrinks. |
+| DA-04 | Access first/last valid index through mutable and const arrays | `get` returns pointers to the correct elements; no copy is made. |
+| DA-05 | Access index equal to size and a larger index | Mutable and const `get` return `nullptr`; size and values are unchanged. |
+| DA-06 | Copy/move construct, copy/move assign, self-copy assign, then destroy sources/destinations | Copies own independent storage and values; moves transfer ownership and leave source empty; no alias, leak or double destruction. |
+| DA-07 | Clear and reuse with a tracked non-default-constructible type | `clear` destroys exactly the active elements, sets size to 0, retains capacity; a later append succeeds; final destruction releases each active element once. |
+| DA-08 | Large deterministic append and injected allocation/copy failures, including capacity arithmetic overflow | Successful appends preserve ordered values with amortized growth; `reserve`/`push_back` return false on failure without changing size, capacity or existing values and without leaks. Failed copy construction/assignment propagates the failure and preserves source/assignment target. |
 
 ## C. Custom Hash Table / LSH buckets
 
