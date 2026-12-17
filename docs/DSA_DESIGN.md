@@ -32,7 +32,7 @@ A custom bit-signature key/bit array or a fixed-size 128-float record representa
 
 ## No-STL rule
 
-No STL container/algorithm may be used as the implementation of a required custom structure. The user confirmed a no-STL/custom-structure approach, but the wider standard-library allowlist (e.g. `std::string`, streams, `<cmath>`, smart pointers, exceptions, `std::array`) remains open. Ask before using any ambiguous facility. Never hide STL usage inside a wrapper.
+No STL container/algorithm may be used as the implementation of a required custom structure. D-029 permits only language `new`/`delete` and the listed non-container headers/facilities: `<string>` for IDs/messages/serialization; `<iostream>`, `<fstream>`, `<sstream>` for I/O; `<cmath>`, `<limits>`, `<cstdint>`, `<cstddef>`, `<new>` and `<utility>` for move utilities. These cannot be used to wrap or replace a required custom structure. STL containers/algorithms, smart pointers, exception-library types, and C file/memory APIs are not approved for use. Ask before using another facility. Structure ownership and error semantics remain open.
 
 ## Required explanation
 

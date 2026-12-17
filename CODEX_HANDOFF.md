@@ -73,7 +73,7 @@ Produce raw per-query/configuration data, a summary table, recall-vs-time/speedu
 - No identity mapping exists in the inspected extract and the user currently has no labels; a future valid external annotation source and access terms remain open.
 - Exact subset/split and image-level closed-set query policy.
 - Embedding model/version, detector/alignment/preprocessing and Python dependencies.
-- Standard-library allowlist beyond the confirmed no-STL-container/algorithm rule.
+- D-028/D-029 select initial C++14/`mingw32-make` tooling and the narrow C++ facility allowlist. Final dataset-scale suitability of the `mingw32` target and any later request for additional facilities remain open.
 - C++ compiler/standard/build/test setup.
 - Gallery export format and byte-level framing for pipes.
 - Random hyperplane distribution: recommend independent `N(0,I_128)` normals (canonical cosine random-hyperplane family), but user approval is still required. Record deterministic seeds.

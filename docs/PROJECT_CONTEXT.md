@@ -90,7 +90,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 
 - Implement under root `templates/`: own Dynamic Array, Hash Table/bucket storage, Max Heap and Union-Find.
 - User explicitly rejects relying on STL containers as substitutes (Dynamic Array instead of `std::vector` is the given example).
-- Do not wrap STL containers. The exact standard-library allowlist beyond containers/algorithms is still open; clarify use of strings, streams, math, memory helpers, exceptions and other facilities before coding.
+- Do not wrap STL containers. D-029 records the approved non-container C++ facility allowlist; any unlisted standard-library or C file/memory API requires explicit approval before use.
 
 ## 11. Mandatory K/L trade-off experiment
 

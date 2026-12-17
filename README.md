@@ -36,7 +36,7 @@ The search contract is dataset-independent for approved 128-D Face ID/embedding 
 
 ## Open choices
 
-Embedding model/detector/preprocessing, identity annotation file, slice/split, C++ compiler/build, broad standard-library allowlist, export file format, pipe framing, K/L grid/seeds/repeats, Gaussian hyperplane distribution approval, exact retrieval/metric policies, Union-Find pair-generation/threshold semantics, and whether Swagger JSON photo references are enough or a visual HTML result gallery is also wanted. See `docs/OPEN_QUESTIONS.md`.
+Embedding model/detector/preprocessing, identity annotation file, slice/split, final dataset-scale C++ toolchain suitability, export file format, pipe framing, K/L grid/seeds/repeats, Gaussian hyperplane distribution approval, exact retrieval/metric policies, Union-Find pair-generation/threshold semantics, and whether Swagger JSON photo references are enough or a visual HTML result gallery is also wanted. Initial C++14 build tooling and the facility allowlist are recorded as D-028/D-029. See `docs/OPEN_QUESTIONS.md`.
 
 ## Suggested repository layout
 

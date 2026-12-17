@@ -4,7 +4,7 @@
 - C++ owns all identification/search/clustering logic: custom data storage, random-hyperplane LSH, bucket lookup, candidate deduplication, cosine scoring, custom Max Heap, exact baseline and Union-Find grouping.
 - Consume approved stable Face ID + 128-D embedding records independently of CelebA filenames/CSV columns. Person ID is optional evaluation metadata and must not influence search or predicted Union-Find groups. The selected project dataset remains CelebA.
 - Implement required structures under root `templates/`; never use STL containers/algorithms as substitutes.
-- The wider standard-library allowlist is still a blocking question. Do not use ambiguous facilities until approved.
+- Follow the exact C++ facility allowlist in D-029 and `docs/DSA_DESIGN.md`; unlisted standard-library and C file/memory APIs require separate approval. D-028 selects C++14 with the installed MinGW.org toolchain for initial independent builds.
 - Keep the C++ engine independently buildable/testable without Python/FastAPI.
 - For runtime, implement the approved persistent stdin/stdout process protocol only after framing/lifecycle contract is approved. stdout is protocol-only; diagnostics go to stderr.
 - Validate 128 finite values; never accept query ground-truth Person ID.

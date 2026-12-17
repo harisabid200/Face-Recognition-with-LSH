@@ -17,6 +17,13 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | DSDATA-09 | Compare user-reported metadata names with extracted directory | Record whether `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, `list_landmarks_align_celeba` and any identity mapping actually exist; do not infer absence from the report |
 | DSDATA-10 | Validate known/unknown truth support | Approved Person IDs permit distinct in-gallery and out-of-gallery query identities and false-identification scoring, or limitation is recorded |
 
+## Stage 1 — toolchain and language boundary
+
+| ID | Test/review | Expected |
+|---|---|---|
+| TOOL-01 | `mingw32-make smoke` from repository root | Installed `g++` compiles the smoke source with `-std=c++14 -Wall -Wextra -pedantic`; executable exits 0 and prints `C++14 toolchain smoke passed`. |
+| TOOL-02 | Review C++ smoke includes/usages against D-029 and inspect Git status | All smoke facilities are allowed; no DSA implementation or unapproved library appears; generated executable is ignored by Git. |
+
 ## A. Dataset/data contract
 
 | ID | Test | Expected |

@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Task 1 documentation complete, with no implementation task approved.** No implementation, model selection, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1 and 2 complete.** No DSA implementation, model selection, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -20,12 +20,13 @@
 - Unknown-person support is required: validation-established rejection, ranked closest available candidates even on rejection, explicit unconfirmed wording, and photo group only when identification is confident. Numeric threshold and empty-LSH-candidate mechanism remain open.
 - User reported `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, `list_landmarks_align_celeba`; all four corresponding CSVs are present in the extracted directory. No identity annotation was found there.
 - The search contract uses stable Face IDs and 128-D embeddings with optional verified Person IDs kept separately for identity-dependent evaluation. The C++ search contract is dataset-independent; the selected project dataset remains the CelebA slice. Valid labels may be joined later without changing the search interface.
+- D-028/D-029 select installed MinGW.org g++ 6.3.0 targeting `mingw32`, C++14, `mingw32-make` and a narrow C++ facility allowlist for initial independent builds. The final dataset-scale suitability of this 32-bit target is unverified.
 
 ## Blocking facts/questions
 
 1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1; subsequent implementation tasks still need separate approval. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
 2. Confirm embedding model/detector/preprocessing and dependencies.
-3. Confirm wider C++ standard-library allowlist and build/test environment.
+3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. Structure APIs and ownership/error policies remain open.
 4. Approve random hyperplane distribution (recommend `N(0,I_128)`), K/L grid, seeds and timing/metric protocol.
 5. Approve Union-Find pair generation/union rule/threshold and group display details.
 6. Approve known/unknown validation and rejection criterion, including an empty-LSH-candidate retrieval method; verified identity labels are needed for false-identification evaluation.
@@ -35,7 +36,7 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Task 1 documentation completed: label-independent contract and future verified-label join recorded as D-026 and D-027. Further tasks require separate approval. No implementation. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1 and 2 complete: D-026/D-027 label contract; D-028/D-029 C++14 toolchain/allowlist and passing build smoke. Further tasks require separate approval; no DSA implementation. |
 | 2 — custom C++ DSA structures | BLOCKED | Dynamic Array, Hash Table, Max Heap and Union-Find APIs require approval. |
 | 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
 | 4 — Python embedding pipeline | BLOCKED | Model, detector, identity metadata and split not finalized. |
@@ -46,6 +47,13 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-17 — Stage 1 Task 2: C++ toolchain and facility boundary
+
+- User approved the specific Task 2 proposal and recommended C++14/current-toolchain/facility choices. Appended D-028 and D-029. Added root `Makefile`, `cpp/toolchain_smoke.cpp` and `.gitignore` for the generated executable; no DSA, dataset, model or dependency work was started.
+- `g++ --version` reported MinGW.org GCC 6.3.0; `g++ -dumpmachine` returned `mingw32`; `mingw32-make --version` reported GNU Make 3.82.90. These are the initial build tools, with full-scale 32-bit suitability still unverified.
+- TOOL-01: `mingw32-make smoke` and `mingw32-make -B smoke` each compiled with `-std=c++14 -Wall -Wextra -pedantic`, ran the executable, printed `C++14 toolchain smoke passed` and exited 0. TOOL-02: reviewed source includes/usages against D-029; `git check-ignore toolchain_smoke.exe` confirmed the build artifact is ignored. `git diff --check` passed. Task checks: 2 passed, 0 failed, 0 skipped; no DSA/data tests apply.
+- Task outcome: C++ toolchain and exact facility boundary established. AC-1-02 passes; the toolchain portion of AC-1-01 passes, while its model, dataset split and Python-environment decisions remain pending. Stage 1 as a whole remains IN PROGRESS and no Stage 2 task is authorized.
 
 ### 2026-12-17 — Stage 1 Task 1: label-independent contract and future labels
 
