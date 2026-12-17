@@ -1,0 +1,65 @@
+# Algorithm Contracts
+
+## 1. Offline face embedding extraction (Python)
+
+1. Read approved gallery image and any verified identity metadata; label-dependent work remains blocked if annotations are absent.
+2. Apply approved detection/alignment/preprocessing.
+3. Run the selected pretrained model.
+4. Validate exactly 128 finite values.
+5. Export Face ID and embedding under the approved data contract; retain verified Person ID separately for evaluation where available.
+
+The exact model, detector, handling of multiple faces and image normalization are open. The query pipeline must use the identical approved processing/model version.
+
+## 2. Random-hyperplane LSH indexing (C++)
+
+For each of L tables:
+
+1. Use that table's independent set of K hyperplane normal vectors in dimension d=128.
+2. For each face embedding x and each normal w, compute `dot = x · w`.
+3. Emit bit 0 when `dot < 0`, otherwise emit bit 1 (including exact zero).
+4. Concatenate the K bits in a fixed, documented order to obtain the signature key.
+5. Insert the Face ID or record index into the bucket for that key in that table's custom hash table.
+
+The distribution remains open pending approval. Recommended choice: draw each hyperplane normal independently as `w ~ N(0,I_128)` (i.i.d. standard-normal components). This is the canonical isotropic random-hyperplane family for cosine LSH; it is theoretically aligned with cosine angle similarity, not an empirical claim of the best possible distribution for this particular data slice. The user must approve before implementation. Seed, key encoding and collision policy also require approval.
+
+For two nonzero vectors separated by angle `theta`, one standard random hyperplane gives the same sign with probability `p = 1 - theta/pi`. Under independent hyperplanes, the probability of the same K-bit signature in one table is `p^K`; with L independent tables, the probability of colliding in at least one table is `1 - (1 - p^K)^L`. This is theoretical intuition for why K and L affect recall/candidate volume, not a substitute for the measured dataset experiment. The cited literature describes the one-hyperplane collision probability. Do not make all L tables share the same hyperplanes.
+
+## 3. LSH query and ranking (C++)
+
+1. Validate the query has 128 finite values and satisfies the approved numeric policy.
+2. Compute its K-bit signature for every table using that table's hyperplanes.
+3. Retrieve the bucket with the exact matching signature from each table.
+4. Merge retrieved records and deduplicate Face IDs.
+5. Calculate cosine similarity between the query and every unique candidate.
+6. Insert/heapify scores in the custom Max Heap using the approved API/tie policy.
+7. Return the approved ranked result count and metrics.
+
+No neighboring-bucket probing or exact fallback is allowed unless separately approved. The confirmed response contract still requires ranked closest available gallery candidates when identification is rejected; therefore an empty LSH candidate set needs an approved retrieval mechanism before implementation.
+
+For normal image queries, Python freshly generates the 128-D vector. After ranking, apply the validation-established confidence/rejection criterion at the approved layer. Only an accepted identification selects a Union-Find photo group. A rejected result uses the exact no-confident-match wording in `DATA_CONTRACT.md` and marks the ranked closest candidates unconfirmed. The numeric threshold and decision owner remain open; cosine score is not a calibrated probability.
+
+## 4. Exact/brute-force baseline (C++)
+
+For each query, calculate cosine similarity against every gallery embedding, then produce the same result type and ranking semantics as the LSH path. The exact baseline must use the same embedding records, score definition, tie policy and timing environment as LSH.
+
+## 5. K/L experiment
+
+For each approved pair `(K,L)`:
+
+1. Build the LSH index against one fixed gallery.
+2. Record index build time and memory according to the approved measurement method.
+3. Run the same held-out query embedding set through LSH.
+4. Run exact search against the same gallery/query vectors.
+5. Calculate agreed nearest-neighbour Recall@r and person-level identification metrics.
+6. Record per-query and aggregate timing, unique candidate counts and cosine comparisons.
+7. Save raw records and produce comparison tables/charts.
+
+The query embeddings are precomputed for the algorithm benchmark so image decoding/model inference/HTTP overhead does not distort LSH-vs-exact comparison. Candidate/final neighbour Recall@r compares Face IDs against exact search without Person IDs. Person accuracy and rejection/cluster truth require verified Person IDs and remain blocked without them. End-to-end timing may be reported separately.
+
+## 6. Similarity
+
+Cosine similarity is the agreed ranking metric. Formula, zero-norm handling, numeric tolerance, optional score clamping and precision policy must be specified and tested before implementation.
+
+## 7. Union-Find clustering
+
+The user selected custom Union-Find and confirmed that a confident identification must include the identified person's gallery photo group. C++ implements the grouping rule; Person ID labels remain evaluation-only. Pair generation, union criterion, threshold selection, clustering timing and query-to-component resolution still require user approval. The recommended proposal is LSH bucket co-membership -> candidate pairs -> cosine verification -> union above a validation-selected threshold. See `CLUSTERING_PLAN.md`.

@@ -1,0 +1,49 @@
+# File Index
+
+## Start / agent instructions
+- `AGENTS.md` — global rules, scope boundaries, stage gates, no-assumption policy.
+- `docs/AGENTS.md` — documentation-specific update rules.
+- `CODEX_HANDOFF.md` — Stage 0 first-task instruction and complete approved architecture.
+- `README.md` — handoff usage and decisions.
+
+## Project context/specification (`docs/`)
+- `docs/PROJECT_CONTEXT.md` — original problem statement, dataset provenance, confirmed/open design.
+- `docs/DATASET_VALIDATION.md` — actual CelebA file/identity-label checks and usage-term blocker.
+- `docs/SCOPE.md` — required/out-of-scope boundaries and scope-change control.
+- `docs/REQUIREMENTS.md` — FR/NFR requirements.
+- `docs/TRACEABILITY_MATRIX.md` — FR/NFR/Phase 2 slide requirement -> tests/review mapping.
+- `docs/ARCHITECTURE.md` — Python/C++/FastAPI/persistent IPC boundaries.
+- `docs/DATA_CONTRACT.md` — gallery/query/response/experiment logical schema; byte formats still open.
+- `docs/DSA_DESIGN.md` — custom Dynamic Array, Hash Table, Max Heap and Union-Find requirements.
+- `docs/ALGORITHMS.md` — embedding, LSH, candidate ranking, exact search and clustering contracts.
+- `docs/COMPLEXITY.md` — complexity variables and actual implementation verification rule.
+- `docs/CLUSTERING_PLAN.md` — selected Union-Find and open grouping semantics.
+- `docs/EVALUATION_PLAN.md` — mandatory K/L speed/recall experiment.
+- `docs/RESULTS_FORMAT.md` — raw observations, summary tables, plots and cluster report.
+
+## Control / quality
+- `docs/DECISIONS.md` — append-only confirmed choices.
+- `docs/OPEN_QUESTIONS.md` — blockers grouped by stage; Codex asks only current-stage questions.
+- `docs/PROGRESS.md` — current state and session log.
+- `docs/STAGES.md` — user-approved development order and stage gates.
+- `docs/ACCEPTANCE_CRITERIA.md` — measurable pass conditions by stage.
+- `docs/TEST_PLAN.md` — predefined unit, integration, API, cluster and evaluation test IDs.
+- `docs/AI_AND_CHANGE_CONTROL.md` — AI-use disclosure and scope/change-control process.
+- `docs/REFERENCES.md` — algorithm/dataset/reference sources.
+
+## Scoped instructions
+- `templates/AGENTS.md` — custom DSA code rules.
+- `cpp/AGENTS.md` — standalone C++ engine and IPC responsibilities.
+- `python/AGENTS.md` — Python pipeline/service/FastAPI responsibilities.
+- `evaluation/AGENTS.md` — K/L experiment and reporting rules.
+- `tests/AGENTS.md` — test quality and evidence rules.
+- `docs/AGENTS.md` — documentation update rules.
+
+## Local Codex skills
+- `.agents/skills/custom-dsa-structures/SKILL.md`
+- `.agents/skills/lsh-face-search/SKILL.md`
+- `.agents/skills/face-embedding-pipeline/SKILL.md`
+- `.agents/skills/evaluation-tradeoff-analysis/SKILL.md`
+- `.agents/skills/test-first-development/SKILL.md`
+
+The index must match actual paths in the archive. Do not add a file to this index without creating it.

@@ -1,0 +1,124 @@
+# Required K/L Trade-off Evaluation Plan
+
+**Status: CORE REQUIREMENT.** The supplied problem statement explicitly requires analysis of speed against recall as the number of tables and bits changes, compared with exact search. Do not omit this stage.
+
+## 1. Research questions
+
+1. How does increasing K (bits/hyperplanes per table) affect candidate selectivity, recall, query time and index memory?
+2. How does increasing L (independent tables) affect candidate coverage/recall, query time, build time and memory?
+3. Which tested K/L configurations provide the most useful speed/recall trade-off on the approved CelebA subset?
+4. How does each LSH configuration compare with exact/brute-force search on the same gallery and query embeddings?
+5. At this dataset size, is LSH actually faster than exact search? If not, report that rather than hiding it.
+
+## 2. Fair experimental controls
+
+- Freeze one approved gallery set and one held-out query set before benchmarking.
+- Use the same gallery embeddings and same query embeddings for every K/L configuration and exact baseline.
+- Ensure no image file occurs in both gallery and query splits.
+- For closed-set identity evaluation, verified query Person IDs must be represented by other images with the same verified Person ID in the gallery; the exact split policy must be approved. Image-disjoint vectors alone support neighbour recall, not person accuracy.
+- Rejection validation additionally needs out-of-gallery identities and in-gallery identities with verified truth. Select the confidence/rejection criterion on validation data only; preserve a separate final test set and measure false identifications there. If identity annotations are unavailable, document the limitation and ask for a decision before these label-dependent claims.
+- Keep ground-truth Person IDs outside the C++ search request. Join labels to returned predictions only in the evaluation harness.
+- Use identical cosine definition, numeric precision, tie-breaking and result-r semantics across LSH and exact paths.
+- Use deterministic hyperplane generation for reproducibility. The seed policy and whether multiple seeds are required remain open.
+- Run the algorithm benchmark on precomputed query vectors. Measure image-to-embedding latency separately so model inference does not contaminate the search comparison.
+- Document CPU, RAM, OS, compiler/build mode, model/runtime version, data size, K/L and all timing boundaries.
+
+## Hyperplane distribution recommendation (approval required)
+
+Recommended for this cosine-similarity project: independently draw each 128-dimensional hyperplane normal as `w ~ N(0, I_128)` (each coordinate i.i.d. standard normal). The resulting direction is isotropic; this is the canonical random-hyperplane family for angular/cosine similarity. It gives the theoretical one-bit collision probability `1 - theta/pi`. Normalizing each normal to unit length is unnecessary for sign hashing because positive scaling does not change the sign.
+
+This is the standard theory-aligned choice, not a claim that it has been empirically optimized for this particular CelebA slice. The project should not add a distribution bake-off unless the user separately approves expanding scope. Ask for approval before implementation and record each RNG seed.
+
+## 3. Validation versus final test (recommended, requires approval)
+
+A parameter sweep can be used to study the K/L curve. However, if one configuration is selected as the final “best” setting, choosing and reporting it on the same query set can bias the reported result. A cleaner protocol is to use a validation query subset for configuration selection and a separate final test query subset for the final reported performance of the selected configuration. Whether the project has enough labeled images for this split must be checked first. If the data is too small, document the limitation and ask the user to approve a simpler protocol.
+
+## 4. Parameter sweep
+
+- K and L must be runtime/configuration parameters, not hardcoded constants.
+- Test more than one K and more than one L, and test combinations across the approved grid.
+- No concrete grid has been approved. Ask the user for values or propose a small practical grid with rationale and wait for approval. A possible starting proposal (not a decision) is K={4,8,12,16} and L={1,2,4,8,16}; suitability depends on the actual subset size, key representation and compute budget.
+- Store the parameter grid in a configuration file or explicit command arguments, not scattered code constants.
+- Each configuration must build an index with L independent tables and K hyperplanes per table.
+- Rebuild the LSH index for each distinct configuration and record build time. Do not reuse an index in a way that changes the intended experiment without documenting/approving it.
+- Exact search does not depend on K/L; use it as the common reference for the same query set.
+
+## 5. Metrics to capture
+
+### Retrieval quality
+
+Definitions still require user approval, but the report must distinguish at least:
+
+- **Candidate Recall@r:** `|ExactTopR ∩ LSHCandidateSet| / min(r,n)`, where `n` is gallery size. This measures whether LSH retrieved exact-search neighbours before re-ranking.
+- **Final Neighbour Recall@r:** `|LSHTopR ∩ ExactTopR| / min(r,n)`, using the same query, gallery and score/tie policy.
+- **Top-1 Person Identification Accuracy:** fraction of held-out queries for which the Person ID of the LSH top-ranked face equals the query's ground-truth Person ID. Compute the same metric for exact search.
+- **Unknown-person outcomes:** separately report rejection and false-identification behavior on verified in-gallery and out-of-gallery queries under the approved criterion. Do not treat cosine similarity as calibrated probability or fold these outcomes into neighbour Recall@r.
+
+Candidate Recall@r explains whether true nearest neighbours were retrieved at all; Final Neighbour Recall@r also reflects the final ranking. Person-level accuracy measures the task outcome. These metrics are not interchangeable.
+
+### Speed and work
+
+- Median and distribution of C++ LSH query time per query.
+- Median and distribution of C++ exact query time per query.
+- Speedup = exact query time / LSH query time. A practical aggregate is median exact latency divided by median LSH latency over the same queries; confirm the aggregation rule and use it consistently.
+- Unique candidate count per query and aggregate distribution.
+- Cosine similarity comparison count per query.
+
+### Index cost
+
+- LSH index build time per `(K,L)` configuration.
+- Memory used by embeddings, hyperplanes and index/buckets where it can be measured reliably; describe exactly what is included/excluded.
+- Optional table/bucket statistics: number of occupied buckets, average/max bucket size, empty bucket/lookups.
+
+### End-to-end timing (separate)
+
+If the interface is implemented, optionally measure image upload/decode + detection/preprocessing + embedding inference + IPC + C++ search + response. Keep this separate from the algorithm-only LSH-vs-exact comparison.
+
+## 6. Measurement procedure (details to approve)
+
+For each approved configuration:
+
+1. Load the same fixed embedding gallery.
+2. Build the LSH index; record elapsed build time and memory.
+3. Run an agreed warm-up policy.
+4. Execute each fixed query through LSH and exact search under the same timing boundary.
+5. Repeat measurements as agreed; capture per-query times instead of only one aggregate.
+6. Verify counters against deterministic test fixtures.
+7. Calculate neighbour quality from exact-search Face IDs. Calculate person/rejection/cluster quality only from verified held-out Person IDs; otherwise mark those label-dependent metrics blocked.
+8. Save raw observations and summary outputs.
+
+Number of queries, warm-up count, repetitions, aggregation method (median/mean/p95), random seeds and benchmark ordering are open choices. Do not invent them.
+
+## 7. Required result displays
+
+At minimum, generate:
+
+- A summary table with one row per K/L configuration and columns for K, L, neighbour recall metric(s), median query time, exact median query time, speedup, mean/median candidate count, cosine comparison count, build time and memory where measured. Include Top-1 person accuracy only when verified Person IDs exist; otherwise mark it blocked.
+- A plot of recall versus query time (or speedup), with each K/L setting identifiable.
+- A plot or heatmap showing recall across K and L.
+- A plot or heatmap showing query time/speedup across K and L.
+- A written interpretation explaining observed trends, best measured trade-offs, cases where recall drops, and whether/when LSH beats exact search.
+
+Do not declare a best K/L unless it is best under a stated metric/constraint. Do not claim one configuration is universally optimal.
+
+## 8. Reproducibility and outputs
+
+The results directory should include, subject to final naming approval:
+
+- raw per-query/per-configuration observations (CSV or approved structured format);
+- aggregate summary table;
+- parameter and seed manifest;
+- dataset split manifest (IDs, not necessarily copies of source images);
+- environment/provenance record;
+- generated chart images;
+- a Markdown report describing setup, formulas, measured values, limitations and conclusions.
+
+The exact filenames/formats are open; see `RESULTS_FORMAT.md`.
+
+## 9. Valid conclusions
+
+- LSH can have lower query work but may lose exact neighbours (lower recall).
+- Larger L may improve candidate coverage but can increase query work and index memory.
+- Larger K may reduce bucket sizes/candidate volume but can reduce recall.
+- These are hypotheses/expected tendencies, not guaranteed results on this dataset. Under independent random hyperplanes, a pair with angular separation `theta` has one-bit collision probability `p = 1 - theta/pi`, a same K-bit table signature probability `p^K`, and a probability `1 - (1-p^K)^L` of colliding in at least one of L independent tables. This explains the parameter trade-off theoretically; measured Recall@r and latency on the selected data remain the actual evidence.
+- LSH may be slower than exact search on a small gallery; that is a valid experimental finding.

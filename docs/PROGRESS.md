@@ -1,0 +1,113 @@
+# Project Progress
+
+## Current status
+
+**Stage 0 PASS — user approved the audit gate. Stage 1 task planning only; no Stage 1 task implementation approved.** No implementation, model selection, benchmark or measured result is claimed.
+
+## Confirmed design decisions
+
+- Kaggle CelebA sliced/subset source supplied by user (resource/version `29561/37705`); the extracted directory was inspected in Stage 0 and has no identity mapping. The original ZIP and selected project slice remain unverified.
+- Python image preprocessing and pretrained 128-D embeddings; C++ identification/search logic.
+- Custom Dynamic Array, Hash Table, Max Heap and Union-Find under `templates/`.
+- LSH K bits/hyperplanes per table, L independent tables; `<0` -> 0, `>=0` -> 1.
+- Cosine similarity + custom Max Heap; exact all-gallery baseline.
+- K/L trade-off against exact search is mandatory; benchmark uses precomputed query embeddings.
+- Output must include a gallery photo group on confident identification; Union-Find selected; grouping semantics open. Rejected identification shows ranked unconfirmed candidates.
+- Python/C++ runtime link is persistent subprocess + stdin/stdout pipes.
+- Local FastAPI + Swagger UI (`/docs`) approved; Python application service sits between API and components.
+- Local-only deployment; no direct binding (pybind11/ctypes) now.
+- Agreed sequence: standalone C++ engine -> Python embedding pipeline -> integration -> Python app service -> FastAPI -> end-to-end tests -> evaluation/report.
+- Unknown-person support is required: validation-established rejection, ranked closest available candidates even on rejection, explicit unconfirmed wording, and photo group only when identification is confident. Numeric threshold and empty-LSH-candidate mechanism remain open.
+- User reported `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, `list_landmarks_align_celeba`; all four corresponding CSVs are present in the extracted directory. No identity annotation was found there.
+
+## Blocking facts/questions
+
+1. The extracted directory contains no Person ID mapping. Ask for an approved annotation source or a decision on limited unlabeled work before label-dependent splits, person metrics, unknown-person validation or ground-truth cluster evaluation. The original ZIP has not been inspected.
+2. Confirm embedding model/detector/preprocessing and dependencies.
+3. Confirm wider C++ standard-library allowlist and build/test environment.
+4. Approve random hyperplane distribution (recommend `N(0,I_128)`), K/L grid, seeds and timing/metric protocol.
+5. Approve Union-Find pair generation/union rule/threshold and group display details.
+6. Approve known/unknown validation and rejection criterion, including an empty-LSH-candidate retrieval method; verified identity labels are needed for false-identification evaluation.
+
+## Stage tracker
+
+| Stage | Status | Notes |
+|---|---|---|
+| 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
+| 1 — freeze specification/foundation | IN PROGRESS (planning only) | First bounded task proposed: decide identity annotation path and explicit label-independent boundary; task-specific approval pending. No implementation. |
+| 2 — custom C++ DSA structures | BLOCKED | Dynamic Array, Hash Table, Max Heap and Union-Find APIs require approval. |
+| 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
+| 4 — Python embedding pipeline | BLOCKED | Model, detector, identity metadata and split not finalized. |
+| 5 — Python/C++ integration | BLOCKED | Persistent subprocess/pipes approved; framing/data format open. |
+| 6 — Python application service | BLOCKED | Service contract and result image mapping need approval. |
+| 7 — local FastAPI/Swagger UI | BLOCKED | Architecture approved; route schema/error/display details open. |
+| 8 — K/L evaluation and group assessment | BLOCKED | Grid, seeds, repeats, metrics and Union-Find semantics need approval. |
+| 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
+
+## Session log
+
+### 2026-12-17 — Git repository setup and recurring commit/push rule
+
+- User supplied `https://github.com/harisabid200/Face-Recognition-with-LSH` and requested local Git initialization and a relevant commit/push after every completed task. Recorded D-024 and updated root `AGENTS.md`.
+- The project directory was initialized as a local Git repository on `main`, with `origin` set to the user-supplied URL. An authenticated `git ls-remote --symref` check returned no remote refs before the initial push. The GitHub page was inaccessible through the web tool, so no webpage state is claimed. The initial commit/push result is reported in the task completion message.
+- The user requested the standard branch convention; `main` was selected and recorded as D-025. Stage 1 Task 1 remains unapproved and untouched; this Git setup is a separate user-authorized task. No dataset, model, dependency or implementation file has been changed.
+
+### 2026-12-17 — Stage 0 gate approved; Stage 1 first-task proposal
+
+- User approved Stage 0 and authorized planning the next predefined stage. Recorded D-022. No Stage 1 implementation task has been approved.
+- User required a task-specific approval loop for every stage; recorded D-023 and updated root `AGENTS.md` and `STAGES.md`.
+- Proposed Stage 1 Task 1: decide the Person ID annotation path or an explicitly bounded label-independent path. This is a specification decision only; no model, dependency, dataset split, parser, source code or build configuration is selected or changed.
+- Task approval and the user's choice of annotation path versus limited label-independent work are pending. Implementation tests: 0 run.
+
+### 2026-12-17 — Person ID instruction reconciliation (documentation only)
+
+- Appended D-021 from the user's explicit clarification. Person ID is required only for identity-dependent tasks; explicitly approved label-independent work can proceed within the approved stage sequence. No specific label-independent implementation task was approved by this documentation request.
+- Aligned root and Python instructions, face-embedding skill, data/algorithm/architecture contracts, requirements, stage criteria, tests and evaluation records. Kept identity-aware splits, person accuracy, rejection/false-identification validation and ground-truth cluster assessment blocked without verified labels.
+- Closed open question 55. The selected slice, valid identity annotation source, model/dependencies, C++ contracts and rejection threshold remain open. Stage 0 gate is still awaiting explicit approval; Stage 1 and source code were not started.
+- Documentation consistency check: 7/7 read-only assertions passed (all 22 changed Markdown paths exist; old skill stop rule and mandatory Person ID export removed; D-021 present; stage order retained; label matrix present; no source files). Repository-wide text scan found no remaining live instruction requiring Person ID for label-independent search or embedding. Implementation tests: 0 run.
+
+### 2026-12-17 — Stage 0 read-only repository, environment and dataset audit
+
+**Repository:** The root contains four Markdown files (`AGENTS.md`, `CODEX_HANDOFF.md`, `README.md`, `FILE_INDEX.md`), `docs/` specifications/control records, five scoped `AGENTS.md` files under `cpp/`, `python/`, `templates/`, `tests/`, `evaluation/`, and five project-specific skills under `.agents/skills/`. All 36 discovered files are Markdown. There is no Python or C++ source, model, asset, project data, test code, build configuration, package manifest or `.git` repository in the project root. The named implementation directories currently contain only their instructions. The dataset is outside the repository.
+
+**Environment and tools:** Windows NT `10.0.26300.0`, x64; PowerShell `5.1.26100.9818`; Python `3.13.0` at `C:\Users\DELL\AppData\Local\Programs\Python\Python313\python.exe`; MinGW.org `g++ 6.3.0` at `C:\MinGW\bin\g++.exe` targeting `mingw32`; `mingw32-make 3.82.90`; Git `2.47.0.windows.2`; `uv 0.12.0`; pip `26.2.1`; pytest `9.1.1`. `cmake`, `clang++`, `cl`, `make` and `ninja` were not found on PATH. The C++ standard/build approach and compiler suitability are not yet approved. An OS caption query via CIM was denied, so the Windows version is from runtime APIs.
+
+**Python package inventory (installed, not approved for project use):** `numpy 2.3.2`, `Pillow 11.3.0`, `pydantic 2.9.2`, `torch 2.12.1`, `pytest 9.1.1`. `fastapi`, `uvicorn`, `opencv-python`, `dlib`, `torchvision`, `tensorflow`, `facenet-pytorch` and Python `cmake` were not installed in the active Python interpreter. This is a package-metadata check only; no imports or model weights were validated. No dependency was installed or updated.
+
+**Dataset:** Read-only inspection of `C:\Users\DELL\Downloads\archive` found `img_align_celeba/img_align_celeba/` with 202,599 unique `.jpg` filenames `000001.jpg`–`202599.jpg`, no numeric gaps, and four CSVs: `list_attr_celeba.csv`, `list_bbox_celeba.csv`, `list_eval_partition.csv`, `list_landmarks_align_celeba.csv`. Each CSV has 202,599 unique image IDs matching the image filenames exactly. Partition counts are `0=162770`, `1=19867`, `2=19962`; these are not identity labels. No `identity_CelebA.txt`, identity CSV, Person ID column or other mapping was found among the extracted files. The original ZIP is not present at this location and was not inspected. No subset, split or identity mapping has been selected. Full details are in `DATASET_VALIDATION.md`.
+
+**Decision consistency:** The current documents consistently retain local FastAPI Swagger `/docs`, local-only execution, persistent C++ stdin/stdout process, fresh normal-query embeddings, precomputed benchmark queries, custom Union-Find, group output on confident identification, explicit rejection with ranked unconfirmed candidates, mandatory K/L versus exact evaluation and sequential development. No decision was changed or appended.
+
+**Instruction conflict (resolved after Stage 0):** The original Stage 0 audit found mandatory-Person-ID wording in the embedding skill and `python/AGENTS.md`. D-021 now controls: Person ID is required only for identity-dependent tasks; explicitly approved label-independent work may proceed within existing gates. Both lower-level instructions were aligned. The empty-LSH-candidate retrieval mechanism remains an open design blocker.
+
+**Stage 0 acceptance checklist:**
+
+| Criterion | Status | Evidence / limitation |
+|---|---|---|
+| AC-0-01 Repository/code/build/test inspected | PASS | Complete file inventory; no source, build system or test code found; tool versions recorded. |
+| AC-0-02 Dataset inventory inspected | PASS with limitation | Extracted directory scanned and counts/paths recorded; original ZIP unavailable. |
+| AC-0-03 Identity status established | PASS with blocker | No mapping in extracted directory; coverage cannot be tested without labels or selected slice. |
+| AC-0-04 No code/dependency/model/data changes | PASS | Read-only audit commands; only Stage 0 Markdown records edited. |
+| AC-0-05 Blocking questions and progress | PASS | `OPEN_QUESTIONS.md` updated; Stage 1 choices remain pending. |
+
+**Commands/evidence:** `rg --files --hidden`, `git status --short` (reported no Git repository), `python --version`, `py --list-paths`, `g++ --version`, `g++ -dumpmachine`, `mingw32-make --version`, `python -m pytest --version`, `python -m pip --version`, `uv --version`, PowerShell `Get-Command`, Python `importlib.metadata` package check, Python `os.walk` image inventory, Python `csv.DictReader` annotation counts/set comparisons, recursive `*identity*` filename search. Stage 0 checks: 5 pass with the limitations above; implementation tests: 0 run, 0 passed, 0 failed, 0 skipped.
+
+**Next proposed task after approval:** Stage 1, task 1 — decide the identity-annotation path and whether any explicitly limited label-free work is authorized. Record the answer as a decision and define a testable label/split acceptance rule before starting another task.
+
+### 2026-12-17 — Documentation synchronization (outside development stages)
+
+- Recorded D-017..D-020 from the user's confirmed requirements; did not start Stage 0 or implementation.
+- Reconciled unknown-person rejection, candidate display, validation needs, runtime versus benchmark embeddings, experiment coverage, stage gates, tests and acceptance criteria.
+- Recorded the four user-reported CelebA metadata entries without claiming a complete archive inventory or absence of identity annotations.
+- No source code, build configuration, dependency, model or dataset was changed. No tests were executed; Markdown consistency checks only.
+
+### 2026-12-17 — User confirmed architecture and integration choices
+
+- Confirmed FastAPI with interactive docs, persistent C++ process + pipes, local-only system and no direct bindings now.
+- Confirmed C++-first development sequence, followed by Python pipeline, integration, application service, FastAPI and end-to-end tests.
+- Confirmed precomputed query embeddings for the experiment, Union-Find as the selected structure, and group-of-photos output.
+- Added dataset source provenance: Kaggle CelebA `jessicali9530/celeba-dataset`, resource/version `29561/37705`.
+- Public Kaggle file listing appears not to include `identity_CelebA.txt`; official CelebA page says identity annotations are released separately upon request. Actual local archive inspection is still required.
+- Recommended independent Gaussian `N(0,I_128)` hyperplane normals as canonical cosine random-hyperplane LSH; approval remains open.
+- Expanded requirements/test traceability to include FR/NFR and the Phase 2 slide deliverables.
+- No code, package, model or actual data has been changed by this handoff update.

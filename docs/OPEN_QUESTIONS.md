@@ -1,0 +1,113 @@
+# Open Questions — Resolve at the Relevant Stage
+
+**Rule:** Ask only questions that block the current stage. Do not dump every future question at once. All unresolved choices require explicit confirmation.
+
+## Git setup (resolved branch choice)
+
+The user supplied `https://github.com/harisabid200/Face-Recognition-with-LSH` and requested initialization plus a push after each completed task. `git ls-remote --symref ... HEAD` returned no refs. The user requested standard practice, so `main` is selected and recorded as D-025. No force-push or data/model asset upload is authorized.
+
+## Stage 0 findings and decision register (2026-12-17)
+
+The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,599 images and the four reported CSVs; no filename-to-Person-ID mapping exists among its extracted files. The original ZIP was not inspected and no subset is selected. Python 3.13.0, MinGW.org g++ 6.3.0 and `mingw32-make` are available; no project build/test code exists. These are observations, not approvals. The numbered questions below remain the detailed decision prompts. Rows group related prompts while recording why and when each choice matters; recommendations are proposals only.
+
+| Questions | Stage and why choice matters | Options / recommendation (not approved) |
+|---|---|---|
+| 1, 25, 54 — Person ID source and permitted unlabeled work | Stage 1 before label-dependent Stage 4/8 work; labels enable known/unknown sets, person accuracy, false-identification and cluster truth. | Official CelebA annotation, user-supplied verified mapping, or explicitly limited label-free work. **Recommend:** obtain an approved mapping covering the selected slice; keep label-free work blocked until explicitly authorized. |
+| 2, 23, 24 — slice and split | Stage 1/4; fixes gallery size, leakage checks and validation/final-test independence. | Identity-aware slice and image-disjoint gallery/validation/test, or a limited unlabeled slice. **Recommend:** use verified identities for separate known and unknown query sets; approve exact sizes after label coverage is known. The existing partition CSV alone is not identity truth. |
+| 3–7 — C++ standard, build system, layout, STL/C API boundary | Stage 1 before Stage 2; affects compilability, ownership and what counts as custom. | Existing g++/`mingw32-make` versus an approved toolchain change; explicit standard-library/C API allowlist. **Recommend:** preserve directory layout, test the chosen standard with the installed compiler, and approve a precise allowlist before code. No build tool is selected yet. |
+| 10–13 — Dynamic Array, Hash Table, Heap, Union-Find APIs | Stage 1 before Stage 2; tests/invariants depend on each contract. | Generic versus concrete array; chaining versus probing; full versus bounded heap; union-by-size versus rank. **Recommend:** specify minimal operations and ownership first, then choose the simplest variant compatible with course rules. |
+| 14–16 — ranking, empty candidates and cosine edge cases | Stage 1 before Stage 3; controls deterministic results and runtime failure behavior. | Face Top-r versus person aggregation; empty-set retrieval policy; reject versus define zero-norm handling. **Recommend:** keep face-level ranking as the engine primitive and define ties/invalid vectors explicitly; no fallback is approved yet. |
+| 17–22 — embedding model, detection, dependencies, image errors and image refs | Stage 1 before Stage 4/6; model must truly output 128 values and gallery/query processing must match. | Evaluate approved pretrained 128-D models and detector packages; choose reject/selection policy for ambiguous faces; local image references. **Recommend:** compare model weight availability, Python 3.13 compatibility and 128-D output before any install; reject invalid vectors and use safe relative image refs. |
+| 26–30 — gallery format and persistent pipe protocol | Stage 1 before Stage 5; controls precision, framing, readiness and crash recovery. | Text versus binary gallery export; newline versus length-prefix pipe messages; serialized versus queued requests. **Recommend:** favor a versioned, inspectable interchange if precision/size tests pass, and a framed protocol with request IDs and stderr diagnostics. |
+| 31 — hyperplane distribution | Stage 1 before Stage 3; determines reproducible LSH index construction. | Standard Gaussian or another justified isotropic distribution. **Recommend:** independent `N(0,I_128)` normals and recorded seeds; theory supports angular LSH, but CelebA suitability is unmeasured. |
+| 32–41 — K/L grid, seeds, metrics, timing, memory and selection rule | Stage 1 before Stage 8; determines fair, reproducible comparisons. | Approve full grid, query count, r, repeats, timing/memory method and criterion for “best”. **Recommend:** choose values after slice size is fixed, test multiple K and L values against exact with common precomputed queries, and separate neighbour recall from person accuracy. |
+| 42–48 — Union-Find pair, union, threshold, query-component and output rules | Stage 1 before Stage 3 grouping/Stage 8 evaluation; false merges are transitive. | Co-bucket or all-pairs pairs; cosine/other union rule; component of top match or voting; full/top-N group. **Recommend:** consider deduplicated co-bucket pairs plus cosine validation threshold, then test chain merges; this is not an approved rule. |
+| 8–9, 49–51 — API schema, image display and error/result limits | Stage 1 before Stage 6/7; affects service and Swagger contract. | JSON photo references in Swagger versus separately approved gallery UI; typed error/result-count policies. **Recommend:** keep initial Swagger JSON and define safe local references and explicit error shapes. |
+| 52–53 — rejection owner, threshold and no-candidate retrieval | Stage 1 before Stage 3/6/8; prevents false identity claims and ensures candidates are still shown. | Criterion at C++ or service layer; exact fallback or another approved retrieval mechanism for empty LSH candidates. **Recommend:** validate threshold on known/unknown validation queries, keep final test untouched, and consider an explicitly reported exact fallback for runtime empty buckets without contaminating the LSH benchmark. |
+| 55 — label instruction conflict | **RESOLVED by D-021.** Person ID is required only for identity-dependent work; explicitly approved label-independent tasks may proceed at their existing stage gates. | Embedding skill and `python/AGENTS.md` aligned. This does not approve a specific task or waive blocked identity metrics. |
+
+## Identity annotation blocker for Stage 1 and label-dependent work
+
+**Stage 1 Task 1 proposal awaiting task-specific approval:** choose whether to provide an approved external filename-to-Person-ID mapping for the selected CelebA source, or explicitly authorize only bounded label-independent work for now. This decision does not select the image slice, alter the dataset source, authorize model/dependency installation, or waive identity-dependent acceptance criteria. Stage 0 gate approval does not answer it.
+
+1. **Inventory answered:** the extracted directory has no identity annotation. Is an approved filename-to-Person-ID mapping available separately, or should a limited label-free path be considered? The original ZIP was not inspected.
+2. **Location answered:** extracted directory is `C:\Users\DELL\Downloads\archive`. Which exact images/identities should form the project slice remains open.
+
+## Stage 1 — environment and specification
+
+3. **Inventory answered:** Windows NT `10.0.26300.0` x64, Python 3.13.0, MinGW.org g++ 6.3.0. Which C++ language standard/toolchain is approved for the project remains open.
+4. **Inventory answered:** no project build system/test framework exists; `mingw32-make` and Python pytest are installed. Approve an in-scope build/test approach before creating files.
+5. **Inventory answered:** `templates/`, `cpp/`, `python/`, `tests/`, `evaluation/` exist with instructions only. Preserve this layout; any new paths need approval.
+6. The user says no STL/custom structures. Confirm the precise rule: ban STL containers/algorithms only, or also standard facilities such as `std::string`, streams, `<cmath>`, `<fstream>`, smart pointers, exceptions, `std::array`, iterators and utilities? No ambiguous facility may be used before approval.
+7. Are C APIs (`malloc/free`, `FILE*`, `memcpy`, etc.) permitted or should they also be avoided?
+8. Confirm minimal FastAPI route contract (previous proposal: `GET /health`, `POST /search`), request fields, result count, HTTP status/error shapes and health readiness details.
+9. Is Swagger JSON with photo IDs/paths/URLs sufficient, or do you require a visible thumbnail grid? A separate HTML page is not currently approved.
+
+## C++ custom structures and engine — before Stage 2/3
+
+10. Dynamic Array API, genericity, growth factor, bounds/error policy and copy/move ownership semantics?
+11. Hash Table collision strategy (separate chaining or open addressing), custom key representation, bucket storage and resize policy?
+12. Max Heap API, all-candidates heapify vs bounded heap, result count r and deterministic tie policy?
+13. Union-Find API: path compression plus union-by-rank/size? Which variant? Any restrictions from course coverage?
+14. Exact-search output and tie semantics: face-level Top-r then person grouping, or aggregate/vote by person?
+15. Empty candidate-set behavior; exact fallback is not currently approved.
+16. Zero-norm cosine vector policy and whether scores should be clamped to [-1,1] for floating-point noise.
+
+## Python image pipeline — before model/dependency installation
+
+17. Exact pretrained model/name/version/weight source. dlib/FaceNet are examples, not selections. Research and present options before downloading.
+18. Which face detector/alignment/preprocessing approach and libraries are allowed?
+19. Which Python dependencies/versions are allowed? Ask before installing OpenCV, dlib, PyTorch, TensorFlow or model-specific packages.
+20. No-face, multi-face, corrupt image and failed/invalid embedding policies?
+21. Does the pretrained model actually produce 128 values? Verify output dimension; do not assume a FaceNet variant's output size.
+22. Do gallery records need source image paths/relative URLs for displaying group photos? How will path traversal and missing files be handled?
+
+## Dataset split and ground truth — before Stage 3/benchmark
+
+23. Exact selected image slice and count after archive inspection?
+24. Confirm image-disjoint gallery / validation / query split sizes and known-person plus out-of-gallery identity policy. Unknown-person support is required; exact split sizes and source remain open.
+25. Confirm official/approved Person ID label source and terms for deriving/storing embeddings.
+
+## Data exchange and persistent IPC — before Stage 4 integration
+
+26. Offline gallery interchange format: CSV or binary? Compare inspectability, file size, parse time and precision first.
+27. Record schema: header, delimiters, stable ID encoding, numeric precision, malformed-row policy and version identifier?
+28. Pipe protocol framing and serialization: newline-delimited records, length-prefixed messages or another option? Define maximum message size and parse/error response.
+29. Startup handshake, gallery-load failure, process timeout, crash/restart and graceful shutdown behavior?
+30. Sequential single-request processing acceptable initially, or is concurrent request queuing required? Keep architecture minimal.
+
+## LSH distribution and experiment — before Stage 3/6
+
+31. **Hyperplane distribution approval:** recommendation is independent `w ~ N(0,I_128)` normal vectors (equivalent to isotropic random directions), standard for cosine random-hyperplane LSH. It is theoretically appropriate, not proven empirically best for this exact slice. Approve this distribution?
+32. What K values and L values should be tested? May Codex recommend a grid after measuring dataset size and implementation key constraints, then ask for approval?
+33. Test all combinations (Cartesian product) or selected pairs?
+34. What seed policy: one fixed deterministic seed or multiple seeds to characterize variability?
+35. What query sample size, warm-up count, timing repetitions and summary statistic (median/mean/p95)?
+36. What Recall@r value of r? Use Candidate Recall@r and final Top-r overlap with exact Top-r as separate metrics?
+37. Confirm Top-1 Person ID accuracy as the primary identification metric and whether Hit@r is also required.
+38. Include index build time and memory; which memory measurement method/environment is accepted?
+39. Are numerical pass thresholds required, or should the report honestly present measured trade-offs without target thresholds?
+40. How should “best” K/L be defined: maximize recall under a latency limit, maximize speed subject to a recall floor, or report a Pareto frontier without declaring one universal best?
+41. Which machine/compiler/build configuration is used for final benchmark claims? Use optimized build for timing or both debug and optimized for validation?
+
+## Union-Find grouping semantics — before clustering logic
+
+42. How are candidate photo pairs generated: LSH bucket co-membership, all-pairs exact, or another approved mechanism?
+43. What condition triggers union: cosine threshold on candidate pairs, multiple co-bucket events, or another rule?
+44. How is the threshold selected using validation data without tuning on final test queries?
+45. Is clustering performed once during gallery initialization, or incrementally? Initial scope assumes a fixed local gallery unless changed.
+46. How does query select a group: component of top-1 match, vote across Top-r, or another rule?
+47. Which cluster-quality metrics should be reported against Person ID ground truth (e.g., pairwise precision/recall/F1 or B-cubed)?
+48. What should a group include/order: all Face IDs, sorted by similarity, original image order, top N, or all members?
+
+## Final error/UX policies
+
+49. How should API respond for no face, multiple faces, no candidates, missing cluster, malformed file, C++ crash or timeout? Unknown-person rejection wording and unconfirmed ranked candidates are confirmed; exact response schema is open.
+50. Should similarity score and diagnostic counters be visible to the user, or only in benchmark/debug output?
+51. What response/result count limit prevents huge clusters from overwhelming Swagger output?
+52. Which layer owns the confidence decision, and what validation protocol and criterion/threshold should be used for in-gallery and out-of-gallery queries? Do not use final-test queries to tune it or call cosine score a probability.
+53. How will ranked closest available gallery candidates be produced when LSH returns an empty set, without silently adding an unapproved exact fallback or bucket-probing rule?
+54. If verified identity annotations are absent, which bounded label-independent task, if any, is explicitly approved to proceed? Known/unknown validation and false-identification evaluation remain blocked until verified labels exist; no label-free path can supply their ground truth.
+55. **RESOLVED by D-021:** Person ID is required only for identity-dependent tasks; explicitly approved label-independent tasks may proceed. The embedding skill and `python/AGENTS.md` have been aligned. No implementation approval is implied.
+
+Codex must not ask all of these at once. Resolve dataset file inventory first, then only the questions for the stage in progress.

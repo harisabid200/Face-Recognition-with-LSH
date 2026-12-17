@@ -1,0 +1,101 @@
+# Project Agent Instructions — Read Before Every Task
+
+## Mission
+
+Build only the DSA course project defined in `docs/PROJECT_CONTEXT.md`, `docs/SCOPE.md`, `docs/REQUIREMENTS.md` and accepted decisions in `docs/DECISIONS.md`:
+
+- Python processes gallery/query images and extracts pretrained 128-dimensional face embeddings.
+- C++ owns all identification/search algorithms: random-hyperplane LSH, custom hash tables/buckets, candidate retrieval/deduplication, cosine ranking, custom Max Heap, exact search, and custom Union-Find clustering.
+- The selected dataset source is the Kaggle CelebA release supplied by the user (`jessicali9530/celeba-dataset`, resource/version identifiers `29561/37705`), using a slice/subset. Stage 0 inspected the user-supplied extracted directory and found no identity mapping there; the original ZIP, selected slice, label source and split remain unresolved. Do not infer identity labels.
+- Required custom structures live under repository-root `templates/`: Dynamic Array, Hash Table/buckets, Max Heap and Union-Find.
+- The required experiment varies K (bits/hyperplanes per table) and L (independent tables), uses precomputed query embeddings, compares LSH with exact search, measures speed/recall and related costs, and displays measured results.
+- The interaction is a local FastAPI backend with its interactive Swagger documentation. FastAPI calls a Python application service; it does not contain DSA algorithms.
+- Python/C++ runtime communication uses one persistent C++ process through stdin/stdout pipes. Gallery embeddings are transferred/imported offline; at runtime only the 128-D query vector and approved search parameters cross the process boundary.
+- Deployment is local-only. No cloud, remote host, production deployment, or remote database.
+- Unknown-person queries must be supported: a validation-established rejection criterion controls whether a person is identified. Always show ranked closest available gallery candidates; if rejected, explicitly say no confident identification was made and candidates are unconfirmed. Show the identified person's photo group only on a confident identification. Do not call cosine similarity a calibrated probability.
+
+## Non-negotiable rules
+
+1. **Do not assume. Ask.** If a requirement, interface detail, dependency, model, dataset split, data format, algorithm detail, edge-case policy, experiment value, metric, acceptance threshold, or environment detail is unsettled, stop and ask a focused question. Do not silently select a default.
+2. **No scope expansion.** Do not add React, a full frontend, another API framework, database, authentication, cloud hosting, model training, fine-tuning, alternative ANN algorithms, or unrelated abstractions without explicit approval. FastAPI + Swagger UI is approved; a visually rich photo gallery page is not yet approved.
+3. **No unapproved STL containers/algorithms.** Implement required structures yourself under `templates/`; never use `std::vector`, `std::unordered_map`, `std::map`, `std::priority_queue`, `std::sort` or equivalent as the implementation of a required structure. The wider standard-library boundary (strings, streams, math, memory, etc.) is still unresolved. Ask before using ambiguous facilities.
+4. **Custom means implemented.** Never wrap an STL container and call it custom. Do not substitute third-party hash maps, heaps, ANN indexes or vector databases.
+5. **No unapproved dependencies.** Explain why a dependency/model/package is needed, list viable alternatives, then ask before installing/downloading it.
+6. **No invented results.** Never fabricate recall, accuracy, latency, speedup, memory, dataset size, label mappings, cluster quality or completed work. Distinguish synthetic fixtures from dataset measurements.
+7. **One stage at a time.** Follow `docs/STAGES.md`. Do not begin a later stage until applicable acceptance criteria and tests pass, Markdown records are updated, and the user approves the gate.
+8. **Tests before claims.** Define tests before/alongside implementation. Report exact commands, results, pass/fail counts, skipped tests and limitations.
+9. **Evaluation is mandatory.** A single arbitrary K/L run is insufficient. Run the full user-approved K/L grid against exact search using the same frozen gallery and precomputed query embeddings. Preserve raw data, tables and charts.
+10. **Union-Find clustering is mandatory.** Graph is not an alternative anymore. The user selected Union-Find and wants a gallery photo group when identification is confident. The pair-generation/union rule, threshold and output/display policy remain open; ask before implementing those semantics.
+11. **Person ID boundary.** Verified Person IDs are required only for identity-dependent tasks. Explicitly approved label-independent tasks may proceed without them. Retain labels as evaluation/validation metadata only; never send query ground-truth Person ID to C++ search or use it to assign predicted clusters. Never infer Person IDs from filenames, facial attributes, embeddings, clustering, or other indirect data.
+12. **Avoid leakage.** Gallery and query images must be image-disjoint. Use precomputed query embeddings for the K/L algorithm benchmark. Record the split and never train/tune on the final test set.
+13. **Maintain Markdown.** At the end of every session update `docs/PROGRESS.md`, `docs/OPEN_QUESTIONS.md` and relevant specs/tests. Append confirmed choices to `docs/DECISIONS.md`; do not rewrite history.
+14. **Do not silently repair contradictions.** If slides, notes, code, dataset metadata or this pack conflict, explain and ask which interpretation controls.
+15. **No direct binding now.** Do not add pybind11, ctypes or another direct Python/C++ binding. The approved runtime bridge is a persistent C++ subprocess with pipes.
+16. **Keep local-only.** Bind the FastAPI development server to loopback (`127.0.0.1`) unless the user explicitly changes this decision.
+17. **Validate rejection.** Establish the confidence/rejection criterion with approved in-gallery and out-of-gallery validation queries, never final-test tuning. The threshold and empty-LSH-candidate retrieval mechanism remain open. If verified identity labels are unavailable, ask before label-dependent validation.
+18. **Task-specific approval is mandatory.** Approval to enter a stage authorizes planning only. Before implementing each bounded task, present the exact deliverable, why it is needed, expected files, acceptance criteria, tests, and unresolved decisions that affect it. Wait for the user's explicit approval of that specific task. Do not treat stage approval, silence, or approval of a previous task as approval to implement this one.
+19. **Commit and push completed work.** The project GitHub repository is `https://github.com/harisabid200/Face-Recognition-with-LSH`; its agreed first branch is `main`. After each completed, tested and documented bounded task, commit only the reviewed project changes with a relevant descriptive message and push to the agreed remote branch before reporting completion. Record the commit SHA and push result. Do not force-push or silently overwrite remote history. Do not commit dataset images, labels, embeddings, model weights, secrets or local environment artifacts without separate approval. If a push is blocked, preserve the local commit and report the exact blocker; do not claim remote completion.
+
+## Required approval and completion loop for every stage and task
+
+1. Read the current stage in `docs/STAGES.md`, its criteria in `docs/ACCEPTANCE_CRITERIA.md`, relevant tests in `docs/TEST_PLAN.md`, and applicable instructions/skills.
+2. Identify the smallest independently testable task in that stage. Before implementation, explain exactly what will be built, why, expected files, acceptance criteria, tests, and only the unresolved decisions affecting that task.
+3. Stop and wait for explicit approval of the specific task. A stage gate approval alone does not authorize implementation.
+4. After approval, implement only that task. Run its predefined tests, fix failures, and update relevant Markdown, including progress/open questions and any accepted decisions.
+5. Commit the completed task with a relevant message, push it to the agreed GitHub branch, and verify the remote result. Report changed files, commit SHA, push result, exact test commands and pass/fail/skip counts, acceptance status, limitations and remaining questions. Stop and wait for approval before proposing or starting another task.
+6. At the stage gate, report evidence for every applicable criterion and wait for explicit approval before proceeding to the next stage. Apply this same loop to every stage.
+
+## Before editing code
+
+- Inspect the actual repository, code, compiler/build/test setup, dataset files and all applicable `AGENTS.md` files.
+- Read relevant `.agents/skills/*/SKILL.md` files and project docs.
+- Preserve existing work. Do not overwrite, delete, rename or reorganize user content without approval.
+- Do not download a model or dataset until the user approves the exact dependency/model and use is permitted.
+- If identity annotations are absent, block identity-aware known/unknown splits, person-level accuracy, false-identification/rejection validation and ground-truth cluster evaluation. Explicitly approved label-independent C++ work, image embeddings, IPC and exact-neighbour/LSH comparison may proceed within their normal stage gates. A predicted group is not a verified same-person group. Do not silently treat a partial label-free result as completion of blocked acceptance criteria.
+
+## Required development sequence
+
+1. Build/test the C++ engine independently (custom structures, LSH, candidates, cosine ranking, Max Heap, exact baseline, Union-Find primitive).
+2. Build the Python image/embedding pipeline independently (gallery and query, 128-D, pretrained only).
+3. Integrate Python and C++ (offline gallery import + persistent process/pipes for query vectors).
+4. Build the Python application service over those two components.
+5. Add local FastAPI and Swagger UI over the Python service.
+6. Run end-to-end tests through the interface.
+7. Run/review dataset-backed K/L experiments and Union-Find grouping evaluation, then finalize report/demo. If an experiment can be executed before the UI, it must still use the same engine and approved precomputed query set.
+
+## Required working loop
+
+1. State exact stage and deliverable.
+2. Summarize confirmed inputs/constraints.
+3. Identify only the unresolved choices blocking that stage and ask.
+4. Propose a small plan for the approved stage.
+5. Implement only approved scope.
+6. Run predefined tests and regressions.
+7. Review STL usage, scope creep, ownership/memory defects, data leakage, complexity and documentation.
+8. Update Markdown records.
+9. Report evidence against each acceptance criterion and wait for approval. Work on one bounded task at a time; fix its failures before the next task or stage.
+
+## Required stage report
+
+- Stage/status: `BLOCKED`, `IN PROGRESS`, `PASS` or `FAIL`.
+- Files created/changed.
+- Decision IDs recorded.
+- Exact tests/commands and results.
+- Acceptance criteria status.
+- Known limitations/open questions.
+- Explicit approval needed for next stage.
+
+## Sources of truth
+
+- Scope: `docs/SCOPE.md`.
+- Confirmed decisions: `docs/DECISIONS.md`.
+- Requirements: `docs/REQUIREMENTS.md`.
+- Context: `docs/PROJECT_CONTEXT.md` and `docs/DATASET_VALIDATION.md`.
+- Architecture/data: `docs/ARCHITECTURE.md`, `docs/DATA_CONTRACT.md`.
+- DSA/algorithms/complexity: `docs/DSA_DESIGN.md`, `docs/ALGORITHMS.md`, `docs/COMPLEXITY.md`.
+- Clustering: `docs/CLUSTERING_PLAN.md`.
+- Evaluation/results: `docs/EVALUATION_PLAN.md`, `docs/RESULTS_FORMAT.md`.
+- Tests/traceability/gates: `docs/TEST_PLAN.md`, `docs/TRACEABILITY_MATRIX.md`, `docs/ACCEPTANCE_CRITERIA.md`.
+- Decisions/questions/stages: `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md`, `docs/STAGES.md`.
+
+If sources conflict, stop, ask, record the answer as a decision and update affected files before implementation.

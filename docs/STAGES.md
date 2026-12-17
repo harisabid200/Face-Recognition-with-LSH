@@ -1,0 +1,135 @@
+# Staged Development Plan
+
+**Execution rule:** One bounded task and one stage at a time. Stage approval permits task planning only. Before each task, present its deliverable, reason, expected files, acceptance criteria, tests and blockers; wait for explicit task-specific approval before implementation. Then implement only that task, run its tests, fix failures, update Markdown, report evidence and unresolved issues, and stop for approval before the next task. Do not build later stages as a bonus.
+
+## Stage 0 — repository and dataset audit
+
+**Goal:** Establish actual starting state without modifying it.
+
+- Inspect repository, current code, instructions, compiler/build/test setup and Python environment.
+- Inspect already-downloaded Kaggle ZIP/extracted CelebA files. Determine whether identity annotations exist and cover all selected images.
+- Record file names, counts, slice and terms evidence. No model/dependency downloads.
+
+**Exit:** Audit report and identity-label blocker status recorded; user approves Stage 1.
+
+## Stage 1 — freeze technical decisions and foundation
+
+**Goal:** Resolve environment and contracts before implementation.
+
+- Confirm compiler/C++ standard, Python version, allowed standard-library facilities and directory layout.
+- Resolve embedding model/detector/preprocessing and dataset split/identity labels. Record which approved tasks can proceed without labels; keep identity-dependent criteria blocked until annotations are valid.
+- Approve DSA APIs and invariants; file export and pipe protocol; LSH hyperplane distribution/seed; API request/response contract including confident/rejected outcomes; face/error policies; K/L/metric protocol; Union-Find cluster semantics; and a validation protocol for in-gallery/out-of-gallery queries and rejection threshold.
+- Create only approved project skeleton and smoke tests.
+
+**Proposed bounded task breakdown (Stage 0 output; not approved yet):** undertake one task at a time, record its decision and verification before the next.
+
+1. **Identity pathway:** apply D-021: approve annotation source and coverage rule, or explicitly approve bounded label-independent tasks. Verify any supplied mapping against selected image names; outcome is a documented label-dependent blocker/pass status, not a waiver of required identity metrics.
+2. **Toolchain and language boundary:** approve C++ standard/compiler/build/test approach and exact standard-library/C API allowlist. Verify compiler availability and a minimal approved smoke test; outcome is a reproducible command and reviewed boundary.
+3. **Custom structure contracts:** approve one structure's API, invariants, ownership and test cases at a time (Dynamic Array, Hash Table, Max Heap, Union-Find); outcome is a testable specification for Stage 2.
+4. **Image pipeline contract:** approve exact pretrained 128-D model/weights, detector, preprocessing, dependency versions and image-error policies; verify model output and availability only after approval.
+5. **Dataset and communication contracts:** approve slice/split, offline record schema, pipe framing, readiness/failure behavior and result IDs; verify contracts with small fixtures.
+6. **LSH and evaluation contract:** approve hyperplane distribution/seed, K/L grid, Recall@r definitions, timing/memory procedure and reproducibility manifest; verify formulas on toy examples.
+7. **Grouping, rejection and API contract:** approve Union-Find pair/union/threshold semantics, known/unknown validation and empty-candidate policy, confidence decision, Swagger response fields and local image references; verify accepted/rejected examples against the response contract.
+8. **Gate review:** reconcile requirements, test IDs, acceptance criteria and open questions; record results and request explicit approval before Stage 2.
+
+**Exit:** All Stage 2/3 blockers decided; acceptance criteria and tests approved; user approves Stage 2.
+
+## Stage 2 — custom C++ DSA structures
+
+**Goal:** Implement and test the required structures independently.
+
+- Custom Dynamic Array.
+- Custom Hash Table and bucket storage.
+- Custom Max Heap.
+- Custom Union-Find (path compression and approved union policy).
+- Tests for invariants, ownership, boundaries, collisions, growth, duplicates and transitive components.
+
+No STL container/algorithm may substitute for these structures. Wider standard-library rules follow the allowlist from Stage 1.
+
+**Exit:** All structure contracts/tests pass; user approves Stage 3.
+
+## Stage 3 — standalone C++ search engine
+
+**Goal:** Complete all core C++ identification/search algorithms without Python/FastAPI.
+
+- Gallery record structure/import fixture.
+- Random hyperplane generation/loading, K-bit signatures and L independent tables.
+- Configurable LSH index construction and exact matching-bucket lookup.
+- Candidate merge/deduplication.
+- Cosine similarity, custom Max Heap ranking and output counters.
+- Exact all-gallery baseline with same scoring/tie semantics.
+- Implement the approved Union-Find grouping rule if Stage 1 finalized it; otherwise build/test only the Union-Find structure and keep group logic blocked.
+- Synthetic deterministic 128-D fixtures and hand-checkable tests; no dataset results claimed.
+
+**Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
+
+## Stage 4 — Python gallery/query embedding pipeline
+
+**Goal:** Produce trusted 128-D embeddings independently of the C++ engine.
+
+- Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
+- Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.
+- Apply same approved detection/alignment/preprocessing and pretrained model to gallery and query images.
+- Validate exactly 128 finite floats; preserve Face ID and any verified Person ID evaluation metadata; export gallery search records in the approved format.
+- Precompute held-out query embeddings for K/L experiments and validation embeddings needed for the approved rejection protocol.
+
+**Exit:** Applicable count/shape/finite-value/image-disjointness tests pass. Identity-aware label/split criteria pass only with verified annotations; if blocked, report them as blocked and obtain a decision before claiming full stage completion or proceeding. User approval is required for Stage 5.
+
+## Stage 5 — Python/C++ integration
+
+**Goal:** Join the independently working components.
+
+- C++ imports offline gallery export and builds/loads the index once.
+- Python starts and holds one persistent C++ process.
+- Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.
+- Send only 128-D query vector plus approved options, never ground-truth Person ID.
+- Verify multiple sequential queries reuse the index.
+
+**Exit:** IPC and end-to-end service-level integration tests pass; user approves Stage 6.
+
+## Stage 6 — Python application service
+
+**Goal:** Separate orchestration from HTTP concerns.
+
+- Provide service operations to freshly embed each normal query image, call C++, and map returned Face IDs/group IDs to local image references. Establish the approved rejection criterion using validation data before applying it at the approved layer; rejection keeps ranked closest gallery candidates and marks them unconfirmed.
+- Keep service independently testable without FastAPI.
+- No LSH/cosine/heap/exact logic in Python.
+
+**Exit:** Service tests pass with C++ test process; user approves Stage 7.
+
+## Stage 7 — local FastAPI and Swagger UI
+
+**Goal:** Provide the selected minimal browser interaction.
+
+- Add approved health/search routes over the Python application service.
+- Enable interactive Swagger docs at `/docs`.
+- Bind local server to `127.0.0.1`; no cloud or external exposure.
+- Validate upload, JSON response, confident group-photo references, rejected-query wording/ranked candidate references and error handling.
+- Do not add React or a visual HTML gallery unless explicitly approved.
+
+**Exit:** API tests and manual Swagger upload procedure pass; user approves Stage 8.
+
+## Stage 8 — dataset-backed K/L evaluation and Union-Find group assessment
+
+**Goal:** Produce the mandatory evidence, not merely a demo.
+
+- Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
+- Run every approved K/L combination and seed/repeat.
+- Capture label-independent neighbour recall, query latency, speedup, candidate/comparison counts, build time and memory where measurable. Person accuracy and rejection/false-identification assessment require verified in-gallery/out-of-gallery truth; keep those tasks blocked without it.
+- Generate raw observations, summary tables, recall-vs-time/speedup and K/L plots, plus interpretation.
+- Evaluate Union-Find photo groups against independent Person ID labels using approved metrics where verified labels exist; otherwise report the blocked criterion and seek a decision.
+- Keep algorithm timing separate from model/API/IPC overhead.
+
+**Exit:** Evaluation can be regenerated from recorded manifest/commands; all result artifacts audited; user approves Stage 9.
+
+## Stage 9 — end-to-end regression and final delivery
+
+**Goal:** Validate the local user journey and prepare final course deliverables.
+
+- Rebuild from clean instructions.
+- Upload query image through Swagger; verify embedding, IPC, C++ search, group lookup and response.
+- Run complete regression, NFR and slide-traceability reviews.
+- Verify complexity explanations against actual implementation.
+- Finalize results, known limitations, references, AI declaration and demo/report.
+
+**Exit:** All criteria pass with evidence; user accepts completion.

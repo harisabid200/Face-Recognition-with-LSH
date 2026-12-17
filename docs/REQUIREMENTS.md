@@ -1,0 +1,50 @@
+# Requirements
+
+Status: `CONFIRMED`, `OPEN` or `PROPOSED`. Confirmed user decisions are recorded in `DECISIONS.md`.
+
+## Functional requirements
+
+- **FR-01 Dataset source — CONFIRMED:** Use the user-provided Kaggle CelebA dataset source (`jessicali9530/celeba-dataset`, resource/version `29561/37705`) as a subset. Exact local archive contents/slice/count remain to be inspected.
+- **FR-02 Identity metadata — BLOCKED FOR IDENTITY-DEPENDENT TASKS:** Preserve Face ID for every image and verified Person ID only where an approved annotation supplies it. Never derive Person ID from filenames, attributes or other indirect data. Missing labels block identity-aware known/unknown splits, person accuracy, rejection/false-identification validation and ground-truth cluster evaluation; explicitly approved embedding, C++ search and exact-neighbour comparison do not require labels.
+- **FR-03 Gallery preprocessing — CONFIRMED:** Python applies the approved face detection/alignment/preprocessing to gallery images.
+- **FR-04 Embeddings — CONFIRMED:** Use pretrained model to produce exactly 128 finite floats for each usable face; model/library are open.
+- **FR-05 Query preprocessing — CONFIRMED:** Query photo goes through the same Python processing/model as gallery images.
+- **FR-06 Offline gallery transfer — CONFIRMED CONCEPT:** Python exports each Face ID and embedding; Person ID is evaluation metadata only when verified annotations are available. C++ imports/validates gallery search records without using Person ID for prediction. Exact file format is open.
+- **FR-07 Custom DSA — CONFIRMED:** C++ implements Dynamic Array, Hash Table/buckets, Max Heap and Union-Find under root `templates/`; no STL substitution. Broader standard-library allowlist is open.
+- **FR-08 LSH index — CONFIRMED:** C++ builds L independent random-hyperplane tables, each with K hyperplanes/bits.
+- **FR-09 Signature — CONFIRMED:** For dot product `<0`, bit 0; for `>=0`, bit 1; concatenate K bits in documented order.
+- **FR-10 Candidate retrieval — CONFIRMED:** Query exact matching buckets for all L tables; merge and deduplicate Face IDs. Neighbor-bucket probing and exact fallback are not approved.
+- **FR-11 Ranking — CONFIRMED:** C++ computes cosine similarity and ranks using the custom Max Heap.
+- **FR-12 Exact baseline — CONFIRMED:** C++ compares each query against every gallery embedding.
+- **FR-13 Union-Find — CONFIRMED:** Implement custom Union-Find to group photos of the same person. Pair generation, union rule, threshold and evaluation policy remain open.
+- **FR-14 Group output — CONFIRMED:** On a confident identification, return the identified person's gallery photo group, not only one top face result. How clusters are mapped to image paths and displayed is open.
+- **FR-15 Parameter sweep — CONFIRMED:** K and L must be externally configurable per experiment; do not hardcode a single pair.
+- **FR-16 Trade-off measurement — CONFIRMED:** Compare every approved K/L setting with exact search on the same precomputed query embeddings and gallery.
+- **FR-17 Metrics — CONFIRMED CONTENT:** Report approximate-neighbour recall separately from person-level identification accuracy. Neighbour recall and work metrics need no Person ID; person accuracy requires verified truth and remains blocked without it. Record query time, speedup, candidate/comparison counts, index build time and memory where measurable. Exact formulas/aggregation still need approval.
+- **FR-18 Results display — CONFIRMED:** Produce raw data, summary tables, charts and written analysis showing speed/recall changes as K and L vary.
+- **FR-19 IPC — CONFIRMED:** Python communicates with one persistent C++ process over stdin/stdout pipes. Gallery import occurs offline; runtime query vector is sent without ground-truth label.
+- **FR-20 Python service — CONFIRMED:** A Python application service coordinates embedding pipeline, C++ process client and result-photo mapping.
+- **FR-21 API — CONFIRMED:** Local FastAPI interface with interactive Swagger documentation (`/docs`), calling the Python service. No C++ HTTP/API logic.
+- **FR-22 Local deployment — CONFIRMED:** Local-only, loopback binding. No cloud/remote deployment.
+- **FR-23 Error handling — PARTLY OPEN:** No-face/multi-face/corrupt image, invalid vector, empty LSH candidates, zero norm, malformed IPC and C++ crash policies need approval. Unknown-person behavior is specified by FR-24; its rejection criterion and retrieval mechanism remain open.
+- **FR-24 Unknown-person rejection — CONFIRMED BEHAVIOR:** Always return ranked closest available gallery candidates. Use a confidence/rejection criterion established with validation data containing appropriate in-gallery and out-of-gallery queries. If confidence fails, state that no confident identification was found and candidates are unconfirmed; do not return a group as an identified person's group. A raw cosine score is not a calibrated probability. Exact threshold, validation protocol, response fields, and how to ensure candidates when LSH returns none require approval.
+- **FR-25 Runtime/benchmark query distinction — CONFIRMED:** Each normal image query produces a fresh Python 128-D embedding. The K/L benchmark reuses precomputed query embeddings across all LSH settings and exact search.
+
+## Non-functional requirements
+
+- **NFR-01 Explainability:** C++ algorithms and structures must be understandable and defensible in a DSA viva.
+- **NFR-02 Reproducibility:** Record dataset slice/split, model/version, query set, hyperplane distribution, seeds, K/L grid, repetitions, environment and benchmark commands.
+- **NFR-03 Fair comparison:** LSH and exact use identical gallery/query vectors and comparable C++ timing boundaries.
+- **NFR-04 Data integrity:** Face IDs, Person IDs and all 128 coordinates survive export/import within approved numeric precision.
+- **NFR-05 No leakage:** Query Person ID is evaluation-only and absent from the search request/cluster construction.
+- **NFR-06 Custom DSA:** No STL containers/algorithms replace required structures; broader allowed standard-library facilities require explicit approval.
+- **NFR-07 Evidence:** All claims backed by actual test output or measured data; synthetic fixtures clearly labeled.
+- **NFR-08 Scope control:** No unapproved features/dependencies/algorithms.
+- **NFR-09 Maintainability:** Markdown progress, decisions, open questions, requirements, tests and experiment provenance stay current.
+- **NFR-10 Runtime robustness:** Persistent process has framed protocol, validation, stderr diagnostics, failure detection and no indefinite hangs, subject to approved timeout/restart behavior.
+- **NFR-11 Locality/privacy:** API binds to loopback; no external service upload or remote exposure.
+- **NFR-12 Result traceability:** Every returned face/photo reference maps to a known gallery record; every benchmark row is traceable to its config and query.
+- **NFR-13 Open-set validation:** Record the known/unknown validation split, threshold-selection method, false-identification outcomes and final-test separation. If verified identity labels are unavailable, report that limitation and obtain a decision before label-dependent validation; do not invent identities.
+- **NFR-14 Label boundary:** Every task states whether verified Person ID is needed. Explicitly approved label-independent tasks may proceed at their existing stage gate; missing labels never justify fabricated identity metrics or a verified-person claim.
+
+See `docs/TRACEABILITY_MATRIX.md` for requirement-to-test-to-slide coverage.

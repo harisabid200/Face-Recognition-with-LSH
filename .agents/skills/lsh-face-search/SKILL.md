@@ -1,0 +1,16 @@
+---
+name: lsh-face-search
+description: Implement the project's custom C++ random-hyperplane LSH, exact baseline, candidate ranking and Union-Find photo grouping.
+---
+
+- Read root `AGENTS.md`, `docs/ALGORITHMS.md`, `docs/DSA_DESIGN.md`, `docs/COMPLEXITY.md` and `docs/CLUSTERING_PLAN.md`.
+- Use d=128; K is hyperplanes/bits per table; L is number of independent tables.
+- Each table has independent hyperplanes. Distribution recommendation `N(0,I_128)` awaits explicit approval.
+- Sign rule: dot < 0 => 0; dot >= 0 => 1.
+- Query exact matching buckets only; deduplicate Face IDs.
+- Rank candidates by cosine similarity in the custom Max Heap.
+- Keep exact all-gallery cosine search in C++ as baseline with matching score/tie semantics.
+- Implement custom Union-Find for grouping; do not use Person ID labels to generate predicted clusters.
+- Make K/L configurable and run only the approved grid.
+- Derive complexity from actual custom structures, deduplication and heap strategy.
+- Do not implement LSH/exact ranking in Python.

@@ -1,0 +1,119 @@
+# Project Context
+
+Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisions and accepted decision-log entries are implementation authority.
+
+## 1. Original problem statement (user supplied)
+
+> Given a face image, identify the person from a gallery. Use pretrained embeddings (128-d from dlib/FaceNet) on a dataset such as LFW or a class-made dataset. Extract the vectors offline in Python, then run all the identification logic in C++/Java. Approximate search using random-hyperplane LSH buckets stored in hash tables.
+>
+> Data structures: Multiple hash tables with bit-signature keys, a heap for re-ranking candidates, and a union-find or graph structure to cluster the same person across photos.
+>
+> Analysis: Trade-off of speed against recall as the number of tables and bits changes, compared with exact search.
+
+## 2. Project objective and expected output
+
+- **Project — CONFIRMED:** Scalable Face Recognition Using Smart Hashing (DSA course project).
+- **Task — CONFIRMED:** Given one query face photo and a gallery, identify the person and return that person's gallery photo group when confidence permits. If confidence fails, explicitly report no confident identification and still show ranked closest available candidates as unconfirmed.
+- The output must not stop at a single nearest face record. The group is expected to be represented by Face IDs/image references and, subject to UI clarification, displayed as a collection.
+- **Ground-truth separation — CONFIRMED RULE:** Verified dataset Person IDs, when available, are retained for evaluation/validation only. The algorithm predicts from embeddings and may not use query truth to search or construct predicted clusters. Explicitly approved label-independent work needs no Person ID.
+
+## 3. Dataset and labels
+
+- **Dataset choice — CONFIRMED:** A sliced/subset of CelebA.
+- **User-provided source — CONFIRMED:** Kaggle `jessicali9530/celeba-dataset`; Google storage resource/version identifiers `29561/37705`. Canonical landing page: https://www.kaggle.com/datasets/jessicali9530/celeba-dataset . Do not store the temporary signed URL/query signature in docs or logs.
+- **Stage 0 extracted-directory finding:** The user-supplied path `C:\Users\DELL\Downloads\archive` contains 202,599 aligned JPEGs and the four reported CSV annotations, but no Person ID mapping among its extracted files. The original ZIP was not supplied for inspection; the exact project slice remains open. See `DATASET_VALIDATION.md` for the verified inventory.
+- **User-reported entries:** `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, `list_landmarks_align_celeba`. The user did not report `identity_CelebA.txt`; this does not establish that the extracted directory lacks it.
+- **Official identity metadata — IMPORTANT:** The official CelebA page lists “Identities Annotations” separately and says face identities are released upon request for research purposes. The official page also limits dataset use to non-commercial research and restricts redistribution. See https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html .
+- **Label-dependent requirement (D-021):** Every image used for identity-aware known/unknown splits, person accuracy, rejection/false-identification validation or ground-truth cluster evaluation must map to a valid, verified Person ID. Those tasks remain blocked without annotations. Explicitly approved label-independent image/embedding, C++ engine and neighbour-recall work may proceed at their normal stage gates.
+- The basic face-embedding/LSH-vs-exact nearest-neighbour experiment can still compare Face IDs without Person IDs, if the user approves that limited path. Union-Find can form predicted groups from embeddings, but group quality cannot be validated against true identities without labels.
+- Never infer, generate or fabricate Person IDs from filenames/order, attributes, partitions, embeddings, visual appearance or clusters; do not automatically fetch an unofficial label mirror. Exact subset, image/identity counts, label source, split and terms assessment remain open.
+
+## 4. Language responsibilities and architecture
+
+- **Python — CONFIRMED:** Gallery and query image loading, detection/alignment/preprocessing and pretrained embedding extraction. Embedding output is exactly 128 finite floats. Python also hosts the application service and FastAPI interaction layer.
+- **C++ — CONFIRMED:** All DSA identification/search/clustering logic: custom gallery record storage, random-hyperplane signatures, LSH tables/buckets, candidate retrieval and deduplication, cosine scoring, custom Max Heap, exact/brute-force search, and Union-Find clustering.
+- Python may orchestrate K/L runs, collect C++ counters/results and generate tables/charts; it must not implement a duplicate LSH/exact identification engine.
+- Java is not selected; do not add a Java implementation.
+
+## 5. User interaction and local runtime
+
+- **CONFIRMED:** Local FastAPI backend with FastAPI's interactive Swagger documentation at `/docs` as the initial interface.
+- FastAPI receives an image upload and passes the request to a Python application service.
+- The Python service calls the image/embedding pipeline and a C++ process client.
+- **CONFIRMED:** Persistent C++ executable process with stdin/stdout pipes. C++ is started once, loads the gallery and constructs/loads its index once, then handles sequential search requests. Python sends query vectors; C++ sends structured results/counters.
+- Standard output is reserved for framed protocol messages; diagnostics go to standard error.
+- **CONFIRMED:** Local-only. Bind FastAPI to loopback (`127.0.0.1`); no remote deployment/cloud.
+- Direct bindings (pybind11/ctypes) are not in the current plan.
+- **OPEN:** Exact request/response framing, restart/timeouts/concurrency policy, response image paths/URLs, and whether Swagger JSON is sufficient or a simple HTML thumbnail gallery is also wanted.
+
+## 6. Embeddings and image handling
+
+- **Dimension — CONFIRMED:** d=128 values per face embedding.
+- **Model type — CONFIRMED:** Pretrained only; no training/fine-tuning.
+- Exact model/name/version/weights remain open. dlib/FaceNet in the assignment are examples, not approvals.
+- Detector, alignment, normalization and image color/size preprocessing remain open.
+- Gallery and runtime query must use identical approved preprocessing/model/version.
+- No-face, multiple-face, corrupt-image and invalid-output behavior remain open.
+
+## 7. Gallery identities and split
+
+- Gallery search record always includes stable Face ID and 128-D embedding; verified Person ID is retained separately for identity-dependent evaluation when an approved annotation is available.
+- Query image must be distinct from gallery images.
+- A query's true Person ID, when available, is held by the evaluation harness only and never sent to C++.
+- A closed-set split (query identities appear in gallery through different photos) is required for known-person Top-1 accuracy. An out-of-gallery identity set is also needed to validate rejection and false identifications. Without verified Person IDs, image-level nearest-neighbour recall can still be measured if approved, but person accuracy, ground-truth cluster quality and known/unknown evaluation are unavailable.
+- Exact split policy and the actual availability of the identity mapping remain open.
+
+## 8. LSH contract
+
+- `K` = number of independent random hyperplanes/bits per table; `L` = number of independent tables.
+- Each table must have its own independent K hyperplanes.
+- For vector x and normal w, compute `dot = x · w`.
+- **Sign rule — CONFIRMED:** `< 0` => bit 0; `>= 0` => bit 1 (zero maps to 1).
+- Concatenate bits in a fixed documented order to form the key.
+- Each custom hash-table key points to a bucket of face-record references/indices.
+- Query each table's exact matching bucket, merge candidates, deduplicate Face IDs, cosine-score candidates and rank with custom Max Heap.
+- No neighboring-bucket probing or exact fallback is approved.
+- Hyperplane distribution is OPEN. Recommended: independently draw each normal from `N(0,I_128)`. This induces an isotropic random direction and is canonical for cosine random-hyperplane LSH; it is not claimed to be empirically optimal for this subset. Ask for approval.
+- RNG seed/reproducibility, key representation, maximum K, collision policy and empty-candidate policy are open.
+
+## 9. Ranking and exact baseline
+
+- Cosine similarity ranks candidates.
+- C++ custom Max Heap performs the re-ranking.
+- Exact baseline compares each query against every gallery embedding in C++.
+- Both result paths must use identical gallery/query vectors, score semantics and tie policy.
+- A confident result resolves the predicted best match to the associated Union-Find photo group, with Person ID labels excluded from prediction. A rejected result still shows ranked closest available candidates and the exact no-confident-match message in `DATA_CONTRACT.md`.
+- The rejection criterion must be established on in-gallery and out-of-gallery validation data, without tuning on final test queries. Raw cosine is not a probability. Result count r, face-vs-person ranking details, numeric threshold, empty-candidate retrieval mechanism, zero-norm policy and tie behavior remain open.
+
+## 10. Required custom DSA
+
+- Implement under root `templates/`: own Dynamic Array, Hash Table/bucket storage, Max Heap and Union-Find.
+- User explicitly rejects relying on STL containers as substitutes (Dynamic Array instead of `std::vector` is the given example).
+- Do not wrap STL containers. The exact standard-library allowlist beyond containers/algorithms is still open; clarify use of strings, streams, math, memory helpers, exceptions and other facilities before coding.
+
+## 11. Mandatory K/L trade-off experiment
+
+- Vary both K and L over a user-approved grid (no default grid is locked).
+- Use precomputed held-out query embeddings and one frozen gallery for every configuration and the exact baseline.
+- For each configuration, build the index; query all approved embeddings; record per-query and aggregate measures.
+- Distinguish approximate-neighbour recall from actual person-identification accuracy.
+- Required measures: Candidate Recall@r, final LSH Top-r overlap with exact Top-r, Top-1 Person-ID accuracy, C++ query time, speedup against exact, unique candidate count, cosine comparisons, index build time and memory where reliable/measurable.
+- Raw observations, reproducibility manifest, summary tables, recall-vs-time/speedup plots, K/L recall and latency charts, and written interpretation are required.
+- Image embedding, FastAPI upload and IPC overhead must not contaminate algorithm-only search timing; report end-to-end time separately if useful.
+- K/L grid, r, number of queries, seeds, repeats, timing statistic, warm-ups, memory method, best-tradeoff rule and acceptance thresholds remain open.
+
+## 12. Union-Find clustering
+
+- **Structure — CONFIRMED:** Custom Union-Find (not Graph).
+- **User output — CONFIRMED:** Return a group of gallery photos when the person is confidently identified; otherwise show ranked closest available candidates as unconfirmed.
+- **Open semantics:** How candidate pairs are generated; whether a pair is unioned based on LSH co-bucket membership plus cosine threshold or another approved rule; threshold selection; when clustering is run; how cluster IDs/Face IDs are mapped to image paths; and how cluster quality is evaluated.
+- Union-Find is transitive: A-B and B-C can put A and C in the same component even if direct A-C similarity is low. This must be considered and tested.
+- Person IDs are ground truth for evaluating clusters, not cluster-building input.
+
+## 13. Complexity context
+
+Slide-level query shorthand was `O(L*K*d + c + c*d + c log c)`, where d=128 and c=unique candidates. The implementation-level expression must be derived from actual dedup and heap operations. Exact cosine scan is Θ(n*d) similarity work; report full ranking costs separately.
+
+## 14. Explicitly not selected / not permitted without approval
+
+No exact model/detector/preprocessing, dataset slice/split, identity annotation source, C++ compiler/standard/build/test setup, standard-library allowlist, gallery file format, pipe protocol, K/L grid, seed policy, hyperplane distribution approval, key encoding, r/tie/unknown policy, clustering edge/threshold/evaluation rule, numeric targets, or thumbnail gallery design have been approved beyond the decisions above. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding.

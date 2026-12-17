@@ -1,0 +1,93 @@
+# System Architecture — Approved Decisions and Remaining Contracts
+
+## 1. Component boundaries
+
+### Python owns
+
+- Reading approved gallery/query images.
+- Approved face detection, alignment and preprocessing.
+- Pretrained 128-D embedding inference.
+- Offline gallery export.
+- Python application service orchestration.
+- Persistent C++ process lifecycle/client and IPC transport.
+- FastAPI routes and Swagger UI.
+- Mapping returned Face IDs/cluster member IDs to local gallery image references.
+- Running the experiment driver and generating tables/charts from C++ results (not reimplementing search).
+
+### C++ owns
+
+- Importing and validating gallery records.
+- Custom Dynamic Array, Hash Table/buckets, Max Heap and Union-Find.
+- Hyperplane generation/loading, signatures and LSH index construction.
+- Candidate bucket retrieval and deduplication.
+- Cosine scoring, Max Heap ranking and result metadata.
+- Exact/brute-force search.
+- Union-Find grouping/clustering under the approved pair/union rule.
+- Search work counters and algorithm-only timings.
+
+Python must not implement a second LSH, cosine-ranking or exact-search engine. The approximate and exact identification paths execute in C++.
+
+## 2. Offline gallery flow
+
+1. Python reads the approved CelebA subset and any verified, approved identity annotations; label-dependent work remains blocked if annotations are absent.
+2. Python applies the same approved face detector/preprocessing/model intended for query images.
+3. Python creates one 128-D embedding for each valid image and retains Face ID plus Person ID metadata only where verified; Person ID stays outside prediction input.
+4. Python writes an approved interchange file (format still open).
+5. C++ imports and validates the gallery records.
+6. C++ stores embeddings/records using custom structures and builds the configured LSH index. The gallery/index is retained for subsequent queries.
+
+Identity labels are needed for person-level evaluation, known/unknown identity splits, rejection validation and ground-truth cluster assessment. They are not needed for explicitly approved image embedding, LSH/exact search, IPC or neighbour-recall tasks. They must not drive predicted search or Union-Find cluster membership. Without labels, a predicted component cannot be called a verified same-person group.
+
+## 3. Runtime flow
+
+1. User opens local FastAPI Swagger UI at `/docs` and uploads a query image.
+2. FastAPI validates request/file shape and calls the Python application service.
+3. Python service decodes image, detects/selects face according to approved policy, applies the same preprocessing/model, and validates exactly 128 finite floats.
+4. Python sends only the query vector and allowed search options to the persistent C++ process. Never include query Person ID.
+5. C++ hashes the query against each table, reads exact matching buckets, deduplicates candidates, computes cosine similarity and ranks via custom Max Heap.
+6. C++ returns ranked face/cluster identifiers, similarity and counters in the agreed response protocol.
+7. Apply the validation-established confidence/rejection criterion at the approved layer, then resolve ranked Face IDs to local image references. A confident identification returns the person's gallery photo group. A rejected identification returns the required explicit no-confident-match message and ranked closest available candidates, marked unconfirmed.
+
+The confidence-decision owner and empty-LSH-candidate retrieval mechanism remain open. A raw cosine score must not be presented as a calibrated probability. Validation needs both in-gallery and out-of-gallery queries; Person ID labels remain evaluation/validation metadata, never search-request input.
+
+Whether Swagger's JSON response with photo paths/URLs is sufficient, or a simple HTML thumbnail page is also needed, remains open. Do not add a frontend framework.
+
+## 4. Persistent process + pipes (approved)
+
+- Python starts the C++ executable once for a running application session.
+- C++ reads well-framed requests from stdin and writes protocol responses to stdout.
+- Diagnostic/log output must go to stderr, never stdout.
+- First message must establish readiness only after gallery import/index initialization has succeeded.
+- Subsequent sequential requests reuse the existing gallery/index; do not restart/rebuild per query.
+- Python validates response framing, handles process exit and rejects malformed responses.
+- Gallery data is transferred offline via the agreed file contract. Query embeddings are sent over the pipes as individual runtime requests.
+- Exact framing, serialization, startup/reload, timeout, restart, concurrency/locking and request size limits still need specification approval.
+- pybind11/ctypes/direct bindings are not used in the current architecture.
+
+## 5. FastAPI/local interaction (approved)
+
+- FastAPI is a thin local interaction layer over the Python application service.
+- The previously discussed minimal routes are `GET /health` and `POST /search`; route schemas/status codes/error mapping must be finalized in Stage 1 before implementation.
+- Swagger UI at `/docs` is the first user-facing way to upload an image and inspect JSON results.
+- Bind to `127.0.0.1` only. No cloud, remote exposure, authentication, database or React.
+- FastAPI must not import/implement C++ DSA algorithms; it calls application-service functions only.
+
+## 6. Development sequence (user-approved)
+
+1. Standalone C++ engine: structures and algorithm paths testable without Python/FastAPI.
+2. Python embedding pipeline: gallery and query embeddings from images.
+3. Python/C++ integration: offline import plus persistent IPC query vector exchange.
+4. Python application service: coordinate embeddings, IPC and image references.
+5. FastAPI: local endpoints and Swagger UI.
+6. End-to-end tests through the interface.
+7. Dataset-backed K/L trade-off report and Union-Find group evaluation, with precomputed query embeddings.
+
+Detailed gates are in `docs/STAGES.md`.
+
+## 7. Fair evaluation architecture
+
+For each approved K/L configuration, use the same fixed gallery and precomputed query vectors for both LSH and exact search. The C++ executable performs both paths. Time only C++ algorithm work for the principal LSH-vs-exact comparison. Keep Python embedding inference, process startup, API upload and serialization/IPC time separately. Capture query latency, candidate count, cosine comparisons, build time and memory where measurable. Produce raw records, summary tables and charts.
+
+## 8. Failure boundaries
+
+Test and define behavior at each boundary: missing identity labels, unreadable image, no face, multiple faces, non-128 output, NaN/infinite values, malformed gallery record, invalid/truncated IPC request, C++ process exit, malformed response, no candidate bucket, zero norm, absent cluster, and missing photo path. Open policies are listed in `docs/OPEN_QUESTIONS.md`; do not silently decide them.

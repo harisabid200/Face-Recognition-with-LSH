@@ -1,0 +1,258 @@
+# Predefined Test Plan
+
+Tests are written before/alongside implementation. Use small deterministic fixtures for unit tests. Never present toy fixture results as dataset measurements. Any behavior marked OPEN must be specified before a test can assert it.
+
+## Stage 0 — actual CelebA archive and identity-label audit
+
+| ID | Test | Expected |
+|---|---|---|
+| DSDATA-01 | Inspect archive/extracted file tree | Exact observed paths/names recorded; no assumptions from web metadata |
+| DSDATA-02 | Scan selected image slice | Actual image count and stable filenames recorded |
+| DSDATA-03 | Locate identity annotation/mapping | Explicitly found and source documented, or marked blocking-missing |
+| DSDATA-04 | Join every selected image to Person ID | Run only with verified annotation; full coverage checked, missing/duplicate mappings reported, never guessed; otherwise blocked |
+| DSDATA-05 | Count distinct Person IDs and per-person image counts | Derived from verified annotation only; otherwise blocked |
+| DSDATA-06 | Check multiple photos per identity | Verified identities with >=2 distinct images reported for closed-set queries; otherwise blocked |
+| DSDATA-07 | Verify gallery/validation/query split | No image overlap without labels; identity overlap is checked only when verified Person IDs permit it |
+| DSDATA-08 | Check data-use rules and local derived-data handling | Terms source recorded; no unapproved redistribution/commit |
+| DSDATA-09 | Compare user-reported metadata names with extracted directory | Record whether `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, `list_landmarks_align_celeba` and any identity mapping actually exist; do not infer absence from the report |
+| DSDATA-10 | Validate known/unknown truth support | Approved Person IDs permit distinct in-gallery and out-of-gallery query identities and false-identification scoring, or limitation is recorded |
+
+## A. Dataset/data contract
+
+| ID | Test | Expected |
+|---|---|---|
+| DATA-01 | Valid record with Face ID, 128 finite floats and optional verified Person ID metadata | Search fields preserved within approved precision; any verified label retained only for evaluation |
+| DATA-02 | 127-dimensional vector | Rejected/handled by explicit policy; never padded silently |
+| DATA-03 | 129-dimensional vector | Rejected/handled; never truncated silently |
+| DATA-04 | Duplicate Face ID | Detected and explicit policy applied |
+| DATA-05 | Missing Face ID or missing Person ID metadata | Missing Face ID fails; missing Person ID blocks label-dependent evaluation and is reported, not invented |
+| DATA-06 | Invalid numeric token | Explicit validation failure |
+| DATA-07 | NaN/infinity | Rejected as invalid embedding |
+| DATA-08 | Export/import fixture round-trip | Count, IDs, dimensions and values preserved |
+| DATA-09 | Same image path in gallery and query split | Leakage detector rejects split |
+| DATA-10 | Query truth label passed to engine request | Contract test ensures label is absent |
+
+## B. Dynamic Array
+
+| ID | Test | Expected |
+|---|---|---|
+| DA-01 | Construct empty | Approved size/capacity invariant |
+| DA-02 | Append one | Correct value and size |
+| DA-03 | Append across capacity boundaries | Existing/new values preserved; approved growth policy |
+| DA-04 | First/last valid index | Correct access |
+| DA-05 | Invalid index | Approved bounds behavior; no undefined access |
+| DA-06 | Copy/move/assignment | Correct ownership; no leaks/double free/alias bugs |
+| DA-07 | Clear/reuse/destruct | Correct empty state/lifetime |
+| DA-08 | Large append stress | Integrity and measured growth behavior |
+
+## C. Custom Hash Table / LSH buckets
+
+| ID | Test | Expected |
+|---|---|---|
+| HASH-01 | Insert/find one signature | Correct bucket found |
+| HASH-02 | Same signature, multiple Face IDs | All IDs retained |
+| HASH-03 | Force distinct keys into same table slot | Collision resolution preserves both keys |
+| HASH-04 | Trigger resize/rehash | All buckets/IDs remain accessible |
+| HASH-05 | Missing key lookup | Approved missing-key behavior |
+| HASH-06 | Repeated insertion of same Face ID in one bucket | Approved duplicate handling |
+| LSH-01 | Negative dot product | Bit 0 |
+| LSH-02 | Exact zero dot product | Bit 1 |
+| LSH-03 | Positive dot product | Bit 1 |
+| LSH-04 | K fixed hyperplanes | Exact expected K-bit signature and order |
+| LSH-05 | Two tables with different fixed hyperplanes | Correct independent signatures |
+| LSH-06 | Build tiny index | Every face occurs in correct bucket of every table |
+| LSH-07 | Change K/L configuration | Index dimensions/table count match requested parameters |
+| LSH-08 | K boundary/encoding limit | Approved key representation handles or rejects as specified |
+
+## D. Candidate retrieval/dedup
+
+| ID | Test | Expected |
+|---|---|---|
+| CAND-01 | Query hits a populated bucket | Bucket records retrieved |
+| CAND-02 | Face appears in buckets across multiple tables | Appears once in unique candidate collection |
+| CAND-03 | Distinct faces appear across tables | All unique candidates preserved |
+| CAND-04 | No bucket match | Approved empty-candidate behavior |
+| CAND-05 | Bucket references invalid record | Controlled validation failure, no invalid access |
+| CAND-06 | Count bucket entries vs unique candidates | Counters match fixture |
+
+## E. Cosine similarity
+
+| ID | Test | Expected |
+|---|---|---|
+| COS-01 | Same-direction nonzero vectors | Similarity 1 within tolerance |
+| COS-02 | Orthogonal vectors | Similarity 0 |
+| COS-03 | Opposite vectors | Similarity -1 |
+| COS-04 | Zero-norm vector | Explicit approved policy; no valid-looking NaN |
+| COS-05 | 128-D fixture | Matches independent reference calculation |
+| COS-06 | Very small/large finite values | Stable within approved numeric tolerance |
+| COS-07 | Similarity slight FP overshoot | Approved clamp/policy applied |
+
+## F. Custom Max Heap
+
+| ID | Test | Expected |
+|---|---|---|
+| HEAP-01 | Insert distinct scores | Extract order descending |
+| HEAP-02 | Bottom-up heapify fixed array | Max at root; invariant holds |
+| HEAP-03 | Extract all | Correct order and empty behavior |
+| HEAP-04 | Empty/singleton | Boundary behavior correct |
+| HEAP-05 | Equal scores | Deterministic approved tie policy |
+| HEAP-06 | Return top-r | Exactly approved result count/order |
+| HEAP-07 | Candidate count less than r | Approved behavior |
+
+## G. Exact baseline and query
+
+| ID | Test | Expected |
+|---|---|---|
+| QUERY-01 | Tiny fixed LSH query | Expected candidate set |
+| QUERY-02 | Candidate scores known | Ranked output descending |
+| QUERY-03 | Exact baseline on n fixture records | Exactly n cosine comparisons |
+| QUERY-04 | Exact best face absent from LSH candidates | Recall loss is exposed; no silent fallback |
+| QUERY-05 | LSH/exact comparison on tiny fixture | Recall metrics match manual calculation |
+| QUERY-06 | Repeated fixed inputs/hyperplanes | Same signatures/candidates/ranking |
+| QUERY-07 | Query dimension not 128 | Explicit validation failure |
+| QUERY-08 | Invalid/NaN query | Rejected |
+
+## H. Python image pipeline
+
+| ID | Test | Expected |
+|---|---|---|
+| PY-01 | Valid single-face image | One approved 128-D record |
+| PY-02 | No detectable face | Approved no-face policy, no fake vector |
+| PY-03 | Multiple faces | Approved selection/error policy; no silent arbitrary face |
+| PY-04 | Corrupt image | Clear error and recorded failure |
+| PY-05 | Model output not 128-D | Rejected as incompatible |
+| PY-06 | Same approved image processed twice | Consistent within approved tolerance/runtime conditions |
+| PY-07 | Gallery and query use different images of same identity | Identity-aware assertion runs only with verified Person IDs; otherwise blocked, while image-disjointness is tested by DATA-09 |
+| PY-08 | Ground-truth label omitted from engine message | No leakage |
+
+## I. Custom Union-Find clustering (structure selected; pair semantics require approval)
+
+| ID | Test | Expected |
+|---|---|---|
+| CLUST-01 | Each face initially alone | Correct singleton components |
+| CLUST-02 | Union/connect one pair | Same component |
+| CLUST-03 | Repeated union/duplicate edge | Idempotent/safe behavior |
+| CLUST-04 | A-B and B-C connected | Transitive component behavior matches spec |
+| CLUST-05 | Separate pair groups | Components remain separate |
+| CLUST-06 | Known similarity false positive | Merge behavior reported per rule |
+| CLUST-07 | Known similarity false negative | Non-merge behavior reported per rule |
+| CLUST-08 | Same fixture with Person ID labels hidden from algorithm | Output unchanged; labels used only for evaluation |
+
+## J. Parameter sweep and evaluation
+
+| ID | Test | Expected |
+|---|---|---|
+| EVAL-01 | Exact and LSH same gallery/query vectors | Input sets identical |
+| EVAL-02 | Approved Recall@r formula on tiny fixture | Matches manual result |
+| EVAL-03 | Person Top-1 accuracy | Requires verified query and gallery Person IDs; joins truth only after prediction or remains blocked |
+| EVAL-04 | K/L grid loader | Runs every approved pair exactly once per requested seed/repeat |
+| EVAL-05 | K/L change | Correct number of hyperplanes/tables used |
+| EVAL-06 | Hyperplane seed repeat | Reproducible or recorded variance per approved policy |
+| EVAL-07 | Query time boundary | Measures only agreed C++ operations |
+| EVAL-08 | Exact comparison counter | n comparisons per query (or approved defined count) |
+| EVAL-09 | LSH comparison counter | Equals number of unique candidates actually cosine-scored |
+| EVAL-10 | Speedup calculation | Matches exact-time / LSH-time formula for agreed aggregate statistic |
+| EVAL-11 | Candidate count aggregation | Matches raw observation records |
+| EVAL-12 | Index build time/memory | Boundary and units are documented; values trace to run |
+| EVAL-13 | Raw result schema | Required config/provenance/metric fields present |
+| EVAL-14 | Summary table | Values recompute from raw records |
+| EVAL-15 | Charts | Axes, units, K/L labels and metric definitions present |
+| EVAL-16 | LSH slower than exact fixture | Report shows speedup < 1; no false performance claim |
+| EVAL-17 | Missing/failing configuration | Clearly reported; no fabricated substitute values |
+| EVAL-18 | In-gallery and out-of-gallery validation fixture | Rejection criterion is selected only from approved validation data; final test labels do not tune it |
+| EVAL-19 | Known/unknown decision with verified truth | False identifications and rejection outcomes are calculated separately from neighbour Recall@r and person Top-1 accuracy |
+| EVAL-20 | Missing identity mapping | Unknown-person validation and false-identification metrics are blocked and clearly reported, never inferred from embeddings |
+| EVAL-21 | Label-independent K/L fixture | Candidate/final neighbour Recall@r and work metrics recompute from Face IDs and exact results without a Person ID field |
+
+## K. Python/C++ IPC and API (approved architecture; protocol details remain open)
+
+| ID | Test | Expected |
+|---|---|---|
+| IPC-01 | Start C++ engine and load gallery | Ready handshake only after successful initialization |
+| IPC-02 | Send one valid query vector | One correctly framed response |
+| IPC-03 | Send multiple sequential queries | Process remains alive and index reused |
+| IPC-04 | Malformed/truncated request | Controlled error; process does not corrupt state |
+| IPC-05 | C++ crashes/exits | Python detects and reports failure without hanging |
+| IPC-06 | Diagnostics on stderr | Protocol stdout remains parseable |
+| API-01 | Health endpoint | Reports Python and C++ readiness accurately |
+| API-02 | Valid image upload | Same result as service/CLI path |
+| API-03 | Invalid file/no face | Controlled HTTP error response per approved contract |
+| API-04 | API request | No duplicate C++ search logic in FastAPI layer |
+
+## Test completion rule
+
+A relevant failed test blocks the stage. A skipped test is not a pass. Every manual test must have a repeatable procedure and recorded evidence.
+
+
+## L. Union-Find-specific tests (selected structure)
+
+| ID | Test | Expected |
+|---|---|---|
+| UF-01 | Initialize n face records | n singleton sets/components |
+| UF-02 | Find each element before unions | Each element resolves to its own root |
+| UF-03 | Union two distinct roots | They become one component |
+| UF-04 | Union already-connected elements | No duplicate/corrupt component; count unchanged |
+| UF-05 | A-B then B-C | A, B, C resolve to same component (transitivity explicitly visible) |
+| UF-06 | Multiple independent pairs | Separate components remain separate |
+| UF-07 | Path compression | Repeated finds preserve root and reduce/maintain parent depth per implementation |
+| UF-08 | Union-by-rank/size | Root metadata and component count remain correct |
+| UF-09 | Person ID labels hidden from cluster implementation | Predicted components do not depend on ground-truth labels |
+| UF-10 | Large synthetic component fixture | No invalid parent/index and correct component enumeration |
+
+## M. Group resolution and photo output
+
+| ID | Test | Expected |
+|---|---|---|
+| GROUP-01 | Query's top match belongs to known synthetic component | Approved query-to-component policy selects that component |
+| GROUP-02 | Component has multiple Face IDs | All approved group members returned once |
+| GROUP-03 | Cluster member Face ID maps to image reference | Python service returns correct local photo reference |
+| GROUP-04 | Missing/corrupt image path | Controlled missing-photo behavior; no invalid path exposure |
+| GROUP-05 | Ground-truth Person ID supplied only to evaluator | Returned group unchanged if labels hidden from prediction code |
+| GROUP-06 | Rejected query | No component is presented as an identified person's photo group; ranked candidates remain available and unconfirmed |
+
+## N. Python application service
+
+| ID | Test | Expected |
+|---|---|---|
+| SERVICE-01 | Service receives valid query image | Calls approved embedding pipeline exactly once then C++ client |
+| SERVICE-02 | Query embedding passed to C++ | Exactly 128 finite values; no Person ID field |
+| SERVICE-03 | C++ returns ranked/group Face IDs | Service resolves IDs to gallery photo references accurately |
+| SERVICE-04 | C++ error/timeout | Service returns controlled typed error; no hang |
+| SERVICE-05 | Service called sequentially | Persistent process reused; no index rebuild per call |
+| SERVICE-06 | Normal image queries | Each query runs fresh Python embedding inference; benchmark precomputed vectors use a separate path |
+| SERVICE-07 | Confidence decision fixture | Approved rejection criterion separates confident group result from no-confident-match result without treating cosine as probability |
+| SERVICE-08 | LSH finds no candidates | Approved retrieval mechanism still provides closest available gallery candidates, or the search contract is explicitly blocked until decided |
+
+## O. FastAPI / Swagger / end-to-end
+
+| ID | Test | Expected |
+|---|---|---|
+| API-05 | `/docs` loads | Swagger UI exposes approved endpoints and schemas |
+| API-06 | Server bind address | Listening only on `127.0.0.1`, not `0.0.0.0` |
+| E2E-01 | Upload known test image via Swagger | Full FastAPI -> service -> Python embedding -> C++ -> service response path succeeds |
+| E2E-02 | API response includes target group | Photo IDs/references correspond to selected Union-Find component |
+| E2E-03 | Repeat query in same API session | C++ process/index reused and results remain deterministic per seed |
+| E2E-04 | Upload verified out-of-gallery identity via Swagger | Response gives the exact no-confident-match message and ranked closest available candidates, explicitly unconfirmed; no identified group |
+| E2E-05 | Upload verified in-gallery identity via Swagger | When validation-established criterion is met, identified person's gallery photo group is returned |
+
+## P. Phase 2 documentation/slide checks
+
+See `docs/TRACEABILITY_MATRIX.md`. Mandatory review tests:
+
+| ID | Test | Expected |
+|---|---|---|
+| DOC-01..DOC-12 | Project metadata, scope, requirements coverage, architecture, data model, DSA/algorithm justification, complexity, worked examples, Markdown records, evidence, timeline/ownership, AI/reference declaration | Each review item passes with documented evidence before final hand-in |
+
+
+## S. Custom DSA conformance and STL boundary
+
+| ID | Test/review | Expected |
+|---|---|---|
+| DS-01 | Scan custom DSA source for banned STL containers/algorithms | No unapproved containers/algorithms in required structures |
+| DS-02 | Review Dynamic Array implementation | Own allocation/growth/index logic; not an STL wrapper or alias |
+| DS-03 | Review Hash Table implementation | Own hash table/bucket/collision logic; not a third-party or STL wrapper |
+| DS-04 | Review Max Heap implementation | Own heapify/insert/extract logic; not `std::priority_queue`/`std::sort` |
+| DS-05 | Review Union-Find implementation | Own parent/find/union/component logic; no external disjoint-set package |
+| DS-06 | Compile each custom structure in an isolated test target | Structures are independently testable and do not depend on FastAPI/Python |
+| DS-07 | Review comments, contracts and complexity | Public API, invariants, ownership and complexity match implementation |
+| DS-08 | Audit standard-library includes/usages | Every facility outside the agreed allowlist is absent or explicitly approved |
