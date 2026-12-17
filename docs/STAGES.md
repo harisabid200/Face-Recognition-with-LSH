@@ -2,6 +2,8 @@
 
 **Execution rule:** One bounded task and one stage at a time. Stage approval permits task planning only. Before each task, present its deliverable, reason, expected files, acceptance criteria, tests and blockers; wait for explicit task-specific approval before implementation. Then implement only that task, run its tests, fix failures, update Markdown, report evidence and unresolved issues, and stop for approval before the next task. Do not build later stages as a bonus.
 
+**Stage 1 authorization (D-033):** The user subsequently authorized completing the remaining Stage 1 tasks sequentially without another routine task approval at each boundary. Each bounded task still requires its own verification, documentation, commit and push. Genuinely unsettled choices still need a focused answer; Stage 2 still requires its separate gate.
+
 ## Stage 0 — repository and dataset audit
 
 **Goal:** Establish actual starting state without modifying it.

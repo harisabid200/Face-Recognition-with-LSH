@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b and 3c complete.** No DSA implementation, model selection, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c and 3d complete.** No DSA implementation, model selection, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -24,12 +24,13 @@
 - D-030 specifies the custom Dynamic Array API, growth, bounds, ownership, failure and complexity contract; no Dynamic Array source exists yet.
 - D-031 specifies the custom Hash Table and packed signature-key contract, collision handling, bucket ownership, growth, failure behavior and costs; no Hash Table source exists yet.
 - D-032 specifies the custom Max Heap API, all-candidate build, finite-score validation, deterministic score/index ranking, ownership and top-r extraction; no Max Heap source exists yet.
+- D-033 authorizes completing remaining Stage 1 tasks sequentially, with each bounded task verified, documented, committed and pushed; unresolved choices still require focused approval. D-034 specifies the Union-Find primitive with path compression, union-by-size and deterministic equal-size ties; no Union-Find source exists yet.
 
 ## Blocking facts/questions
 
-1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1; subsequent implementation tasks still need separate approval. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
+1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1 and the remaining Stage 1 sequence under D-033. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
 2. Confirm embedding model/detector/preprocessing and dependencies.
-3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. The Union-Find primitive API remains open; Dynamic Array, Hash Table and Max Heap implementations await Stage 2 approval.
+3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four structure primitive contracts are approved; implementation awaits the Stage 2 gate.
 4. Approve random hyperplane distribution (recommend `N(0,I_128)`), K/L grid, seeds and timing/metric protocol.
 5. Approve Union-Find pair generation/union rule/threshold and group display details.
 6. Approve known/unknown validation and rejection criterion, including an empty-LSH-candidate retrieval method; verified identity labels are needed for false-identification evaluation.
@@ -39,8 +40,8 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b and 3c complete: label path, C++14 toolchain/allowlist, Dynamic Array (D-030), Hash Table (D-031) and Max Heap (D-032) rules. Further Stage 1 decisions remain open; no DSA implementation. |
-| 2 — custom C++ DSA structures | BLOCKED | Dynamic Array, Hash Table and Max Heap rules approved; Union-Find primitive rules and the Stage 1 gate remain open. No structure implementation approved. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c and 3d complete: label path, C++14 toolchain/allowlist and all four custom-structure primitive rules (D-030..D-032, D-034). Further Stage 1 decisions remain open; no DSA implementation. |
+| 2 — custom C++ DSA structures | BLOCKED | All four primitive rules approved; Stage 1 gate remains open. No structure implementation approved. |
 | 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
 | 4 — Python embedding pipeline | BLOCKED | Model, detector, identity metadata and split not finalized. |
 | 5 — Python/C++ integration | BLOCKED | Persistent subprocess/pipes approved; framing/data format open. |
@@ -50,6 +51,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-17 — Stage 1 Task 3d: Union-Find primitive rules
+
+- The user authorized completing the remaining Stage 1 tasks one by one (D-033), then explicitly selected path compression plus union-by-size with smaller-root equal-size ties (D-034). This authorization applies to Stage 1 only; Stage 2 still needs its gate.
+- Specified transactional reset, safe invalid-index behavior, move ownership, root-size/component-count invariants and complexity. Defined UF-01..12 for later Stage 2 implementation tests. Person IDs remain outside predicted components; pair generation, similarity threshold and query-to-group policy remain open.
+- Documentation-only task; no custom structure source, model, dependency or dataset changed. Read-only PowerShell documentation assertions passed 12/12; `git diff --check` passed. Executable UF-01..12 tests: 0 run, pending Stage 2 implementation. AC-1-03 is satisfied at specification level; the Stage 1 gate remains open.
 
 ### 2026-12-17 — Stage 1 Task 3c: Max Heap rules
 

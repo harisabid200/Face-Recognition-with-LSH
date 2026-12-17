@@ -34,6 +34,10 @@ The earlier slide-level shorthand `O(L*K*d + c + c*d + c log c)` is a rough uppe
 
 Cosine scoring against every gallery item costs `O(n*d)`. The approved heap ranking adds `O(n + min(r,n)*log(n+1))` for bottom-up build and up to r pops.
 
+## Union-Find primitive
+
+For n gallery records, D-034's custom parent and root-size arrays use O(n) space. Reset and clear take O(n); element/component counts take O(1). Path-compressed find, union-by-size and component-size lookup take amortized O(alpha(n)) time, with O(log n) worst-case parent depth before compression. Enumerating one component by checking every gallery index takes O(n * alpha(n)) amortized time. Pair generation, cosine verification and grouping timing are separate, still-open algorithm costs.
+
 ## Evaluation interpretation
 
 The experiment should report measured query times and comparisons, not infer measured speed from Big-O alone. Exact search may be faster on a small subset due to LSH hashing, allocation and lookup overhead. This is a valid result and must be reported honestly.

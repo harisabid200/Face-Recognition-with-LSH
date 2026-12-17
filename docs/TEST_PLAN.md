@@ -197,16 +197,18 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 
 | ID | Test | Expected |
 |---|---|---|
-| UF-01 | Initialize n face records | n singleton sets/components |
-| UF-02 | Find each element before unions | Each element resolves to its own root |
-| UF-03 | Union two distinct roots | They become one component |
-| UF-04 | Union already-connected elements | No duplicate/corrupt component; count unchanged |
-| UF-05 | A-B then B-C | A, B, C resolve to same component (transitivity explicitly visible) |
-| UF-06 | Multiple independent pairs | Separate components remain separate |
-| UF-07 | Path compression | Repeated finds preserve root and reduce/maintain parent depth per implementation |
-| UF-08 | Union-by-rank/size | Root metadata and component count remain correct |
-| UF-09 | Person ID labels hidden from cluster implementation | Predicted components do not depend on ground-truth labels |
-| UF-10 | Large synthetic component fixture | No invalid parent/index and correct component enumeration |
+| UF-01 | Default-empty construction; `reset(0)` and `reset(n)` | Empty has zero elements/components; reset n creates n singleton roots of size one; no Person ID is required. |
+| UF-02 | Find each element before unions, including root output | Each valid index resolves to itself; `find` reports success and writes its root. |
+| UF-03 | Union two distinct components of unequal size | Smaller component attaches under larger root; both find to the same root, size sums and component count falls once. |
+| UF-04 | Union already-connected elements | Returns success; root, root size and component count remain unchanged. |
+| UF-05 | A-B then B-C | A, B, C resolve to the same component; the primitive exposes transitivity, not same-person truth. |
+| UF-06 | Multiple independent pairs | Separate components retain distinct roots; component sizes/count match manual expectations. |
+| UF-07 | Construct a multi-level parent chain through valid unions, then find a deep element | Full path compression points each visited node directly to the root; subsequent finds preserve the root and size. |
+| UF-08 | Union two equal-size components with different root indices | The smaller root index wins the tie; root size and component count update exactly once. |
+| UF-09 | Run identical valid unions with Person ID metadata present only outside the structure | Predicted components do not depend on ground-truth labels. |
+| UF-10 | Large synthetic component fixture | No invalid parent/index; scanning all indices and comparing roots enumerates the expected components. |
+| UF-11 | Invalid index and null output for `find`, `component_size`, and `unite` | Returns false without changing parent, root sizes or component count; valid `component_size` reports current size. |
+| UF-12 | Reset a populated structure, clear and reuse, move it, and inject allocation failure during reset | Successful reset replaces all old components; clear yields empty; moved-from object is empty; failed reset preserves the prior state without leaks. Copy is unavailable. |
 
 ## M. Group resolution and photo output
 

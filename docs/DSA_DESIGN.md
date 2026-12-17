@@ -43,7 +43,17 @@ Purpose: re-rank candidates by cosine similarity and return the agreed top-r res
 
 ### 4. Custom Union-Find (selected)
 
-Purpose: cluster photos belonging to the same person and let a query resolve to a group of gallery photos. The user explicitly selected Union-Find. Parent/rank-or-size arrays, path compression and union policy must be designed and tested. Pair generation and the criterion that triggers a union remain open; see `CLUSTERING_PLAN.md`.
+Purpose: maintain predicted components of gallery photo records and let an accepted query resolve to a component. The user explicitly selected Union-Find.
+
+**Approved Stage 1 primitive contract (D-034; implementation waits for Stage 2):**
+
+- `UnionFind` owns two custom `DynamicArray<std::size_t>` arrays: `parent[i]` and `root_size[i]`. Its element indices are frozen gallery record indices in `[0,n)`. Initially `parent[i] = i`, `root_size[i] = 1`, and the component count is n. Only a root's size is authoritative. Every parent chain terminates at a root; the sum of root sizes is n. No Person ID enters this structure.
+- Public API: default empty construction; `bool reset(std::size_t n)`; `bool find(std::size_t index, std::size_t* root)`; `bool unite(std::size_t a, std::size_t b)`; `bool component_size(std::size_t index, std::size_t* count)`; `std::size_t element_count() const`; `std::size_t component_count() const`; and `void clear()`. Copy is disabled; move transfers both arrays and counts, leaving the source empty. Destruction releases owned arrays. No STL disjoint-set or container substitutes for these arrays.
+- `reset(n)` builds n singleton elements in temporary arrays and replaces the current state only after both are fully built. `reset(0)` succeeds with an empty universe. Capacity/allocation failure returns false and preserves the old state without leaks. `clear()` returns to an empty universe. There is no dynamic addition or removal after reset.
+- `find` applies full path compression and writes the canonical root through a nonnull output pointer. `unite` first validates both indices, finds both roots, then attaches the smaller component under the larger one. On equal sizes, the smaller root index wins. A successful new union reduces the component count by one and adds the sizes; repeating a union in the same component succeeds without changing counts. `component_size` returns the size of the index's current root. The root index is a deterministic implementation detail, not a Person ID or a promise that it represents the person.
+- An invalid index or null output makes `find`/`component_size` return false without mutation. Invalid inputs make `unite` return false without mutation. Valid operations need no allocation after `reset` and return true, including an already-connected union. The caller can distinguish a new union by comparing component counts. `element_count` and `component_count` are O(1); `reset` and `clear` are O(n); `find`, `unite` and `component_size` are amortized O(alpha(n)) with path compression and union-by-size, with O(log n) worst-case height before compression and O(n) owned index storage. A caller can enumerate one component by scanning `[0,n)` and comparing roots; the grouping rule and its timing are later Stage 1 decisions.
+
+Pair generation, the similarity criterion/threshold that triggers `unite`, query-to-component selection, and output/display policy remain open; see `CLUSTERING_PLAN.md`. The primitive alone does not establish same-person truth.
 
 ## Other helpers
 
