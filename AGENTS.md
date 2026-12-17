@@ -75,7 +75,7 @@ Build only the DSA course project defined in `docs/PROJECT_CONTEXT.md`, `docs/SC
 6. Run predefined tests and regressions.
 7. Review STL usage, scope creep, ownership/memory defects, data leakage, complexity and documentation.
 8. Update Markdown records.
-9. Report evidence against each acceptance criterion and wait for approval. Work on one bounded task at a time; fix its failures before the next task or stage.
+9. Report evidence against each acceptance criterion and wait for approval, except at the remaining Stage 1 task boundaries authorized by D-033. Work on one bounded task at a time; fix its failures before the next task or stage.
 
 ## Required stage report
 

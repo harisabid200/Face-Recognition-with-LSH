@@ -57,6 +57,7 @@
 - The user authorized completing the remaining Stage 1 tasks one by one (D-033), then explicitly selected path compression plus union-by-size with smaller-root equal-size ties (D-034). This authorization applies to Stage 1 only; Stage 2 still needs its gate.
 - Specified transactional reset, safe invalid-index behavior, move ownership, root-size/component-count invariants and complexity. Defined UF-01..12 for later Stage 2 implementation tests. Person IDs remain outside predicted components; pair generation, similarity threshold and query-to-group policy remain open.
 - Documentation-only task; no custom structure source, model, dependency or dataset changed. Read-only PowerShell documentation assertions passed 12/12; `git diff --check` passed. Executable UF-01..12 tests: 0 run, pending Stage 2 implementation. AC-1-03 is satisfied at specification level; the Stage 1 gate remains open.
+- Follow-up consistency correction: removed stale statements in the root instruction, stage plan and open-question log that still required a fresh approval between the already authorized Stage 1 tasks. Read-only authorization checks passed 4/4 and `git diff --check` passed; the Stage 2 gate is unchanged.
 
 ### 2026-12-17 — Stage 1 Task 3c: Max Heap rules
 

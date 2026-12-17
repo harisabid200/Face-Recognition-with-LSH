@@ -26,7 +26,7 @@
 **Proposed bounded task breakdown (Stage 0 output; not approved yet):** undertake one task at a time, record its decision and verification before the next.
 
 1. **Identity pathway:** apply D-021: approve annotation source and coverage rule, or explicitly approve bounded label-independent tasks. Verify any supplied mapping against selected image names; outcome is a documented label-dependent blocker/pass status, not a waiver of required identity metrics.
-   **Task 1 outcome:** D-026/D-027 record no labels currently available and a generic 128-D label-independent search contract. A future valid mapping and slice coverage remain open; later implementation tasks require separate approval.
+   **Task 1 outcome:** D-026/D-027 record no labels currently available and a generic 128-D label-independent search contract. A future valid mapping and slice coverage remain open; Stage 2 and later implementation tasks still require their normal approvals.
 2. **Toolchain and language boundary:** approve C++ standard/compiler/build/test approach and exact standard-library/C API allowlist. Verify compiler availability and a minimal approved smoke test; outcome is a reproducible command and reviewed boundary.
    **Task 2 outcome:** D-028/D-029 select the installed MinGW.org C++14/`mingw32-make` setup and an explicit facility allowlist. `mingw32-make smoke` verifies the initial build; final dataset-scale suitability of its `mingw32` target remains to be assessed before that workload.
 3. **Custom structure contracts:** approve one structure's API, invariants, ownership and test cases at a time (Dynamic Array, Hash Table, Max Heap, Union-Find); outcome is a testable specification for Stage 2.

@@ -12,7 +12,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|
-| 1, 25, 54 — Person ID source and permitted unlabeled work | **Partly resolved by D-026/D-027:** user has no labels now; dataset-independent label-free search path is approved in principle, with each bounded implementation task still requiring approval. Identity-dependent Stage 4/6/8 work remains blocked. | Future annotation source, provenance, slice coverage and identity-aware split are open. No alternative dataset source or labels were selected. |
+| 1, 25, 54 — Person ID source and permitted unlabeled work | **Partly resolved by D-026/D-027:** user has no labels now; dataset-independent label-free search path is approved in principle. D-033 authorizes the remaining Stage 1 sequence; later implementation tasks retain their normal approvals. Identity-dependent Stage 4/6/8 work remains blocked. | Future annotation source, provenance, slice coverage and identity-aware split are open. No alternative dataset source or labels were selected. |
 | 2, 23, 24 — slice and split | Stage 1/4; fixes gallery size, leakage checks and validation/final-test independence. | Identity-aware slice and image-disjoint gallery/validation/test, or a limited unlabeled slice. **Recommend:** use verified identities for separate known and unknown query sets; approve exact sizes after label coverage is known. The existing partition CSV alone is not identity truth. |
 | 3–7 — C++ standard, build system, layout, STL/C API boundary | **Resolved for initial builds by D-028/D-029:** C++14, installed MinGW.org g++/`mingw32-make`, preserved layout and narrow facility allowlist. | The `mingw32` target's suitability for final dataset-scale work remains open; reassess before that workload. Unlisted C++/C APIs require a new explicit decision if needed. |
 | 10–13 — Dynamic Array, Hash Table, Heap, Union-Find APIs | **Resolved by D-030/D-031/D-032/D-034:** all four custom-structure primitive contracts and future tests approved. | Pair generation, union trigger and grouping output are separate Stage 1 questions. No custom structure source has been implemented. |
@@ -28,7 +28,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 ## Identity annotation blocker for Stage 1 and label-dependent work
 
-**Stage 1 Task 1 decision recorded (D-026/D-027):** the user currently has no identity labels and approved a dataset-independent 128-D search contract with or without optional labels. Label-independent work may be proposed one bounded task at a time; this decision does not itself approve later implementation, select the image slice, change the dataset source, authorize model/dependency installation, or waive identity-dependent acceptance criteria.
+**Stage 1 Task 1 decision recorded (D-026/D-027):** the user currently has no identity labels and approved a dataset-independent 128-D search contract with or without optional labels. D-033 subsequently authorizes the remaining Stage 1 tasks one at a time; it does not approve Stage 2 implementation, select the image slice, change the dataset source, authorize model/dependency installation, or waive identity-dependent acceptance criteria.
 
 1. **Current availability answered:** the extracted directory has no identity annotation and the user currently has no separate labels. A future valid mapping source, provenance and coverage remain open. The original ZIP was not inspected.
 2. **Location answered:** extracted directory is `C:\Users\DELL\Downloads\archive`. Which exact images/identities should form the project slice remains open.
@@ -107,7 +107,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 51. What response/result count limit prevents huge clusters from overwhelming Swagger output?
 52. Which layer owns the confidence decision, and what validation protocol and criterion/threshold should be used for in-gallery and out-of-gallery queries? Do not use final-test queries to tune it or call cosine score a probability.
 53. How will ranked closest available gallery candidates be produced when LSH returns an empty set, without silently adding an unapproved exact fallback or bucket-probing rule?
-54. **Path answered by D-026/D-027:** a generic label-independent search path is permitted in principle. Each concrete task still needs its own approval; known/unknown validation and false-identification evaluation remain blocked until verified labels exist.
+54. **Path answered by D-026/D-027/D-033:** a generic label-independent search path is permitted in principle. The remaining Stage 1 tasks may proceed sequentially; Stage 2 and later tasks retain their normal approval loop. Known/unknown validation and false-identification evaluation remain blocked until verified labels exist.
 55. **RESOLVED by D-021:** Person ID is required only for identity-dependent tasks; explicitly approved label-independent tasks may proceed. The embedding skill and `python/AGENTS.md` have been aligned. No implementation approval is implied.
 
 Codex must not ask all of these at once. Resolve dataset file inventory first, then only the questions for the stage in progress.
