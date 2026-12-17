@@ -27,6 +27,10 @@
 
 Python must not implement a second LSH, cosine-ranking or exact-search engine. The approximate and exact identification paths execute in C++.
 
+**Stage 1 image pipeline contract (D-035/D-036):** Python will use official dlib 20.0.1 with its frontal detector, five-point landmark model and pretrained 128-D ResNet descriptor model. Load images as RGB; detect exactly one face, align its landmark shape with `get_face_chip(size=150, padding=0.25)`, then compute one descriptor with no random jitter. Gallery and runtime query images follow the identical path. Reject and record unreadable/corrupt, no-face, multi-face, landmark/model-failure and wrong-dimension/non-finite cases. The model and package have been selected, not installed or empirically validated; Stage 4 must verify actual output shape and environment compatibility.
+
+Sources for the selected specification: [dlib's official Python face-recognition example](https://github.com/davisking/dlib/blob/master/python_examples/face_recognition.py), [dlib Python API](https://dlib.net/python/index.html), [official model files](https://github.com/davisking/dlib-models), and [official dlib 20.0.1 source distribution](https://pypi.org/project/dlib/20.0.1/). These sources support the intended model/API; they are not evidence of a successful local build or inference.
+
 The C++ search/index/grouping logic operates on the approved 128-D gallery and query contract rather than CelebA filenames or CSV columns. The selected project dataset remains CelebA; Python's approved input/export boundary supplies generic Face IDs and embeddings to C++. Verified Person IDs, if supplied later, remain outside prediction and are joined for validation/evaluation only. Without them, the search and predicted grouping paths can be tested, but person-level correctness and rejection confidence cannot be validated.
 
 ## 2. Offline gallery flow

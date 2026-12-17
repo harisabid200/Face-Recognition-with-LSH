@@ -125,14 +125,15 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 
 | ID | Test | Expected |
 |---|---|---|
-| PY-01 | Valid single-face image | One approved 128-D record |
-| PY-02 | No detectable face | Approved no-face policy, no fake vector |
-| PY-03 | Multiple faces | Approved selection/error policy; no silent arbitrary face |
-| PY-04 | Corrupt image | Clear error and recorded failure |
-| PY-05 | Model output not 128-D | Rejected as incompatible |
-| PY-06 | Same approved image processed twice | Consistent within approved tolerance/runtime conditions |
+| PY-01 | Valid single-face image through official dlib 20.0.1, frontal detector, five-point landmarks and ResNet weights | RGB decode, 150×150 chip with 0.25 padding and no jitter produce one actual 128-finite-value descriptor and one Face ID; record model/weight hashes after approved download. |
+| PY-02 | No detectable face | Reject with `NO_FACE`; gallery rejection counted/logged, runtime returns typed pipeline error when API schema is approved; no fake vector. |
+| PY-03 | Multiple detected faces | Reject with `MULTIPLE_FACES`; no arbitrary face selection or record. |
+| PY-04 | Unreadable/corrupt image or landmark/model failure | Reject with recorded `IMAGE_READ_ERROR` or `MODEL_ERROR` reason; no partial record. |
+| PY-05 | Model output with 127/129 values, NaN or infinity | Reject as `INVALID_EMBEDDING`; never pad, truncate or export it. |
+| PY-06 | Same approved image processed twice through the fixed no-jitter pipeline | Repeatable 128-D output under the same model/runtime; gallery and query use identical processing. |
 | PY-07 | Gallery and query use different images of same identity | Identity-aware assertion runs only with verified Person IDs; otherwise blocked, while image-disjointness is tested by DATA-09 |
 | PY-08 | Ground-truth label omitted from engine message | No leakage |
+| PY-09 | Inspect approved package/model provenance before Stage 4 inference | Official dlib 20.0.1 source and official five-point/ResNet weight files are version/hash recorded; no third-party wheel silently substituted; Windows x64 build prerequisites are checked. |
 
 ## I. Custom Union-Find clustering (structure selected; pair semantics require approval)
 

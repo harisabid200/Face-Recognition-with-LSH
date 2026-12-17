@@ -51,10 +51,10 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 
 - **Dimension — CONFIRMED:** d=128 values per face embedding.
 - **Model type — CONFIRMED:** Pretrained only; no training/fine-tuning.
-- Exact model/name/version/weights remain open. dlib/FaceNet in the assignment are examples, not approvals.
-- Detector, alignment, normalization and image color/size preprocessing remain open.
+- **APPROVED by D-035/D-036:** official `dlib` 20.0.1 source package with pretrained `dlib_face_recognition_resnet_model_v1.dat` (128-D), dlib frontal detector and `shape_predictor_5_face_landmarks.dat`. Package/weight files have not been installed or downloaded; Stage 4 will verify hashes and actual output.
+- **APPROVED by D-035:** RGB decode; exactly one detected face; dlib five-point alignment via `get_face_chip` at 150×150 pixels and padding 0.25; descriptor inference without random jitter. No additional image normalization is selected.
 - Gallery and runtime query must use identical approved preprocessing/model/version.
-- No-face, multiple-face, corrupt-image and invalid-output behavior remain open.
+- **APPROVED by D-035:** reject no-face, multiple-face, corrupt/unreadable-image, landmark/model-failure and non-128/non-finite output with recorded reasons. API error serialization remains open.
 
 ## 7. Gallery identities and split
 
@@ -117,4 +117,4 @@ Slide-level query shorthand was `O(L*K*d + c + c*d + c log c)`, where d=128 and 
 
 ## 14. Explicitly not selected / not permitted without approval
 
-The model/detector/preprocessing, dataset slice/split, future identity annotation source, gallery file format, pipe protocol, K/L grid, seed and hyperplane distribution, hyperplane-to-bit order, numeric r policy, unknown-person criterion, clustering relationship/threshold/evaluation rule, numeric targets and thumbnail gallery design remain open. D-028/D-029 approve initial C++ tooling and facilities; D-030/D-031/D-032 approve the Dynamic Array, Hash Table and Max Heap contracts only. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.
+The dataset slice/split, future identity annotation source, gallery file format, pipe protocol, K/L grid, seed and hyperplane distribution, hyperplane-to-bit order, numeric r policy, unknown-person criterion, clustering relationship/threshold/evaluation rule, numeric targets and thumbnail gallery design remain open. D-028/D-029 approve initial C++ tooling and facilities; D-030/D-031/D-032/D-034 approve all four custom-structure primitive contracts; D-035/D-036 approve the dlib model/pipeline/source-build specification. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.

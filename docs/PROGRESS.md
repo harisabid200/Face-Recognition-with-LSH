@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c and 3d complete.** No DSA implementation, model selection, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d and 4 complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -25,11 +25,12 @@
 - D-031 specifies the custom Hash Table and packed signature-key contract, collision handling, bucket ownership, growth, failure behavior and costs; no Hash Table source exists yet.
 - D-032 specifies the custom Max Heap API, all-candidate build, finite-score validation, deterministic score/index ranking, ownership and top-r extraction; no Max Heap source exists yet.
 - D-033 authorizes completing remaining Stage 1 tasks sequentially, with each bounded task verified, documented, committed and pushed; unresolved choices still require focused approval. D-034 specifies the Union-Find primitive with path compression, union-by-size and deterministic equal-size ties; no Union-Find source exists yet.
+- D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. No package or model weights have been installed/downloaded. The Windows x64 extension-build prerequisites and actual model output remain to be verified in Stage 4.
 
 ## Blocking facts/questions
 
 1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1 and the remaining Stage 1 sequence under D-033. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
-2. Confirm embedding model/detector/preprocessing and dependencies.
+2. dlib model/detector/preprocessing and official source package are selected; Stage 4 must check/install approved Windows x64 build prerequisites, download official weights, pin hashes and verify actual 128-D output before inference claims.
 3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four structure primitive contracts are approved; implementation awaits the Stage 2 gate.
 4. Approve random hyperplane distribution (recommend `N(0,I_128)`), K/L grid, seeds and timing/metric protocol.
 5. Approve Union-Find pair generation/union rule/threshold and group display details.
@@ -40,10 +41,10 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c and 3d complete: label path, C++14 toolchain/allowlist and all four custom-structure primitive rules (D-030..D-032, D-034). Further Stage 1 decisions remain open; no DSA implementation. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d and 4 complete: label path, C++14 toolchain/allowlist, all four structure primitive rules, and dlib pipeline contract. Data exchange, LSH/evaluation, grouping, rejection and API decisions remain open; no DSA implementation. |
 | 2 — custom C++ DSA structures | BLOCKED | All four primitive rules approved; Stage 1 gate remains open. No structure implementation approved. |
 | 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
-| 4 — Python embedding pipeline | BLOCKED | Model, detector, identity metadata and split not finalized. |
+| 4 — Python embedding pipeline | BLOCKED | Model/detector selected; official source-build prerequisites, weight download/verification, slice/split and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Persistent subprocess/pipes approved; framing/data format open. |
 | 6 — Python application service | BLOCKED | Service contract and result image mapping need approval. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | Architecture approved; route schema/error/display details open. |
@@ -51,6 +52,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-17 — Stage 1 Task 4: dlib image pipeline contract
+
+- User selected dlib's pretrained 128-D model, approved dlib frontal detection/five-point landmark alignment and single-face rejection policy, and chose the official `dlib` 20.0.1 source distribution over a separate binary-wheel maintainer (D-035/D-036). The official dlib example and API specify 150×150 chips with 0.25 padding; use a fixed no-jitter path for gallery/query.
+- Specified gallery rejection reasons/counting, runtime pipeline failures and PY-01..06/PY-09 future verification. The active Python 3.13 environment has no installed dlib, `cmake` or `cl` on PATH from the Stage 0 audit; a compatible Windows x64 extension-build toolchain remains a Stage 4 prerequisite.
+- Documentation-only task: no package/model download, Python source, dataset or embeddings changed. Read-only documentation assertions passed 12/12 after correcting an encoding-sensitive checker pattern; `git diff --check` passed. Executable PY-01..09 tests: 0 run, pending Stage 4. AC-1-01 is partial until the dataset slice/split is approved; Stage 1 remains IN PROGRESS.
 
 ### 2026-12-17 — Stage 1 Task 3d: Union-Find primitive rules
 

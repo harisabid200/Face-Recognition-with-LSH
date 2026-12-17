@@ -3,12 +3,12 @@
 ## 1. Offline face embedding extraction (Python)
 
 1. Read approved gallery image and any verified identity metadata; label-dependent work remains blocked if annotations are absent.
-2. Apply approved detection/alignment/preprocessing.
-3. Run the selected pretrained model.
+2. Use the D-035 dlib frontal detector; require exactly one face; find five-point landmarks and align its RGB face chip to 150×150 pixels with 0.25 padding.
+3. Run the approved pretrained dlib ResNet descriptor model without random jitter.
 4. Validate exactly 128 finite values.
 5. Export Face ID and embedding under the approved data contract; retain verified Person ID separately for evaluation where available.
 
-The exact model, detector, handling of multiple faces and image normalization are open. The query pipeline must use the identical approved processing/model version.
+The query pipeline uses the identical dlib processing/model version. Reject unreadable, zero-face, multi-face, landmark/model-failure and invalid-output cases with recorded reasons; the API serialization of those errors remains open. The model's actual 128-D output and official source-build environment must be verified in Stage 4 before claiming a working pipeline.
 
 ## 2. Random-hyperplane LSH indexing (C++)
 

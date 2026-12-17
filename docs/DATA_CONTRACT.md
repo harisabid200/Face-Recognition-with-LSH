@@ -16,6 +16,8 @@ The 128-D embedding/search contract is dataset-independent. Its required search 
 
 Reject/flag duplicate Face IDs, malformed rows, partial vectors, NaN/infinity and invalid numbers according to an approved policy. Missing Person IDs block identity-dependent splits and evaluation, but do not invalidate an explicitly approved label-independent search record. Never infer Person ID from filenames, attributes or other indirect information. Never silently pad/truncate or discard records without a recorded count/policy.
 
+Under D-035, the Python embedding path accepts only a readable image with exactly one detected face and one 128-value finite descriptor. Failed gallery images are excluded from the exported search records with a recorded Face ID/source reference and reason/count; failed runtime queries return a typed pipeline error once the API error shape is approved. No identity label is inferred from a rejected or accepted image. The concrete export/error serialization remains a later contract.
+
 ## 2. Query request to C++
 
 - Operation (e.g. `SEARCH`).
