@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a and 3b complete.** No DSA implementation, model selection, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b and 3c complete.** No DSA implementation, model selection, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -23,12 +23,13 @@
 - D-028/D-029 select installed MinGW.org g++ 6.3.0 targeting `mingw32`, C++14, `mingw32-make` and a narrow C++ facility allowlist for initial independent builds. The final dataset-scale suitability of this 32-bit target is unverified.
 - D-030 specifies the custom Dynamic Array API, growth, bounds, ownership, failure and complexity contract; no Dynamic Array source exists yet.
 - D-031 specifies the custom Hash Table and packed signature-key contract, collision handling, bucket ownership, growth, failure behavior and costs; no Hash Table source exists yet.
+- D-032 specifies the custom Max Heap API, all-candidate build, finite-score validation, deterministic score/index ranking, ownership and top-r extraction; no Max Heap source exists yet.
 
 ## Blocking facts/questions
 
 1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1; subsequent implementation tasks still need separate approval. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
 2. Confirm embedding model/detector/preprocessing and dependencies.
-3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. Max Heap and Union-Find structure APIs remain open; Dynamic Array and Hash Table implementations await Stage 2 approval.
+3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. The Union-Find primitive API remains open; Dynamic Array, Hash Table and Max Heap implementations await Stage 2 approval.
 4. Approve random hyperplane distribution (recommend `N(0,I_128)`), K/L grid, seeds and timing/metric protocol.
 5. Approve Union-Find pair generation/union rule/threshold and group display details.
 6. Approve known/unknown validation and rejection criterion, including an empty-LSH-candidate retrieval method; verified identity labels are needed for false-identification evaluation.
@@ -38,8 +39,8 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a and 3b complete: label contract, C++14 toolchain/allowlist, Dynamic Array (D-030) and Hash Table (D-031) contracts. Further tasks require separate approval; no DSA implementation. |
-| 2 — custom C++ DSA structures | BLOCKED | Dynamic Array and Hash Table contracts approved; Max Heap and Union-Find contracts and the Stage 1 gate remain open. No structure implementation approved. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b and 3c complete: label path, C++14 toolchain/allowlist, Dynamic Array (D-030), Hash Table (D-031) and Max Heap (D-032) rules. Further Stage 1 decisions remain open; no DSA implementation. |
+| 2 — custom C++ DSA structures | BLOCKED | Dynamic Array, Hash Table and Max Heap rules approved; Union-Find primitive rules and the Stage 1 gate remain open. No structure implementation approved. |
 | 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
 | 4 — Python embedding pipeline | BLOCKED | Model, detector, identity metadata and split not finalized. |
 | 5 — Python/C++ integration | BLOCKED | Persistent subprocess/pipes approved; framing/data format open. |
@@ -49,6 +50,13 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-17 — Stage 1 Task 3c: Max Heap rules
+
+- User clarified that their approval covered the specific Max Heap task. Appended D-032 and documented the face-level score/index comparator, all-candidate bottom-up build, API, finite-score and empty behavior, move ownership, top-r extraction and complexity. Person IDs remain outside ranking; group selection remains open.
+- Specified HEAP-01..07 and relevant QUERY-02/06 expected outcomes for later Stage 2/3 implementation tests. Aligned algorithm, complexity, context and question wording. No C++ structure, dataset, model or dependency was added.
+- The user also asked to complete Stage 1 as a whole. Its remaining criteria are not yet evidenced, so the stage stays IN PROGRESS. The separately approved Max Heap task is completed here; the user has been given the remaining-work list and asked whether to supersede the earlier per-task approval rule for the rest of Stage 1.
+- Documentation verification: a read-only PowerShell contract check passed 9/9 assertions for D-032, score/index comparator, API/failure terms, top-r boundaries, no-label/no-STL boundary, unique HEAP-01..07 IDs, QUERY-02/06 alignment, open-question/complexity status and eight-file scope. `git diff --check` passed. Task checks: 9 passed, 0 failed, 0 skipped. Executable HEAP-01..07 and QUERY-02/06 tests: 0 run, pending Stage 2/3 implementation. AC-1-03 remains partial until Union-Find rules are approved.
 
 ### 2026-12-17 — Stage 1 Task 3b: Hash Table contract
 

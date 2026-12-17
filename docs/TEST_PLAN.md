@@ -100,24 +100,24 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 
 | ID | Test | Expected |
 |---|---|---|
-| HEAP-01 | Insert distinct scores | Extract order descending |
-| HEAP-02 | Bottom-up heapify fixed array | Max at root; invariant holds |
-| HEAP-03 | Extract all | Correct order and empty behavior |
-| HEAP-04 | Empty/singleton | Boundary behavior correct |
-| HEAP-05 | Equal scores | Deterministic approved tie policy |
-| HEAP-06 | Return top-r | Exactly approved result count/order |
-| HEAP-07 | Candidate count less than r | Approved behavior |
+| HEAP-01 | Push distinct finite score/index entries | Every push succeeds and repeated pop returns descending scores; parent-priority invariant holds after each mutation. |
+| HEAP-02 | Bottom-up build of all scored candidates | `build` succeeds, size equals candidate count, `peek` is the highest-priority entry and parent-priority invariant holds. |
+| HEAP-03 | Pop all entries | Comparator order is preserved; subsequent `peek` is null and `pop` returns false without mutation. |
+| HEAP-04 | Empty/singleton, null output, NaN/infinity score and injected allocation failure | Empty `peek` is null; empty or null-output `pop` returns false; singleton pops once. Invalid score or failed `build`/`push` returns false and leaves previous heap unchanged. |
+| HEAP-05 | Equal scores, including positive and negative zero | Smaller stable gallery record index pops first on exact score ties; repeated runs produce the same order. |
+| HEAP-06 | Request top-r with `0 < r < c` and `r = 0` | Caller pops exactly r highest-priority entries when r < c; zero requests yield no result. Numeric default/max r remains an application decision. |
+| HEAP-07 | Candidate count `c < r`; compare LSH and exact tie fixtures | Caller pops exactly c entries; both paths use the same comparator and frozen-gallery index tie rule. |
 
 ## G. Exact baseline and query
 
 | ID | Test | Expected |
 |---|---|---|
 | QUERY-01 | Tiny fixed LSH query | Expected candidate set |
-| QUERY-02 | Candidate scores known | Ranked output descending |
+| QUERY-02 | Candidate scores known, including an exact tie | Ranked output uses descending score then ascending frozen-gallery record index under D-032. |
 | QUERY-03 | Exact baseline on n fixture records | Exactly n cosine comparisons |
 | QUERY-04 | Exact best face absent from LSH candidates | Recall loss is exposed; no silent fallback |
 | QUERY-05 | LSH/exact comparison on tiny fixture | Recall metrics match manual calculation |
-| QUERY-06 | Repeated fixed inputs/hyperplanes | Same signatures/candidates/ranking |
+| QUERY-06 | Repeated fixed inputs/hyperplanes | Same signatures/candidates/ranking, including D-032 tie order. |
 | QUERY-07 | Query dimension not 128 | Explicit validation failure |
 | QUERY-08 | Invalid/NaN query | Rejected |
 

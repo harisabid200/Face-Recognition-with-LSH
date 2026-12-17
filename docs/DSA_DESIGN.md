@@ -33,7 +33,13 @@ Purpose: map a K-bit signature key to a bucket. Each bucket stores all Face IDs/
 
 Purpose: re-rank candidates by cosine similarity and return the agreed top-r results.
 
-Open contract: entry type (score + Face ID/record index), tie-breaking, build-heap vs repeated insertion, extract API, whether all candidates are heapified or a bounded strategy is used. Do not silently replace this with `std::priority_queue` or `std::sort`.
+**Approved Stage 1 contract (D-032; implementation waits for Stage 2):**
+
+- Each `ScoreEntry` contains a finite `double score` and `std::size_t record_index`; it carries no Person ID. The Max Heap owns a custom `DynamicArray<ScoreEntry>` containing all already-deduplicated scored face candidates. Candidate deduplication occurs before heap construction; the heap does not scan for duplicate indices.
+- Priority is greater score first. For exactly equal scores (including `+0.0` versus `-0.0`), smaller stable gallery record index has priority. No epsilon tie is used, preserving a transitive comparator. Both LSH and exact search use this same face-level comparator and frozen gallery order. Group selection from ranked faces remains a separate decision.
+- Public operations are `bool build(const DynamicArray<ScoreEntry>& entries)` using bottom-up heapify, `bool push(const ScoreEntry& entry)`, `const ScoreEntry* peek() const`, `bool pop(ScoreEntry* out)`, `std::size_t size() const` and `void clear()`. `peek` returns `nullptr` on empty; `pop` returns false for empty heap or null output without mutation. A pointer from `peek` is invalid after mutation. Copy is disabled; move transfers ownership. `clear` empties the heap and retains its storage capacity.
+- `build` replaces the heap only on full success; invalid non-finite scores or allocation failure return false and leave the old heap unchanged. `push` rejects a non-finite score or allocation failure with false and no mutation. Scores slightly outside `[-1,1]` are not changed by the heap; the cosine numeric policy remains open. Heap construction and mutations preserve the parent-priority invariant; no STL heap, sort or container substitutes for the custom structure.
+- To return top-r faces, the caller builds the heap from all `c` scored candidates, then pops `min(r,c)` times. `r = 0` yields no results; `r > c` yields all c. The API does not set a numeric default or maximum r. Bottom-up build costs O(c), `peek` O(1), `push` and nonempty `pop` O(log c), top-r extraction O(r log c) up to c, and owned storage O(c).
 
 ### 4. Custom Union-Find (selected)
 

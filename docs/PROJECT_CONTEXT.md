@@ -83,8 +83,8 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - C++ custom Max Heap performs the re-ranking.
 - Exact baseline compares each query against every gallery embedding in C++.
 - Both result paths must use identical gallery/query vectors, score semantics and tie policy.
-- A confident result resolves the predicted best match to the associated Union-Find photo group, with Person ID labels excluded from prediction. A rejected result still shows ranked closest available candidates and the exact no-confident-match message in `DATA_CONTRACT.md`.
-- The rejection criterion must be established on in-gallery and out-of-gallery validation data, without tuning on final test queries. Raw cosine is not a probability. Result count r, face-vs-person ranking details, numeric threshold, empty-candidate retrieval mechanism, zero-norm policy and tie behavior remain open.
+- Once the group-selection rule is approved, a confident result will use ranked faces to select a Union-Find photo group, with Person ID labels excluded from prediction. A rejected result still shows ranked closest available candidates and the exact no-confident-match message in `DATA_CONTRACT.md`.
+- D-032 fixes face-level ranking at greater finite cosine score first, then smaller frozen-gallery record index on exact ties, for both LSH and exact search. The rejection criterion must be established on in-gallery and out-of-gallery validation data, without tuning on final test queries. Raw cosine is not a probability. Numeric default/limit for r, grouping choice, threshold, empty-candidate retrieval and zero-norm/clamp policy remain open.
 
 ## 10. Required custom DSA
 
@@ -117,4 +117,4 @@ Slide-level query shorthand was `O(L*K*d + c + c*d + c log c)`, where d=128 and 
 
 ## 14. Explicitly not selected / not permitted without approval
 
-No exact model/detector/preprocessing, dataset slice/split, identity annotation source, C++ compiler/standard/build/test setup, standard-library allowlist, gallery file format, pipe protocol, K/L grid, seed policy, hyperplane distribution approval, key encoding, r/tie/unknown policy, clustering edge/threshold/evaluation rule, numeric targets, or thumbnail gallery design have been approved beyond the decisions above. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding.
+The model/detector/preprocessing, dataset slice/split, future identity annotation source, gallery file format, pipe protocol, K/L grid, seed and hyperplane distribution, hyperplane-to-bit order, numeric r policy, unknown-person criterion, clustering relationship/threshold/evaluation rule, numeric targets and thumbnail gallery design remain open. D-028/D-029 approve initial C++ tooling and facilities; D-030/D-031/D-032 approve the Dynamic Array, Hash Table and Max Heap contracts only. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.

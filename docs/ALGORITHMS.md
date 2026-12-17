@@ -33,8 +33,8 @@ For two nonzero vectors separated by angle `theta`, one standard random hyperpla
 3. Retrieve the bucket with the exact matching signature from each table.
 4. Merge retrieved records and deduplicate Face IDs.
 5. Calculate cosine similarity between the query and every unique candidate.
-6. Insert/heapify scores in the custom Max Heap using the approved API/tie policy.
-7. Return the approved ranked result count and metrics.
+6. Build the custom Max Heap from all deduplicated finite-score face candidates. Under D-032, greater scores rank first and an exact tie favors the smaller frozen-gallery record index.
+7. Pop `min(r,c)` ranked faces for requested r and c candidates; the numeric default/maximum r and subsequent group selection remain open.
 
 No neighboring-bucket probing or exact fallback is allowed unless separately approved. The confirmed response contract still requires ranked closest available gallery candidates when identification is rejected; therefore an empty LSH candidate set needs an approved retrieval mechanism before implementation.
 

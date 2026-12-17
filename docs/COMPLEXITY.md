@@ -22,17 +22,17 @@ Bucket traversal: `O(B)` plus deduplication cost, which depends on the approved 
 
 Candidate cosine scoring: `O(c*d)`.
 
-Heap ranking depends on the approved design. If all c scored candidates are bottom-up heapified in a Max Heap and r results are extracted, it is `O(c + r*log(c))`; repeated insertion and full extraction has a different bound. Do not state a single heap bound until the implementation is selected.
+Under D-032, all c scored candidates are bottom-up heapified in the custom Max Heap in `O(c)` time. Popping `min(r,c)` results costs `O(min(r,c) * log(c+1))`; ranking storage is `O(c)`. The numeric value of r remains an application/evaluation decision.
 
 A useful high-level query expression is therefore:
 
-`O(L*K*d + B + dedup(B) + c*d + heap(c,r))`.
+`O(L*K*d + B + dedup(B) + c*d + c + min(r,c)*log(c+1))`.
 
 The earlier slide-level shorthand `O(L*K*d + c + c*d + c log c)` is a rough upper-level expression, not a guaranteed implementation bound.
 
 ## Exact query
 
-Cosine scoring against every gallery item costs `O(n*d)`. Ranking adds the selected heap cost, for example `O(n + r*log(n))` if bottom-up heapify plus r pops is used.
+Cosine scoring against every gallery item costs `O(n*d)`. The approved heap ranking adds `O(n + min(r,n)*log(n+1))` for bottom-up build and up to r pops.
 
 ## Evaluation interpretation
 
