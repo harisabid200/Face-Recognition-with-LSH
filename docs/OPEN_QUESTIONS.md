@@ -12,7 +12,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|
-| 1, 25, 54 — Person ID source and permitted unlabeled work | Stage 1 before label-dependent Stage 4/8 work; labels enable known/unknown sets, person accuracy, false-identification and cluster truth. | Official CelebA annotation, user-supplied verified mapping, or explicitly limited label-free work. **Recommend:** obtain an approved mapping covering the selected slice; keep label-free work blocked until explicitly authorized. |
+| 1, 25, 54 — Person ID source and permitted unlabeled work | **Partly resolved by D-026/D-027:** user has no labels now; dataset-independent label-free search path is approved in principle, with each bounded implementation task still requiring approval. Identity-dependent Stage 4/6/8 work remains blocked. | Future annotation source, provenance, slice coverage and identity-aware split are open. No alternative dataset source or labels were selected. |
 | 2, 23, 24 — slice and split | Stage 1/4; fixes gallery size, leakage checks and validation/final-test independence. | Identity-aware slice and image-disjoint gallery/validation/test, or a limited unlabeled slice. **Recommend:** use verified identities for separate known and unknown query sets; approve exact sizes after label coverage is known. The existing partition CSV alone is not identity truth. |
 | 3–7 — C++ standard, build system, layout, STL/C API boundary | Stage 1 before Stage 2; affects compilability, ownership and what counts as custom. | Existing g++/`mingw32-make` versus an approved toolchain change; explicit standard-library/C API allowlist. **Recommend:** preserve directory layout, test the chosen standard with the installed compiler, and approve a precise allowlist before code. No build tool is selected yet. |
 | 10–13 — Dynamic Array, Hash Table, Heap, Union-Find APIs | Stage 1 before Stage 2; tests/invariants depend on each contract. | Generic versus concrete array; chaining versus probing; full versus bounded heap; union-by-size versus rank. **Recommend:** specify minimal operations and ownership first, then choose the simplest variant compatible with course rules. |
@@ -28,9 +28,9 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 ## Identity annotation blocker for Stage 1 and label-dependent work
 
-**Stage 1 Task 1 proposal awaiting task-specific approval:** choose whether to provide an approved external filename-to-Person-ID mapping for the selected CelebA source, or explicitly authorize only bounded label-independent work for now. This decision does not select the image slice, alter the dataset source, authorize model/dependency installation, or waive identity-dependent acceptance criteria. Stage 0 gate approval does not answer it.
+**Stage 1 Task 1 decision recorded (D-026/D-027):** the user currently has no identity labels and approved a dataset-independent 128-D search contract with or without optional labels. Label-independent work may be proposed one bounded task at a time; this decision does not itself approve later implementation, select the image slice, change the dataset source, authorize model/dependency installation, or waive identity-dependent acceptance criteria.
 
-1. **Inventory answered:** the extracted directory has no identity annotation. Is an approved filename-to-Person-ID mapping available separately, or should a limited label-free path be considered? The original ZIP was not inspected.
+1. **Current availability answered:** the extracted directory has no identity annotation and the user currently has no separate labels. A future valid mapping source, provenance and coverage remain open. The original ZIP was not inspected.
 2. **Location answered:** extracted directory is `C:\Users\DELL\Downloads\archive`. Which exact images/identities should form the project slice remains open.
 
 ## Stage 1 — environment and specification
@@ -107,7 +107,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 51. What response/result count limit prevents huge clusters from overwhelming Swagger output?
 52. Which layer owns the confidence decision, and what validation protocol and criterion/threshold should be used for in-gallery and out-of-gallery queries? Do not use final-test queries to tune it or call cosine score a probability.
 53. How will ranked closest available gallery candidates be produced when LSH returns an empty set, without silently adding an unapproved exact fallback or bucket-probing rule?
-54. If verified identity annotations are absent, which bounded label-independent task, if any, is explicitly approved to proceed? Known/unknown validation and false-identification evaluation remain blocked until verified labels exist; no label-free path can supply their ground truth.
+54. **Path answered by D-026/D-027:** a generic label-independent search path is permitted in principle. Each concrete task still needs its own approval; known/unknown validation and false-identification evaluation remain blocked until verified labels exist.
 55. **RESOLVED by D-021:** Person ID is required only for identity-dependent tasks; explicitly approved label-independent tasks may proceed. The embedding skill and `python/AGENTS.md` have been aligned. No implementation approval is implied.
 
 Codex must not ask all of these at once. Resolve dataset file inventory first, then only the questions for the stage in progress.

@@ -31,6 +31,8 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | DATA-08 | Export/import fixture round-trip | Count, IDs, dimensions and values preserved |
 | DATA-09 | Same image path in gallery and query split | Leakage detector rejects split |
 | DATA-10 | Query truth label passed to engine request | Contract test ensures label is absent |
+| DATA-11 | Same approved 128-D gallery/query search records paired with and without separate evaluation-only Person ID metadata | C++ search and predicted components are identical; no CelebA-specific filename/CSV field is required by the search contract. This is a future implementation test, not a completed test. |
+| DATA-12 | Valid identity mapping becomes available after label-free records exist | Evaluator can join verified Person IDs by approved stable Face ID mapping; invalid, missing or duplicate mappings are rejected/blocked without changing prediction inputs. This is a future implementation test. |
 
 ## B. Dynamic Array
 

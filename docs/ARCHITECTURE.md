@@ -27,6 +27,8 @@
 
 Python must not implement a second LSH, cosine-ranking or exact-search engine. The approximate and exact identification paths execute in C++.
 
+The C++ search/index/grouping logic operates on the approved 128-D gallery and query contract rather than CelebA filenames or CSV columns. The selected project dataset remains CelebA; Python's approved input/export boundary supplies generic Face IDs and embeddings to C++. Verified Person IDs, if supplied later, remain outside prediction and are joined for validation/evaluation only. Without them, the search and predicted grouping paths can be tested, but person-level correctness and rejection confidence cannot be validated.
+
 ## 2. Offline gallery flow
 
 1. Python reads the approved CelebA subset and any verified, approved identity annotations; label-dependent work remains blocked if annotations are absent.

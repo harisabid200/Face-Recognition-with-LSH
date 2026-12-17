@@ -23,6 +23,8 @@
 
 **Label boundary:** Person IDs are required only for identity-dependent tasks: identity-aware known/unknown splits, person accuracy, false-identification/rejection validation and ground-truth cluster quality. Explicitly approved label-independent work (custom structures, embeddings, search/IPC and exact-neighbour K/L comparison) may proceed within its existing stage gates. Missing labels do not remove the identity-dependent requirements from the final project.
 
+**Dataset boundary:** The 128-D search engine and predicted grouping contract are dataset-independent and accept gallery/query records with or without optional verified identity metadata. This project still uses the user-selected CelebA subset; supporting an additional dataset source or implementing its adapter is not approved by this statement.
+
 ## Approved architecture boundaries
 
 - **Python:** image/embedding pipeline, application-service orchestration, FastAPI, experiment orchestration/report presentation only.

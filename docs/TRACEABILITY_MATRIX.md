@@ -45,6 +45,7 @@ Every requirement must map to at least one test or review acceptance item. A mis
 | NFR-12 Result traceability | GROUP-01..05, SERVICE-03..05, API-04 |
 | NFR-13 Open-set validation | DSDATA-10, EVAL-18..20, DATA-09..10, AC-8-10 |
 | NFR-14 Label boundary | DATA-01, DATA-05, PY-07, EVAL-03, EVAL-20..21, AC-4-04, AC-4-09..10, AC-8-03 |
+| NFR-15 Dataset-independent search contract | DATA-11, DATA-12, DATA-10, UF-09, AC-1-09, AC-5-06 |
 
 ## Phase 2 slide requirements -> verification
 

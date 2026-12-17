@@ -32,6 +32,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 
 - **Python — CONFIRMED:** Gallery and query image loading, detection/alignment/preprocessing and pretrained embedding extraction. Embedding output is exactly 128 finite floats. Python also hosts the application service and FastAPI interaction layer.
 - **C++ — CONFIRMED:** All DSA identification/search/clustering logic: custom gallery record storage, random-hyperplane signatures, LSH tables/buckets, candidate retrieval and deduplication, cosine scoring, custom Max Heap, exact/brute-force search, and Union-Find clustering.
+- **Dataset independence — CONFIRMED:** C++ consumes the approved 128-D Face ID/embedding contract, not CelebA-specific filenames or annotation columns. It can search and form predicted components without Person IDs. Verified labels may be added later for evaluation; the course project's selected data source remains CelebA.
 - Python may orchestrate K/L runs, collect C++ counters/results and generate tables/charts; it must not implement a duplicate LSH/exact identification engine.
 - Java is not selected; do not add a Java implementation.
 
@@ -61,7 +62,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - Query image must be distinct from gallery images.
 - A query's true Person ID, when available, is held by the evaluation harness only and never sent to C++.
 - A closed-set split (query identities appear in gallery through different photos) is required for known-person Top-1 accuracy. An out-of-gallery identity set is also needed to validate rejection and false identifications. Without verified Person IDs, image-level nearest-neighbour recall can still be measured if approved, but person accuracy, ground-truth cluster quality and known/unknown evaluation are unavailable.
-- Exact split policy and the actual availability of the identity mapping remain open.
+- Exact split policy and a future valid external identity-mapping source remain open; the user currently has no labels.
 
 ## 8. LSH contract
 

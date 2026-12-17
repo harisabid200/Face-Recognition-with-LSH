@@ -46,5 +46,6 @@ Status: `CONFIRMED`, `OPEN` or `PROPOSED`. Confirmed user decisions are recorded
 - **NFR-12 Result traceability:** Every returned face/photo reference maps to a known gallery record; every benchmark row is traceable to its config and query.
 - **NFR-13 Open-set validation:** Record the known/unknown validation split, threshold-selection method, false-identification outcomes and final-test separation. If verified identity labels are unavailable, report that limitation and obtain a decision before label-dependent validation; do not invent identities.
 - **NFR-14 Label boundary:** Every task states whether verified Person ID is needed. Explicitly approved label-independent tasks may proceed at their existing stage gate; missing labels never justify fabricated identity metrics or a verified-person claim.
+- **NFR-15 Dataset-independent search contract — CONFIRMED:** C++ search/index and predicted Union-Find grouping accept approved 128-D gallery/query records with stable Face IDs whether Person ID metadata is present or absent. CelebA remains the selected project dataset. Dataset-specific source columns/paths must not be required by the C++ search contract; verified labels may be joined later for evaluation without entering prediction.
 
 See `docs/TRACEABILITY_MATRIX.md` for requirement-to-test-to-slide coverage.

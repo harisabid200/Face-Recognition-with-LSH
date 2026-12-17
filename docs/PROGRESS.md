@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 task planning only; no Stage 1 task implementation approved.** No implementation, model selection, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Task 1 documentation complete, with no implementation task approved.** No implementation, model selection, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -19,10 +19,11 @@
 - Agreed sequence: standalone C++ engine -> Python embedding pipeline -> integration -> Python app service -> FastAPI -> end-to-end tests -> evaluation/report.
 - Unknown-person support is required: validation-established rejection, ranked closest available candidates even on rejection, explicit unconfirmed wording, and photo group only when identification is confident. Numeric threshold and empty-LSH-candidate mechanism remain open.
 - User reported `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, `list_landmarks_align_celeba`; all four corresponding CSVs are present in the extracted directory. No identity annotation was found there.
+- The search contract uses stable Face IDs and 128-D embeddings with optional verified Person IDs kept separately for identity-dependent evaluation. The C++ search contract is dataset-independent; the selected project dataset remains the CelebA slice. Valid labels may be joined later without changing the search interface.
 
 ## Blocking facts/questions
 
-1. The extracted directory contains no Person ID mapping. Ask for an approved annotation source or a decision on limited unlabeled work before label-dependent splits, person metrics, unknown-person validation or ground-truth cluster evaluation. The original ZIP has not been inspected.
+1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1; subsequent implementation tasks still need separate approval. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
 2. Confirm embedding model/detector/preprocessing and dependencies.
 3. Confirm wider C++ standard-library allowlist and build/test environment.
 4. Approve random hyperplane distribution (recommend `N(0,I_128)`), K/L grid, seeds and timing/metric protocol.
@@ -34,7 +35,7 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS (planning only) | First bounded task proposed: decide identity annotation path and explicit label-independent boundary; task-specific approval pending. No implementation. |
+| 1 — freeze specification/foundation | IN PROGRESS | Task 1 documentation completed: label-independent contract and future verified-label join recorded as D-026 and D-027. Further tasks require separate approval. No implementation. |
 | 2 — custom C++ DSA structures | BLOCKED | Dynamic Array, Hash Table, Max Heap and Union-Find APIs require approval. |
 | 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
 | 4 — Python embedding pipeline | BLOCKED | Model, detector, identity metadata and split not finalized. |
@@ -45,6 +46,14 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-17 — Stage 1 Task 1: label-independent contract and future labels
+
+- User approved this documentation task and clarified that the system should be dataset-independent and operate with or without valid identity labels. Appended D-026 and D-027; the selected CelebA source and approved architecture remain unchanged.
+- Recorded a stable Face ID plus 128-D embedding search contract, with verified Person ID optional and external to the C++ query. Future valid labels may be joined by Face ID after coverage and consistency checks. No labels were inferred or generated.
+- Marked label-dependent splits, person-level evaluation, rejection validation and ground-truth cluster assessment as blocked until valid annotations exist. Recorded future contract checks DATA-11 and DATA-12; they cannot be executed until implementation exists.
+- Updated the relevant specifications, acceptance criteria, test plan, traceability, handoff and agent instructions. No source code, dataset, dependencies or models were modified. Implementation tests: 0 run, 0 passed, 0 failed, 0 skipped.
+- Verification: a read-only PowerShell eight-assertion documentation check passed 8/8 (decision IDs unique, required search fields, optional labels, CelebA scope, future mapping tests and traceability, blocked identity work, Markdown-only diff). `git diff --check` passed; `rg` scans of project instructions/specifications found no live mandatory-Person-ID rule for label-independent search. Future implementation tests DATA-11 and DATA-12 were specified but not run. Task-level AC-1-09 passes by review; the remaining Stage 1 criteria are pending their own tasks, so the Stage 1 gate has not passed.
 
 ### 2026-12-17 — Git repository setup and recurring commit/push rule
 

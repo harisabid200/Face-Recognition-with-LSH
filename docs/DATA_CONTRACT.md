@@ -2,12 +2,14 @@
 
 Core logical fields and optional ground-truth metadata are described below; concrete formats must be approved before implementation.
 
+The 128-D embedding/search contract is dataset-independent. Its required search fields are stable Face ID and embedding, regardless of whether verified Person ID annotations exist. Dataset-specific filenames/annotation columns are handled outside the C++ search engine; no concrete alternate-dataset adapter or interchange format is selected by this contract. A later validated mapping may join Person IDs to Face IDs in evaluation metadata without changing prediction inputs.
+
 ## 1. Gallery embedding record
 
 | Field | Meaning | Status |
 |---|---|---|
 | `face_id` | Stable unique image/face record ID | Required |
-| `person_id` | Verified ground-truth CelebA identity label | Required only for identity-dependent validation/evaluation; retained separately from search input when available. Not required in gallery search records or query requests. |
+| `person_id` | Verified ground-truth identity label for the selected dataset | Required only for identity-dependent validation/evaluation; retained separately from search input when available. Not required in gallery search records or query requests. |
 | `embedding` | Exactly 128 finite floating-point values | Required |
 | `image_ref` | Relative local image reference for returning/displaying group photos | Needed by application; exact path/security contract open |
 | `split` | Gallery/validation/query membership in manifest | Required for reproducibility; may remain outside C++ record |

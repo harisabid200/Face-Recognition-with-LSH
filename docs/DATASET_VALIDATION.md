@@ -18,12 +18,14 @@ Verified identity labels are needed for person-identification accuracy, ground-t
 
 Person ID is required only for work that genuinely depends on identity truth. An explicitly approved label-independent task may proceed without it at its normal stage gate. Never infer, generate or fabricate Person IDs from image filenames or order, facial attributes, bounding boxes, landmarks, image partitions, visual inspection, embeddings or predicted clusters. A dataset partition value is not an identity label.
 
+**Stage 1 Task 1 decision (D-026/D-027):** The user has no identity labels now. Keep the selected CelebA source and permit only separately approved label-independent tasks under the existing stage sequence. The 128-D search contract is independent of CelebA's filenames and annotation columns. When a valid external identity mapping becomes available, verify its source and filename coverage for the approved slice, retain its Person IDs as separate validation/evaluation metadata, and then perform identity-dependent tests. Do not assign placeholder Person IDs while labels are absent. This records a future-label path, not approval of an unverified mapping.
+
 | Stage / task | Person ID needed? | Boundary without verified labels |
 |---|---|---|
 | Stage 0 audit; Stage 1 specifications; Stage 2 custom structures | No | May be completed under the normal approvals and tests. |
 | Stage 3 C++ LSH, exact search, cosine ranking and Union-Find primitive on synthetic or unlabeled vectors | No | Predicted components may be built under an approved union rule; they cannot be claimed as verified same-person groups. |
 | Stage 4 image detection/preprocessing, 128-D gallery/query embeddings, image-level disjointness and offline export | No for these operations | May proceed only if the specific label-independent path, model, dependencies, slice, format and stage gate are approved. Identity-aware splits and same-person pair assertions remain blocked. |
-| Stage 5 persistent IPC and Stage 6/7 mechanical service/API paths | No for transport and structural response tests | Can be tested with approved synthetic/unlabeled fixtures. A confident person-identification claim or calibrated unknown-person rejection cannot be validated without identity truth. |
+| Stage 5 persistent IPC and Stage 6/7 mechanical service/API paths | No for transport and structural response tests | Can be tested with approved synthetic/unlabeled fixtures. A confident person-identification claim or validated unknown-person rejection cannot be established without identity truth. |
 | Stage 8 K/L versus exact search: candidate/final neighbour Recall@r, query/build time, comparisons, candidate count and memory | No | May be measured on the same frozen gallery and precomputed query vectors if explicitly approved. Report these as neighbour/work metrics only. |
 | Identity-aware gallery/known-person/unknown-person splits; Top-1 person accuracy; false-identification and rejection-threshold validation; ground-truth Union-Find quality | Yes | Blocked until a valid, approved filename-to-Person-ID mapping covers the required images. Never replace these metrics with guessed labels. |
 

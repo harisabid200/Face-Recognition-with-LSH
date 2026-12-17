@@ -12,6 +12,8 @@ The exact model, detector, handling of multiple faces and image normalization ar
 
 ## 2. Random-hyperplane LSH indexing (C++)
 
+The index consumes approved stable Face IDs and 128-D embeddings. Its construction and query logic do not depend on dataset-specific filenames, CelebA CSV fields or Person ID availability; verified labels can be joined outside prediction for later evaluation.
+
 For each of L tables:
 
 1. Use that table's independent set of K hyperplane normal vectors in dimension d=128.

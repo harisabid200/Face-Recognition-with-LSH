@@ -32,6 +32,8 @@ The extracted directory at `C:\Users\DELL\Downloads\archive` contains the four r
 
 Person ID is required only for identity-dependent work. Explicitly approved label-independent structures, embeddings, search/IPC and exact-neighbour experiments may proceed under their existing stage gates without labels; those results do not satisfy blocked person-level criteria. See `docs/DECISIONS.md` (D-021).
 
+The search contract is dataset-independent for approved 128-D Face ID/embedding records and accepts optional verified Person ID metadata for evaluation. The user currently has no identity labels; CelebA remains the selected project dataset. Predicted groups and nearest neighbours can be produced without labels, but person correctness and a validated unknown-person rejection threshold cannot yet be established (D-026/D-027).
+
 ## Open choices
 
 Embedding model/detector/preprocessing, identity annotation file, slice/split, C++ compiler/build, broad standard-library allowlist, export file format, pipe framing, K/L grid/seeds/repeats, Gaussian hyperplane distribution approval, exact retrieval/metric policies, Union-Find pair-generation/threshold semantics, and whether Swagger JSON photo references are enough or a visual HTML result gallery is also wanted. See `docs/OPEN_QUESTIONS.md`.

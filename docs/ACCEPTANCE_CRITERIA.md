@@ -32,6 +32,7 @@ A stage passes only when every applicable criterion has evidence and the user ap
 - **AC-1-06:** Union-Find pair/union/threshold/output/evaluation semantics approved.
 - **AC-1-07:** FastAPI route schemas/error shapes, local-only behavior and photo result display contract approved.
 - **AC-1-08:** FR/NFR/slides traceability and tests approved.
+- **AC-1-09:** data/search contracts distinguish required 128-D Face ID/embedding fields from optional verified Person ID evaluation metadata; the selected CelebA source is preserved and identity-dependent criteria remain blocked until valid annotations exist.
 
 ## Stage 2 — custom structures
 

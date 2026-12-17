@@ -5,6 +5,7 @@ description: Implement the project's custom C++ random-hyperplane LSH, exact bas
 
 - Read root `AGENTS.md`, `docs/ALGORITHMS.md`, `docs/DSA_DESIGN.md`, `docs/COMPLEXITY.md` and `docs/CLUSTERING_PLAN.md`.
 - Use d=128; K is hyperplanes/bits per table; L is number of independent tables.
+- Keep C++ search/index input generic to approved stable Face ID + 128-D embeddings, without CelebA-specific filenames or annotation columns. Verified Person IDs are optional evaluation metadata and never prediction inputs.
 - Each table has independent hyperplanes. Distribution recommendation `N(0,I_128)` awaits explicit approval.
 - Sign rule: dot < 0 => 0; dot >= 0 => 1.
 - Query exact matching buckets only; deduplicate Face IDs.

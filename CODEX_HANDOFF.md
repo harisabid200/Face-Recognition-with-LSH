@@ -9,7 +9,7 @@ Read root `AGENTS.md` and every path in `FILE_INDEX.md`. Do not write implementa
 1. Inspect the actual repository structure, existing code, compiler/toolchain, build/test system, data directories and existing agent instructions. Preserve all user work.
 2. Inspect the already-downloaded CelebA archive contents in place. Do not redownload it. Record its actual file listing, image count, filename format and whether `identity_CelebA.txt` or another documented filename-to-Person-ID mapping is present. Do not infer identity labels.
 3. The user-provided download URL points to Kaggle storage resource/version `29561/37705`; the canonical dataset page is `https://www.kaggle.com/datasets/jessicali9530/celeba-dataset`. Do not store the temporary signed URL/query signature in repository docs or logs.
-4. The user reported `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, and `list_landmarks_align_celeba`, but did not report `identity_CelebA.txt`. Public descriptions also do not list the identity annotation file. Treat the extracted directory as unverified until inspected. Missing verified labels block person-level metrics, known/unknown split construction and false-identification evaluation; ask before choosing a label-free path.
+4. The user reported `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, and `list_landmarks_align_celeba`, but did not report `identity_CelebA.txt`. Public descriptions also do not list the identity annotation file. The completed audit found no identity mapping in the extract; D-026/D-027 now approve a label-independent path in principle. Missing verified labels still block person-level metrics, known/unknown split construction and false-identification evaluation.
 5. Read all relevant docs and `.agents/skills/*/SKILL.md`. Treat only `CONFIRMED` and accepted `DECISIONS.md` entries as settled. A recommendation is not approval.
 6. Report repository facts, the actual dataset file listing, identity-label status, constraints, conflicts and only the questions blocking Stage 1.
 7. Do not install dependencies, download a model, obtain identity labels from an unapproved source, create code, or change data before approval.
@@ -29,6 +29,8 @@ Given a query face photo, return an identified person's gallery photo group when
 The user selected a sliced/subset of CelebA from Kaggle. On confident identification, return multiple gallery photos for the identified person. If confidence fails, say no confident identification was found and show ranked closest available gallery candidates as unconfirmed. Ground-truth Person IDs are for evaluation only, not prediction or cluster construction.
 
 **Confirmed label boundary (D-021):** Person ID is required only for identity-dependent tasks. Explicitly approved label-independent C++ structures/search, image embeddings, IPC and exact-neighbour K/L work may proceed at their normal stage gates without it. Identity-aware known/unknown splits, person accuracy, rejection/false-identification validation and ground-truth Union-Find evaluation remain blocked until verified annotations exist. Never infer Person IDs from filenames, attributes or other indirect data; do not present predicted groups as verified same-person groups without truth.
+
+**Stage 1 Task 1 choice (D-026/D-027):** The user currently has no identity labels. Keep the engine generic for approved 128-D Face ID/embedding records with optional evaluation-only labels. CelebA remains the selected course-project dataset. Future labels can be joined only after source and filename coverage validation. This choice does not approve a specific later implementation task or make label-dependent acceptance criteria pass.
 
 ## Approved interaction and integration architecture
 
@@ -68,7 +70,7 @@ Produce raw per-query/configuration data, a summary table, recall-vs-time/speedu
 
 ## Unresolved choices — ask at the relevant stage
 
-- Whether the local Kaggle archive includes identity labels and whether official annotation access is available.
+- No identity mapping exists in the inspected extract and the user currently has no labels; a future valid external annotation source and access terms remain open.
 - Exact subset/split and image-level closed-set query policy.
 - Embedding model/version, detector/alignment/preprocessing and Python dependencies.
 - Standard-library allowlist beyond the confirmed no-STL-container/algorithm rule.
