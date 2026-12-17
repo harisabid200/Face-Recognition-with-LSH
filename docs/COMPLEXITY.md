@@ -12,7 +12,7 @@ Let:
 
 ## Index construction
 
-Computing signatures for all n gallery embeddings costs `O(n * L * K * d)` dot-product work. Hash-table insertion and bucket storage are additional expected costs depending on the custom hash table and collision strategy. Hyperplane storage is `O(L*K*d)`; embeddings are `O(n*d)`; bucket entries are `O(n*L)` before hash-table overhead.
+Computing signatures for all n gallery embeddings costs `O(n * L * K * d)` dot-product work. Under D-031, each table uses separate chaining with a packed key of `ceil(K/8)` bytes. Hashing a key costs `O(K/8)`; expected insertion lookup is `O(K/8)` under a suitably distributed hash and bounded distinct-key load factor, while a chain containing all distinct keys has worst-case `O(u*K/8)` lookup cost for `u` keys. Bucket append is amortized O(1), with O(bucket size) growth. Hyperplane storage is `O(L*K*d)`; embeddings are `O(n*d)`; bucket entries are `O(n*L)` plus distinct-key bytes, slot arrays and node overhead. These are design bounds, not measurements.
 
 ## LSH query
 

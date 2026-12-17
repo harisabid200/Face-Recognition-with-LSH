@@ -20,7 +20,14 @@ Purpose: contiguous growable storage for gallery records, buckets or other appro
 
 Purpose: map a K-bit signature key to a bucket. Each bucket stores all Face IDs/record indices that share that signature within one LSH table.
 
-Open contract: separate chaining vs open addressing; custom key representation; collision resolution; load factor/growth; deletion (possibly unnecessary); bucket storage; resize/rehash policy; average/worst-case behavior.
+**Approved Stage 1 contract (D-031; implementation waits for Stage 2):**
+
+- Each LSH table owns a separate custom hash table. A `SignatureKey` owns a bit count `K` and `ceil(K/8)` packed bytes; it supports keys longer than 64 bits without imposing a fixed project K maximum. Numbered bit position `i` lives in byte `i/8` at bit `i%8`; unused high bits of the final byte are zero. Equal keys have equal bit counts and bytes. A table rejects a key whose byte count or padding is inconsistent with its bit count. Which hyperplane maps to which numbered bit position is a later LSH decision; the table treats valid packed bytes as opaque and does not select the K/L grid or hyperplane order.
+- A custom 32-bit FNV-1a byte hash chooses the slot: start at `0x811C9DC5`; for each of eight little-endian bytes of `K`, then each packed signature byte, compute `(hash XOR byte) * 0x01000193` modulo `2^32`; use `hash % slot_count`. Full key equality, not hash equality, determines bucket identity. The constants and XOR-then-multiply order follow [RFC 9923](https://datatracker.ietf.org/doc/html/rfc9923). Hash collisions are resolved by project-owned separate-chaining nodes, never by overwriting a distinct key.
+- Each node owns its key and a `DynamicArray<std::size_t>` of gallery record indices. Face IDs remain in the gallery records; this table stores compact indices. Repeated insertion of an index into the same key appends another entry. The index builder should insert each gallery record once per LSH table; later candidate retrieval removes duplicates across and within buckets. No STL container is used for slots, chains or buckets.
+- Public table operations are `bool insert(const SignatureKey& key, std::size_t record_index)`, `const DynamicArray<std::size_t>* find(const SignatureKey& key) const`, `std::size_t key_count() const`, `std::size_t slot_count() const`, and `void clear()`. `find` returns `nullptr` for a missing or invalid key. A returned bucket pointer must not be retained across a table mutation or destruction. Deletion of an individual key/index is outside the initial API. Copy is disabled; move transfers ownership, and destruction releases every node, key, bucket and slot allocation. A moved-from table is valid and empty, with slots allocated lazily on its next insertion.
+- A new table starts with 8 slots. Inserting a new distinct key that would make `key_count > 3 * slot_count / 4` doubles the slot count and rehashes all nodes before adding the key; appending to an existing bucket does not trigger this threshold. Slot-count arithmetic overflow or allocation/append failure makes `insert` return `false` without losing existing entries or leaking memory. `clear` removes all keys and indices while retaining the current slot array. A failed insertion may leave a completed rehash in place, but all previous key/bucket contents remain accessible and unchanged.
+- Let `b = ceil(K/8)`, `u` be distinct keys and `m` be entries in a matched bucket. Hashing and full-key comparison cost O(b). With a suitably distributed hash and bounded load factor, expected lookup is O(b); worst case under collisions is O(u * b). An existing-key insert adds amortized O(1) bucket append work, with O(m) worst-case bucket growth. Rehash is O(u * b). Storage is O(slot_count + total key bytes + total bucket entries + node overhead). These are design bounds, not measured performance claims.
 
 ### 3. Custom Max Heap
 
@@ -34,7 +41,7 @@ Purpose: cluster photos belonging to the same person and let a query resolve to 
 
 ## Other helpers
 
-A custom bit-signature key/bit array or a fixed-size 128-float record representation may be needed. Do not create additional custom containers or abstractions without establishing their need and approval.
+The owned packed `SignatureKey` is approved by D-031 for LSH hash-table keys. A fixed-size 128-float record representation or any other helper still requires its own need and approval. Do not create additional custom containers or abstractions silently.
 
 ## No-STL rule
 

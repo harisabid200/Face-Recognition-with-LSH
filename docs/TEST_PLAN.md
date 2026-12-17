@@ -58,12 +58,12 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 
 | ID | Test | Expected |
 |---|---|---|
-| HASH-01 | Insert/find one signature | Correct bucket found |
-| HASH-02 | Same signature, multiple Face IDs | All IDs retained |
-| HASH-03 | Force distinct keys into same table slot | Collision resolution preserves both keys |
-| HASH-04 | Trigger resize/rehash | All buckets/IDs remain accessible |
-| HASH-05 | Missing key lookup | Approved missing-key behavior |
-| HASH-06 | Repeated insertion of same Face ID in one bucket | Approved duplicate handling |
+| HASH-01 | Insert one canonical packed signature with one gallery record index; find by an equal separately owned key | `insert` returns true; one distinct key and one index are found. Hash uses bit count and bytes; full key equality controls matching. |
+| HASH-02 | Insert multiple record indices under the same signature | One key owns a bucket retaining all indices in insertion order; `key_count` remains one. |
+| HASH-03 | Choose two distinct canonical keys whose 32-bit FNV-1a hashes map to the same slot | Separate chaining keeps both keys and their own buckets accessible; matching is by bit count and packed bytes, not hash alone. |
+| HASH-04 | Insert seven distinct keys into the initial eight-slot table | Seventh new key crosses the 75% threshold, doubles slots to 16 and rehashes; all earlier buckets and indices remain accessible. Existing-key append alone does not rehash. |
+| HASH-05 | Find a missing key and an invalid packed key; clear and find again | `find` returns `nullptr`; invalid key insertion fails without mutation; clear removes all keys while retaining slot count. |
+| HASH-06 | Insert the same record index twice into one bucket; inject append/rehash allocation failures | Both index entries remain in the bucket and are deduplicated later by candidate retrieval; failed insert returns false without losing or changing prior bucket contents and without leaks. Copy is unavailable; move transfers ownership safely. |
 | LSH-01 | Negative dot product | Bit 0 |
 | LSH-02 | Exact zero dot product | Bit 1 |
 | LSH-03 | Positive dot product | Bit 1 |
@@ -71,7 +71,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | LSH-05 | Two tables with different fixed hyperplanes | Correct independent signatures |
 | LSH-06 | Build tiny index | Every face occurs in correct bucket of every table |
 | LSH-07 | Change K/L configuration | Index dimensions/table count match requested parameters |
-| LSH-08 | K boundary/encoding limit | Approved key representation handles or rejects as specified |
+| LSH-08 | Packed key with more than 64 bits, unequal bit counts, and nonzero unused high padding | Hash-table key representation retains all valid bits and distinguishes unequal lengths; bit `i` occupies byte `i/8` at bit `i%8`; inconsistent byte count or high padding is rejected. Hyperplane-to-bit-position order and the approved K grid are checked in the later LSH task. |
 
 ## D. Candidate retrieval/dedup
 

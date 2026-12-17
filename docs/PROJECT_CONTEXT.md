@@ -75,7 +75,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - Query each table's exact matching bucket, merge candidates, deduplicate Face IDs, cosine-score candidates and rank with custom Max Heap.
 - No neighboring-bucket probing or exact fallback is approved.
 - Hyperplane distribution is OPEN. Recommended: independently draw each normal from `N(0,I_128)`. This induces an isotropic random direction and is canonical for cosine random-hyperplane LSH; it is not claimed to be empirically optimal for this subset. Ask for approval.
-- RNG seed/reproducibility, key representation, maximum K, collision policy and empty-candidate policy are open.
+- D-031 approves an owned packed-bit key that supports more than 64 bits and a separate-chaining collision policy. RNG seed/reproducibility, exact K grid, hyperplane-to-byte bit order and empty-candidate policy remain open.
 
 ## 9. Ranking and exact baseline
 
