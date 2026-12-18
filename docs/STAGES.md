@@ -70,6 +70,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 2 outcome:** D-031/D-054's custom Hash Table, owned packed SignatureKey and bucket storage pass HASH-01..06 and LSH-08 with C++14 synthetic fixtures. AC-2-02 passes. D-055 authorizes proceeding to Max Heap as a separate bounded task after this task is committed and pushed.
 
+**Task 3 outcome:** D-032's custom Max Heap passes HEAP-01..07 with C++14 synthetic fixtures and an optimized run. AC-2-03 passes. The remaining Stage 2 structure is the D-034 Union-Find primitive.
+
 **Exit:** All structure contracts/tests pass; user approves Stage 3.
 
 ## Stage 3 — standalone C++ search engine

@@ -3,3 +3,5 @@
 /test_dynamic_array_default.exe
 /test_hash_table.exe
 /test_hash_table_default.exe
+/test_max_heap.exe
+/test_max_heap_default.exe

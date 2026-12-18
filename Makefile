@@ -5,8 +5,10 @@ DA_TEST_EXE := test_dynamic_array.exe
 DA_DEFAULT_EXE := test_dynamic_array_default.exe
 HASH_TEST_EXE := test_hash_table.exe
 HASH_DEFAULT_EXE := test_hash_table_default.exe
+HEAP_TEST_EXE := test_max_heap.exe
+HEAP_DEFAULT_EXE := test_max_heap_default.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 
@@ -17,6 +19,10 @@ test-dynamic-array: $(DA_TEST_EXE) $(DA_DEFAULT_EXE)
 test-hash-table: $(HASH_TEST_EXE) $(HASH_DEFAULT_EXE)
 	.\$(HASH_TEST_EXE)
 	.\$(HASH_DEFAULT_EXE)
+
+test-max-heap: $(HEAP_TEST_EXE) $(HEAP_DEFAULT_EXE)
+	.\$(HEAP_TEST_EXE)
+	.\$(HEAP_DEFAULT_EXE)
 
 $(SMOKE_EXE): cpp/toolchain_smoke.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
@@ -31,4 +37,10 @@ $(HASH_TEST_EXE): tests/test_hash_table.cpp templates/hash_table.hpp templates/d
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 $(HASH_DEFAULT_EXE): tests/test_hash_table_default.cpp templates/hash_table.hpp templates/dynamic_array.hpp
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(HEAP_TEST_EXE): tests/test_max_heap.cpp templates/max_heap.hpp templates/dynamic_array.hpp
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(HEAP_DEFAULT_EXE): tests/test_max_heap_default.cpp templates/max_heap.hpp templates/dynamic_array.hpp
 	$(CXX) $(CXXFLAGS) $< -o $@

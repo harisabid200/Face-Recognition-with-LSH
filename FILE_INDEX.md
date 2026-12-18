@@ -39,6 +39,9 @@
 - `templates/hash_table.hpp` — D-031/D-054 packed SignatureKey and custom separate-chaining Hash Table.
 - `tests/test_hash_table.cpp` — deterministic HASH-01..06 and LSH-08 tests with allocation-failure fixtures.
 - `tests/test_hash_table_default.cpp` — isolated smoke check using the production Hash Table allocation path.
+- `templates/max_heap.hpp` — D-032 custom finite-score Max Heap with deterministic score/index ranking.
+- `tests/test_max_heap.cpp` — deterministic HEAP-01..07 tests and allocation-failure fixtures.
+- `tests/test_max_heap_default.cpp` — isolated smoke check using the production Max Heap allocation path.
 - `Makefile` — approved C++14 smoke and Dynamic Array test targets.
 - `.gitignore` — excludes generated local test executables from Git.
 

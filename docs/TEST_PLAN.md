@@ -109,7 +109,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 |---|---|---|
 | HEAP-01 | Push distinct finite score/index entries | Every push succeeds and repeated pop returns descending scores; parent-priority invariant holds after each mutation. |
 | HEAP-02 | Bottom-up build of all scored candidates | `build` succeeds, size equals candidate count, `peek` is the highest-priority entry and parent-priority invariant holds. |
-| HEAP-03 | Pop all entries | Comparator order is preserved; subsequent `peek` is null and `pop` returns false without mutation. |
+| HEAP-03 | Pop all entries, then push again | Comparator order is preserved; subsequent `peek` is null and `pop` returns false without mutation. A later push may reuse an inactive tail slot without allocation. |
 | HEAP-04 | Empty/singleton, null output, NaN/infinity score and injected allocation failure | Empty `peek` is null; empty or null-output `pop` returns false; singleton pops once. Invalid score or failed `build`/`push` returns false and leaves previous heap unchanged. |
 | HEAP-05 | Equal scores, including positive and negative zero | Smaller stable gallery record index pops first on exact score ties; repeated runs produce the same order. |
 | HEAP-06 | Request top-r with `0 < r < c` and `r = 0` | Caller pops exactly r highest-priority entries when r < c; zero requests yield no result. D-053 separately fixes API r default 5/max 50. |
