@@ -52,11 +52,11 @@ Identity labels are needed for person-level evaluation, known/unknown identity s
 4. Python sends only the query vector and allowed search options to the persistent C++ process. Never include query Person ID.
 5. C++ hashes the query against each table, reads exact matching buckets, deduplicates candidates, computes cosine similarity and ranks via custom Max Heap.
 6. C++ returns ranked face/cluster identifiers, similarity and counters in the agreed response protocol.
-7. Apply the validation-established confidence/rejection criterion at the approved layer, then resolve ranked Face IDs to local image references. A confident identification returns the person's gallery photo group. A rejected identification returns the required explicit no-confident-match message and ranked closest available candidates, marked unconfirmed.
+7. D-052 makes the Python application service the confidence owner. It resolves ranked Face IDs through its local manifest, uses an explicitly flagged exact fallback when a normal LSH result is empty, and returns `UNVERIFIED` with unconfirmed candidates when labels cannot support validation. A future confident identification may return `identified_group`; an unlabeled predicted component is only `candidate_group_unverified`.
 
-The confidence-decision owner and empty-LSH-candidate retrieval mechanism remain open. A raw cosine score must not be presented as a calibrated probability. Validation needs both in-gallery and out-of-gallery queries; Person ID labels remain evaluation/validation metadata, never search-request input.
+D-052 fixes the service decision owner and empty-LSH-candidate exact fallback for normal application searches, while preserving raw LSH benchmark observations. A raw cosine score must not be presented as a calibrated probability. Validation of confident/unknown outcomes still needs both in-gallery and out-of-gallery verified identities; Person IDs remain evaluation/validation metadata, never search-request input.
 
-Whether Swagger's JSON response with photo paths/URLs is sufficient, or a simple HTML thumbnail page is also needed, remains open. Do not add a frontend framework.
+D-053 approves Swagger JSON with local photo URLs and `GET /photos/{face_id}`; no HTML thumbnail grid or frontend framework is approved.
 
 ## 4. Persistent process + pipes (approved)
 
@@ -67,13 +67,13 @@ Whether Swagger's JSON response with photo paths/URLs is sufficient, or a simple
 - Subsequent sequential requests reuse the existing gallery/index; do not restart/rebuild per query.
 - Python validates response framing, handles process exit and rejects malformed responses.
 - Gallery data is transferred offline via the agreed file contract. Query embeddings are sent over the pipes as individual runtime requests.
-- D-039 fixes framing, field grammar, a 4,096-byte line limit, request correlation and sequential processing. D-040 fixes configurable 300-second startup and 60-second search defaults, no retry of a failed query, and fresh-worker startup before a later request. Startup command-line option syntax, K/L seed and algorithm timing details are addressed in later Stage 1 tasks.
+- D-039 fixes framing, field grammar, a 4,096-byte line limit, request correlation and sequential processing. D-040 fixes configurable 300-second startup and 60-second search defaults, no retry of a failed query, and fresh-worker startup before a later request. D-043 fixes algorithm timing; D-053 requires explicit startup gallery/K/L/seed with optional tau and argument-list launching. Exact CLI flag spelling is deferred to the Stage 5 implementation without changing the approved contract.
 - pybind11/ctypes/direct bindings are not used in the current architecture.
 
 ## 5. FastAPI/local interaction (approved)
 
 - FastAPI is a thin local interaction layer over the Python application service.
-- The previously discussed minimal routes are `GET /health` and `POST /search`; route schemas/status codes/error mapping must be finalized in Stage 1 before implementation.
+- D-053 fixes `GET /health`, `POST /search`, `GET /photos/{face_id}`, the Swagger upload/result schema and typed status/error mapping in `docs/DATA_CONTRACT.md`.
 - Swagger UI at `/docs` is the first user-facing way to upload an image and inspect JSON results.
 - Bind to `127.0.0.1` only. No cloud, remote exposure, authentication, database or React.
 - FastAPI must not import/implement C++ DSA algorithms; it calls application-service functions only.

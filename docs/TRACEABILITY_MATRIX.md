@@ -10,20 +10,20 @@ Every requirement must map to at least one test or review acceptance item. A mis
 | FR-03/04 Gallery preprocessing and 128-D embeddings | PY-01 to PY-08, AC-4-01..04 |
 | FR-05 Query uses same pipeline | PY-01, PY-06, E2E-01 |
 | FR-06 Offline data exchange | DATA-08, IPC-01, IPC-02 |
-| FR-07 Custom DSA | DA-01..DA-08, HASH-01..06, HEAP-01..HEAP-07, UF-01..UF-10, DS-01..DS-08 |
+| FR-07 Custom DSA | DA-01..DA-08, HASH-01..06, HEAP-01..HEAP-07, UF-01..UF-12, DS-01..DS-08 |
 | FR-08/09 LSH construction/signature | LSH-01..08 |
 | FR-10 Candidate retrieval/dedup | CAND-01..06 |
 | FR-11 Cosine + Max Heap ranking | COS-01..07, HEAP-01..07, QUERY-01..08 |
 | FR-12 Exact baseline | QUERY-03..06, EVAL-01..17 |
-| FR-13/14 Union-Find group output | UF-01..UF-10, CLUST-01..19, GROUP-01..08 |
+| FR-13/14 Union-Find group output | UF-01..UF-12, CLUST-01..21, GROUP-01..08 |
 | FR-15/16 K/L sweep | EVAL-01..17, EVAL-21..29, DOC-06..DOC-08 |
 | FR-17 Metrics | EVAL-02..03, EVAL-07..16, EVAL-25..26, AC-8-03..07 |
 | FR-18 Results display | EVAL-13..17, DOC-09..10, AC-8-05..07 |
 | FR-19 Persistent IPC | IPC-01..06 |
-| FR-20 Python service | SERVICE-01..SERVICE-05 |
-| FR-21 FastAPI/Swagger | API-01..API-06, E2E-01..03 |
+| FR-20 Python service | SERVICE-01..SERVICE-08 |
+| FR-21 FastAPI/Swagger | API-01..API-08, E2E-01..03 |
 | FR-22 Local-only | API-06, NFR-11 review |
-| FR-23 Error handling | PY-02..05, COS-04, CAND-04..05, IPC-04..06, API-03..05 |
+| FR-23 Error handling | PY-02..05, COS-04..07, CAND-04..05, CLUST-20, IPC-04..06, API-03..05, API-07 |
 | FR-24 Unknown-person rejection | DSDATA-10, EVAL-18..20, GROUP-06, SERVICE-07..08, E2E-04..05, AC-6-05, AC-7-07, AC-8-10 |
 | FR-25 Fresh runtime embedding / fixed benchmark vectors | SERVICE-06, PY-01, EVAL-01, AC-4-02, AC-4-08..09, AC-8-01 |
 
@@ -40,9 +40,9 @@ Every requirement must map to at least one test or review acceptance item. A mis
 | NFR-07 Evidence | all test logs, raw run outputs, DOC-06..DOC-08 |
 | NFR-08 Scope control | scope review before each stage; DOC-09 |
 | NFR-09 Maintainability | DOC-09; Markdown update check after each stage |
-| NFR-10 Runtime robustness | IPC-01..06, API-01..05, SERVICE-01..05 |
+| NFR-10 Runtime robustness | IPC-01..06, API-01..05, API-07, SERVICE-01..08, CLUST-20 |
 | NFR-11 Locality/privacy | API-06; check bind address/network listeners |
-| NFR-12 Result traceability | GROUP-01..05, SERVICE-03..05, API-04 |
+| NFR-12 Result traceability | GROUP-01..05, SERVICE-03..05, API-04, API-07..08 |
 | NFR-13 Open-set validation | DSDATA-10, EVAL-18..20, DATA-09..10, AC-8-10 |
 | NFR-14 Label boundary | DATA-01, DATA-05, PY-07, EVAL-03, EVAL-20..21, AC-4-04, AC-4-09..10, AC-8-03 |
 | NFR-15 Dataset-independent search contract | DATA-11, DATA-12, DATA-10, UF-09, AC-1-09, AC-5-06 |

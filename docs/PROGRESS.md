@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a, 7b, 7c, 7d and 7e complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
+**Stage 0 PASS; Stage 1 PASS at the approved label-independent specification gate.** D-051..D-053 close Task 7f and the Stage 1 gate review. The user requested starting Stage 2 after Stage 1; Stage 2's first implementation task still requires the documented task-specific approval. No DSA implementation, model installation, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -12,12 +12,12 @@
 - LSH K bits/hyperplanes per table, L independent tables; `<0` -> 0, `>=0` -> 1.
 - Cosine similarity + custom Max Heap; exact all-gallery baseline.
 - K/L trade-off against exact search is mandatory; benchmark uses precomputed query embeddings.
-- Output must include a gallery photo group on confident identification; Union-Find selected; grouping semantics open. Rejected identification shows ranked unconfirmed candidates.
+- Output includes an identified gallery photo group only on validation-established confidence. D-046..D-053 fix the label-independent predicted-group, unverified-display and rejected-result contracts; ranked candidates remain unconfirmed otherwise.
 - Python/C++ runtime link is persistent subprocess + stdin/stdout pipes.
 - Local FastAPI + Swagger UI (`/docs`) approved; Python application service sits between API and components.
 - Local-only deployment; no direct binding (pybind11/ctypes) now.
 - Agreed sequence: standalone C++ engine -> Python embedding pipeline -> integration -> Python app service -> FastAPI -> end-to-end tests -> evaluation/report.
-- Unknown-person support is required: validation-established rejection, ranked closest available candidates even on rejection, explicit unconfirmed wording, and photo group only when identification is confident. Numeric threshold and empty-LSH-candidate mechanism remain open.
+- Unknown-person support is required: validation-established rejection, ranked closest available candidates even on rejection, explicit unconfirmed wording, and photo group only when identification is confident. Numeric identity confidence remains blocked without labels; D-052 fixes the empty-LSH-candidate exact fallback.
 - User reported `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, `list_landmarks_align_celeba`; all four corresponding CSVs are present in the extracted directory. No identity annotation was found there.
 - The search contract uses stable Face IDs and 128-D embeddings with optional verified Person IDs kept separately for identity-dependent evaluation. The C++ search contract is dataset-independent; the selected project dataset remains the CelebA slice. Valid labels may be joined later without changing the search interface.
 - D-028/D-029 select installed MinGW.org g++ 6.3.0 targeting `mingw32`, C++14, `mingw32-make` and a narrow C++ facility allowlist for initial independent builds. The final dataset-scale suitability of this 32-bit target is unverified.
@@ -38,7 +38,7 @@
 - D-047 fixes inclusive finite cosine-threshold edges for unique co-bucket pairs, with one score per pair and explicit transitive chain behavior. D-048 resolves unlabeled tau input; identity-aware calibration remains open.
 - D-048 requires explicit finite tau in [-1,1] to build unlabeled predicted/unverified groups, with no default; missing tau leaves search available with grouping unavailable and an explicit reason. Identity-aware tau calibration remains blocked without valid labels and a separate metric decision.
 - D-049 fixes one static complete component build after index construction, keyed by accepted gallery manifest/K/L/seed/tau, with singleton rebuild on input change and no partial publication.
-- D-050 fixes raw top-hit component selection for LSH/exact and returns all member Face IDs once in frozen gallery order, without adding the query to Union-Find. Service display/rejection remains open.
+- D-050 fixes raw top-hit component selection for LSH/exact and returns all member Face IDs once in frozen gallery order, without adding the query to Union-Find. D-051..D-053 fix shared numeric/error/cluster reporting, service confidence/unverified/fallback and the local API/photo contract.
 
 ## Blocking facts/questions
 
@@ -46,25 +46,33 @@
 2. dlib model/detector/preprocessing and official source package are selected; Stage 4 must check/install approved Windows x64 build prerequisites, download official weights, pin hashes and verify actual 128-D output before inference claims.
 3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four structure primitive contracts are approved; implementation awaits the Stage 2 gate.
 4. Gaussian hyperplanes, grid/seeds/r=5 neighbour metrics, timing/repeats/warm-ups, storage/aggregation/run order, validation Pareto reporting and optimized-build preflight are approved by D-041..D-045. The MinGW 32-bit target's final full-gallery suitability remains unverified; a single runtime default awaits a later quality/speed preference.
-5. D-046..D-050 approve Union-Find pair/edge/tau/build and raw top-hit component/member rules; identity-aware calibration, actual build-failure handling and confidence-gated group display remain open. No unlabeled group is a verified same-person identity.
-6. Approve known/unknown validation and rejection criterion, including an empty-LSH-candidate retrieval method; verified identity labels are needed for false-identification evaluation.
+5. D-046..D-053 approve label-independent Union-Find pair/edge/tau/build, raw top-hit members, requested-build failure and unverified/confidence-gated display. Identity-aware tau and known/unknown confidence calibration remain blocked without valid labels, an approved split and an objective. No unlabeled group is a verified same-person identity.
+6. The service's exact fallback for empty normal LSH candidates is fixed by D-052; actual executable checks await Stages 6–9. Valid identity labels are needed for false-identification evaluation.
 
 ## Stage tracker
 
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a, 7b, 7c, 7d and 7e complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice, offline CSV, IPC, full evaluation contract and clustering pair/edge/tau/build/top-hit rules. Group display, rejection and API decisions remain open; no DSA implementation. |
-| 2 — custom C++ DSA structures | BLOCKED | All four primitive rules approved; Stage 1 gate remains open. No structure implementation approved. |
-| 3 — standalone C++ engine | BLOCKED | Hyperplane generator/bit order and co-bucket cosine edge/explicit-tau/static-build/top-hit group rule specified; remaining LSH/query/ranking/exact and service-display contracts, plus earlier stage gates, still open. |
+| 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
+| 2 — custom C++ DSA structures | PLANNING | All four primitive rules approved; first task is Dynamic Array. Task-specific implementation approval is pending. |
+| 3 — standalone C++ engine | BLOCKED | Algorithm, numeric and raw grouping contracts specified; implementation awaits Stage 2 and a task-specific approval. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
-| 6 — Python application service | BLOCKED | Service contract and result image mapping need approval. |
-| 7 — local FastAPI/Swagger UI | BLOCKED | Architecture approved; route schema/error/display details open. |
-| 8 — K/L evaluation and group assessment | BLOCKED | Label-independent grid, metrics, timing, accounted storage, validation Pareto and optimized-build preflight approved; actual benchmark and Union-Find semantics still await earlier gates. Identity evaluation remains blocked without labels. |
+| 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
+| 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
+| 8 — K/L evaluation and group assessment | BLOCKED | Label-independent grid, metrics, timing, accounted storage, validation Pareto, optimized-build preflight and predicted grouping contracts approved; actual runs await earlier gates. Identity evaluation remains blocked without labels. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-18 — Stage 1 Task 7f and specification gate PASS
+
+- The user approved the full closing contract. Recorded D-051 shared direct binary64 cosine, requested-group-build startup failure and cluster statistics/truth formulas; D-052 service-owned `UNVERIFIED`/future confidence and exact fallback; D-053 local FastAPI/photo/error contract and in-principle `python-multipart` selection. No source, model, package or dataset files changed.
+- Synchronized current instructions, algorithms, DSA, architecture, data, clustering, requirements, scope, results, context, stages, questions, test plan and traceability. Added future COS/CLUST/SERVICE/API cases. Historical session entries remain as records of their then-current status; this entry supersedes their live-status wording.
+- Documentation contract script: **21/21 PASS**, 0 failed. It checked accepted D-051..053 entries, unique/complete relevant test IDs, traceability, stage and data contracts, and synthetic cosine/pairwise/group fixtures. A follow-up inventory check passed with **194 unique test IDs** and Task 7f/gate markers; two preliminary ad hoc inventory commands failed because their checker regex/expected count were wrong, then were corrected without changing project requirements. `mingw32-make smoke`: **PASS**, executable printed `C++14 toolchain smoke passed`. `git diff --check`: **PASS** (Git emitted only LF/CRLF warnings). Feature implementation tests and dataset-backed experiments: **0 run**, because their source does not yet exist.
+- Stage 1 acceptance review: AC-1-01 **PASS** (approved dlib pipeline, D-037 split, D-028 toolchain/Python 3.13 environment at specification level); AC-1-02 **PASS** (D-029/D-041/D-043 facility boundary); AC-1-03 **PASS** (D-030..D-034 primitive contracts); AC-1-04 **PASS** (D-038..D-040 offline/pipe contracts); AC-1-05 **PASS** (D-041..D-045 grid/measurement/selection); AC-1-06 **PASS** (D-046..D-052 unlabeled grouping and label-conditional truth semantics); AC-1-07 **PASS** (D-053 API/photo/error contract); AC-1-08 **PASS** (requirements-to-test/slide traceability reviewed); AC-1-09 **PASS** (optional verified Person ID boundary). These are specification approvals, not claims that later executable tests or identity-aware evaluation passed.
+- Gate conclusion: **Stage 1 PASS for the approved label-independent path**. Stage 2 planning can proceed under the user's request; the Dynamic Array implementation remains pending its specific task approval. Valid identity annotations, identity-aware split/objective/confidence, actual dlib build/model output and final benchmark toolchain suitability are later-stage blockers, not prerequisites for the Dynamic Array primitive.
 
 ### 2026-12-18 — Stage 1 closing proposal prepared
 

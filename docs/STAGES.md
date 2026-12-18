@@ -26,7 +26,7 @@
 **Proposed bounded task breakdown (Stage 0 output; not approved yet):** undertake one task at a time, record its decision and verification before the next.
 
 1. **Identity pathway:** apply D-021: approve annotation source and coverage rule, or explicitly approve bounded label-independent tasks. Verify any supplied mapping against selected image names; outcome is a documented label-dependent blocker/pass status, not a waiver of required identity metrics.
-   **Task 1 outcome:** D-026/D-027 record no labels currently available and a generic 128-D label-independent search contract. A future valid mapping and slice coverage remain open; Stage 2 and later implementation tasks still require their normal approvals.
+   **Task 1 outcome:** D-026/D-027 record no labels currently available and a generic 128-D label-independent search contract. A future valid identity mapping and its coverage of D-037's frozen slice remain open; Stage 2 and later implementation tasks still require their normal approvals.
 2. **Toolchain and language boundary:** approve C++ standard/compiler/build/test approach and exact standard-library/C API allowlist. Verify compiler availability and a minimal approved smoke test; outcome is a reproducible command and reviewed boundary.
    **Task 2 outcome:** D-028/D-029 select the installed MinGW.org C++14/`mingw32-make` setup and an explicit facility allowlist. `mingw32-make smoke` verifies the initial build; final dataset-scale suitability of its `mingw32` target remains to be assessed before that workload.
 3. **Custom structure contracts:** approve one structure's API, invariants, ownership and test cases at a time (Dynamic Array, Hash Table, Max Heap, Union-Find); outcome is a testable specification for Stage 2.
@@ -48,10 +48,11 @@
    **Task 7b outcome:** D-047 approves once-per-unique-pair cosine scoring and inclusive configurable-tau Union-Find edges; bucket collisions alone never union. Numeric tau/calibration, group selection/output, rejection and API remain separate bounded tasks.
    **Task 7c outcome:** D-048 requires explicit finite tau for unlabeled predicted groups with no default, records it with gallery/K/L/seed, and leaves search available when grouping is unavailable for missing tau. Identity-aware calibration and group display/rejection remain separate bounded tasks.
    **Task 7d outcome:** D-049 approves one complete static component build after the gallery LSH index, keyed by gallery manifest/K/L/seed/tau, with singleton rebuild on change and no partial publication. Actual build-failure handling and query-to-group/output remain separate bounded tasks.
-   **Task 7e outcome:** D-050 approves raw LSH/exact group selection from the top-ranked gallery Face ID's component and returns every member once in frozen gallery order. No hit/missing tau yields zero members with an application reason; corrupt components are errors. Confidence-gated display remains a later bounded task.
-8. **Gate review:** reconcile requirements, test IDs, acceptance criteria and open questions; record results and request explicit approval before Stage 2.
+   **Task 7e outcome:** D-050 approves raw LSH/exact group selection from the top-ranked gallery Face ID's component and returns every member once in frozen gallery order. No hit/missing tau yields zero members with an application reason; corrupt components are errors.
+   **Task 7f outcome:** The user approved the full closing contract as D-051..D-053: shared cosine and requested component-build failure, label-independent cluster statistics, service-owned `UNVERIFIED`/future confidence states, explicit exact fallback, and the local FastAPI/photo/error contract. Identity-aware calibration remains blocked until valid labels and a separate objective/split approval.
+8. **Gate review:** reconcile requirements, test IDs, acceptance criteria and open questions; record results and request explicit approval before Stage 2. The user requested starting Stage 2 after Stage 1 completion; the Stage 2 task-specific approval loop still applies.
 
-**Exit:** All Stage 2/3 blockers decided; acceptance criteria and tests approved; user approves Stage 2.
+**Exit:** All Stage 2/3 specification blockers for the approved label-independent path decided; acceptance criteria and tests approved; user approves Stage 2. Identity-aware evaluation remains separately blocked until valid labels exist.
 
 ## Stage 2 — custom C++ DSA structures
 

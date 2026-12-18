@@ -87,7 +87,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | CAND-01 | Query hits a populated bucket | Bucket records retrieved |
 | CAND-02 | Face appears in buckets across multiple tables | Appears once in unique candidate collection |
 | CAND-03 | Distinct faces appear across tables | All unique candidates preserved |
-| CAND-04 | No bucket match | Approved empty-candidate behavior |
+| CAND-04 | No bucket match | Raw LSH returns zero candidates; D-052 service fallback, if used in normal application search, is separate from this raw result. |
 | CAND-05 | Bucket references invalid record | Controlled validation failure, no invalid access |
 | CAND-06 | Count bucket entries vs unique candidates | Counters match fixture |
 
@@ -98,10 +98,10 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | COS-01 | Same-direction nonzero vectors | Similarity 1 within tolerance |
 | COS-02 | Orthogonal vectors | Similarity 0 |
 | COS-03 | Opposite vectors | Similarity -1 |
-| COS-04 | Zero-norm vector | Explicit approved policy; no valid-looking NaN |
-| COS-05 | 128-D fixture | Matches independent reference calculation |
-| COS-06 | Very small/large finite values | Stable within approved numeric tolerance |
-| COS-07 | Similarity slight FP overshoot | Approved clamp/policy applied |
+| COS-04 | Zero-norm input or non-finite intermediate/result | Reject with a controlled numeric error; never publish NaN as a score. |
+| COS-05 | 128-D fixture used in LSH, exact and grouping pair scoring | All paths use the same direct binary64 dot-product cosine and match an independent reference. |
+| COS-06 | Small/large finite coordinates that underflow or overflow a direct dot or norm | A representable finite result matches the direct-formula reference; zero norm or non-finite intermediate is a controlled error, not a fabricated score. |
+| COS-07 | Computed cosine just beyond ±1 and beyond the allowed overshoot | Clamp only overshoot within `1e-12` of an endpoint; larger out-of-range result is an error. |
 
 ## F. Custom Max Heap
 
@@ -112,7 +112,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | HEAP-03 | Pop all entries | Comparator order is preserved; subsequent `peek` is null and `pop` returns false without mutation. |
 | HEAP-04 | Empty/singleton, null output, NaN/infinity score and injected allocation failure | Empty `peek` is null; empty or null-output `pop` returns false; singleton pops once. Invalid score or failed `build`/`push` returns false and leaves previous heap unchanged. |
 | HEAP-05 | Equal scores, including positive and negative zero | Smaller stable gallery record index pops first on exact score ties; repeated runs produce the same order. |
-| HEAP-06 | Request top-r with `0 < r < c` and `r = 0` | Caller pops exactly r highest-priority entries when r < c; zero requests yield no result. Numeric default/max r remains an application decision. |
+| HEAP-06 | Request top-r with `0 < r < c` and `r = 0` | Caller pops exactly r highest-priority entries when r < c; zero requests yield no result. D-053 separately fixes API r default 5/max 50. |
 | HEAP-07 | Candidate count `c < r`; compare LSH and exact tie fixtures | Caller pops exactly c entries; both paths use the same comparator and frozen-gallery index tie rule. |
 
 ## G. Exact baseline and query
@@ -122,7 +122,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | QUERY-01 | Tiny fixed LSH query | Expected candidate set |
 | QUERY-02 | Candidate scores known, including an exact tie | Ranked output uses descending score then ascending frozen-gallery record index under D-032. |
 | QUERY-03 | Exact baseline on n fixture records | Exactly n cosine comparisons |
-| QUERY-04 | Exact best face absent from LSH candidates | Recall loss is exposed; no silent fallback |
+| QUERY-04 | Exact best face absent from raw LSH candidates | Raw benchmark recall loss is exposed; D-052 application fallback is a separately marked EXACT request and never alters LSH metrics. |
 | QUERY-05 | LSH/exact comparison on tiny fixture | Recall metrics match manual calculation |
 | QUERY-06 | Repeated fixed inputs/hyperplanes | Same signatures/candidates/ranking, including D-032 tie order. |
 | QUERY-07 | Query dimension not 128 | Explicit validation failure |
@@ -142,7 +142,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | PY-08 | Ground-truth label omitted from engine message | No leakage |
 | PY-09 | Inspect approved package/model provenance before Stage 4 inference | Official dlib 20.0.1 source and official five-point/ResNet weight files are version/hash recorded; no third-party wheel silently substituted; Windows x64 build prerequisites are checked. |
 
-## I. Custom Union-Find clustering (structure selected; pair semantics require approval)
+## I. Custom Union-Find clustering (approved label-independent pair and edge semantics)
 
 | ID | Test | Expected |
 |---|---|---|
@@ -165,6 +165,8 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | CLUST-17 | D-049 static accepted gallery/index/tau initialization | Components are built once after the LSH index, published only when all pair generation, scores and unions complete, and keyed to gallery manifest/K/L/seed/tau. |
 | CLUST-18 | D-049 change gallery manifest, K, L, seed or tau | Each changed input triggers a fresh singleton rebuild; no old union survives solely by carryover, and no partial new component set becomes queryable. |
 | CLUST-19 | D-049 no tau | Component construction is skipped; gallery search remains available and grouping unavailability has an explicit reason. |
+| CLUST-20 | D-051 explicit tau and failure during requested component build | No partial components or `READY` are published; startup fails with a diagnostic and Python reports the approved typed worker error. |
+| CLUST-21 | D-051 component fixture with and without verified identity metadata | Without labels, report component count, singleton count, largest size and size distribution only. With labels joined after prediction, report manual TP/FP/FN, pairwise precision/recall/F1 and mixed-component count; undefined denominators retain raw counts. |
 
 ## J. Parameter sweep and evaluation
 
@@ -214,10 +216,10 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | IPC-08 | Send `QUIT` to a healthy worker | One `BYE,1` appears and process exits cleanly. |
 | IPC-09 | Fake worker delays READY beyond configurable 300s startup deadline or a SEARCH response beyond configurable 60s search deadline (use short injected deadlines in tests) | Python fails that operation promptly, terminates the worker and does not silently retry the query; a later request starts a fresh worker and waits for READY. |
 | IPC-10 | Fake worker crashes at startup or during a query, then a healthy replacement is available | No READY on failed startup; current operation reports failure; next request launches replacement with identical frozen gallery/config and succeeds only after valid READY. |
-| API-01 | Health endpoint | Reports Python and C++ readiness accurately |
-| API-02 | Valid image upload | Same result as service/CLI path |
-| API-03 | Invalid file/no face | Controlled HTTP error response per approved contract |
-| API-04 | API request | No duplicate C++ search logic in FastAPI layer |
+| API-01 | `GET /health` with ready/unready worker | Reports Python/worker readiness and accepted gallery count without local paths. |
+| API-02 | Valid JPEG/PNG multipart upload with mode/r defaults and explicit values | Thin route returns the service result; fresh embedding runs once, `LSH`/r=5 defaults apply, and r must be in 1..50 and at most accepted gallery count. |
+| API-03 | Oversize, unsupported media, corrupt/no-face/multi-face image, bad parameter and worker failure fixtures | Stable `{code,message}` body uses approved 400/413/415/422/503/504/500 mapping; no traceback or path disclosure. |
+| API-04 | API request and local worker startup | FastAPI contains no duplicate C++ search logic; explicit gallery path/K/L/seed, optional tau and argument-list launch are enforced. |
 
 ## Test completion rule
 
@@ -264,8 +266,8 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 | SERVICE-04 | C++ error/timeout | Service returns controlled typed error; no hang |
 | SERVICE-05 | Service called sequentially | Persistent process reused; no index rebuild per call |
 | SERVICE-06 | Normal image queries | Each query runs fresh Python embedding inference; benchmark precomputed vectors use a separate path |
-| SERVICE-07 | Confidence decision fixture | Approved rejection criterion separates confident group result from no-confident-match result without treating cosine as probability |
-| SERVICE-08 | LSH finds no candidates | Approved retrieval mechanism still provides closest available gallery candidates, or the search contract is explicitly blocked until decided |
+| SERVICE-07 | Unlabeled and future validated confidence fixtures | Without validated identity truth, return `UNVERIFIED`, the approved message and unconfirmed candidates; any predicted group is `candidate_group_unverified`. Only a validation-established `CONFIDENT` result can expose `identified_group`; `REJECTED` has no identified group. Cosine is never a probability. |
+| SERVICE-08 | Normal LSH finds no candidates with nonempty gallery; benchmark LSH has same fixture | Service sends a separate EXACT request on the same worker, returns closest candidates as `EXACT_FALLBACK`, and retains the raw empty LSH result for benchmark metrics. Truly empty gallery returns no candidates with an explicit reason. |
 
 ## O. FastAPI / Swagger / end-to-end
 
@@ -273,6 +275,8 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 |---|---|---|
 | API-05 | `/docs` loads | Swagger UI exposes approved endpoints and schemas |
 | API-06 | Server bind address | Listening only on `127.0.0.1`, not `0.0.0.0` |
+| API-07 | `/photos/{face_id}` with known ID, unknown ID, missing image and path escaping gallery root | Only a manifest-backed Face ID resolving inside the configured gallery root serves a photo; other cases return controlled errors without path disclosure. |
+| API-08 | Search response with ranked candidates, a large predicted component and worker diagnostics | Status/message, requested/actual mode, fallback flag, Face ID/score/photo URLs, grouping availability and diagnostics are typed; all component members are returned without truncation, while `r` limits ranked candidates only. |
 | E2E-01 | Upload known test image via Swagger | Full FastAPI -> service -> Python embedding -> C++ -> service response path succeeds |
 | E2E-02 | API response includes target group | Photo IDs/references correspond to selected Union-Find component |
 | E2E-03 | Repeat query in same API session | C++ process/index reused and results remain deterministic per seed |

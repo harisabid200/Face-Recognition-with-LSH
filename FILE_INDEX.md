@@ -30,7 +30,7 @@
 - `docs/TEST_PLAN.md` — predefined unit, integration, API, cluster and evaluation test IDs.
 - `docs/AI_AND_CHANGE_CONTROL.md` — AI-use disclosure and scope/change-control process.
 - `docs/REFERENCES.md` — algorithm/dataset/reference sources.
-- `docs/STAGE1_CLOSURE_PROPOSAL.md` — proposed remaining Stage 1 contracts for one review; not accepted decisions.
+- `docs/STAGE1_CLOSURE_PROPOSAL.md` — approved Stage 1 closing contract, recorded by D-051..D-053.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

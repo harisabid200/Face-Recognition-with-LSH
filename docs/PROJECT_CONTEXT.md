@@ -25,8 +25,8 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - **User-reported entries:** `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, `list_landmarks_align_celeba`. The user did not report `identity_CelebA.txt`; this does not establish that the extracted directory lacks it.
 - **Official identity metadata — IMPORTANT:** The official CelebA page lists “Identities Annotations” separately and says face identities are released upon request for research purposes. The official page also limits dataset use to non-commercial research and restricts redistribution. See https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html .
 - **Label-dependent requirement (D-021):** Every image used for identity-aware known/unknown splits, person accuracy, rejection/false-identification validation or ground-truth cluster evaluation must map to a valid, verified Person ID. Those tasks remain blocked without annotations. Explicitly approved label-independent image/embedding, C++ engine and neighbour-recall work may proceed at their normal stage gates.
-- The basic face-embedding/LSH-vs-exact nearest-neighbour experiment can still compare Face IDs without Person IDs, if the user approves that limited path. Union-Find can form predicted groups from embeddings, but group quality cannot be validated against true identities without labels.
-- Never infer, generate or fabricate Person IDs from filenames/order, attributes, partitions, embeddings, visual appearance or clusters; do not automatically fetch an unofficial label mirror. Exact subset, image/identity counts, label source, split and terms assessment remain open.
+- D-026/D-027 and D-042 approve the label-independent face-embedding/LSH-vs-exact nearest-neighbour path using Face IDs. Union-Find can form predicted groups under D-046..D-050, but group quality cannot be validated against true identities without labels.
+- Never infer, generate or fabricate Person IDs from filenames/order, attributes, partitions, embeddings, visual appearance or clusters; do not automatically fetch an unofficial label mirror. D-037 fixes the label-independent 10,000-image selection and image-disjoint split; accepted embedding counts, identity counts, label source, identity-aware split and terms assessment remain open until the relevant later stage.
 
 ## 4. Language responsibilities and architecture
 
@@ -45,7 +45,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - Standard output is reserved for framed protocol messages; diagnostics go to standard error.
 - **CONFIRMED:** Local-only. Bind FastAPI to loopback (`127.0.0.1`); no remote deployment/cloud.
 - Direct bindings (pybind11/ctypes) are not in the current plan.
-- **D-039/D-040 APPROVED:** Versioned counted ASCII stdin/stdout protocol, request IDs, single outstanding request, configurable 300s startup/60s search deadlines and no-retry/later-request restart policy. Response image references and whether Swagger JSON is sufficient or a simple HTML thumbnail gallery is also wanted remain open.
+- **D-039/D-040 APPROVED:** Versioned counted ASCII stdin/stdout protocol, request IDs, single outstanding request, configurable 300s startup/60s search deadlines and no-retry/later-request restart policy. D-053 approves complete Swagger JSON and manifest-backed local photo URLs; no separate HTML gallery is approved.
 
 ## 6. Embeddings and image handling
 
@@ -54,7 +54,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - **APPROVED by D-035/D-036:** official `dlib` 20.0.1 source package with pretrained `dlib_face_recognition_resnet_model_v1.dat` (128-D), dlib frontal detector and `shape_predictor_5_face_landmarks.dat`. Package/weight files have not been installed or downloaded; Stage 4 will verify hashes and actual output.
 - **APPROVED by D-035:** RGB decode; exactly one detected face; dlib five-point alignment via `get_face_chip` at 150×150 pixels and padding 0.25; descriptor inference without random jitter. No additional image normalization is selected.
 - Gallery and runtime query must use identical approved preprocessing/model/version.
-- **APPROVED by D-035:** reject no-face, multiple-face, corrupt/unreadable-image, landmark/model-failure and non-128/non-finite output with recorded reasons. API error serialization remains open.
+- **APPROVED by D-035/D-053:** reject no-face, multiple-face, corrupt/unreadable-image, landmark/model-failure and non-128/non-finite output with recorded reasons and typed API errors.
 
 ## 7. Gallery identities and split
 
@@ -62,7 +62,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - Query image must be distinct from gallery images.
 - A query's true Person ID, when available, is held by the evaluation harness only and never sent to C++.
 - A closed-set split (query identities appear in gallery through different photos) is required for known-person Top-1 accuracy. An out-of-gallery identity set is also needed to validate rejection and false identifications. Without verified Person IDs, image-level nearest-neighbour recall can still be measured if approved, but person accuracy, ground-truth cluster quality and known/unknown evaluation are unavailable.
-- Exact split policy and a future valid external identity-mapping source remain open; the user currently has no labels.
+- D-037 fixes the image-disjoint label-independent slice/split. A future valid identity-mapping source and identity-aware split remain open; the user currently has no labels.
 
 ## 8. LSH contract
 
@@ -75,7 +75,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - Query each table's exact matching bucket, merge candidates, deduplicate Face IDs, cosine-score candidates and rank with custom Max Heap.
 - No neighboring-bucket probing or exact fallback is approved.
 - D-041 approves independent `N(0,I_128)` normals using the named C++ generator, caller-supplied 64-bit seed, table/hyperplane/component draw order and bit-j packing. This is theoretically appropriate for cosine LSH, not a measured claim of optimality for this slice.
-- D-031 approves an owned packed-bit key that supports more than 64 bits and a separate-chaining collision policy. D-042 fixes benchmark K/L grid and seeds; empty-candidate policy remains open.
+- D-031 approves an owned packed-bit key that supports more than 64 bits and a separate-chaining collision policy. D-042 fixes benchmark K/L grid and seeds; D-052 fixes explicit exact fallback for an empty normal LSH candidate set while preserving raw benchmark results.
 
 ## 9. Ranking and exact baseline
 
@@ -83,8 +83,8 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - C++ custom Max Heap performs the re-ranking.
 - Exact baseline compares each query against every gallery embedding in C++.
 - Both result paths must use identical gallery/query vectors, score semantics and tie policy.
-- Once the group-selection rule is approved, a confident result will use ranked faces to select a Union-Find photo group, with Person ID labels excluded from prediction. A rejected result still shows ranked closest available candidates and the exact no-confident-match message in `DATA_CONTRACT.md`.
-- D-032 fixes face-level ranking at greater finite cosine score first, then smaller frozen-gallery record index on exact ties, for both LSH and exact search. The rejection criterion must be established on in-gallery and out-of-gallery validation data, without tuning on final test queries. Raw cosine is not a probability. Numeric default/limit for r, grouping choice, threshold, empty-candidate retrieval and zero-norm/clamp policy remain open.
+- D-050 uses the top-ranked gallery Face ID's complete raw Union-Find component, excluding Person IDs from prediction. D-052 returns an identified group only on validated confidence; without labels it returns `UNVERIFIED`, closest candidates and any separate unverified candidate group. A rejected result has the exact no-confident-match message in `DATA_CONTRACT.md` and no identified group.
+- D-032 fixes face-level ranking at greater finite cosine score first, then smaller frozen-gallery record index on exact ties. D-051 fixes shared 128-D double cosine and numeric errors; D-052 fixes service-owned rejection and explicitly flagged exact fallback for empty normal LSH results; D-053 fixes API r default/limit. A validated known/unknown criterion still requires verified in-gallery/out-of-gallery validation truth, never final-test tuning. Raw cosine is not a probability.
 
 ## 10. Required custom DSA
 
@@ -111,7 +111,8 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - **D-048 unlabeled threshold path:** require explicit finite tau in `[-1,1]` to build predicted, unverified groups; record tau with gallery/K/L/seed. Missing tau leaves search available and grouping unavailable with a reason. Identity-aware calibration needs valid labels, an approved validation split and separate objective/metric approval.
 - **D-049 build lifecycle:** after a static accepted gallery's LSH index is built, build complete components once if tau is supplied; key by gallery manifest/K/L/seed/tau and rebuild from singleton state on any change. No partial component set is published.
 - **D-050 raw query group:** for LSH or exact results, select the complete component of the top-ranked gallery Face ID and return all members once in frozen gallery-index order; never insert the query into Union-Find. No hit or missing tau yields zero members with an application-layer reason; a corrupt component for a valid hit is an error. Unlabeled groups remain predicted/unverified.
-- **Open semantics:** actual component-build failure handling, confidence-gated service display/image mapping/limits and cluster truth evaluation.
+- **D-051..D-053 completion:** requested component-build failure prevents `READY`; unlabeled component-size statistics remain available while pairwise truth metrics are blocked without labels. Python service owns confidence, shows only an unverified candidate group without labels and uses an explicit exact fallback for empty normal LSH results. Local Swagger JSON/photo URLs show complete groups; no HTML grid.
+- **Open label-dependent semantics:** a verified identity source, identity-aware split, numeric confidence/tau calibration objective and held-out truth assessment.
 - Union-Find is transitive: A-B and B-C can put A and C in the same component even if direct A-C similarity is low. This must be considered and tested.
 - Person IDs are ground truth for evaluating clusters, not cluster-building input.
 
@@ -121,4 +122,4 @@ Slide-level query shorthand was `O(L*K*d + c + c*d + c log c)`, where d=128 and 
 
 ## 14. Explicitly not selected / not permitted without approval
 
-The future identity annotation source and identity-aware split, runtime result-count default/limit, unknown-person criterion, clustering identity-aware calibration/evaluation rule and service display policy, actual final benchmark machine/toolchain suitability, single runtime default preference and thumbnail gallery design remain open. D-028/D-029 approve initial C++ tooling and facilities; D-030/D-031/D-032/D-034 approve all four custom-structure primitive contracts; D-035/D-036 approve the dlib model/pipeline/source-build specification; D-037 approves the label-independent image slice; D-038 approves the versioned offline gallery CSV and opaque Face IDs; D-039/D-040 approve counted-line runtime framing and worker lifecycle; D-041 approves Gaussian LSH hyperplanes and bit order; D-042 approves the benchmark grid/seeds and r=5 neighbour metrics; D-043 approves the timing procedure and limited `<chrono>` facilities; D-044 approves storage/accounting, p95/speedup arithmetic and run order; D-045 approves validation Pareto reporting and optimized-build preflight; D-046/D-047 approve co-bucket pair generation and cosine-threshold union; D-048 approves required explicit tau for unverified unlabeled groups; D-049 approves static transactional component builds; D-050 approves raw top-hit component/all-member output. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.
+The future identity annotation source and identity-aware split, numeric identity-aware confidence/tau calibration and held-out truth assessment, actual final benchmark machine/toolchain suitability and a single measured runtime K/L preference remain open. D-028/D-029 approve initial C++ tooling/facilities; D-030/D-031/D-032/D-034 approve four custom-structure primitive contracts; D-035/D-036 approve the dlib model/pipeline/source-build specification; D-037 approves the label-independent slice; D-038 approves offline CSV/Face IDs; D-039/D-040 approve counted pipe framing/lifecycle; D-041 approves Gaussian hyperplanes; D-042..D-045 approve the full benchmark protocol; D-046..D-050 approve raw Union-Find grouping; D-051 fixes cosine/clustering failure/metrics; D-052 fixes service confidence/unverified/fallback; D-053 fixes the local API/photo/error contract. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.

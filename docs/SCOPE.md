@@ -19,7 +19,7 @@
 15. Provide a local FastAPI interface and interactive Swagger documentation (`/docs`). FastAPI must not contain DSA/search logic.
 16. Run the entire system locally only; use loopback and no remote/cloud deployment.
 17. Maintain Markdown progress, decisions, tests, acceptance evidence and results provenance.
-18. Support unknown-person queries: validate a confidence/rejection criterion with known and unknown identities; show ranked closest available gallery candidates even on rejection, explicitly mark them unconfirmed, and never call a cosine score a calibrated probability. The threshold and empty-LSH-candidate mechanism remain open.
+18. Support unknown-person queries: validate a confidence/rejection criterion with verified known and unknown identities when labels exist; show ranked closest available gallery candidates even on rejection, explicitly mark them unconfirmed, and never call cosine a calibrated probability. D-052 fixes a separately flagged exact fallback for empty normal LSH candidates and `UNVERIFIED` behavior without labels. Numeric confidence calibration remains blocked until valid identity annotations and an approved identity-aware split exist.
 
 **Label boundary:** Person IDs are required only for identity-dependent tasks: identity-aware known/unknown splits, person accuracy, false-identification/rejection validation and ground-truth cluster quality. Explicitly approved label-independent work (custom structures, embeddings, search/IPC and exact-neighbour K/L comparison) may proceed within its existing stage gates. Missing labels do not remove the identity-dependent requirements from the final project.
 
