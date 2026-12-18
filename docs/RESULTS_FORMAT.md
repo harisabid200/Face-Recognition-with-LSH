@@ -4,9 +4,9 @@
 
 ## Required logical outputs
 
-1. **Run manifest:** Kaggle source/resource identifier, dataset subset/split, actual gallery/query counts, verified identity-label source or explicit `unavailable` status, embedding model/version, d=128, hyperplane distribution, K/L grid, RNG seeds, repeats, warm-ups, timing boundary, memory method and machine/compiler/build details.
+1. **Run manifest:** Kaggle source/resource identifier, dataset subset/split, actual gallery/query counts, verified identity-label source or explicit `unavailable` status, embedding model/version, d=128, hyperplane distribution, K/L grid, RNG seeds, repeats, warm-ups, timing boundary, D-044 accounted-storage method and exclusions, actual run order/failures and machine/compiler/build details.
 2. **Raw observations:** one record per query/configuration/seed/repeat/mode with result Face IDs, C++ `algorithm_ns` query time, candidate count, cosine comparisons, build time and measured memory as relevant; include verified Person ID labels only in separate evaluation data when available. D-043 requires all three timed passes after 20 untimed warm-up queries per split/mode/configuration.
-3. **Summary table:** one row per D-042 K/L setting with Candidate Recall@5, final Top-5 neighbour recall and Top-1 neighbour overlap vs exact, LSH/exact query median and p95 from per-query three-repeat medians, speedup, candidate count, comparisons, index build time and memory where measured. Show validation/test separately and include seed variation from {1,2,3}; exact timing is measured once per split and reused. Add Top-1 person accuracy only with verified identity truth; otherwise show a blocked status, never a fabricated value.
+3. **Summary table:** one row per D-042 K/L setting with Candidate Recall@5, final Top-5 neighbour recall and Top-1 neighbour overlap vs exact, LSH/exact query median and D-044 nearest-rank p95 from per-query three-repeat medians, median-ratio speedup, candidate count, comparisons, index build time and accounted C++ storage by component/total. Show gallery and peak query scratch separately, validation/test separately and seed variation from {1,2,3}; exact timing is measured once per split and reused. Add Top-1 person accuracy only with verified identity truth; otherwise show a blocked status, never a fabricated value.
 4. **Charts:** recall vs query time or speedup; recall over K/L; query time/speedup over K/L. Exact search is the reference line/value where appropriate.
 5. **Written interpretation:** impact of K and L, observed speed/recall trade-offs, index/memory costs, result variance, cases where LSH is slower than exact, and best configuration under the predeclared criterion.
 6. **Cluster output/report:** Union-Find component/group data and approved group-quality metrics compared with Person ID labels held out from the algorithm where verified labels exist; otherwise mark ground-truth quality evaluation blocked.
@@ -24,7 +24,7 @@
 
 - Axis labels and units.
 - K/L labels for every setting.
-- Identify median/mean/p95 or other approved statistic.
+- Identify the D-043/D-044 median and nearest-rank p95 statistics and units.
 - State exact baseline and metric formula.
 - No synthetic/illustrative data in dataset result charts; clearly label toy/unit-test data.
 - Captions/report must link to run ID, dataset split, seed and environment.
@@ -43,4 +43,4 @@ results/
 
 ## Potential raw fields
 
-`run_id, query_id, split, mode, K, L, distribution, seed, repeat, recall_candidate_at_5, recall_final_at_5, top1_neighbor_overlap, top1_person_correct_if_verified, algorithm_ns, candidate_count, cosine_comparisons, index_build_ns, index_memory_bytes, env_id` plus enough result Face IDs and separate verified labels to recompute metrics. Include only fields measured and validated; record actual accepted gallery/query counts, failures, warm-ups, three timed passes and execution order in the manifest.
+`run_id, query_id, split, mode, K, L, distribution, seed, repeat, recall_candidate_at_5, recall_final_at_5, top1_neighbor_overlap, top1_person_correct_if_verified, algorithm_ns, candidate_count, cosine_comparisons, index_build_ns, accounted_index_bytes, gallery_storage_bytes, peak_query_scratch_bytes, env_id` plus component-level accounted index bytes, enough result Face IDs and separate verified labels to recompute metrics. Include only fields measured and validated; record actual accepted gallery/query counts, failures, warm-ups, three timed passes and execution order in the manifest. `accounted_index_bytes` excludes allocator overhead, opaque standard-library allocations and OS/process memory.

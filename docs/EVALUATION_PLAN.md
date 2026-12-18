@@ -61,34 +61,34 @@ Candidate Recall@r explains whether true nearest neighbours were retrieved at al
 
 - D-043: three C++ search-time observations per accepted query after 20 warm-up queries per mode/configuration/split; retain the three values, take each query's median, then report the median and p95 across queries for each split and LSH seed.
 - The exact baseline runs once per split under the same warm-up/repeat rule and supplies one shared timing/Face ID reference for every K/L setting; do not multiply exact runs by 60.
-- Speedup = exact query time / LSH query time. A practical aggregate is median exact latency divided by median LSH latency over the same queries; confirm the aggregation rule and use it consistently.
+- D-044 speedup = exact split median divided by LSH split/seed median over the same accepted query set. A zero LSH median yields `unavailable` speedup with its raw times retained; do not fabricate a ratio.
 - Unique candidate count per query and aggregate distribution.
 - Cosine similarity comparison count per query.
 
 ### Index cost
 
 - LSH index build time per `(K,L)` configuration.
-- Memory used by embeddings, hyperplanes and index/buckets where it can be measured reliably; describe exactly what is included/excluded.
+- D-044 **accounted C++ storage** for each ready index: checked sum of owned capacity bytes for hyperplanes, custom hash-table slots, packed signature keys, bucket index arrays and other index-owned buffers. Record each component and total. Report gallery embedding/ID storage and peak per-query scratch capacity separately. Exclude allocator overhead, opaque standard-library allocations and OS/process memory; never label this measure RSS or peak RAM.
 - Optional table/bucket statistics: number of occupied buckets, average/max bucket size, empty bucket/lookups.
 
 ### End-to-end timing (separate)
 
 If the interface is implemented, optionally measure image upload/decode + detection/preprocessing + embedding inference + IPC + C++ search + response. Keep this separate from the algorithm-only LSH-vs-exact comparison.
 
-## 6. Measurement procedure (D-043 timing approved; memory and remaining details open)
+## 6. Measurement procedure (D-043/D-044 timing, storage and ordering approved)
 
 For each approved configuration:
 
 1. Load the same fixed embedding gallery.
-2. Build the LSH index; record elapsed build time and memory.
+2. Build the LSH index; record D-043 elapsed build time and D-044 accounted C++ storage components using checked capacity × element-size arithmetic.
 3. For each split and mode/configuration, run the first 20 accepted queries in manifest order as untimed warm-ups; if fewer than 20 are accepted, warm all available queries and record that fact.
 4. Time three complete passes through every accepted query in frozen manifest order. LSH timing starts before signature generation and ends after bucket lookup, deduplication, cosine ranking and Max Heap selection. Exact timing starts before the first cosine comparison and ends after its Max Heap selection. Use C++ `std::chrono::steady_clock`, with the approved `algorithm_ns` response field. Exclude image/model work, IPC, response formatting and photo-group expansion.
-5. Run the exact baseline once per split using the same warm-up and three-pass policy; reuse its Face ID truth and timing reference for all 60 LSH indexes. Retain every query/repeat time. For each split and seed, compute each query's median over three repeats, then the median and p95 across queries. Record execution order.
+5. Run the exact baseline once per split using the same warm-up and three-pass policy; reuse its Face ID truth and timing reference for all 60 LSH indexes. Retain every query/repeat time. For each split and seed, compute each query's median over three repeats, then the median and nearest-rank p95 across queries: ascending position `ceil(0.95*n)`, one-based. A split with zero accepted queries cannot produce these statistics and is reported as blocked.
 6. Verify counters against deterministic test fixtures.
 7. Calculate neighbour quality from exact-search Face IDs. Calculate person/rejection/cluster quality only from verified held-out Person IDs; otherwise mark those label-dependent metrics blocked.
 8. Save raw observations and summary outputs.
 
-The query source is all successfully embedded images from each frozen 1,000-path validation/test selection; the actual usable counts are recorded. D-042 fixes seeds {1,2,3} and r=5. D-043 fixes warm-up count, timing repetitions, metric boundary, manifest-order query passes, median and p95 summaries and index-build boundary from hyperplane generation through a ready index, excluding gallery import. The precise p95 estimator, index memory method, speedup aggregation, run scheduling across configurations and final machine/build remain open; record actual execution order.
+The query source is all successfully embedded images from each frozen 1,000-path validation/test selection; the actual usable counts are recorded. D-042 fixes seeds {1,2,3} and r=5. D-043 fixes warm-ups, repeats, search/build timing boundaries and median/p95 summaries. D-044 fixes nearest-rank p95, median-ratio speedup, accounted storage and run order. Run exact validation and exact final-test baselines first. Then process all 60 settings sequentially in ascending K, L, seed order; use each ready index for validation and final-test passes before releasing it. Record the actual order and failures. The final machine/build and preferred-configuration rule remain open; final-test results never select a setting.
 
 ## 7. Required result displays
 
