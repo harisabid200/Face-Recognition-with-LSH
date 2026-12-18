@@ -5,3 +5,5 @@
 /test_hash_table_default.exe
 /test_max_heap.exe
 /test_max_heap_default.exe
+/test_union_find.exe
+/test_union_find_default.exe

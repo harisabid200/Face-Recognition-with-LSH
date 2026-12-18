@@ -42,6 +42,9 @@
 - `templates/max_heap.hpp` — D-032 custom finite-score Max Heap with deterministic score/index ranking.
 - `tests/test_max_heap.cpp` — deterministic HEAP-01..07 tests and allocation-failure fixtures.
 - `tests/test_max_heap_default.cpp` — isolated smoke check using the production Max Heap allocation path.
+- `templates/union_find.hpp` — D-034 custom parent/size Union-Find with path compression and deterministic union-by-size.
+- `tests/test_union_find.cpp` — deterministic UF-01..12 primitive tests, including reset failure and path inspection.
+- `tests/test_union_find_default.cpp` — isolated smoke check using the production Union-Find allocation path.
 - `Makefile` — approved C++14 smoke and Dynamic Array test targets.
 - `.gitignore` — excludes generated local test executables from Git.
 

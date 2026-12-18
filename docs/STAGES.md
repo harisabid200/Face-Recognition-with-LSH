@@ -72,6 +72,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 3 outcome:** D-032's custom Max Heap passes HEAP-01..07 with C++14 synthetic fixtures and an optimized run. AC-2-03 passes. The remaining Stage 2 structure is the D-034 Union-Find primitive.
 
+**Task 4 outcome:** D-034's custom Union-Find primitive passes UF-01..12 with C++14 synthetic fixtures and an optimized run. AC-2-04 passes. A separate Stage 2 gate review must confirm all structure tests, no-STL compliance, documentation and clean ownership before Stage 3 can be proposed.
+
 **Exit:** All structure contracts/tests pass; user approves Stage 3.
 
 ## Stage 3 — standalone C++ search engine

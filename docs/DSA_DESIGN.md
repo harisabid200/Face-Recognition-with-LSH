@@ -48,7 +48,7 @@ Purpose: re-rank candidates by cosine similarity and return the agreed top-r res
 
 Purpose: maintain predicted components of gallery photo records and let an accepted query resolve to a component. The user explicitly selected Union-Find.
 
-**Approved Stage 1 primitive contract (D-034; implementation waits for Stage 2):**
+**Approved Stage 1 primitive contract (D-034; implemented and tested in Stage 2 Task 4):**
 
 - `UnionFind` owns two custom `DynamicArray<std::size_t>` arrays: `parent[i]` and `root_size[i]`. Its element indices are frozen gallery record indices in `[0,n)`. Initially `parent[i] = i`, `root_size[i] = 1`, and the component count is n. Only a root's size is authoritative. Every parent chain terminates at a root; the sum of root sizes is n. No Person ID enters this structure.
 - Public API: default empty construction; `bool reset(std::size_t n)`; `bool find(std::size_t index, std::size_t* root)`; `bool unite(std::size_t a, std::size_t b)`; `bool component_size(std::size_t index, std::size_t* count)`; `std::size_t element_count() const`; `std::size_t component_count() const`; and `void clear()`. Copy is disabled; move transfers both arrays and counts, leaving the source empty. Destruction releases owned arrays. No STL disjoint-set or container substitutes for these arrays.

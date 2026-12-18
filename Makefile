@@ -7,8 +7,10 @@ HASH_TEST_EXE := test_hash_table.exe
 HASH_DEFAULT_EXE := test_hash_table_default.exe
 HEAP_TEST_EXE := test_max_heap.exe
 HEAP_DEFAULT_EXE := test_max_heap_default.exe
+UF_TEST_EXE := test_union_find.exe
+UF_DEFAULT_EXE := test_union_find_default.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 
@@ -23,6 +25,10 @@ test-hash-table: $(HASH_TEST_EXE) $(HASH_DEFAULT_EXE)
 test-max-heap: $(HEAP_TEST_EXE) $(HEAP_DEFAULT_EXE)
 	.\$(HEAP_TEST_EXE)
 	.\$(HEAP_DEFAULT_EXE)
+
+test-union-find: $(UF_TEST_EXE) $(UF_DEFAULT_EXE)
+	.\$(UF_TEST_EXE)
+	.\$(UF_DEFAULT_EXE)
 
 $(SMOKE_EXE): cpp/toolchain_smoke.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
@@ -43,4 +49,10 @@ $(HEAP_TEST_EXE): tests/test_max_heap.cpp templates/max_heap.hpp templates/dynam
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 $(HEAP_DEFAULT_EXE): tests/test_max_heap_default.cpp templates/max_heap.hpp templates/dynamic_array.hpp
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(UF_TEST_EXE): tests/test_union_find.cpp templates/union_find.hpp templates/dynamic_array.hpp
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(UF_DEFAULT_EXE): tests/test_union_find_default.cpp templates/union_find.hpp templates/dynamic_array.hpp
 	$(CXX) $(CXXFLAGS) $< -o $@
