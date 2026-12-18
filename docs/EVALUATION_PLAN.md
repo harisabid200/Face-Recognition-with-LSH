@@ -29,7 +29,7 @@ For this cosine-similarity project, independently draw each 128-dimensional hype
 
 This is the approved theory-aligned choice, not a claim that it has been empirically optimized for this particular CelebA slice. The project should not add a distribution bake-off unless the user separately approves expanding scope. Record each caller-supplied RNG seed and actual generated configuration.
 
-## 3. Validation versus final test (recommended, requires approval)
+## 3. Validation versus final test (D-037/D-042/D-045 approved for label-independent evaluation)
 
 D-037/D-042 provide separate frozen image-disjoint validation and final-test query selections for label-independent neighbour comparison. D-045 selects no setting on final-test observations: report a validation-only Pareto frontier, then assess any later user-approved single runtime default on final test without retuning. Identity-level configuration or rejection claims still require verified Person IDs and an identity-aware split.
 

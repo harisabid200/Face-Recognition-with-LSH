@@ -46,10 +46,10 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 ## C++ custom structures and engine — before Stage 2/3
 
 10. **RESOLVED by D-030:** generic copy-constructible `DynamicArray<T>` with owned raw storage, 1-then-doubling growth, exact `reserve`, append/read/clear, null invalid `get`, deep copy and ownership move. Stage 2 implementation/tests remain unapproved.
-11. **RESOLVED by D-031/D-041:** separate chaining, owned packed signature key, custom Dynamic Array bucket of record indices, 8-slot initial table, 75% distinct-key growth/rehash and hyperplane-to-bit order. Concrete K grid remains open; Stage 2 implementation/tests remain unapproved.
+11. **RESOLVED by D-031/D-041/D-042:** separate chaining, owned packed signature key, custom Dynamic Array bucket of record indices, 8-slot initial table, 75% distinct-key growth/rehash, hyperplane-to-bit order and benchmark K grid. Stage 2 implementation/tests have not started.
 12. **RESOLVED by D-032 for the heap:** all scored face candidates, bottom-up heapify, score-descending/index-ascending exact-tie comparator and `min(r,c)` extraction. Numeric r default/maximum remains an application/evaluation choice; Stage 2 implementation/tests remain unapproved.
-13. **RESOLVED by D-034:** custom parent/root-size arrays, path compression and union-by-size; smaller root index wins equal-size ties. D-046..D-048 resolve pair generation, edge predicate and explicit unlabeled tau input; identity-aware calibration remains open under question 44. Stage 2 implementation has not started.
-14. **Partly resolved by D-032:** LSH and exact use the same face-level score/index ranking; whether group selection uses the top face, votes or another approved rule remains open (question 46).
+13. **RESOLVED by D-034:** custom parent/root-size arrays, path compression and union-by-size; smaller root index wins equal-size ties. D-046..D-050 resolve the label-independent pair, edge, tau, build and raw group rules; identity-aware calibration remains open under question 44. Stage 2 implementation has not started.
+14. **RESOLVED by D-032/D-050:** LSH and exact use the same face-level score/index ranking; both raw modes select the top-ranked gallery Face ID's complete component. Application display/rejection remains open.
 15. Empty candidate-set behavior; exact fallback is not currently approved.
 16. Zero-norm cosine vector policy and whether scores should be clamped to [-1,1] for floating-point noise.
 

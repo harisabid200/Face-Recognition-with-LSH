@@ -66,6 +66,11 @@
 
 ## Session log
 
+### 2026-12-18 — Stage 1 live-status reconciliation before gate
+
+- User requested completing Stage 1 and starting Stage 2. Stage 2 work remains gated on the Stage 1 acceptance review; the remaining numeric, clustering, rejection and API choices are being resolved in bounded contracts.
+- Reconciled live root/algorithm/evaluation/open-question summaries with already accepted D-037, D-041..D-043 and D-046..D-050. Documentation assertions passed 8/8; `git diff --check` passed; stale-rule scan found only the historical D-032 entry, which is retained as decision history. Executable tests: 0 run for this documentation-only correction. No new design decision or source implementation is claimed.
+
 ### 2026-12-18 — Stage 1 Task 7e: top-hit raw component members
 
 - User approved D-050: raw LSH/exact results select the complete component of the top-ranked gallery Face ID and return every member once in frozen gallery order. The query never joins the gallery; no hit/missing tau gives zero raw members with an application reason; corrupt components error. Identified-group presentation still requires a separately approved confidence rule.
