@@ -4,7 +4,7 @@ Status: `CONFIRMED`, `OPEN` or `PROPOSED`. Confirmed user decisions are recorded
 
 ## Functional requirements
 
-- **FR-01 Dataset source — CONFIRMED:** Use the user-provided Kaggle CelebA dataset source (`jessicali9530/celeba-dataset`, resource/version `29561/37705`) as a subset. Stage 0 inspected the extracted directory; exact selected slice/split remain open.
+- **FR-01 Dataset source — CONFIRMED:** Use the user-provided Kaggle CelebA dataset source (`jessicali9530/celeba-dataset`, resource/version `29561/37705`) as a subset. D-037 freezes the 8,000/1,000/1,000 label-independent gallery/validation/final-test image split; identity-aware partitions remain blocked without verified Person IDs.
 - **FR-02 Identity metadata — BLOCKED FOR IDENTITY-DEPENDENT TASKS:** Preserve Face ID for every image and verified Person ID only where an approved annotation supplies it. Never derive Person ID from filenames, attributes or other indirect data. Missing labels block identity-aware known/unknown splits, person accuracy, rejection/false-identification validation and ground-truth cluster evaluation; explicitly approved embedding, C++ search and exact-neighbour comparison do not require labels.
 - **FR-03 Gallery preprocessing — CONFIRMED:** Python applies the approved face detection/alignment/preprocessing to gallery images.
 - **FR-04 Embeddings — CONFIRMED:** Use the D-035/D-036 official dlib pretrained ResNet model/source package to produce exactly 128 finite floats for each usable face; verify the actual output and build in Stage 4.

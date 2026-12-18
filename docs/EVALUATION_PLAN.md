@@ -12,7 +12,7 @@
 
 ## 2. Fair experimental controls
 
-- Freeze one approved gallery set and one held-out query set before benchmarking.
+- Freeze the D-037 approved 8,000-image gallery, 1,000-image validation set and 1,000-image held-out final-test set before benchmarking; use their documented selection rule and checksums. Do not use the final-test set to tune K/L or rejection criteria.
 - Use the same gallery embeddings and same query embeddings for every K/L configuration and exact baseline.
 - Ensure no image file occurs in both gallery and query splits.
 - For closed-set identity evaluation, verified query Person IDs must be represented by other images with the same verified Person ID in the gallery; the exact split policy must be approved. Image-disjoint vectors alone support neighbour recall, not person accuracy.

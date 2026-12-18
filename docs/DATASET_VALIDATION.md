@@ -18,7 +18,7 @@ Verified identity labels are needed for person-identification accuracy, ground-t
 
 Person ID is required only for work that genuinely depends on identity truth. An explicitly approved label-independent task may proceed without it at its normal stage gate. Never infer, generate or fabricate Person IDs from image filenames or order, facial attributes, bounding boxes, landmarks, image partitions, visual inspection, embeddings or predicted clusters. A dataset partition value is not an identity label.
 
-**Stage 1 Task 1 decision (D-026/D-027):** The user has no identity labels now. Keep the selected CelebA source and permit only separately approved label-independent tasks under the existing stage sequence. The 128-D search contract is independent of CelebA's filenames and annotation columns. When a valid external identity mapping becomes available, verify its source and filename coverage for the approved slice, retain its Person IDs as separate validation/evaluation metadata, and then perform identity-dependent tests. Do not assign placeholder Person IDs while labels are absent. This records a future-label path, not approval of an unverified mapping.
+**Stage 1 Task 1 decision (D-026/D-027):** The user has no identity labels now. Keep the selected CelebA source and permit label-independent work under the existing stage sequence and D-033's remaining Stage 1 authorization. The 128-D search contract is independent of CelebA's filenames and annotation columns. When a valid external identity mapping becomes available, verify its source and filename coverage for the approved slice, retain its Person IDs as separate validation/evaluation metadata, and then perform identity-dependent tests. Do not assign placeholder Person IDs while labels are absent. This records a future-label path, not approval of an unverified mapping.
 
 | Stage / task | Person ID needed? | Boundary without verified labels |
 |---|---|---|
@@ -39,7 +39,7 @@ The official CelebA page lists “Identities Annotations” separately and says 
 
 ## Stage 0 observed extracted directory
 
-Source inspected read-only: `C:\Users\DELL\Downloads\archive`. This directory is outside the project repository. No dataset slice has been selected yet.
+Source inspected read-only: `C:\Users\DELL\Downloads\archive`. This directory is outside the project repository. Stage 0 had not selected a slice; D-037 subsequently froze the label-independent selection rule below.
 
 | Relative path | Observed contents |
 |---|---|
@@ -53,16 +53,31 @@ For each CSV, all 202,599 `image_id` values are unique and exactly match the 202
 
 Evidence commands (read-only): Python `os.walk`/filename and extension scan; `csv.DictReader` row, uniqueness and image-ID set comparisons for every CSV; partition-value count; recursive `*identity*` filename search. No dataset file was modified.
 
+## Approved Stage 1 label-independent slice (D-037)
+
+- Source partition file: `C:\Users\DELL\Downloads\archive\list_eval_partition.csv`, observed SHA-256 `62b4e7ba17c331076e4bd867cef693fae43835b5d6de4ef87108ae05cb7e0a95`. Image root: `img_align_celeba/img_align_celeba/` under the same extracted directory. The selected source image names are six ASCII digits plus `.jpg`.
+- Selection salt is the ASCII bytes of `celeba-slice-v1` followed by one zero byte. For each CSV row, calculate `SHA-256(salt || ASCII(image_id))`. Within each partition, sort by the 32-byte digest in ascending byte order, then by ASCII filename for a digest tie, and retain the first count below. No image is selected twice; the source partition filename sets were verified pairwise disjoint.
+- Canonical checksum for each selected split: sort its selected filenames in ascending ASCII filename order; concatenate UTF-8 lines `split_name,filename` plus LF with no header; hash those bytes with SHA-256. The combined checksum concatenates gallery, validation and test canonical lines in that order. These checksums freeze membership without committing images, embeddings or a full filename manifest. Stage 4 will generate and validate a local manifest from this rule before embedding; record any missing/unreadable images as failures, never silently replace them with new names.
+
+| Split | Source partition | Available | Selected | Canonical selected-list SHA-256 |
+|---|---:|---:|---:|---|
+| Gallery | 0 | 162,770 | 8,000 | `74915c9ea0d6fe300dfa18402416dc9879f39c724610b9c6e45e19d977aeefbf` |
+| Validation | 1 | 19,867 | 1,000 | `09617d00a820e5c1ca0d9f76b1773c350973364b6ef43dbd10c725b7580fb374` |
+| Final test | 2 | 19,962 | 1,000 | `d8aec0e14c8a020063bff2e856ae90ce866d9530df46d243378554323beb29d3` |
+| Combined | — | 202,599 | 10,000 | `22d7d095c7f902d4c9c49a68c699056c8d44e53e15615b9b93227c522f7bdbf3` |
+
+The 10,000 selected image paths were checked for existence; contents were not decoded in this Stage 1 task. The split supports image-disjoint exact-neighbour and K/L evaluation without identity labels. It does not establish in-gallery versus out-of-gallery identities, Person ID accuracy, rejection calibration or ground-truth cluster quality. If verified Person IDs arrive later, create a separately versioned identity-aware split with independently held-out test identities and record its own selection rule and checksums. Do not alter this frozen benchmark or infer labels from filenames or partitions.
+
 ## Stage 0 checks — do not infer
 
 - [x] Inspect actual extracted directory; record relative paths and filename pattern. Original ZIP remains unavailable for inspection.
 - [x] Confirm whether the extracted directory contains `identity_CelebA.txt`, an identity CSV, or another documented filename-to-Person-ID mapping: none found.
 - [ ] Confirm mapping format: image filename -> identity ID; validate full coverage of retained slice.
-- [x] Confirm stable unique image filenames in the extracted directory. Face ID assignment for the selected slice remains open.
+- [x] Confirm stable unique image filenames in the extracted directory. Face ID assignment for the selected slice remains an offline data-contract choice; the selected filenames are unique.
 - [ ] Check missing labels, duplicate filenames and duplicate images.
-- [ ] Count actual selected images and unique identities from files; no slice is selected and identity labels are unavailable. The observed extracted image count above is not the project gallery size.
+- [x] Count selected image paths by the D-037 deterministic rule: 8,000 gallery, 1,000 validation, 1,000 final test. Unique identities remain blocked because no labels exist; selected image contents have not been decoded yet.
 - [ ] Confirm multiple different images exist for each identity used in closed-set queries.
-- [ ] Define image-disjoint gallery, validation and query partitions.
+- [x] Define image-disjoint gallery, validation and final-test partitions by D-037; identity-disjoint known/unknown partitions remain blocked without verified labels.
 - [ ] Keep query Person ID out of the C++ request and predicted clustering logic.
 - [ ] Review applicable terms for course research and storage of embeddings/derived data.
 - [ ] Do not commit or redistribute source images, labels or derived embeddings without confirming terms.
@@ -78,6 +93,6 @@ Stop label-dependent work and ask. Explicitly approved label-independent tasks m
 
 Unlabeled Union-Find grouping can still produce predicted components from embeddings, but without labels its correctness cannot be evaluated against true identities. Do not silently choose an unofficial mirror or change datasets.
 
-## Split design proposal
+## Future identity-aware split design — blocked without labels
 
-For known-person identification, query identities must also have other, different images in the gallery. Unknown-person support additionally requires query identities absent from the gallery. Use a separate validation partition to establish the rejection criterion and configuration decisions, then a held-out test query set for final reporting. Exact split sizes, identity coverage and threshold-selection method need approval.
+For known-person identification, query identities must also have other, different images in the gallery. Unknown-person support additionally requires query identities absent from the gallery. The D-037 image-disjoint split alone cannot establish either condition. If verified labels arrive, define a separately versioned identity-aware gallery/validation/final-test manifest, select the rejection criterion from identity-labeled validation only, and preserve held-out test identities for final reporting. Identity-aware sizes, coverage and threshold-selection method remain open.

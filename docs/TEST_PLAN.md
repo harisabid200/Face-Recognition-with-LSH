@@ -7,15 +7,17 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | ID | Test | Expected |
 |---|---|---|
 | DSDATA-01 | Inspect archive/extracted file tree | Exact observed paths/names recorded; no assumptions from web metadata |
-| DSDATA-02 | Scan selected image slice | Actual image count and stable filenames recorded |
+| DSDATA-02 | Recompute D-037 selected image paths from partition CSV using the documented salt/digest rule | Exactly 8,000/1,000/1,000 unique paths exist; split and combined canonical checksums match `DATASET_VALIDATION.md`. Image contents/decoding are tested in Stage 4. |
 | DSDATA-03 | Locate identity annotation/mapping | Explicitly found and source documented, or marked blocking-missing |
 | DSDATA-04 | Join every selected image to Person ID | Run only with verified annotation; full coverage checked, missing/duplicate mappings reported, never guessed; otherwise blocked |
 | DSDATA-05 | Count distinct Person IDs and per-person image counts | Derived from verified annotation only; otherwise blocked |
 | DSDATA-06 | Check multiple photos per identity | Verified identities with >=2 distinct images reported for closed-set queries; otherwise blocked |
-| DSDATA-07 | Verify gallery/validation/query split | No image overlap without labels; identity overlap is checked only when verified Person IDs permit it |
+| DSDATA-07 | Verify D-037 gallery/validation/final-test split | Source and selected filename sets are pairwise image-disjoint; identity overlap is checked only when verified Person IDs permit it. |
 | DSDATA-08 | Check data-use rules and local derived-data handling | Terms source recorded; no unapproved redistribution/commit |
 | DSDATA-09 | Compare user-reported metadata names with extracted directory | Record whether `list_attr_celeba`, `list_bbox_celeba`, `list_eval_partition`, `list_landmarks_align_celeba` and any identity mapping actually exist; do not infer absence from the report |
 | DSDATA-10 | Validate known/unknown truth support | Approved Person IDs permit distinct in-gallery and out-of-gallery query identities and false-identification scoring, or limitation is recorded |
+| DSDATA-11 | Modify a copy of the source partition CSV or selection salt in a synthetic fixture and recompute | Selected-list checksum changes, so manifest drift is detected before embedding/benchmarking. No project dataset file is modified. |
+| DSDATA-12 | Remove one selected path in a synthetic fixture | Manifest validation fails with the missing filename; it does not substitute a different image or silently reduce the requested count. |
 
 ## Stage 1 — toolchain and language boundary
 

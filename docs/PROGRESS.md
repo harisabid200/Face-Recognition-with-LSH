@@ -2,11 +2,11 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d and 4 complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4 and 5a complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
-- Kaggle CelebA sliced/subset source supplied by user (resource/version `29561/37705`); the extracted directory was inspected in Stage 0 and has no identity mapping. The original ZIP and selected project slice remain unverified.
+- Kaggle CelebA sliced/subset source supplied by user (resource/version `29561/37705`); the extracted directory was inspected in Stage 0 and has no identity mapping. D-037 freezes a deterministic 10,000-image label-independent slice; the original ZIP was not inspected.
 - Python image preprocessing and pretrained 128-D embeddings; C++ identification/search logic.
 - Custom Dynamic Array, Hash Table, Max Heap and Union-Find under `templates/`.
 - LSH K bits/hyperplanes per table, L independent tables; `<0` -> 0, `>=0` -> 1.
@@ -26,6 +26,7 @@
 - D-032 specifies the custom Max Heap API, all-candidate build, finite-score validation, deterministic score/index ranking, ownership and top-r extraction; no Max Heap source exists yet.
 - D-033 authorizes completing remaining Stage 1 tasks sequentially, with each bounded task verified, documented, committed and pushed; unresolved choices still require focused approval. D-034 specifies the Union-Find primitive with path compression, union-by-size and deterministic equal-size ties; no Union-Find source exists yet.
 - D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. No package or model weights have been installed/downloaded. The Windows x64 extension-build prerequisites and actual model output remain to be verified in Stage 4.
+- D-037 freezes the label-independent 8,000/1,000/1,000 CelebA gallery/validation/final-test image selection. The deterministic rule, source CSV hash and selected-list hashes are in `DATASET_VALIDATION.md`; no Person IDs are available or inferred.
 
 ## Blocking facts/questions
 
@@ -41,10 +42,10 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d and 4 complete: label path, C++14 toolchain/allowlist, all four structure primitive rules, and dlib pipeline contract. Data exchange, LSH/evaluation, grouping, rejection and API decisions remain open; no DSA implementation. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4 and 5a complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline and label-independent dataset slice. Data exchange, LSH/evaluation, grouping, rejection and API decisions remain open; no DSA implementation. |
 | 2 — custom C++ DSA structures | BLOCKED | All four primitive rules approved; Stage 1 gate remains open. No structure implementation approved. |
 | 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
-| 4 — Python embedding pipeline | BLOCKED | Model/detector selected; official source-build prerequisites, weight download/verification, slice/split and identity-aware criteria remain open. |
+| 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Persistent subprocess/pipes approved; framing/data format open. |
 | 6 — Python application service | BLOCKED | Service contract and result image mapping need approval. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | Architecture approved; route schema/error/display details open. |
@@ -52,6 +53,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-18 — Stage 1 Task 5a: frozen label-independent CelebA slice
+
+- User approved 8,000 gallery, 1,000 validation and 1,000 final-test images from the three existing CelebA partition values. D-037 records the deterministic filename hash rule and preserves a future, separately versioned identity-aware split if valid labels arrive.
+- Read-only Python checks found 162,770/19,867/19,962 source rows by partition, selected all 10,000 requested paths, confirmed pairwise disjoint source filename sets, and computed the source CSV and selected-list SHA-256 checksums in `DATASET_VALIDATION.md`. The extracted dataset was not changed; selected images were not decoded. No Person ID metrics or known/unknown claims are made.
+- Documentation-only task; manifest generation/embedding and synthetic drift tests remain for Stage 4. Read-only DSDATA-02/07 recomputation passed: 10,000 selected paths exist, split sets are disjoint, and four selected-list hashes match. Documentation assertions passed 10/10; `git diff --check` passed. Synthetic DSDATA-11/12 tests: 0 run, pending manifest implementation. AC-1-01's label-independent slice portion is specified; identity-aware evaluation remains blocked by missing labels.
 
 ### 2026-12-17 — Stage 1 Task 4: dlib image pipeline contract
 

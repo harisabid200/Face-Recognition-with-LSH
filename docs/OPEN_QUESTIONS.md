@@ -13,7 +13,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|
 | 1, 25, 54 — Person ID source and permitted unlabeled work | **Partly resolved by D-026/D-027:** user has no labels now; dataset-independent label-free search path is approved in principle. D-033 authorizes the remaining Stage 1 sequence; later implementation tasks retain their normal approvals. Identity-dependent Stage 4/6/8 work remains blocked. | Future annotation source, provenance, slice coverage and identity-aware split are open. No alternative dataset source or labels were selected. |
-| 2, 23, 24 — slice and split | Stage 1/4; fixes gallery size, leakage checks and validation/final-test independence. | Identity-aware slice and image-disjoint gallery/validation/test, or a limited unlabeled slice. **Recommend:** use verified identities for separate known and unknown query sets; approve exact sizes after label coverage is known. The existing partition CSV alone is not identity truth. |
+| 2, 23, 24 — slice and split | **Label-independent slice resolved by D-037:** 8,000 gallery, 1,000 validation and 1,000 final-test image paths selected deterministically from the existing partition CSV. | Identity-aware known/unknown partitioning still requires verified Person IDs and a separately versioned manifest; partition values alone are not identity truth. |
 | 3–7 — C++ standard, build system, layout, STL/C API boundary | **Resolved for initial builds by D-028/D-029:** C++14, installed MinGW.org g++/`mingw32-make`, preserved layout and narrow facility allowlist. | The `mingw32` target's suitability for final dataset-scale work remains open; reassess before that workload. Unlisted C++/C APIs require a new explicit decision if needed. |
 | 10–13 — Dynamic Array, Hash Table, Heap, Union-Find APIs | **Resolved by D-030/D-031/D-032/D-034:** all four custom-structure primitive contracts and future tests approved. | Pair generation, union trigger and grouping output are separate Stage 1 questions. No custom structure source has been implemented. |
 | 14–16 — ranking, empty candidates and cosine edge cases | **Partly resolved by D-032:** face-level heap ranking and deterministic score/index tie rule approved. | Numeric r default/limit, grouping selection from ranked faces, empty-candidate retrieval and zero-norm/clamp policy remain open before their relevant tasks. |
@@ -31,7 +31,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 **Stage 1 Task 1 decision recorded (D-026/D-027):** the user currently has no identity labels and approved a dataset-independent 128-D search contract with or without optional labels. D-033 subsequently authorizes the remaining Stage 1 tasks one at a time; it does not approve Stage 2 implementation, select the image slice, change the dataset source, authorize model/dependency installation, or waive identity-dependent acceptance criteria.
 
 1. **Current availability answered:** the extracted directory has no identity annotation and the user currently has no separate labels. A future valid mapping source, provenance and coverage remain open. The original ZIP was not inspected.
-2. **Location answered:** extracted directory is `C:\Users\DELL\Downloads\archive`. Which exact images/identities should form the project slice remains open.
+2. **Location and image slice answered by D-037:** extracted directory is `C:\Users\DELL\Downloads\archive`; deterministic 10,000-image membership and checksums are in `DATASET_VALIDATION.md`. Identity membership remains unknown without labels.
 
 ## Stage 1 — environment and specification
 
@@ -64,8 +64,8 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 ## Dataset split and ground truth — before Stage 3/benchmark
 
-23. Exact selected image slice and count after archive inspection?
-24. Confirm image-disjoint gallery / validation / query split sizes and known-person plus out-of-gallery identity policy. Unknown-person support is required; exact split sizes and source remain open.
+23. **RESOLVED for the label-independent benchmark by D-037:** exact deterministic 10,000-image slice and split checksums are documented; Stage 4 will generate the local manifest and decode/validate selected images.
+24. **Image-disjoint split resolved by D-037:** 8,000 gallery, 1,000 validation and 1,000 final-test images from distinct source partitions. Known-person plus out-of-gallery identity policy remains blocked until valid labels are available; unknown-person support is still required.
 25. Confirm official/approved Person ID label source and terms for deriving/storing embeddings.
 
 ## Data exchange and persistent IPC — before Stage 4 integration
