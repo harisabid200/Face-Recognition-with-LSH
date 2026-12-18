@@ -55,7 +55,7 @@
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
-| 2 — custom C++ DSA structures | PLANNING | All four primitive rules approved; first task is Dynamic Array. Task-specific implementation approval is pending. |
+| 2 — custom C++ DSA structures | IN PROGRESS | Planning only: all four primitive rules approved; first task is Dynamic Array. Task-specific implementation approval is pending, and no Stage 2 source has been added. |
 | 3 — standalone C++ engine | BLOCKED | Algorithm, numeric and raw grouping contracts specified; implementation awaits Stage 2 and a task-specific approval. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
