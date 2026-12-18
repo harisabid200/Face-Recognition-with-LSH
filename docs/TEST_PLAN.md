@@ -57,7 +57,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | DA-05 | Access index equal to size and a larger index | Mutable and const `get` return `nullptr`; size and values are unchanged. |
 | DA-06 | Copy/move construct, copy/move assign, self-copy assign, then destroy sources/destinations | Copies own independent storage and values; moves transfer ownership and leave source empty; no alias, leak or double destruction. |
 | DA-07 | Clear and reuse with a tracked non-default-constructible type | `clear` destroys exactly the active elements, sets size to 0, retains capacity; a later append succeeds; final destruction releases each active element once. |
-| DA-08 | Large deterministic append and injected allocation/copy failures, including capacity arithmetic overflow | Successful appends preserve ordered values with amortized growth; `reserve`/`push_back` return false on failure without changing size, capacity or existing values and without leaks. Failed copy construction/assignment propagates the failure and preserves source/assignment target. |
+| DA-08 | Large deterministic append, 64-byte-aligned element type and injected allocation/copy failures, including capacity arithmetic overflow | Successful appends preserve ordered values with amortized growth and element alignment through growth/reserve/copy. `reserve`/`push_back` return false on failure without changing size, capacity or existing values and without leaks. Failed copy construction/assignment propagates the failure and preserves source/assignment target. |
 
 ## C. Custom Hash Table / LSH buckets
 

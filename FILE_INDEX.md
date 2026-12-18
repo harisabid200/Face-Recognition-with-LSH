@@ -32,6 +32,13 @@
 - `docs/REFERENCES.md` — algorithm/dataset/reference sources.
 - `docs/STAGE1_CLOSURE_PROPOSAL.md` — approved Stage 1 closing contract, recorded by D-051..D-053.
 
+## Stage 2 implementation and checks
+- `templates/dynamic_array.hpp` — D-030 custom contiguous Dynamic Array implementation.
+- `tests/test_dynamic_array.cpp` — deterministic DA-01..08 structure tests and allocation/copy failure fixtures.
+- `tests/test_dynamic_array_default.cpp` — isolated smoke check using the production allocation path.
+- `Makefile` — approved C++14 smoke and Dynamic Array test targets.
+- `.gitignore` — excludes generated local test executables from Git.
+
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.
 - `cpp/AGENTS.md` — standalone C++ engine and IPC responsibilities.

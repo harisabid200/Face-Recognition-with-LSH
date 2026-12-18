@@ -66,6 +66,8 @@
 
 No STL container/algorithm may substitute for these structures. Wider standard-library rules follow the allowlist from Stage 1.
 
+**Task 1 outcome:** The user approved the D-030 Dynamic Array implementation. The custom header and DA-01..08 deterministic C++14 tests are complete; AC-2-01 passes. Hash Table, Max Heap and Union-Find are separate later tasks and are not started by this approval.
+
 **Exit:** All structure contracts/tests pass; user approves Stage 3.
 
 ## Stage 3 — standalone C++ search engine
