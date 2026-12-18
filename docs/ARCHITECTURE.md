@@ -61,13 +61,13 @@ Whether Swagger's JSON response with photo paths/URLs is sufficient, or a simple
 ## 4. Persistent process + pipes (approved)
 
 - Python starts the C++ executable once for a running application session.
-- C++ reads well-framed requests from stdin and writes protocol responses to stdout.
+- C++ reads D-039 versioned counted ASCII lines from stdin and writes the corresponding counted result/`ERROR` lines to stdout, using one outstanding request ID at a time.
 - Diagnostic/log output must go to stderr, never stdout.
 - First message must establish readiness only after gallery import/index initialization has succeeded.
 - Subsequent sequential requests reuse the existing gallery/index; do not restart/rebuild per query.
 - Python validates response framing, handles process exit and rejects malformed responses.
 - Gallery data is transferred offline via the agreed file contract. Query embeddings are sent over the pipes as individual runtime requests.
-- Exact framing, serialization, startup/reload, timeout, restart, concurrency/locking and request size limits still need specification approval.
+- D-039 fixes framing, field grammar, a 4,096-byte line limit, request correlation and sequential processing. The user requested different startup/search timeout numbers; failure/restart policy confirmation and those values remain open. Startup command-line option syntax, K/L seed and timing details are addressed in later Stage 1 tasks.
 - pybind11/ctypes/direct bindings are not used in the current architecture.
 
 ## 5. FastAPI/local interaction (approved)

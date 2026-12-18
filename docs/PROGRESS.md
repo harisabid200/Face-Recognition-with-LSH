@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a and 5b complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b and 5c complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -28,6 +28,7 @@
 - D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. No package or model weights have been installed/downloaded. The Windows x64 extension-build prerequisites and actual model output remain to be verified in Stage 4.
 - D-037 freezes the label-independent 8,000/1,000/1,000 CelebA gallery/validation/final-test image selection. The deterministic rule, source CSV hash and selected-list hashes are in `DATASET_VALIDATION.md`; no Person IDs are available or inferred.
 - D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. No exporter/importer source exists yet.
+- D-039 freezes versioned counted ASCII pipe framing and one outstanding request at a time. Startup/search timeout values and restart policy are pending the user's requested alternative numbers.
 
 ## Blocking facts/questions
 
@@ -43,17 +44,22 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a and 5b complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice and offline gallery CSV. Pipe protocol, LSH/evaluation, grouping, rejection and API decisions remain open; no DSA implementation. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b and 5c complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice, offline CSV and counted-line IPC framing. Timeout/restart, LSH/evaluation, grouping, rejection and API decisions remain open; no DSA implementation. |
 | 2 — custom C++ DSA structures | BLOCKED | All four primitive rules approved; Stage 1 gate remains open. No structure implementation approved. |
 | 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
-| 5 — Python/C++ integration | BLOCKED | Offline gallery CSV approved; persistent subprocess/pipes architecture approved, runtime framing and readiness/failure contract open. |
+| 5 — Python/C++ integration | BLOCKED | Offline CSV and counted-line pipe framing approved; startup/search timeout values and restart/failure contract open. |
 | 6 — Python application service | BLOCKED | Service contract and result image mapping need approval. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | Architecture approved; route schema/error/display details open. |
 | 8 — K/L evaluation and group assessment | BLOCKED | Grid, seeds, repeats, metrics and Union-Find semantics need approval. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-18 — Stage 1 Task 5c: persistent pipe framing
+
+- User approved D-039's versioned counted-line ASCII protocol with ready handshake, one outstanding request, correlated results, ranked/group row counts, typed errors and stderr diagnostics. The user requested different timeout values; those remain an independent pending decision. No IPC implementation or worker process was added.
+- Specified exact line grammar, 4,096-byte cap, field/count checks, protocol-only stdout and IPC-01..08 future tests. A read-only Python grammar fixture confirmed 132 fields and a 3,111-byte extreme-value request within the cap; documentation assertions passed 12/12 and `git diff --check` passed. Executable IPC-01..08 tests: 0 run, pending Stage 5. AC-1-04 remains partial pending the separately approved timeout/restart record.
 
 ### 2026-12-18 — Stage 1 Task 5b: offline gallery CSV and opaque Face IDs
 

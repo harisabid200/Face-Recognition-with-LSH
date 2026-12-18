@@ -179,16 +179,18 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | EVAL-20 | Missing identity mapping | Unknown-person validation and false-identification metrics are blocked and clearly reported, never inferred from embeddings |
 | EVAL-21 | Label-independent K/L fixture | Candidate/final neighbour Recall@r and work metrics recompute from Face IDs and exact results without a Person ID field |
 
-## K. Python/C++ IPC and API (approved architecture; protocol details remain open)
+## K. Python/C++ IPC and API (D-039 framing approved; timeout/restart values open)
 
 | ID | Test | Expected |
 |---|---|---|
-| IPC-01 | Start C++ engine and load gallery | Ready handshake only after successful initialization |
-| IPC-02 | Send one valid query vector | One correctly framed response |
-| IPC-03 | Send multiple sequential queries | Process remains alive and index reused |
-| IPC-04 | Malformed/truncated request | Controlled error; process does not corrupt state |
-| IPC-05 | C++ crashes/exits | Python detects and reports failure without hanging |
-| IPC-06 | Diagnostics on stderr | Protocol stdout remains parseable |
+| IPC-01 | Start C++ engine with valid/invalid D-038 gallery | Exactly one `READY,1,<count>` appears only after successful import/index build; invalid gallery exits nonzero without READY. |
+| IPC-02 | Send one valid `SEARCH` line with request ID, mode, r and 128 finite values | One correlated `RESULT` header, declared `MATCH`/`PHOTO` rows and matching `END`; no Person ID or image path in request. |
+| IPC-03 | Send multiple sequential queries, including LSH then EXACT | Same process/index remains live; request IDs are unique and responses match; Python never has two outstanding requests. |
+| IPC-04 | Send wrong field count, non-finite vector, bad mode, overlong line, truncated request and invalid r | Typed `ERROR` or controlled process failure; no partial/corrupt result; valid next request is handled only when state is sound. |
+| IPC-05 | C++ exits, closes pipe or truncates a counted response | Python detects missing rows/END or EOF and reports failure without hanging or mistaking it for success; timeout/restart details follow separate decision. |
+| IPC-06 | Emit diagnostic text while processing | Diagnostics are on stderr; stdout contains only valid D-039 protocol lines and stderr pipe does not deadlock worker. |
+| IPC-07 | Forge wrong request ID, wrong declared row count, duplicate/unknown Face ID or extra row | Python rejects malformed response and marks worker unhealthy; no result is returned as success. |
+| IPC-08 | Send `QUIT` to a healthy worker | One `BYE,1` appears and process exits cleanly. |
 | API-01 | Health endpoint | Reports Python and C++ readiness accurately |
 | API-02 | Valid image upload | Same result as service/CLI path |
 | API-03 | Invalid file/no face | Controlled HTTP error response per approved contract |

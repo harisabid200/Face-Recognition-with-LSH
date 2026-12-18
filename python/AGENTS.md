@@ -6,7 +6,7 @@
 - Gallery search records require D-038's stable opaque SHA-256 Face ID and exactly 128 finite embedding values in the approved versioned offline CSV. Keep the Face ID-to-image/source manifest and any verified Person ID separately in Python evaluation/validation metadata; neither path nor Person ID is a C++ search field.
 - Keep dataset-specific image/annotation reading outside the generic C++ search contract. CelebA is the selected course-project source; no alternate dataset adapter is approved. A future valid identity mapping may be joined for evaluation without changing prediction inputs.
 - Missing Person IDs block only identity-dependent pipeline tasks: identity-aware known/unknown splits, person accuracy, false-identification/rejection validation and ground-truth group evaluation. Explicitly approved label-independent embedding/export work may proceed within its stage gate; it cannot claim those blocked outcomes.
-- At runtime send only the 128-D query vector and approved options to the persistent C++ subprocess. Never send query ground-truth Person ID.
+- At runtime use D-039's counted ASCII lines to send only the 128-D query vector and approved mode/result-count options to the persistent C++ subprocess, with one outstanding request ID. Never send query ground-truth Person ID. Startup/search timeout values remain open until separately approved.
 - Do not implement LSH, cosine ranking, exact search, Max Heap or Union-Find in Python.
 - FastAPI is a thin local layer over the Python service; expose Swagger UI `/docs`, bind loopback, do not implement search algorithms in routes.
 - Do not add React or an HTML gallery unless explicitly approved. Map returned Face IDs/group IDs to safe local image references.
