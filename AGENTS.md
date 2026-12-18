@@ -38,6 +38,10 @@ Build only the DSA course project defined in `docs/PROJECT_CONTEXT.md`, `docs/SC
 19. **Commit and push completed work.** The project GitHub repository is `https://github.com/harisabid200/Face-Recognition-with-LSH`; its agreed first branch is `main`. After each completed, tested and documented bounded task, commit only the reviewed project changes with a relevant descriptive message and push to the agreed remote branch before reporting completion. Record the commit SHA and push result. Do not force-push or silently overwrite remote history. Do not commit dataset images, labels, embeddings, model weights, secrets or local environment artifacts without separate approval. If a push is blocked, preserve the local commit and report the exact blocker; do not claim remote completion.
 20. **Stage sequence authorizations (D-033/D-055).** The user authorized the remaining Stage 1 specifications and then the remaining Stage 2 custom structures sequentially without pausing for routine task approvals. Keep each task bounded, verified, documented, committed and pushed. Stage 3 retains its separate gate and task-specific method.
 
+## C++ writing style
+
+Use the user's Dynamic Array example as a readability guide: clear class interfaces, simple names, explicit loops and steps, and opening braces on separate lines. Prefer readable multi-line control flow over compressed one-line branches. Preserve approved APIs, generic type support, ownership, error handling and tests; do not copy bugs or reduce functionality to match the example. Template definitions may remain in headers so they compile correctly.
+
 ## Required approval and completion loop for every stage and task
 
 1. Read the current stage in `docs/STAGES.md`, its criteria in `docs/ACCEPTANCE_CRITERIA.md`, relevant tests in `docs/TEST_PLAN.md`, and applicable instructions/skills.

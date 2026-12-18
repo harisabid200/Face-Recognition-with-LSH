@@ -66,6 +66,13 @@
 
 ## Session log
 
+### 2026-12-18 — Stage 2 C++ style alignment and Dynamic Array scope clarification
+
+- The user supplied a simple Dynamic Array example as a writing-style reference and clarified that the project needs all array operations and element types actually used within its approved scope. Recorded D-056/D-057. The example's ownership, bounds and growth behavior is not used as a correctness contract.
+- Reformatted the four custom structure headers with separate-line braces, explicit multi-line branches and clearer step-by-step control flow. Public APIs, algorithms, ownership and error behavior were preserved. Added the C++ style preference to root and `templates/` agent instructions.
+- Audited the current D-030 API against all four implemented structures and specified Stage 3 sequence uses. No concrete additional array operation is presently needed; future tasks must identify and test any actual gap. The template supports copy-constructible project types, including non-default-constructible and over-aligned fixtures. Move-only insertion is not approved or claimed.
+- `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find` passed with no compiler warnings: 34/34 named structure cases, four production allocation checks and the toolchain smoke. `git diff --check` passed. No test skipped. No Stage 3 source or dataset/model work was started; Stage 2 acceptance status remains PASS.
+
 ### 2026-12-18 — Stage 2 acceptance gate PASS and plain-C++ review
 
 - The user requested completing all of Stage 2 autonomously and keeping the C++ plain enough for a DSA course student. The four headers use direct arrays, linked nodes, loops and small helper functions. Replaced long move casts with the D-029-approved `std::move` for readability. The Dynamic Array's raw allocation/alignment code is retained because the approved C++14 MinGW toolchain failed a 64-byte alignment probe without it; no STL container, third-party structure or advanced framework was added.
