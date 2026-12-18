@@ -154,6 +154,9 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | CLUST-06 | Known similarity false positive | Merge behavior reported per rule |
 | CLUST-07 | Known similarity false negative | Non-merge behavior reported per rule |
 | CLUST-08 | Same fixture with Person ID labels hidden from algorithm | Output unchanged; labels used only for evaluation |
+| CLUST-09 | D-046 two LSH buckets/tables share a gallery pair | Canonical unordered pair is emitted once through a custom deduplication structure; self-pairs and reversed duplicates are absent. |
+| CLUST-10 | D-046 two gallery photos never share any bucket | No candidate pair is emitted for them; pair-source coverage limitation is reported rather than an inferred same-person edge. |
+| CLUST-11 | D-046 same gallery with changed K/L/seed | Candidate pairs and predicted components are rebuilt for the new fixed index; stale components cannot survive a configuration change. |
 
 ## J. Parameter sweep and evaluation
 

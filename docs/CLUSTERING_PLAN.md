@@ -1,6 +1,6 @@
 # Union-Find Clustering Plan
 
-**Structure choice: CONFIRMED — custom Union-Find (Disjoint Set Union).** The user also confirmed the system must return a group of photos belonging to the identified person. The grouping algorithm's relationship rule is still open.
+**Structure choice: CONFIRMED — custom Union-Find (Disjoint Set Union).** The user also confirmed the system must return a group of photos belonging to the identified person. D-046 fixes candidate-pair generation; the similarity/union threshold and validation rule remain open.
 
 ## Intended behavior
 
@@ -14,7 +14,7 @@
 
 ## Decisions required before cluster implementation
 
-1. **Pair generation:** use candidate pairs from LSH bucket co-membership, or another approved in-scope source?
+1. **Pair generation — RESOLVED by D-046:** after building one fixed LSH index, enumerate every unordered pair of distinct gallery indices co-occurring in a bucket. Canonicalize `(min(i,j),max(i,j))`; use a custom deduplication structure so repeated co-occurrences across buckets/tables yield one candidate pair. Rebuild predicted components if K/L/seed changes; Person IDs never generate pairs. Record counts. A pair absent from all shared buckets cannot be joined by this source.
 2. **Union condition:** cosine similarity threshold between pair embeddings, repeated bucket co-occurrence, or another defined criterion? An LSH bucket collision alone is not necessarily proof that two photos show the same person.
 3. **Threshold selection:** choose from validation data only; never tune on final test data. Exact selection method and threshold remain open.
 4. **Clustering timing:** build groups once during offline gallery index setup, or update/recompute after each change to gallery? Initial system is static local gallery unless user approves dynamic gallery editing.
@@ -30,12 +30,12 @@ Union-Find creates transitive components. A-B and B-C unions put A, B and C toge
 
 ## Recommended minimal rule (PROPOSAL ONLY)
 
-- Use LSH bucket co-membership to generate candidate pairs, deduplicate pairs, calculate cosine similarity for each pair in C++, and union pairs meeting a validation-selected threshold.
+- D-046 already approves LSH bucket co-membership and custom pair deduplication. Proposed next: calculate cosine similarity once per unique candidate pair and union pairs meeting a validation-selected threshold.
 - Run clustering after the LSH gallery index has been built and before runtime searches.
 - Map the top-ranked query match to its component and return the component's photo members.
 - Evaluate predicted components against identity annotations using a user-approved metric such as pairwise precision/recall/F1 or B-cubed; do not select metrics without approval.
 
-This is not approved until the user confirms pair generation, union rule, threshold protocol, query-to-component rule and metric.
+The remaining union rule, threshold protocol, query-to-component rule and metric require user approval. D-046 does not verify that any predicted component contains one person.
 
 ## Required tests
 

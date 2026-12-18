@@ -44,6 +44,7 @@
    **Task 6d outcome:** D-044 approves accounted C++ storage with explicit exclusions, nearest-rank p95, median-ratio speedup and sequential ascending K/L/seed index order, with validation/test passes before index release. Final machine/build, numeric acceptance targets and trade-off selection remain for later bounded Stage 1 tasks.
    **Task 6e outcome:** D-045 approves validation-only Pareto reporting without invented numeric performance targets and a tested `-O2 -DNDEBUG` build after full-gallery/largest-index preflight. One runtime default requires a later quality/speed preference; grouping, rejection and API contracts are the next Stage 1 tasks.
 7. **Grouping, rejection and API contract:** approve Union-Find pair/union/threshold semantics, known/unknown validation and empty-candidate policy, confidence decision, Swagger response fields and local image references; verify accepted/rejected examples against the response contract.
+   **Task 7a outcome:** D-046 approves co-bucket gallery pair generation with canonical custom deduplication and rebuild on K/L/seed change. Similarity/union threshold, remaining grouping semantics, rejection and API details remain separate bounded tasks.
 8. **Gate review:** reconcile requirements, test IDs, acceptance criteria and open questions; record results and request explicit approval before Stage 2.
 
 **Exit:** All Stage 2/3 blockers decided; acceptance criteria and tests approved; user approves Stage 2.
