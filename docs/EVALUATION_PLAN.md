@@ -31,7 +31,7 @@ This is the approved theory-aligned choice, not a claim that it has been empiric
 
 ## 3. Validation versus final test (recommended, requires approval)
 
-A parameter sweep can be used to study the K/L curve. However, if one configuration is selected as the final “best” setting, choosing and reporting it on the same query set can bias the reported result. A cleaner protocol is to use a validation query subset for configuration selection and a separate final test query subset for the final reported performance of the selected configuration. Whether the project has enough labeled images for this split must be checked first. If the data is too small, document the limitation and ask the user to approve a simpler protocol.
+D-037/D-042 provide separate frozen image-disjoint validation and final-test query selections for label-independent neighbour comparison. D-045 selects no setting on final-test observations: report a validation-only Pareto frontier, then assess any later user-approved single runtime default on final test without retuning. Identity-level configuration or rejection claims still require verified Person IDs and an identity-aware split.
 
 ## 4. Parameter sweep
 
@@ -88,7 +88,7 @@ For each approved configuration:
 7. Calculate neighbour quality from exact-search Face IDs. Calculate person/rejection/cluster quality only from verified held-out Person IDs; otherwise mark those label-dependent metrics blocked.
 8. Save raw observations and summary outputs.
 
-The query source is all successfully embedded images from each frozen 1,000-path validation/test selection; the actual usable counts are recorded. D-042 fixes seeds {1,2,3} and r=5. D-043 fixes warm-ups, repeats, search/build timing boundaries and median/p95 summaries. D-044 fixes nearest-rank p95, median-ratio speedup, accounted storage and run order. Run exact validation and exact final-test baselines first. Then process all 60 settings sequentially in ascending K, L, seed order; use each ready index for validation and final-test passes before releasing it. Record the actual order and failures. The final machine/build and preferred-configuration rule remain open; final-test results never select a setting.
+The query source is all successfully embedded images from each frozen 1,000-path validation/test selection; the actual usable counts are recorded. D-042 fixes seeds {1,2,3} and r=5. D-043 fixes warm-ups, repeats, search/build timing boundaries and median/p95 summaries. D-044 fixes nearest-rank p95, median-ratio speedup, accounted storage and run order. Run exact validation and exact final-test baselines first. Then process all 60 settings sequentially in ascending K, L, seed order; use each ready index for validation and final-test passes before releasing it. Record the actual order and failures. D-045 fixes validation-only Pareto selection and optimized-build preflight; final-test results never select a setting.
 
 ## 7. Required result displays
 
@@ -100,7 +100,9 @@ At minimum, generate:
 - A plot or heatmap showing query time/speedup across K and L.
 - A written interpretation explaining observed trends, best measured trade-offs, cases where recall drops, and whether/when LSH beats exact search.
 
-Do not declare a best K/L unless it is best under a stated metric/constraint. Do not claim one configuration is universally optimal.
+For D-045's validation frontier, aggregate each K/L setting's Final Neighbour Recall@5 as the mean across its three seed-level validation means; aggregate C++ time as the median of its three seed-level validation medians. Maximize recall and minimize time. A setting is dominated if another is at least as good on both axes and strictly better on one. Show all 20 settings, all three seed values, Candidate Recall@5, Top-1 neighbour overlap and accounted storage alongside the frontier. Do not declare a universal best or invent numeric pass targets. Any single runtime default needs a later user-approved quality/speed preference and must be assessed without final-test retuning.
+
+For final timing claims, preflight the approved MinGW target with the full accepted gallery and largest approved K/L index. If it cannot load them, stop and seek approval before changing toolchains. Use the tested C++14 engine built with `-O2 -DNDEBUG`; run correctness tests against that build, and record compiler/version, target architecture, build flags, commit, CPU/RAM/OS and actual accepted counts. Do not report an untested/debug build as final timing evidence.
 
 ## 8. Reproducibility and outputs
 

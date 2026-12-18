@@ -8,7 +8,7 @@
 2. **Raw observations:** one record per query/configuration/seed/repeat/mode with result Face IDs, C++ `algorithm_ns` query time, candidate count, cosine comparisons, build time and measured memory as relevant; include verified Person ID labels only in separate evaluation data when available. D-043 requires all three timed passes after 20 untimed warm-up queries per split/mode/configuration.
 3. **Summary table:** one row per D-042 K/L setting with Candidate Recall@5, final Top-5 neighbour recall and Top-1 neighbour overlap vs exact, LSH/exact query median and D-044 nearest-rank p95 from per-query three-repeat medians, median-ratio speedup, candidate count, comparisons, index build time and accounted C++ storage by component/total. Show gallery and peak query scratch separately, validation/test separately and seed variation from {1,2,3}; exact timing is measured once per split and reused. Add Top-1 person accuracy only with verified identity truth; otherwise show a blocked status, never a fabricated value.
 4. **Charts:** recall vs query time or speedup; recall over K/L; query time/speedup over K/L. Exact search is the reference line/value where appropriate.
-5. **Written interpretation:** impact of K and L, observed speed/recall trade-offs, index/memory costs, result variance, cases where LSH is slower than exact, and best configuration under the predeclared criterion.
+5. **Written interpretation:** impact of K and L, observed speed/recall trade-offs, index/storage costs, result variance, cases where LSH is slower than exact, and D-045's validation Pareto frontier. Do not claim a universal best; a single runtime default requires a later user-approved quality/speed preference.
 6. **Cluster output/report:** Union-Find component/group data and approved group-quality metrics compared with Person ID labels held out from the algorithm where verified labels exist; otherwise mark ground-truth quality evaluation blocked.
 7. **Unknown-person validation/report:** when verified labels permit, record in-gallery/out-of-gallery split, threshold-selection method and false-identification/rejection outcomes separately from neighbour recall and person Top-1 accuracy. If labels are unavailable, mark these metrics blocked rather than inventing them.
 
@@ -28,6 +28,7 @@
 - State exact baseline and metric formula.
 - No synthetic/illustrative data in dataset result charts; clearly label toy/unit-test data.
 - Captions/report must link to run ID, dataset split, seed and environment.
+- Include D-045's three-seed validation frontier (mean Final Neighbour Recall@5 versus median C++ query time across seeds), all settings and seed variation. Final-test data assess outcomes only and never select a setting.
 
 ## Proposed folder layout (not final until approved)
 
