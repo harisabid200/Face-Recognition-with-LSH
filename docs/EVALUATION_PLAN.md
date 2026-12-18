@@ -59,8 +59,8 @@ Candidate Recall@r explains whether true nearest neighbours were retrieved at al
 
 ### Speed and work
 
-- Median and distribution of C++ LSH query time per query.
-- Median and distribution of C++ exact query time per query.
+- D-043: three C++ search-time observations per accepted query after 20 warm-up queries per mode/configuration/split; retain the three values, take each query's median, then report the median and p95 across queries for each split and LSH seed.
+- The exact baseline runs once per split under the same warm-up/repeat rule and supplies one shared timing/Face ID reference for every K/L setting; do not multiply exact runs by 60.
 - Speedup = exact query time / LSH query time. A practical aggregate is median exact latency divided by median LSH latency over the same queries; confirm the aggregation rule and use it consistently.
 - Unique candidate count per query and aggregate distribution.
 - Cosine similarity comparison count per query.
@@ -75,20 +75,20 @@ Candidate Recall@r explains whether true nearest neighbours were retrieved at al
 
 If the interface is implemented, optionally measure image upload/decode + detection/preprocessing + embedding inference + IPC + C++ search + response. Keep this separate from the algorithm-only LSH-vs-exact comparison.
 
-## 6. Measurement procedure (details to approve)
+## 6. Measurement procedure (D-043 timing approved; memory and remaining details open)
 
 For each approved configuration:
 
 1. Load the same fixed embedding gallery.
 2. Build the LSH index; record elapsed build time and memory.
-3. Run an agreed warm-up policy.
-4. Execute each fixed query through LSH and exact search under the same timing boundary.
-5. Repeat measurements as agreed; capture per-query times instead of only one aggregate.
+3. For each split and mode/configuration, run the first 20 accepted queries in manifest order as untimed warm-ups; if fewer than 20 are accepted, warm all available queries and record that fact.
+4. Time three complete passes through every accepted query in frozen manifest order. LSH timing starts before signature generation and ends after bucket lookup, deduplication, cosine ranking and Max Heap selection. Exact timing starts before the first cosine comparison and ends after its Max Heap selection. Use C++ `std::chrono::steady_clock`, with the approved `algorithm_ns` response field. Exclude image/model work, IPC, response formatting and photo-group expansion.
+5. Run the exact baseline once per split using the same warm-up and three-pass policy; reuse its Face ID truth and timing reference for all 60 LSH indexes. Retain every query/repeat time. For each split and seed, compute each query's median over three repeats, then the median and p95 across queries. Record execution order.
 6. Verify counters against deterministic test fixtures.
 7. Calculate neighbour quality from exact-search Face IDs. Calculate person/rejection/cluster quality only from verified held-out Person IDs; otherwise mark those label-dependent metrics blocked.
 8. Save raw observations and summary outputs.
 
-The query source is all successfully embedded images from each frozen 1,000-path validation/test selection; the actual usable counts are recorded. D-042 fixes seeds {1,2,3} and r=5. Warm-up count, timing repetitions, aggregation method (median/mean/p95) and benchmark ordering remain open choices. Do not invent them.
+The query source is all successfully embedded images from each frozen 1,000-path validation/test selection; the actual usable counts are recorded. D-042 fixes seeds {1,2,3} and r=5. D-043 fixes warm-up count, timing repetitions, metric boundary, manifest-order query passes, median and p95 summaries and index-build boundary from hyperplane generation through a ready index, excluding gallery import. The precise p95 estimator, index memory method, speedup aggregation, run scheduling across configurations and final machine/build remain open; record actual execution order.
 
 ## 7. Required result displays
 

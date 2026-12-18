@@ -49,11 +49,11 @@ For each query, calculate cosine similarity against every gallery embedding, the
 For every D-042 pair K={4,8,12,16} × L={1,2,4,8,16} and each seed in {1,2,3} (60 indexed runs):
 
 1. Build the LSH index against one fixed gallery.
-2. Record index build time and memory according to the approved measurement method.
+2. Time index build from hyperplane generation through a ready index, excluding gallery import; record memory under a separately approved method.
 3. Run the same held-out query embedding set through LSH.
 4. Run exact search against the same gallery/query vectors.
 5. Calculate Face ID Candidate Recall@5, final Top-5 exact-neighbour overlap and Top-1 neighbour overlap. Compute person-level identification metrics only if verified Person IDs later permit them.
-6. Record per-query and aggregate timing, unique candidate counts and cosine comparisons.
+6. Apply D-043's 20-query warm-up and three manifest-order timed passes per split/mode/configuration. Record each C++ `algorithm_ns` value, each query's three-repeat median, and split/seed median and p95 across queries, plus unique candidate counts and cosine comparisons. Reuse one exact baseline per split across settings.
 7. Save raw records and produce comparison tables/charts.
 
 The query embeddings are precomputed for the algorithm benchmark so image decoding/model inference/HTTP overhead does not distort LSH-vs-exact comparison. D-042 uses every successfully embedded image from the frozen 1,000-path validation and 1,000-path final-test selections, recording failures and actual counts; any preferred setting is selected using validation only. Candidate/final neighbour Recall@5 compares Face IDs against exact search without Person IDs. Person accuracy and rejection/cluster truth require verified Person IDs and remain blocked without them. End-to-end timing may be reported separately.

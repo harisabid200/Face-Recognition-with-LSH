@@ -165,12 +165,12 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | EVAL-04 | D-042 K/L grid loader | Builds exactly 4 K values × 5 L values × 3 seeds = 60 indexes; each index serves both frozen query splits without changing its gallery or configuration; no missing/duplicate combination. |
 | EVAL-05 | K/L change | Correct number of hyperplanes/tables used |
 | EVAL-06 | Hyperplane seed repeat under D-041/D-042 | Same seed/config/toolchain regenerates the same sequence; all three seeds {1,2,3} are present and seed variation is reported without cherry-picking. |
-| EVAL-07 | Query time boundary | Measures only agreed C++ operations |
+| EVAL-07 | D-043 C++ query time boundary | `algorithm_ns` measures LSH signature/bucket/dedup/cosine/heap or exact cosine/heap at the same search-function boundary; excludes image/model work, IPC, serialization and photo-group expansion. |
 | EVAL-08 | Exact comparison counter | n comparisons per query (or approved defined count) |
 | EVAL-09 | LSH comparison counter | Equals number of unique candidates actually cosine-scored |
 | EVAL-10 | Speedup calculation | Matches exact-time / LSH-time formula for agreed aggregate statistic |
 | EVAL-11 | Candidate count aggregation | Matches raw observation records |
-| EVAL-12 | Index build time/memory | Boundary and units are documented; values trace to run |
+| EVAL-12 | Index build time/memory | D-043 build time starts at hyperplane generation and ends at ready index, excluding gallery import; memory uses its later approved method, with boundaries/units documented and values tracing to run. |
 | EVAL-13 | Raw result schema | Required config/provenance/metric fields present |
 | EVAL-14 | Summary table | Values recompute from raw records |
 | EVAL-15 | Charts | Axes, units, K/L labels and metric definitions present |
@@ -181,6 +181,9 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | EVAL-20 | Missing identity mapping | Unknown-person validation and false-identification metrics are blocked and clearly reported, never inferred from embeddings |
 | EVAL-21 | Label-independent D-042 K/L fixture | Candidate/final Recall@5, Top-1 neighbour overlap and work metrics recompute from Face IDs and exact results without a Person ID field. |
 | EVAL-22 | D-037 selected query image fails D-035 preprocessing | Actual accepted validation/test counts and rejection reason are recorded; query is not silently replaced, and all K/L/exact runs use the same accepted vectors. |
+| EVAL-23 | D-043 warm-ups and timed passes on a small fixed query fixture | First `min(20,q)` accepted queries run untimed once per split/mode/configuration, followed by exactly three full manifest-order timed passes; every query/repeat `algorithm_ns` and execution order is retained. |
+| EVAL-24 | D-043 exact baseline reuse | One exact three-pass baseline per split supplies truth and timing for all 60 indexes; no K/L-specific exact remeasurement or duplicated exact raw records. |
+| EVAL-25 | D-043 timing aggregation fixture | Each query's median of three values and split/seed median and p95 across query medians recompute from raw records under the later approved p95 estimator. |
 
 ## K. Python/C++ IPC and API (D-039/D-040 framing and lifecycle approved)
 
