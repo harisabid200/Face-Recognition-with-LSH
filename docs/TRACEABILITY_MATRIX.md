@@ -15,7 +15,7 @@ Every requirement must map to at least one test or review acceptance item. A mis
 | FR-10 Candidate retrieval/dedup | CAND-01..06 |
 | FR-11 Cosine + Max Heap ranking | COS-01..07, HEAP-01..07, QUERY-01..08 |
 | FR-12 Exact baseline | QUERY-03..06, EVAL-01..17 |
-| FR-13/14 Union-Find group output | UF-01..UF-10, CLUST-01..19, GROUP-01..GROUP-05 |
+| FR-13/14 Union-Find group output | UF-01..UF-10, CLUST-01..19, GROUP-01..08 |
 | FR-15/16 K/L sweep | EVAL-01..17, EVAL-21..29, DOC-06..DOC-08 |
 | FR-17 Metrics | EVAL-02..03, EVAL-07..16, EVAL-25..26, AC-8-03..07 |
 | FR-18 Results display | EVAL-13..17, DOC-09..10, AC-8-05..07 |

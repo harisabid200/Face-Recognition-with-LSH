@@ -48,6 +48,7 @@
    **Task 7b outcome:** D-047 approves once-per-unique-pair cosine scoring and inclusive configurable-tau Union-Find edges; bucket collisions alone never union. Numeric tau/calibration, group selection/output, rejection and API remain separate bounded tasks.
    **Task 7c outcome:** D-048 requires explicit finite tau for unlabeled predicted groups with no default, records it with gallery/K/L/seed, and leaves search available when grouping is unavailable for missing tau. Identity-aware calibration and group display/rejection remain separate bounded tasks.
    **Task 7d outcome:** D-049 approves one complete static component build after the gallery LSH index, keyed by gallery manifest/K/L/seed/tau, with singleton rebuild on change and no partial publication. Actual build-failure handling and query-to-group/output remain separate bounded tasks.
+   **Task 7e outcome:** D-050 approves raw LSH/exact group selection from the top-ranked gallery Face ID's component and returns every member once in frozen gallery order. No hit/missing tau yields zero members with an application reason; corrupt components are errors. Confidence-gated display remains a later bounded task.
 8. **Gate review:** reconcile requirements, test IDs, acceptance criteria and open questions; record results and request explicit approval before Stage 2.
 
 **Exit:** All Stage 2/3 blockers decided; acceptance criteria and tests approved; user approves Stage 2.

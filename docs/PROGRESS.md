@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a, 7b, 7c and 7d complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a, 7b, 7c, 7d and 7e complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -38,6 +38,7 @@
 - D-047 fixes inclusive finite cosine-threshold edges for unique co-bucket pairs, with one score per pair and explicit transitive chain behavior. D-048 resolves unlabeled tau input; identity-aware calibration remains open.
 - D-048 requires explicit finite tau in [-1,1] to build unlabeled predicted/unverified groups, with no default; missing tau leaves search available with grouping unavailable and an explicit reason. Identity-aware tau calibration remains blocked without valid labels and a separate metric decision.
 - D-049 fixes one static complete component build after index construction, keyed by accepted gallery manifest/K/L/seed/tau, with singleton rebuild on input change and no partial publication.
+- D-050 fixes raw top-hit component selection for LSH/exact and returns all member Face IDs once in frozen gallery order, without adding the query to Union-Find. Service display/rejection remains open.
 
 ## Blocking facts/questions
 
@@ -45,7 +46,7 @@
 2. dlib model/detector/preprocessing and official source package are selected; Stage 4 must check/install approved Windows x64 build prerequisites, download official weights, pin hashes and verify actual 128-D output before inference claims.
 3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four structure primitive contracts are approved; implementation awaits the Stage 2 gate.
 4. Gaussian hyperplanes, grid/seeds/r=5 neighbour metrics, timing/repeats/warm-ups, storage/aggregation/run order, validation Pareto reporting and optimized-build preflight are approved by D-041..D-045. The MinGW 32-bit target's final full-gallery suitability remains unverified; a single runtime default awaits a later quality/speed preference.
-5. D-046..D-049 approve Union-Find pairs, edge rule, explicit unlabeled tau path and static transactional build; identity-aware calibration, actual build-failure handling and group display details remain open. No unlabeled group is a verified same-person identity.
+5. D-046..D-050 approve Union-Find pair/edge/tau/build and raw top-hit component/member rules; identity-aware calibration, actual build-failure handling and confidence-gated group display remain open. No unlabeled group is a verified same-person identity.
 6. Approve known/unknown validation and rejection criterion, including an empty-LSH-candidate retrieval method; verified identity labels are needed for false-identification evaluation.
 
 ## Stage tracker
@@ -53,9 +54,9 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a, 7b, 7c and 7d complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice, offline CSV, IPC, full evaluation contract and clustering pair/edge/tau/build rules. Group display, rejection and API decisions remain open; no DSA implementation. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a, 7b, 7c, 7d and 7e complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice, offline CSV, IPC, full evaluation contract and clustering pair/edge/tau/build/top-hit rules. Group display, rejection and API decisions remain open; no DSA implementation. |
 | 2 — custom C++ DSA structures | BLOCKED | All four primitive rules approved; Stage 1 gate remains open. No structure implementation approved. |
-| 3 — standalone C++ engine | BLOCKED | Hyperplane generator/bit order and co-bucket cosine edge/explicit-tau/static-build rule specified; remaining LSH/query/ranking/exact and group-display contracts, plus earlier stage gates, still open. |
+| 3 — standalone C++ engine | BLOCKED | Hyperplane generator/bit order and co-bucket cosine edge/explicit-tau/static-build/top-hit group rule specified; remaining LSH/query/ranking/exact and service-display contracts, plus earlier stage gates, still open. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | Service contract and result image mapping need approval. |
@@ -64,6 +65,11 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-18 — Stage 1 Task 7e: top-hit raw component members
+
+- User approved D-050: raw LSH/exact results select the complete component of the top-ranked gallery Face ID and return every member once in frozen gallery order. The query never joins the gallery; no hit/missing tau gives zero raw members with an application reason; corrupt components error. Identified-group presentation still requires a separately approved confidence rule.
+- Updated pipe/grouping/test contracts and GROUP-01/02/07/08 future tests. Documentation assertions passed 14/14; a synthetic component fixture verified unique members in frozen gallery order, zero members for no hit/missing tau and an error for a corrupt top-hit component; stale-live-rule scan and `git diff --check` passed. Executable group tests: 0 run, pending Stage 3/6. AC-1-06 remains partial pending truth metric and display/rejection decisions.
 
 ### 2026-12-18 — Stage 1 Task 7d: static transactional component build
 

@@ -245,12 +245,14 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 
 | ID | Test | Expected |
 |---|---|---|
-| GROUP-01 | Query's top match belongs to known synthetic component | Approved query-to-component policy selects that component |
-| GROUP-02 | Component has multiple Face IDs | All approved group members returned once |
+| GROUP-01 | D-050 LSH and exact top match belongs to known synthetic component | Each mode selects that top-ranked gallery Face ID's component; query embedding is not inserted/unioned. |
+| GROUP-02 | D-050 component has multiple Face IDs | Every member Face ID is returned exactly once in frozen gallery-index order, including the top hit. |
 | GROUP-03 | Cluster member Face ID maps to image reference | Python service returns correct local photo reference |
 | GROUP-04 | Missing/corrupt image path | Controlled missing-photo behavior; no invalid path exposure |
 | GROUP-05 | Ground-truth Person ID supplied only to evaluator | Returned group unchanged if labels hidden from prediction code |
 | GROUP-06 | Rejected query | No component is presented as an identified person's photo group; ranked candidates remain available and unconfirmed |
+| GROUP-07 | D-050 no ranked hit or no component set because tau is missing | Raw group count is zero and the application gives the appropriate availability reason; gallery search remains available when tau is absent. |
+| GROUP-08 | D-050 valid top-ranked Face ID has missing/corrupt component | Search reports an error instead of a successful empty group. |
 
 ## N. Python application service
 
