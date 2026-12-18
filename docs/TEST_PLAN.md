@@ -67,7 +67,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | HASH-02 | Insert multiple record indices under the same signature | One key owns a bucket retaining all indices in insertion order; `key_count` remains one. |
 | HASH-03 | Choose two distinct canonical keys whose 32-bit FNV-1a hashes map to the same slot | Separate chaining keeps both keys and their own buckets accessible; matching is by bit count and packed bytes, not hash alone. |
 | HASH-04 | Insert seven distinct keys into the initial eight-slot table | Seventh new key crosses the 75% threshold, doubles slots to 16 and rehashes; all earlier buckets and indices remain accessible. Existing-key append alone does not rehash. |
-| HASH-05 | Find a missing key and an invalid packed key; clear and find again | `find` returns `nullptr`; invalid key insertion fails without mutation; clear removes all keys while retaining slot count. |
+| HASH-05 | Find a missing key and an invalid packed key; failed D-054 assignment; clear and find again | `find` returns `nullptr`; invalid key insertion and assignment fail without mutation; clear removes all keys while retaining slot count. |
 | HASH-06 | Insert the same record index twice into one bucket; inject append/rehash allocation failures | Both index entries remain in the bucket and are deduplicated later by candidate retrieval; failed insert returns false without losing or changing prior bucket contents and without leaks. Copy is unavailable; move transfers ownership safely. |
 | LSH-01 | Negative dot product | Bit 0 |
 | LSH-02 | Exact zero dot product | Bit 1 |

@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 IN PROGRESS — Task 1 Dynamic Array complete.** The user approved this specific task. DA-01..08 pass; Hash Table, Max Heap and Union-Find remain separate tasks. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 IN PROGRESS — Tasks 1–2 Dynamic Array and Hash Table complete.** D-055 authorizes finishing Stage 2 structures autonomously, one tested and pushed task at a time. Max Heap and Union-Find remain. No model installation, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -22,7 +22,7 @@
 - The search contract uses stable Face IDs and 128-D embeddings with optional verified Person IDs kept separately for identity-dependent evaluation. The C++ search contract is dataset-independent; the selected project dataset remains the CelebA slice. Valid labels may be joined later without changing the search interface.
 - D-028/D-029 select installed MinGW.org g++ 6.3.0 targeting `mingw32`, C++14, `mingw32-make` and a narrow C++ facility allowlist for initial independent builds. The final dataset-scale suitability of this 32-bit target is unverified.
 - D-030 specifies the custom Dynamic Array API, growth, bounds, ownership, failure and complexity contract; Stage 2 Task 1 implements it in `templates/dynamic_array.hpp` and tests it with DA-01..08.
-- D-031 specifies the custom Hash Table and packed signature-key contract, collision handling, bucket ownership, growth, failure behavior and costs; no Hash Table source exists yet.
+- D-031/D-054 specify the custom Hash Table and packed SignatureKey construction; Stage 2 Task 2 implements/tests the table and bucket storage in `templates/hash_table.hpp`.
 - D-032 specifies the custom Max Heap API, all-candidate build, finite-score validation, deterministic score/index ranking, ownership and top-r extraction; no Max Heap source exists yet.
 - D-033 authorizes completing remaining Stage 1 tasks sequentially, with each bounded task verified, documented, committed and pushed; unresolved choices still require focused approval. D-034 specifies the Union-Find primitive with path compression, union-by-size and deterministic equal-size ties; no Union-Find source exists yet.
 - D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. No package or model weights have been installed/downloaded. The Windows x64 extension-build prerequisites and actual model output remain to be verified in Stage 4.
@@ -44,7 +44,7 @@
 
 1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1 and the remaining Stage 1 sequence under D-033. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
 2. dlib model/detector/preprocessing and official source package are selected; Stage 4 must check/install approved Windows x64 build prerequisites, download official weights, pin hashes and verify actual 128-D output before inference claims.
-3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. Dynamic Array is implemented and tested; the other three structures await their own Stage 2 tasks.
+3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. Dynamic Array and Hash Table are implemented/tested; Max Heap and Union-Find remain Stage 2 tasks under D-055.
 4. Gaussian hyperplanes, grid/seeds/r=5 neighbour metrics, timing/repeats/warm-ups, storage/aggregation/run order, validation Pareto reporting and optimized-build preflight are approved by D-041..D-045. The MinGW 32-bit target's final full-gallery suitability remains unverified; a single runtime default awaits a later quality/speed preference.
 5. D-046..D-053 approve label-independent Union-Find pair/edge/tau/build, raw top-hit members, requested-build failure and unverified/confidence-gated display. Identity-aware tau and known/unknown confidence calibration remain blocked without valid labels, an approved split and an objective. No unlabeled group is a verified same-person identity.
 6. The service's exact fallback for empty normal LSH candidates is fixed by D-052; actual executable checks await Stages 6–9. Valid identity labels are needed for false-identification evaluation.
@@ -55,7 +55,7 @@
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
-| 2 — custom C++ DSA structures | IN PROGRESS | Task 1 Dynamic Array passes DA-01..08 and AC-2-01. Hash Table, Max Heap and Union-Find await separate task approvals; Stage 2 gate is not yet met. |
+| 2 — custom C++ DSA structures | IN PROGRESS | Tasks 1–2 pass DA-01..08, HASH-01..06, LSH-08 and AC-2-01/02. D-055 authorizes remaining Max Heap and Union-Find tasks; Stage 2 gate is not yet met. |
 | 3 — standalone C++ engine | BLOCKED | Algorithm, numeric and raw grouping contracts specified; implementation awaits Stage 2 and a task-specific approval. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-18 — Stage 2 Task 2: custom Hash Table and packed key
+
+- User approved the recommended D-054 transactional `SignatureKey::assign` interface and then authorized autonomous Stage 2 completion (D-055). Implemented a plain C++14 owned packed key, FNV-1a slot hash, custom separate-chaining nodes, Dynamic Array buckets, initial 8 slots, 75% rehash, clear/reuse, move ownership and failure-safe insertion. No STL container, LSH engine, dataset/model or other structure was added.
+- Test-first red run stopped at the missing header. `mingw32-make test-hash-table` then **PASS**: HASH-01..06 and LSH-08 **7/7**, production allocation fixture **1/1**. `mingw32-make test-dynamic-array` **PASS**: DA-01..08 **8/8** plus production fixture **1/1**. `mingw32-make smoke` **PASS**. `g++ -std=c++14 -Wall -Wextra -pedantic -O2 -DNDEBUG tests/test_hash_table.cpp -o test_hash_table_opt.exe` and `.\test_hash_table_opt.exe` **PASS 7/7**; the temporary executable was removed. Tests cover key copies/padding/length, collision, duplicate bucket order, rehash, invalid/missing lookup, clear, move, allocation and key-copy failure. No task tests skipped.
+- **AC-2-02 PASS** and D-031/D-054 specified API/invariants/ownership/complexity align with the header. The remaining Stage 2 structures and full gate remain pending.
 
 ### 2026-12-18 — Stage 2 Task 1: custom Dynamic Array
 

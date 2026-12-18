@@ -3,14 +3,20 @@ CXXFLAGS := -std=c++14 -Wall -Wextra -pedantic
 SMOKE_EXE := toolchain_smoke.exe
 DA_TEST_EXE := test_dynamic_array.exe
 DA_DEFAULT_EXE := test_dynamic_array_default.exe
+HASH_TEST_EXE := test_hash_table.exe
+HASH_DEFAULT_EXE := test_hash_table_default.exe
 
-.PHONY: smoke test-dynamic-array
+.PHONY: smoke test-dynamic-array test-hash-table
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 
 test-dynamic-array: $(DA_TEST_EXE) $(DA_DEFAULT_EXE)
 	.\$(DA_TEST_EXE)
 	.\$(DA_DEFAULT_EXE)
+
+test-hash-table: $(HASH_TEST_EXE) $(HASH_DEFAULT_EXE)
+	.\$(HASH_TEST_EXE)
+	.\$(HASH_DEFAULT_EXE)
 
 $(SMOKE_EXE): cpp/toolchain_smoke.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
@@ -19,4 +25,10 @@ $(DA_TEST_EXE): tests/test_dynamic_array.cpp templates/dynamic_array.hpp
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 $(DA_DEFAULT_EXE): tests/test_dynamic_array_default.cpp templates/dynamic_array.hpp
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(HASH_TEST_EXE): tests/test_hash_table.cpp templates/hash_table.hpp templates/dynamic_array.hpp
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(HASH_DEFAULT_EXE): tests/test_hash_table_default.cpp templates/hash_table.hpp templates/dynamic_array.hpp
 	$(CXX) $(CXXFLAGS) $< -o $@

@@ -1,6 +1,6 @@
 # Staged Development Plan
 
-**Execution rule:** One bounded task and one stage at a time. Stage approval permits task planning only. Before each task, present its deliverable, reason, expected files, acceptance criteria, tests and blockers; wait for explicit task-specific approval before implementation. Then implement only that task, run its tests, fix failures, update Markdown, report evidence and unresolved issues, and stop for approval before the next task. Do not build later stages as a bonus.
+**Execution rule:** One bounded task and one stage at a time. Stage approval permits task planning only. Before each task, present its deliverable, reason, expected files, acceptance criteria, tests and blockers; wait for explicit task-specific approval before implementation except in the user-authorized Stage 1 and Stage 2 sequences (D-033/D-055). Then implement only that task, run its tests, fix failures, update Markdown and commit/push it before the next task. Do not build later stages as a bonus.
 
 **Stage 1 authorization (D-033):** The user subsequently authorized completing the remaining Stage 1 tasks sequentially without another routine task approval at each boundary. Each bounded task still requires its own verification, documentation, commit and push. Genuinely unsettled choices still need a focused answer; Stage 2 still requires its separate gate.
 
@@ -67,6 +67,8 @@
 No STL container/algorithm may substitute for these structures. Wider standard-library rules follow the allowlist from Stage 1.
 
 **Task 1 outcome:** The user approved the D-030 Dynamic Array implementation. The custom header and DA-01..08 deterministic C++14 tests are complete; AC-2-01 passes. Hash Table, Max Heap and Union-Find are separate later tasks and are not started by this approval.
+
+**Task 2 outcome:** D-031/D-054's custom Hash Table, owned packed SignatureKey and bucket storage pass HASH-01..06 and LSH-08 with C++14 synthetic fixtures. AC-2-02 passes. D-055 authorizes proceeding to Max Heap as a separate bounded task after this task is committed and pushed.
 
 **Exit:** All structure contracts/tests pass; user approves Stage 3.
 

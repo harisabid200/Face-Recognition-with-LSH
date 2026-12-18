@@ -36,6 +36,9 @@
 - `templates/dynamic_array.hpp` — D-030 custom contiguous Dynamic Array implementation.
 - `tests/test_dynamic_array.cpp` — deterministic DA-01..08 structure tests and allocation/copy failure fixtures.
 - `tests/test_dynamic_array_default.cpp` — isolated smoke check using the production allocation path.
+- `templates/hash_table.hpp` — D-031/D-054 packed SignatureKey and custom separate-chaining Hash Table.
+- `tests/test_hash_table.cpp` — deterministic HASH-01..06 and LSH-08 tests with allocation-failure fixtures.
+- `tests/test_hash_table_default.cpp` — isolated smoke check using the production Hash Table allocation path.
 - `Makefile` — approved C++14 smoke and Dynamic Array test targets.
 - `.gitignore` — excludes generated local test executables from Git.
 

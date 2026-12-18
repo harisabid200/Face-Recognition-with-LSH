@@ -1,3 +1,5 @@
 /toolchain_smoke.exe
 /test_dynamic_array.exe
 /test_dynamic_array_default.exe
+/test_hash_table.exe
+/test_hash_table_default.exe
