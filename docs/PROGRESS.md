@@ -66,6 +66,12 @@
 
 ## Session log
 
+### 2026-12-19 — Stage 3 Task 2 proposal: offline gallery CSV importer
+
+- Proposed the next independently testable Stage 3 task after D-058: parse D-038's ASCII/LF gallery CSV from a C++ input stream into the existing custom `DynamicArray<GalleryRecord>`, publishing the new gallery only after the entire file validates. The proposed implementation uses the existing custom Hash Table with 256-bit packed Face ID bytes for duplicate detection and classic-locale C++ stream parsing for exact decimal tokens. This requires a narrow approval to add `<locale>`/`std::locale::classic` to D-029's facility boundary.
+- Proposed tests cover valid ordered rows, 127/129 dimensions, malformed/duplicate IDs, bad header/count, blank/extra rows, non-ASCII/CRLF, malformed/non-finite numeric tokens, boundary binary64 values and unchanged target on failure. A Python-exporter round trip remains for Stage 4; no source, dependency or dataset file was changed in this proposal.
+- Task 2 and the added standard-library facility await explicit user approval. Stage 3 remains IN PROGRESS; Task 1 remains PASS. The L-table ownership/move-only-array question is unrelated to this importer task.
+
 ### 2026-12-19 — Stage 3 Task 1: C++ gallery record and validation
 
 - User approved Stage 3 entry and the first task as D-058. Implemented `GalleryRecord` with an opaque `std::string` Face ID and fixed 128-double embedding, plus a record validator for 64 lowercase-hex ID characters and finite coordinates. The record contains no Person ID, dataset filename or image path. The type and tests use the approved plain C++ style and D-029 facilities only.

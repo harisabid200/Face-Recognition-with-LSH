@@ -12,6 +12,8 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Current Stage 3 gate (2026-12-19):** Stage 2 has passed and the user approved Stage 3 entry plus Task 1 as D-058. The fixed 128-double gallery record and record-level validation passed synthetic tests. The offline CSV importer and L-table ownership/move-only-array choice remain separate Stage 3 tasks requiring their own approval.
 
+**Current Task 2 proposal:** approval is pending for the D-038 offline CSV importer, including (1) reuse of the custom `HashTable` with 256-bit packed Face ID bytes to reject duplicates, and (2) the narrow addition of `<locale>`/`std::locale::classic` for deterministic decimal parsing in C++ streams. Neither choice changes the CSV schema or authorizes an STL container. The later L-table ownership choice does not block Task 2.
+
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|
 | 1, 25, 54 — Person ID source and permitted unlabeled work | **Partly resolved by D-026/D-027:** user has no labels now; dataset-independent label-free search path is approved. D-055 authorizes autonomous Stage 2 structures; identity-dependent Stage 4/6/8 work remains blocked. | Future annotation source, provenance, slice coverage and identity-aware split are open. No alternative dataset source or labels were selected. |
