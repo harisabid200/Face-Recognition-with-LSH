@@ -38,7 +38,7 @@ The C++ search/index/grouping logic operates on the approved 128-D gallery and q
 1. Python reads the approved CelebA subset and any verified, approved identity annotations; label-dependent work remains blocked if annotations are absent.
 2. Python applies the same approved face detector/preprocessing/model intended for query images.
 3. Python creates one 128-D embedding for each valid image and retains Face ID plus Person ID metadata only where verified; Person ID stays outside prediction input.
-4. Python writes an approved interchange file (format still open).
+4. Python writes the D-038 versioned gallery CSV containing opaque Face IDs and 128-D vectors, while retaining source/image references and optional verified Person IDs separately.
 5. C++ imports and validates the gallery records.
 6. C++ stores embeddings/records using custom structures and builds the configured LSH index. The gallery/index is retained for subsequent queries.
 

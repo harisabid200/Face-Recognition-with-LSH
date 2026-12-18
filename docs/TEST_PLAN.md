@@ -30,18 +30,21 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 
 | ID | Test | Expected |
 |---|---|---|
-| DATA-01 | Valid record with Face ID, 128 finite floats and optional verified Person ID metadata | Search fields preserved within approved precision; any verified label retained only for evaluation |
+| DATA-01 | D-038 CSV with exact `SFRGALLERY,1,128,<count>` header and valid 64-lowercase-hex Face ID plus 128 finite decimal values per row | Python export and C++ import preserve record count/order, IDs and binary64 values; optional verified Person ID stays only in separate evaluation metadata. |
 | DATA-02 | 127-dimensional vector | Rejected/handled by explicit policy; never padded silently |
 | DATA-03 | 129-dimensional vector | Rejected/handled; never truncated silently |
-| DATA-04 | Duplicate Face ID | Detected and explicit policy applied |
+| DATA-04 | Duplicate source key or opaque Face ID in the Python manifest; duplicate Face ID in C++ CSV | Detected; export/import fails without publishing a partial gallery. |
 | DATA-05 | Missing Face ID or missing Person ID metadata | Missing Face ID fails; missing Person ID blocks label-dependent evaluation and is reported, not invented |
-| DATA-06 | Invalid numeric token | Explicit validation failure |
+| DATA-06 | Invalid numeric token, empty field, extra field, non-64-hex ID, unsupported version or wrong header count | Whole import fails with a clear error; no partial gallery/index or ready handshake. |
 | DATA-07 | NaN/infinity | Rejected as invalid embedding |
-| DATA-08 | Export/import fixture round-trip | Count, IDs, dimensions and values preserved |
+| DATA-08 | Small D-038 Python export → C++ importer fixture round-trip, including finite binary64 boundary values | Count, stable row order, opaque IDs, 128 dimensions and exact binary64 values preserved using 17 significant digits. |
 | DATA-09 | Same image path in gallery and query split | Leakage detector rejects split |
 | DATA-10 | Query truth label passed to engine request | Contract test ensures label is absent |
 | DATA-11 | Same approved 128-D gallery/query search records paired with and without separate evaluation-only Person ID metadata | C++ search and predicted components are identical; no CelebA-specific filename/CSV field is required by the search contract. This is a future implementation test, not a completed test. |
 | DATA-12 | Valid identity mapping becomes available after label-free records exist | Evaluator can join verified Person IDs by approved stable Face ID mapping; invalid, missing or duplicate mappings are rejected/blocked without changing prediction inputs. This is a future implementation test. |
+| DATA-13 | Hash the same namespace/source key twice; change either one; use Unicode, commas or quotes in a source key | Same input yields the same lowercase 64-hex Face ID; changed input changes fixture ID; CSV remains parseable because only opaque hex enters it. Collision/duplicate checks reject conflicting manifest entries. |
+| DATA-14 | D-038 fixed CelebA example `000001.jpg` under `celeba-kaggle-29561-37705-v1` | Face ID equals `0a7182b6fd76437338dc45e94c83c73d6140e103759683c670ba836d7191a42d`; no Person ID is derived. |
+| DATA-15 | One selected gallery image is rejected by D-035 before export | Local report records its source key/reason; header equals actual accepted rows; no replacement image is selected; every K/L and exact run uses the same frozen accepted gallery. |
 
 ## B. Dynamic Array
 

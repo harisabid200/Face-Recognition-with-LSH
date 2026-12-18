@@ -9,7 +9,7 @@ Status: `CONFIRMED`, `OPEN` or `PROPOSED`. Confirmed user decisions are recorded
 - **FR-03 Gallery preprocessing — CONFIRMED:** Python applies the approved face detection/alignment/preprocessing to gallery images.
 - **FR-04 Embeddings — CONFIRMED:** Use the D-035/D-036 official dlib pretrained ResNet model/source package to produce exactly 128 finite floats for each usable face; verify the actual output and build in Stage 4.
 - **FR-05 Query preprocessing — CONFIRMED:** Query photo goes through the same Python processing/model as gallery images.
-- **FR-06 Offline gallery transfer — CONFIRMED CONCEPT:** Python exports each Face ID and embedding; Person ID is evaluation metadata only when verified annotations are available. C++ imports/validates gallery search records without using Person ID for prediction. Exact file format is open.
+- **FR-06 Offline gallery transfer — CONFIRMED (D-038):** Python exports the versioned offline CSV with opaque SHA-256 Face IDs and exactly 128 finite embedding values; a separate Python manifest maps IDs to source images. Person ID remains evaluation metadata only when verified annotations are available. C++ validates and atomically imports gallery search records without using Person ID for prediction.
 - **FR-07 Custom DSA — CONFIRMED:** C++ implements Dynamic Array, Hash Table/buckets, Max Heap and Union-Find under root `templates/`; no STL substitution. D-029 specifies the approved non-container C++ facility allowlist; unlisted facilities need separate approval.
 - **FR-08 LSH index — CONFIRMED:** C++ builds L independent random-hyperplane tables, each with K hyperplanes/bits.
 - **FR-09 Signature — CONFIRMED:** For dot product `<0`, bit 0; for `>=0`, bit 1; concatenate K bits in documented order.

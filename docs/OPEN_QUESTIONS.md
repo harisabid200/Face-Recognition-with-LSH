@@ -18,7 +18,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 | 10–13 — Dynamic Array, Hash Table, Heap, Union-Find APIs | **Resolved by D-030/D-031/D-032/D-034:** all four custom-structure primitive contracts and future tests approved. | Pair generation, union trigger and grouping output are separate Stage 1 questions. No custom structure source has been implemented. |
 | 14–16 — ranking, empty candidates and cosine edge cases | **Partly resolved by D-032:** face-level heap ranking and deterministic score/index tie rule approved. | Numeric r default/limit, grouping selection from ranked faces, empty-candidate retrieval and zero-norm/clamp policy remain open before their relevant tasks. |
 | 17–22 — embedding model, detection, dependencies, image errors and image refs | **Questions 17–21 resolved at specification level by D-035/D-036:** official dlib source, frontal detector, five-point alignment and 128-D ResNet model selected; actual package build and model output await Stage 4. | Question 22 remains open: safe local image references. Windows x64 build prerequisites for official dlib are not installed/verified; no dependency/model download occurred. |
-| 26–30 — gallery format and persistent pipe protocol | Stage 1 before Stage 5; controls precision, framing, readiness and crash recovery. | Text versus binary gallery export; newline versus length-prefix pipe messages; serialized versus queued requests. **Recommend:** favor a versioned, inspectable interchange if precision/size tests pass, and a framed protocol with request IDs and stderr diagnostics. |
+| 26–30 — gallery format and persistent pipe protocol | **Questions 26–27 resolved by D-038:** versioned ASCII gallery CSV, opaque hashed Face IDs and all-or-nothing import specified. | Questions 28–30 remain: runtime pipe framing, readiness/failure and sequential processing. No C++ importer or IPC has been implemented. |
 | 31 — hyperplane distribution | Stage 1 before Stage 3; determines reproducible LSH index construction. | Standard Gaussian or another justified isotropic distribution. **Recommend:** independent `N(0,I_128)` normals and recorded seeds; theory supports angular LSH, but CelebA suitability is unmeasured. |
 | 32–41 — K/L grid, seeds, metrics, timing, memory and selection rule | Stage 1 before Stage 8; determines fair, reproducible comparisons. | Approve full grid, query count, r, repeats, timing/memory method and criterion for “best”. **Recommend:** choose values after slice size is fixed, test multiple K and L values against exact with common precomputed queries, and separate neighbour recall from person accuracy. |
 | 42–48 — Union-Find pair, union, threshold, query-component and output rules | Stage 1 before Stage 3 grouping/Stage 8 evaluation; false merges are transitive. | Co-bucket or all-pairs pairs; cosine/other union rule; component of top match or voting; full/top-N group. **Recommend:** consider deduplicated co-bucket pairs plus cosine validation threshold, then test chain merges; this is not an approved rule. |
@@ -60,7 +60,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 19. **RESOLVED for Stage 1 specification by D-036:** official `dlib` 20.0.1 source distribution; no third-party binary wheel selected. Before Stage 4 installation, verify/propose the missing Windows x64 build prerequisites and seek that stage's task approval. No other Python imaging framework is approved.
 20. **RESOLVED by D-035:** reject unreadable/corrupt, no-face, multi-face, landmark/model-failure and non-128/non-finite output with recorded reasons; no partial/fabricated vector. API error serialization is still open under question 49.
 21. **Specified, empirical check pending:** dlib's official model documents 128-D output; Stage 4 must run a real inference and enforce length/finite validation before accepted records.
-22. Do gallery records need source image paths/relative URLs for displaying group photos? How will path traversal and missing files be handled?
+22. **Partly resolved by D-038:** source image references stay in Python's Face ID manifest, outside the C++ gallery CSV. Safe path resolution, missing-file behavior and API presentation remain open.
 
 ## Dataset split and ground truth — before Stage 3/benchmark
 
@@ -70,8 +70,8 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 ## Data exchange and persistent IPC — before Stage 4 integration
 
-26. Offline gallery interchange format: CSV or binary? Compare inspectability, file size, parse time and precision first.
-27. Record schema: header, delimiters, stable ID encoding, numeric precision, malformed-row policy and version identifier?
+26. **RESOLVED by D-038:** versioned offline ASCII CSV; actual file size, parse time and numeric round-trip await implementation and must be reported rather than assumed.
+27. **RESOLVED by D-038:** exact header, 64-hex opaque Face IDs, 128 decimal values with 17 significant digits, stable row order and all-or-nothing import. Person IDs/image refs stay in separate Python metadata.
 28. Pipe protocol framing and serialization: newline-delimited records, length-prefixed messages or another option? Define maximum message size and parse/error response.
 29. Startup handshake, gallery-load failure, process timeout, crash/restart and graceful shutdown behavior?
 30. Sequential single-request processing acceptable initially, or is concurrent request queuing required? Keep architecture minimal.

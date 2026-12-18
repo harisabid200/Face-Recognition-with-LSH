@@ -73,7 +73,7 @@ The 10,000 selected image paths were checked for existence; contents were not de
 - [x] Inspect actual extracted directory; record relative paths and filename pattern. Original ZIP remains unavailable for inspection.
 - [x] Confirm whether the extracted directory contains `identity_CelebA.txt`, an identity CSV, or another documented filename-to-Person-ID mapping: none found.
 - [ ] Confirm mapping format: image filename -> identity ID; validate full coverage of retained slice.
-- [x] Confirm stable unique image filenames in the extracted directory. Face ID assignment for the selected slice remains an offline data-contract choice; the selected filenames are unique.
+- [x] Confirm stable unique image filenames in the extracted directory. Under D-038, Python uses each filename as the CelebA source key and hashes it with the fixed dataset namespace to derive a safe opaque Face ID; filenames remain unique and are not Person IDs.
 - [ ] Check missing labels, duplicate filenames and duplicate images.
 - [x] Count selected image paths by the D-037 deterministic rule: 8,000 gallery, 1,000 validation, 1,000 final test. Unique identities remain blocked because no labels exist; selected image contents have not been decoded yet.
 - [ ] Confirm multiple different images exist for each identity used in closed-set queries.

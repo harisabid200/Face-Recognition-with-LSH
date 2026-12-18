@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4 and 5a complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a and 5b complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -27,6 +27,7 @@
 - D-033 authorizes completing remaining Stage 1 tasks sequentially, with each bounded task verified, documented, committed and pushed; unresolved choices still require focused approval. D-034 specifies the Union-Find primitive with path compression, union-by-size and deterministic equal-size ties; no Union-Find source exists yet.
 - D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. No package or model weights have been installed/downloaded. The Windows x64 extension-build prerequisites and actual model output remain to be verified in Stage 4.
 - D-037 freezes the label-independent 8,000/1,000/1,000 CelebA gallery/validation/final-test image selection. The deterministic rule, source CSV hash and selected-list hashes are in `DATASET_VALIDATION.md`; no Person IDs are available or inferred.
+- D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. No exporter/importer source exists yet.
 
 ## Blocking facts/questions
 
@@ -42,17 +43,22 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4 and 5a complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline and label-independent dataset slice. Data exchange, LSH/evaluation, grouping, rejection and API decisions remain open; no DSA implementation. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a and 5b complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice and offline gallery CSV. Pipe protocol, LSH/evaluation, grouping, rejection and API decisions remain open; no DSA implementation. |
 | 2 — custom C++ DSA structures | BLOCKED | All four primitive rules approved; Stage 1 gate remains open. No structure implementation approved. |
 | 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
-| 5 — Python/C++ integration | BLOCKED | Persistent subprocess/pipes approved; framing/data format open. |
+| 5 — Python/C++ integration | BLOCKED | Offline gallery CSV approved; persistent subprocess/pipes architecture approved, runtime framing and readiness/failure contract open. |
 | 6 — Python application service | BLOCKED | Service contract and result image mapping need approval. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | Architecture approved; route schema/error/display details open. |
 | 8 — K/L evaluation and group assessment | BLOCKED | Grid, seeds, repeats, metrics and Union-Find semantics need approval. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-18 — Stage 1 Task 5b: offline gallery CSV and opaque Face IDs
+
+- User approved a versioned CSV after asking how a future dataset would fit. D-038 fixes a dataset-independent 128-D file schema and lowercase SHA-256 Face IDs derived from namespace plus stable source key. Python retains the reversible ID-to-source/image manifest; C++ never sees Person IDs or image paths. A new dataset would still need a Python source reader, which is not approved here.
+- Defined header, row count/order, numeric precision, duplicate/malformed-record failure, all-or-nothing import and DATA-01/04/06/08/13..15 future tests. A read-only Python fixture checked the fixed Face ID, namespace/key changes, special-character source keys and `.17g` binary64 round-trip; documentation assertions passed 12/12 after correcting an encoding-sensitive checker pattern, and `git diff --check` passed. Executable exporter/importer tests: 0 run, pending Stage 3/4. No exporter/importer source, weights or dataset files were changed. AC-1-04 remains partial until the runtime pipe contract is approved.
 
 ### 2026-12-18 — Stage 1 Task 5a: frozen label-independent CelebA slice
 
