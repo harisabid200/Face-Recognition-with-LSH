@@ -8,7 +8,7 @@ The user supplied `https://github.com/harisabid200/Face-Recognition-with-LSH` an
 
 ## Stage 0 findings and decision register (2026-12-17)
 
-The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,599 images and the four reported CSVs; no filename-to-Person-ID mapping exists among its extracted files. The original ZIP was not inspected and no subset is selected. Python 3.13.0, MinGW.org g++ 6.3.0 and `mingw32-make` are available; no project build/test code exists. These are observations, not approvals. The numbered questions below remain the detailed decision prompts. Rows group related prompts while recording why and when each choice matters; recommendations are proposals only.
+The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,599 images and the four reported CSVs; no filename-to-Person-ID mapping exists among its extracted files. The original ZIP was not inspected. D-037 subsequently selected a label-independent 10,000-image slice. Python 3.13.0, MinGW.org g++ 6.3.0 and `mingw32-make` are available; the C++14 toolchain smoke build exists under D-028. The numbered questions below remain the detailed decision prompts; recommendations are proposals only until approved.
 
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|
@@ -19,7 +19,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 | 14–16 — ranking, empty candidates and cosine edge cases | **Partly resolved by D-032:** face-level heap ranking and deterministic score/index tie rule approved. | Numeric r default/limit, grouping selection from ranked faces, empty-candidate retrieval and zero-norm/clamp policy remain open before their relevant tasks. |
 | 17–22 — embedding model, detection, dependencies, image errors and image refs | **Questions 17–21 resolved at specification level by D-035/D-036:** official dlib source, frontal detector, five-point alignment and 128-D ResNet model selected; actual package build and model output await Stage 4. | Question 22 remains open: safe local image references. Windows x64 build prerequisites for official dlib are not installed/verified; no dependency/model download occurred. |
 | 26–30 — gallery format and persistent pipe protocol | **Resolved by D-038/D-039/D-040:** offline CSV, counted-line runtime framing, serialized requests, readiness and 300s/60s worker failure/restart policy specified. | No importer or IPC has been implemented; startup command-line syntax and K/L config are later Stage 1 details. |
-| 31 — hyperplane distribution | Stage 1 before Stage 3; determines reproducible LSH index construction. | Standard Gaussian or another justified isotropic distribution. **Recommend:** independent `N(0,I_128)` normals and recorded seeds; theory supports angular LSH, but CelebA suitability is unmeasured. |
+| 31 — hyperplane distribution | **RESOLVED by D-041:** independent `N(0,I_128)` normals, approved generator/draw order and packed-bit mapping. | Concrete experiment seed values and K/L grid remain under questions 32–41; no measured suitability claim yet. |
 | 32–41 — K/L grid, seeds, metrics, timing, memory and selection rule | Stage 1 before Stage 8; determines fair, reproducible comparisons. | Approve full grid, query count, r, repeats, timing/memory method and criterion for “best”. **Recommend:** choose values after slice size is fixed, test multiple K and L values against exact with common precomputed queries, and separate neighbour recall from person accuracy. |
 | 42–48 — Union-Find pair, union, threshold, query-component and output rules | Stage 1 before Stage 3 grouping/Stage 8 evaluation; false merges are transitive. | Co-bucket or all-pairs pairs; cosine/other union rule; component of top match or voting; full/top-N group. **Recommend:** consider deduplicated co-bucket pairs plus cosine validation threshold, then test chain merges; this is not an approved rule. |
 | 8–9, 49–51 — API schema, image display and error/result limits | Stage 1 before Stage 6/7; affects service and Swagger contract. | JSON photo references in Swagger versus separately approved gallery UI; typed error/result-count policies. **Recommend:** keep initial Swagger JSON and define safe local references and explicit error shapes. |
@@ -46,7 +46,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 ## C++ custom structures and engine — before Stage 2/3
 
 10. **RESOLVED by D-030:** generic copy-constructible `DynamicArray<T>` with owned raw storage, 1-then-doubling growth, exact `reserve`, append/read/clear, null invalid `get`, deep copy and ownership move. Stage 2 implementation/tests remain unapproved.
-11. **RESOLVED by D-031:** separate chaining, owned packed signature key, custom Dynamic Array bucket of record indices, 8-slot initial table and 75% distinct-key growth/rehash. K grid and hyperplane-to-byte bit order remain open for the LSH contract task. Stage 2 implementation/tests remain unapproved.
+11. **RESOLVED by D-031/D-041:** separate chaining, owned packed signature key, custom Dynamic Array bucket of record indices, 8-slot initial table, 75% distinct-key growth/rehash and hyperplane-to-bit order. Concrete K grid remains open; Stage 2 implementation/tests remain unapproved.
 12. **RESOLVED by D-032 for the heap:** all scored face candidates, bottom-up heapify, score-descending/index-ascending exact-tie comparator and `min(r,c)` extraction. Numeric r default/maximum remains an application/evaluation choice; Stage 2 implementation/tests remain unapproved.
 13. **RESOLVED by D-034:** custom parent/root-size arrays, path compression and union-by-size; smaller root index wins equal-size ties. Pair generation and threshold remain open under questions 42–48. Stage 2 implementation has not started.
 14. **Partly resolved by D-032:** LSH and exact use the same face-level score/index ranking; whether group selection uses the top face, votes or another approved rule remains open (question 46).
@@ -78,7 +78,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 ## LSH distribution and experiment — before Stage 3/6
 
-31. **Hyperplane distribution approval:** recommendation is independent `w ~ N(0,I_128)` normal vectors (equivalent to isotropic random directions), standard for cosine random-hyperplane LSH. It is theoretically appropriate, not proven empirically best for this exact slice. Approve this distribution?
+31. **RESOLVED by D-041:** independent Gaussian normals, caller-supplied 64-bit seed, `std::mt19937_64` plus `std::normal_distribution<double>`, table/hyperplane/component draw order and hyperplane-j-to-packed-bit-j rule. Concrete benchmark seed values remain open under question 34.
 32. What K values and L values should be tested? May Codex recommend a grid after measuring dataset size and implementation key constraints, then ask for approval?
 33. Test all combinations (Cartesian product) or selected pairs?
 34. What seed policy: one fixed deterministic seed or multiple seeds to characterize variability?

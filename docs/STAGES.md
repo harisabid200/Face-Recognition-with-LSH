@@ -38,6 +38,7 @@
    **Task 5c outcome:** D-039 specifies versioned counted ASCII pipe lines, request correlation, raw result/group counts, typed errors, 4,096-byte line cap and serialized processing. User-requested timeout values and restart policy remain for Task 5d; no IPC source was implemented in Stage 1.
    **Task 5d outcome:** D-040 fixes configurable 300s/60s startup/search deadlines, no silent retry and fresh worker before a later request after failure. The offline/pipe specification is complete; implementation remains in its predefined later stages.
 6. **LSH and evaluation contract:** approve hyperplane distribution/seed, K/L grid, Recall@r definitions, timing/memory procedure and reproducibility manifest; verify formulas on toy examples.
+   **Task 6a outcome:** D-041 approves independent Gaussian hyperplanes, limited `<random>` facilities, caller-supplied 64-bit seed and packed-bit mapping. Concrete K/L/seed grid, metrics and timing remain for later bounded Stage 1 tasks.
 7. **Grouping, rejection and API contract:** approve Union-Find pair/union/threshold semantics, known/unknown validation and empty-candidate policy, confidence decision, Swagger response fields and local image references; verify accepted/rejected examples against the response contract.
 8. **Gate review:** reconcile requirements, test IDs, acceptance criteria and open questions; record results and request explicit approval before Stage 2.
 

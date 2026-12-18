@@ -74,8 +74,8 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - Each custom hash-table key points to a bucket of face-record references/indices.
 - Query each table's exact matching bucket, merge candidates, deduplicate Face IDs, cosine-score candidates and rank with custom Max Heap.
 - No neighboring-bucket probing or exact fallback is approved.
-- Hyperplane distribution is OPEN. Recommended: independently draw each normal from `N(0,I_128)`. This induces an isotropic random direction and is canonical for cosine random-hyperplane LSH; it is not claimed to be empirically optimal for this subset. Ask for approval.
-- D-031 approves an owned packed-bit key that supports more than 64 bits and a separate-chaining collision policy. RNG seed/reproducibility, exact K grid, hyperplane-to-byte bit order and empty-candidate policy remain open.
+- D-041 approves independent `N(0,I_128)` normals using the named C++ generator, caller-supplied 64-bit seed, table/hyperplane/component draw order and bit-j packing. This is theoretically appropriate for cosine LSH, not a measured claim of optimality for this slice.
+- D-031 approves an owned packed-bit key that supports more than 64 bits and a separate-chaining collision policy. Concrete benchmark seed values, exact K/L grid and empty-candidate policy remain open.
 
 ## 9. Ranking and exact baseline
 
@@ -117,4 +117,4 @@ Slide-level query shorthand was `O(L*K*d + c + c*d + c log c)`, where d=128 and 
 
 ## 14. Explicitly not selected / not permitted without approval
 
-The future identity annotation source and identity-aware split, K/L grid, algorithm seed and hyperplane distribution, hyperplane-to-bit order, numeric r policy, unknown-person criterion, clustering relationship/threshold/evaluation rule, numeric targets and thumbnail gallery design remain open. D-028/D-029 approve initial C++ tooling and facilities; D-030/D-031/D-032/D-034 approve all four custom-structure primitive contracts; D-035/D-036 approve the dlib model/pipeline/source-build specification; D-037 approves the label-independent image slice; D-038 approves the versioned offline gallery CSV and opaque Face IDs; D-039/D-040 approve counted-line runtime framing and worker lifecycle. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.
+The future identity annotation source and identity-aware split, K/L grid and concrete benchmark seeds, numeric r policy, unknown-person criterion, clustering relationship/threshold/evaluation rule, numeric targets and thumbnail gallery design remain open. D-028/D-029 approve initial C++ tooling and facilities; D-030/D-031/D-032/D-034 approve all four custom-structure primitive contracts; D-035/D-036 approve the dlib model/pipeline/source-build specification; D-037 approves the label-independent image slice; D-038 approves the versioned offline gallery CSV and opaque Face IDs; D-039/D-040 approve counted-line runtime framing and worker lifecycle; D-041 approves Gaussian LSH hyperplanes and bit order. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.

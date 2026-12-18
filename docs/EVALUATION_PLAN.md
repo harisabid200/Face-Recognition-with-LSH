@@ -19,15 +19,15 @@
 - Rejection validation additionally needs out-of-gallery identities and in-gallery identities with verified truth. Select the confidence/rejection criterion on validation data only; preserve a separate final test set and measure false identifications there. If identity annotations are unavailable, document the limitation and ask for a decision before these label-dependent claims.
 - Keep ground-truth Person IDs outside the C++ search request. Join labels to returned predictions only in the evaluation harness.
 - Use identical cosine definition, numeric precision, tie-breaking and result-r semantics across LSH and exact paths.
-- Use deterministic hyperplane generation for reproducibility. The seed policy and whether multiple seeds are required remain open.
+- Use D-041's caller-seeded Gaussian hyperplane generator and table/hyperplane/component draw order. Concrete benchmark seed values and whether multiple seeds are required remain open; record actual seed and toolchain for every run.
 - Run the algorithm benchmark on precomputed query vectors. Measure image-to-embedding latency separately so model inference does not contaminate the search comparison.
 - Document CPU, RAM, OS, compiler/build mode, model/runtime version, data size, K/L and all timing boundaries.
 
-## Hyperplane distribution recommendation (approval required)
+## Approved hyperplane distribution (D-041)
 
-Recommended for this cosine-similarity project: independently draw each 128-dimensional hyperplane normal as `w ~ N(0, I_128)` (each coordinate i.i.d. standard normal). The resulting direction is isotropic; this is the canonical random-hyperplane family for angular/cosine similarity. It gives the theoretical one-bit collision probability `1 - theta/pi`. Normalizing each normal to unit length is unnecessary for sign hashing because positive scaling does not change the sign.
+For this cosine-similarity project, independently draw each 128-dimensional hyperplane normal as `w ~ N(0, I_128)` (each coordinate i.i.d. standard normal), with the D-041 C++ generator/bit order. The resulting direction is isotropic; this is the canonical random-hyperplane family for angular/cosine similarity. It gives the theoretical one-bit collision probability `1 - theta/pi`. Normalizing each normal to unit length is unnecessary for sign hashing because positive scaling does not change the sign.
 
-This is the standard theory-aligned choice, not a claim that it has been empirically optimized for this particular CelebA slice. The project should not add a distribution bake-off unless the user separately approves expanding scope. Ask for approval before implementation and record each RNG seed.
+This is the approved theory-aligned choice, not a claim that it has been empirically optimized for this particular CelebA slice. The project should not add a distribution bake-off unless the user separately approves expanding scope. Record each caller-supplied RNG seed and actual generated configuration.
 
 ## 3. Validation versus final test (recommended, requires approval)
 

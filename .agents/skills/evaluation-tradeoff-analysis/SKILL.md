@@ -6,7 +6,7 @@ description: Run reproducible K/L sweeps comparing C++ random-hyperplane LSH wit
 1. Read `docs/EVALUATION_PLAN.md`, `docs/RESULTS_FORMAT.md`, `docs/TRACEABILITY_MATRIX.md` and accepted decisions.
 2. Use precomputed held-out query embeddings (confirmed) and the same frozen gallery/query set for every LSH configuration and exact baseline.
 3. Ask before selecting K/L grid, random seeds, repeats, query count, r, timing statistic or acceptance threshold.
-4. Recommend/seek approval for independent Gaussian `N(0,I_128)` hyperplanes; do not claim it is empirically optimal for the subset.
+4. Use D-041's approved independent Gaussian `N(0,I_128)` hyperplanes and packed bit order; seek approval for the concrete benchmark K/L grid and seed values. Do not claim the distribution is empirically optimal for the subset.
 5. C++ executes LSH and exact identification; Python only orchestrates experiments and aggregates/displays results.
 6. Keep ground-truth Person IDs outside engine requests and predicted clusters.
 7. Report Candidate Recall@r, final exact-neighbour Top-r overlap and Top-1 Person ID accuracy separately.

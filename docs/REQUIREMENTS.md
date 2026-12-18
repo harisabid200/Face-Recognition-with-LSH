@@ -12,7 +12,7 @@ Status: `CONFIRMED`, `OPEN` or `PROPOSED`. Confirmed user decisions are recorded
 - **FR-06 Offline gallery transfer — CONFIRMED (D-038):** Python exports the versioned offline CSV with opaque SHA-256 Face IDs and exactly 128 finite embedding values; a separate Python manifest maps IDs to source images. Person ID remains evaluation metadata only when verified annotations are available. C++ validates and atomically imports gallery search records without using Person ID for prediction.
 - **FR-07 Custom DSA — CONFIRMED:** C++ implements Dynamic Array, Hash Table/buckets, Max Heap and Union-Find under root `templates/`; no STL substitution. D-029 specifies the approved non-container C++ facility allowlist; unlisted facilities need separate approval.
 - **FR-08 LSH index — CONFIRMED:** C++ builds L independent random-hyperplane tables, each with K hyperplanes/bits.
-- **FR-09 Signature — CONFIRMED:** For dot product `<0`, bit 0; for `>=0`, bit 1; concatenate K bits in documented order.
+- **FR-09 Signature — CONFIRMED (D-041):** For dot product `<0`, bit 0; for `>=0`, bit 1; hyperplane j sets packed bit j at byte `j/8`, position `j%8`, using independent Gaussian normals generated in table/hyperplane/component order.
 - **FR-10 Candidate retrieval — CONFIRMED:** Query exact matching buckets for all L tables; merge and deduplicate Face IDs. Neighbor-bucket probing and exact fallback are not approved.
 - **FR-11 Ranking — CONFIRMED:** C++ computes cosine similarity and ranks using the custom Max Heap.
 - **FR-12 Exact baseline — CONFIRMED:** C++ compares each query against every gallery embedding.

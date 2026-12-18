@@ -72,11 +72,13 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | LSH-01 | Negative dot product | Bit 0 |
 | LSH-02 | Exact zero dot product | Bit 1 |
 | LSH-03 | Positive dot product | Bit 1 |
-| LSH-04 | K fixed hyperplanes | Exact expected K-bit signature and order |
-| LSH-05 | Two tables with different fixed hyperplanes | Correct independent signatures |
+| LSH-04 | K fixed hyperplanes with hand-computed negative, zero and positive dots | Exact expected K-bit signature; hyperplane j sets byte `j/8`, bit `j%8` and unused final-byte padding stays zero. |
+| LSH-05 | Two tables with different fixed hyperplanes | Correct independent signatures; a table never reuses another table's normals. |
 | LSH-06 | Build tiny index | Every face occurs in correct bucket of every table |
 | LSH-07 | Change K/L configuration | Index dimensions/table count match requested parameters |
-| LSH-08 | Packed key with more than 64 bits, unequal bit counts, and nonzero unused high padding | Hash-table key representation retains all valid bits and distinguishes unequal lengths; bit `i` occupies byte `i/8` at bit `i%8`; inconsistent byte count or high padding is rejected. Hyperplane-to-bit-position order and the approved K grid are checked in the later LSH task. |
+| LSH-08 | Packed key with more than 64 bits, unequal bit counts, and nonzero unused high padding | Hash-table key representation retains all valid bits and distinguishes unequal lengths; bit `i` occupies byte `i/8` at bit `i%8`; inconsistent byte count or high padding is rejected. D-041's hyperplane-to-bit-position rule is verified in LSH-04; the concrete K grid is approved separately. |
+| LSH-09 | D-041 generator with same seed/K/L under the pinned compiler, then changed seed and multiple tables | Same inputs produce identical normal sequence and signatures; different seed fixture changes generated sequence; each normal has 128 finite components and nonzero norm. Record compiler and seed. |
+| LSH-10 | Inject an all-zero or non-finite normal into index construction | Index build fails before publishing any partial index; no invalid signature is used. |
 
 ## D. Candidate retrieval/dedup
 
@@ -162,7 +164,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | EVAL-03 | Person Top-1 accuracy | Requires verified query and gallery Person IDs; joins truth only after prediction or remains blocked |
 | EVAL-04 | K/L grid loader | Runs every approved pair exactly once per requested seed/repeat |
 | EVAL-05 | K/L change | Correct number of hyperplanes/tables used |
-| EVAL-06 | Hyperplane seed repeat | Reproducible or recorded variance per approved policy |
+| EVAL-06 | Hyperplane seed repeat under D-041 | Same seed/config/toolchain regenerates the same sequence; concrete multi-seed experiment variance policy is separately approved and recorded. |
 | EVAL-07 | Query time boundary | Measures only agreed C++ operations |
 | EVAL-08 | Exact comparison counter | n comparisons per query (or approved defined count) |
 | EVAL-09 | LSH comparison counter | Equals number of unique candidates actually cosine-scored |

@@ -57,11 +57,11 @@ Pair generation, the similarity criterion/threshold that triggers `unite`, query
 
 ## Other helpers
 
-The owned packed `SignatureKey` is approved by D-031 for LSH hash-table keys. A fixed-size 128-float record representation or any other helper still requires its own need and approval. Do not create additional custom containers or abstractions silently.
+The owned packed `SignatureKey` is approved by D-031 for LSH hash-table keys. D-041 fixes which generated hyperplane becomes each numbered packed bit; it does not change the custom hash-table structure. A fixed-size 128-float record representation or any other helper still requires its own need and approval. Do not create additional custom containers or abstractions silently.
 
 ## No-STL rule
 
-No STL container/algorithm may be used as the implementation of a required custom structure. D-029 permits only language `new`/`delete` and the listed non-container headers/facilities: `<string>` for IDs/messages/serialization; `<iostream>`, `<fstream>`, `<sstream>` for I/O; `<cmath>`, `<limits>`, `<cstdint>`, `<cstddef>`, `<new>` and `<utility>` for move utilities. These cannot be used to wrap or replace a required custom structure. STL containers/algorithms, smart pointers, exception-library types, and C file/memory APIs are not approved for use. Ask before using another facility. Structure ownership and error semantics remain open.
+No STL container/algorithm may be used as the implementation of a required custom structure. D-029 permits language `new`/`delete` and the listed non-container headers/facilities: `<string>` for IDs/messages/serialization; `<iostream>`, `<fstream>`, `<sstream>` for I/O; `<cmath>`, `<limits>`, `<cstdint>`, `<cstddef>`, `<new>` and `<utility>` for move utilities. D-041 additionally permits `<random>` only for `std::mt19937_64` and `std::normal_distribution<double>` in LSH hyperplane generation, not as a DSA container/algorithm substitute. STL containers/algorithms, smart pointers, exception-library types, and C file/memory APIs remain unapproved. Ask before using another facility.
 
 ## Required explanation
 
