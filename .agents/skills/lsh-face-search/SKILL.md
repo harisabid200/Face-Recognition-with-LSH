@@ -14,5 +14,6 @@ description: Implement the project's custom C++ random-hyperplane LSH, exact bas
 - Implement custom Union-Find for grouping; do not use Person ID labels to generate predicted clusters.
 - Make K/L configurable and run only the approved grid.
 - For grouping candidate pairs, D-046 approves unordered distinct gallery-index pairs from shared LSH buckets in one fixed index, canonicalized and deduplicated with a custom structure. D-047 scores each unique pair once with search cosine and unions only finite scores `>=` configurable tau. D-048 requires explicit finite tau in `[-1,1]` for unlabeled grouping with no default; components are predicted/unverified and missing tau leaves search available without grouping. Rebuild components when K/L/seed changes; identity-aware calibration remains open.
+- D-049 builds and publishes a complete component set once after the static accepted-gallery LSH index, keyed by gallery manifest/K/L/seed/tau. Any key change rebuilds from singleton state; never expose a partial component set. Actual build-failure handling and query-to-component selection remain open.
 - Derive complexity from actual custom structures, deduplication and heap strategy.
 - Do not implement LSH/exact ranking in Python.

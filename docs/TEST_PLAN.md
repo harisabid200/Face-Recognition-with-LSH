@@ -162,6 +162,9 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | CLUST-14 | D-048 unlabeled gallery with explicit finite tau in `[-1,1]` | Components build under D-046/D-047, tau and gallery/K/L/seed are recorded, groups are marked predicted/unverified and no Person ID is generated. |
 | CLUST-15 | D-048 missing, non-finite or out-of-range tau | Missing tau permits search but marks grouping unavailable with an explicit reason; invalid supplied tau is rejected, never silently defaulted or clamped. |
 | CLUST-16 | D-048 valid identity labels supplied later | Tau calibration uses only a separately approved identity-aware validation split and objective; held-out test does not tune it, or label-dependent quality evaluation stays blocked. |
+| CLUST-17 | D-049 static accepted gallery/index/tau initialization | Components are built once after the LSH index, published only when all pair generation, scores and unions complete, and keyed to gallery manifest/K/L/seed/tau. |
+| CLUST-18 | D-049 change gallery manifest, K, L, seed or tau | Each changed input triggers a fresh singleton rebuild; no old union survives solely by carryover, and no partial new component set becomes queryable. |
+| CLUST-19 | D-049 no tau | Component construction is skipped; gallery search remains available and grouping unavailability has an explicit reason. |
 
 ## J. Parameter sweep and evaluation
 
