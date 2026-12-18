@@ -46,6 +46,7 @@
 7. **Grouping, rejection and API contract:** approve Union-Find pair/union/threshold semantics, known/unknown validation and empty-candidate policy, confidence decision, Swagger response fields and local image references; verify accepted/rejected examples against the response contract.
    **Task 7a outcome:** D-046 approves co-bucket gallery pair generation with canonical custom deduplication and rebuild on K/L/seed change. Similarity/union threshold, remaining grouping semantics, rejection and API details remain separate bounded tasks.
    **Task 7b outcome:** D-047 approves once-per-unique-pair cosine scoring and inclusive configurable-tau Union-Find edges; bucket collisions alone never union. Numeric tau/calibration, group selection/output, rejection and API remain separate bounded tasks.
+   **Task 7c outcome:** D-048 requires explicit finite tau for unlabeled predicted groups with no default, records it with gallery/K/L/seed, and leaves search available when grouping is unavailable for missing tau. Identity-aware calibration and group display/rejection remain separate bounded tasks.
 8. **Gate review:** reconcile requirements, test IDs, acceptance criteria and open questions; record results and request explicit approval before Stage 2.
 
 **Exit:** All Stage 2/3 blockers decided; acceptance criteria and tests approved; user approves Stage 2.

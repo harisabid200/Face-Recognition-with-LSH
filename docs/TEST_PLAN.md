@@ -159,6 +159,9 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | CLUST-11 | D-046 same gallery with changed K/L/seed | Candidate pairs and predicted components are rebuilt for the new fixed index; stale components cannot survive a configuration change. |
 | CLUST-12 | D-047 unique co-bucket pairs with cosine below, equal to and above configurable tau | Each unique pair is cosine-scored once; below-tau pair remains separate, equality and above-tau pairs call custom `union`; candidate/scored/accepted counts match. |
 | CLUST-13 | D-047 shared bucket with low cosine and transitive A-B/B-C chain | Bucket collision alone does not union; accepted A-B and B-C edges create the expected transitive component and chain-merge risk is surfaced. |
+| CLUST-14 | D-048 unlabeled gallery with explicit finite tau in `[-1,1]` | Components build under D-046/D-047, tau and gallery/K/L/seed are recorded, groups are marked predicted/unverified and no Person ID is generated. |
+| CLUST-15 | D-048 missing, non-finite or out-of-range tau | Missing tau permits search but marks grouping unavailable with an explicit reason; invalid supplied tau is rejected, never silently defaulted or clamped. |
+| CLUST-16 | D-048 valid identity labels supplied later | Tau calibration uses only a separately approved identity-aware validation split and objective; held-out test does not tune it, or label-dependent quality evaluation stays blocked. |
 
 ## J. Parameter sweep and evaluation
 

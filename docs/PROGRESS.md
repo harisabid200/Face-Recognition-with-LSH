@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a and 7b complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a, 7b and 7c complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -35,7 +35,8 @@
 - D-044 fixes accounted C++ storage, nearest-rank p95, median-ratio speedup and ascending K/L/seed sequential builds with both splits per index. No benchmark has run.
 - D-045 fixes validation Pareto reporting without invented performance targets and tested optimized-build timing after a full-gallery/largest-index preflight. Actual toolchain suitability and any future runtime default preference remain open.
 - D-046 fixes gallery pair generation from shared LSH buckets with canonical custom deduplication and rebuild on index K/L/seed change. No union threshold or same-person validity claim is approved.
-- D-047 fixes inclusive finite cosine-threshold edges for unique co-bucket pairs, with one score per pair and explicit transitive chain behavior. Numeric tau and its validation remain open.
+- D-047 fixes inclusive finite cosine-threshold edges for unique co-bucket pairs, with one score per pair and explicit transitive chain behavior. D-048 resolves unlabeled tau input; identity-aware calibration remains open.
+- D-048 requires explicit finite tau in [-1,1] to build unlabeled predicted/unverified groups, with no default; missing tau leaves search available with grouping unavailable and an explicit reason. Identity-aware tau calibration remains blocked without valid labels and a separate metric decision.
 
 ## Blocking facts/questions
 
@@ -43,7 +44,7 @@
 2. dlib model/detector/preprocessing and official source package are selected; Stage 4 must check/install approved Windows x64 build prerequisites, download official weights, pin hashes and verify actual 128-D output before inference claims.
 3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four structure primitive contracts are approved; implementation awaits the Stage 2 gate.
 4. Gaussian hyperplanes, grid/seeds/r=5 neighbour metrics, timing/repeats/warm-ups, storage/aggregation/run order, validation Pareto reporting and optimized-build preflight are approved by D-041..D-045. The MinGW 32-bit target's final full-gallery suitability remains unverified; a single runtime default awaits a later quality/speed preference.
-5. D-046/D-047 approve Union-Find pair generation and cosine-threshold edge rule; numeric tau/calibration, remaining clustering timing and group display details remain open.
+5. D-046..D-048 approve Union-Find pairs, edge rule and explicit unlabeled tau path; identity-aware calibration, remaining clustering timing and group display details remain open. No unlabeled group is a verified same-person identity.
 6. Approve known/unknown validation and rejection criterion, including an empty-LSH-candidate retrieval method; verified identity labels are needed for false-identification evaluation.
 
 ## Stage tracker
@@ -51,9 +52,9 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a and 7b complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice, offline CSV, IPC, full evaluation contract and clustering pair/edge rules. Numeric tau, rejection and API decisions remain open; no DSA implementation. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a, 7b and 7c complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice, offline CSV, IPC, full evaluation contract and clustering pair/edge/explicit-tau rules. Group display, rejection and API decisions remain open; no DSA implementation. |
 | 2 — custom C++ DSA structures | BLOCKED | All four primitive rules approved; Stage 1 gate remains open. No structure implementation approved. |
-| 3 — standalone C++ engine | BLOCKED | Hyperplane generator/bit order and co-bucket cosine edge rule specified; remaining LSH/query/ranking/exact and numeric-tau/grouping contracts, plus earlier stage gates, still open. |
+| 3 — standalone C++ engine | BLOCKED | Hyperplane generator/bit order and co-bucket cosine edge/explicit-tau rule specified; remaining LSH/query/ranking/exact and group-display contracts, plus earlier stage gates, still open. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | Service contract and result image mapping need approval. |
@@ -62,6 +63,11 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-18 — Stage 1 Task 7c: explicit tau for unlabeled groups
+
+- User approved D-048: no silent clustering threshold; explicit finite tau in [-1,1] yields predicted/unverified photo groups, while missing tau leaves search available and grouping unavailable with a reason. Valid Person IDs and a separately approved calibration objective are required for identity-quality claims.
+- Updated clustering/result/test contracts with CLUST-14..16 future tests. Documentation assertions passed 15/15; a synthetic input fixture accepted finite tau at -1, 0 and 1 and rejected missing, out-of-range, NaN and infinity for grouping while preserving search availability; stale-live-rule scan found only historical or valid identity-calibration statements; `git diff --check` passed. Executable clustering tests: 0 run, pending Stage 3. AC-1-06 remains partial until query-to-group/output/evaluation semantics are approved.
 
 ### 2026-12-18 — Stage 1 Task 7b: cosine-threshold Union-Find edge rule
 
