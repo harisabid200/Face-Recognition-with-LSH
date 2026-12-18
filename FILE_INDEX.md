@@ -13,11 +13,11 @@
 - `docs/REQUIREMENTS.md` — FR/NFR requirements.
 - `docs/TRACEABILITY_MATRIX.md` — FR/NFR/Phase 2 slide requirement -> tests/review mapping.
 - `docs/ARCHITECTURE.md` — Python/C++/FastAPI/persistent IPC boundaries.
-- `docs/DATA_CONTRACT.md` — gallery/query/response/experiment logical schema; byte formats still open.
+- `docs/DATA_CONTRACT.md` — approved offline gallery CSV and counted-line runtime pipe formats plus logical schemas.
 - `docs/DSA_DESIGN.md` — custom Dynamic Array, Hash Table, Max Heap and Union-Find requirements.
 - `docs/ALGORITHMS.md` — embedding, LSH, candidate ranking, exact search and clustering contracts.
 - `docs/COMPLEXITY.md` — complexity variables and actual implementation verification rule.
-- `docs/CLUSTERING_PLAN.md` — selected Union-Find and open grouping semantics.
+- `docs/CLUSTERING_PLAN.md` — selected Union-Find, approved raw grouping rules and remaining validation/display choices.
 - `docs/EVALUATION_PLAN.md` — mandatory K/L speed/recall experiment.
 - `docs/RESULTS_FORMAT.md` — raw observations, summary tables, plots and cluster report.
 
@@ -30,6 +30,7 @@
 - `docs/TEST_PLAN.md` — predefined unit, integration, API, cluster and evaluation test IDs.
 - `docs/AI_AND_CHANGE_CONTROL.md` — AI-use disclosure and scope/change-control process.
 - `docs/REFERENCES.md` — algorithm/dataset/reference sources.
+- `docs/STAGE1_CLOSURE_PROPOSAL.md` — proposed remaining Stage 1 contracts for one review; not accepted decisions.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

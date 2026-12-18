@@ -66,6 +66,11 @@
 
 ## Session log
 
+### 2026-12-18 — Stage 1 closing proposal prepared
+
+- User requested completing Stage 1 and starting Stage 2. Prepared `docs/STAGE1_CLOSURE_PROPOSAL.md` with concrete proposed cosine, clustering failure/quality, rejection/fallback and local FastAPI/photo rules for one review. The proposal is not an accepted decision; no source or dependency installation was started.
+- Read the Stage 2 Dynamic Array contract, DA-01..08 tests, Makefile and applicable folder instructions. Identified its expected files and checks for the first task after the Stage 1 gate. Proposal assertions passed 12/12 and `git diff --check` passed; executable tests: 0 run for this proposal-only task.
+
 ### 2026-12-18 — Stage 1 live-status reconciliation before gate
 
 - User requested completing Stage 1 and starting Stage 2. Stage 2 work remains gated on the Stage 1 acceptance review; the remaining numeric, clustering, rejection and API choices are being resolved in bounded contracts.

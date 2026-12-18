@@ -8,7 +8,7 @@ The user supplied `https://github.com/harisabid200/Face-Recognition-with-LSH` an
 
 ## Stage 0 findings and decision register (2026-12-17)
 
-The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,599 images and the four reported CSVs; no filename-to-Person-ID mapping exists among its extracted files. The original ZIP was not inspected. D-037 subsequently selected a label-independent 10,000-image slice. Python 3.13.0, MinGW.org g++ 6.3.0 and `mingw32-make` are available; the C++14 toolchain smoke build exists under D-028. The numbered questions below remain the detailed decision prompts; recommendations are proposals only until approved.
+The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,599 images and the four reported CSVs; no filename-to-Person-ID mapping exists among its extracted files. The original ZIP was not inspected. D-037 subsequently selected a label-independent 10,000-image slice. Python 3.13.0, MinGW.org g++ 6.3.0 and `mingw32-make` are available; the C++14 toolchain smoke build exists under D-028. The numbered questions below remain the detailed decision prompts; `docs/STAGE1_CLOSURE_PROPOSAL.md` consolidates the remaining Stage 1 recommendations for review. Its recommendations are proposals only until approved.
 
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|
