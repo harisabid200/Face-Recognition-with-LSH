@@ -12,14 +12,14 @@
 
 ## 2. Fair experimental controls
 
-- Freeze the D-037 approved 8,000-image gallery, 1,000-image validation set and 1,000-image held-out final-test set before benchmarking; use their documented selection rule and checksums. Do not use the final-test set to tune K/L or rejection criteria.
+- Freeze the D-037 approved 8,000 selected gallery paths, 1,000 selected validation paths and 1,000 selected held-out final-test paths before benchmarking; use their documented selection rule and checksums. Under D-042, run every successfully embedded query in each split and record any exclusions/actual counts. Do not use the final-test set to tune K/L or rejection criteria.
 - Use the same gallery embeddings and same query embeddings for every K/L configuration and exact baseline.
 - Ensure no image file occurs in both gallery and query splits.
 - For closed-set identity evaluation, verified query Person IDs must be represented by other images with the same verified Person ID in the gallery; the exact split policy must be approved. Image-disjoint vectors alone support neighbour recall, not person accuracy.
 - Rejection validation additionally needs out-of-gallery identities and in-gallery identities with verified truth. Select the confidence/rejection criterion on validation data only; preserve a separate final test set and measure false identifications there. If identity annotations are unavailable, document the limitation and ask for a decision before these label-dependent claims.
 - Keep ground-truth Person IDs outside the C++ search request. Join labels to returned predictions only in the evaluation harness.
 - Use identical cosine definition, numeric precision, tie-breaking and result-r semantics across LSH and exact paths.
-- Use D-041's caller-seeded Gaussian hyperplane generator and table/hyperplane/component draw order. Concrete benchmark seed values and whether multiple seeds are required remain open; record actual seed and toolchain for every run.
+- Use D-041's caller-seeded Gaussian hyperplane generator and table/hyperplane/component draw order. D-042 fixes independent benchmark seeds {1,2,3}; record actual seed and toolchain for every run.
 - Run the algorithm benchmark on precomputed query vectors. Measure image-to-embedding latency separately so model inference does not contaminate the search comparison.
 - Document CPU, RAM, OS, compiler/build mode, model/runtime version, data size, K/L and all timing boundaries.
 
@@ -37,8 +37,8 @@ A parameter sweep can be used to study the K/L curve. However, if one configurat
 
 - K and L must be runtime/configuration parameters, not hardcoded constants.
 - Test more than one K and more than one L, and test combinations across the approved grid.
-- No concrete grid has been approved. Ask the user for values or propose a small practical grid with rationale and wait for approval. A possible starting proposal (not a decision) is K={4,8,12,16} and L={1,2,4,8,16}; suitability depends on the actual subset size, key representation and compute budget.
-- Store the parameter grid in a configuration file or explicit command arguments, not scattered code constants.
+- **D-042 approved:** K={4,8,12,16} × L={1,2,4,8,16} × seeds {1,2,3}: all 20 pairs for each seed, 60 indexed runs. Do not omit slow, low-recall or failed configurations; report failures explicitly.
+- Store the approved parameter grid in a configuration file or explicit command arguments, not scattered code constants. Freeze the actual accepted gallery/query manifest and record any D-035 image/embedding exclusions before the sweep.
 - Each configuration must build an index with L independent tables and K hyperplanes per table.
 - Rebuild the LSH index for each distinct configuration and record build time. Do not reuse an index in a way that changes the intended experiment without documenting/approving it.
 - Exact search does not depend on K/L; use it as the common reference for the same query set.
@@ -47,10 +47,11 @@ A parameter sweep can be used to study the K/L curve. However, if one configurat
 
 ### Retrieval quality
 
-Definitions still require user approval, but the report must distinguish at least:
+For the label-independent D-042 benchmark, r=5 and the Face ID neighbour metrics below are approved. Identity-truth metrics remain blocked without verified Person IDs:
 
-- **Candidate Recall@r:** `|ExactTopR ∩ LSHCandidateSet| / min(r,n)`, where `n` is gallery size. This measures whether LSH retrieved exact-search neighbours before re-ranking.
-- **Final Neighbour Recall@r:** `|LSHTopR ∩ ExactTopR| / min(r,n)`, using the same query, gallery and score/tie policy.
+- **Candidate Recall@5:** `|ExactTop5 ∩ LSHCandidateSet| / min(5,n)`, where `n` is the accepted gallery size. This measures whether LSH retrieved exact-search neighbours before re-ranking.
+- **Final Neighbour Recall@5:** `|LSHTop5 ∩ ExactTop5| / min(5,n)`, using the same query, gallery and score/tie policy.
+- **Top-1 neighbour overlap:** 1 if LSH Top-1 Face ID equals exact Top-1 Face ID for that query, otherwise 0. Report the mean over valid queries separately from Person ID accuracy.
 - **Top-1 Person Identification Accuracy:** fraction of held-out queries for which the Person ID of the LSH top-ranked face equals the query's ground-truth Person ID. Compute the same metric for exact search.
 - **Unknown-person outcomes:** separately report rejection and false-identification behavior on verified in-gallery and out-of-gallery queries under the approved criterion. Do not treat cosine similarity as calibrated probability or fold these outcomes into neighbour Recall@r.
 
@@ -87,7 +88,7 @@ For each approved configuration:
 7. Calculate neighbour quality from exact-search Face IDs. Calculate person/rejection/cluster quality only from verified held-out Person IDs; otherwise mark those label-dependent metrics blocked.
 8. Save raw observations and summary outputs.
 
-Number of queries, warm-up count, repetitions, aggregation method (median/mean/p95), random seeds and benchmark ordering are open choices. Do not invent them.
+The query source is all successfully embedded images from each frozen 1,000-path validation/test selection; the actual usable counts are recorded. D-042 fixes seeds {1,2,3} and r=5. Warm-up count, timing repetitions, aggregation method (median/mean/p95) and benchmark ordering remain open choices. Do not invent them.
 
 ## 7. Required result displays
 

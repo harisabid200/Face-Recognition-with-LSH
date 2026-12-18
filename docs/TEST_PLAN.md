@@ -75,7 +75,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | LSH-04 | K fixed hyperplanes with hand-computed negative, zero and positive dots | Exact expected K-bit signature; hyperplane j sets byte `j/8`, bit `j%8` and unused final-byte padding stays zero. |
 | LSH-05 | Two tables with different fixed hyperplanes | Correct independent signatures; a table never reuses another table's normals. |
 | LSH-06 | Build tiny index | Every face occurs in correct bucket of every table |
-| LSH-07 | Change K/L configuration | Index dimensions/table count match requested parameters |
+| LSH-07 | Change K/L configuration across D-042 grid | Index dimensions/table count match requested K and L; reported configuration and seed match actual index. |
 | LSH-08 | Packed key with more than 64 bits, unequal bit counts, and nonzero unused high padding | Hash-table key representation retains all valid bits and distinguishes unequal lengths; bit `i` occupies byte `i/8` at bit `i%8`; inconsistent byte count or high padding is rejected. D-041's hyperplane-to-bit-position rule is verified in LSH-04; the concrete K grid is approved separately. |
 | LSH-09 | D-041 generator with same seed/K/L under the pinned compiler, then changed seed and multiple tables | Same inputs produce identical normal sequence and signatures; different seed fixture changes generated sequence; each normal has 128 finite components and nonzero norm. Record compiler and seed. |
 | LSH-10 | Inject an all-zero or non-finite normal into index construction | Index build fails before publishing any partial index; no invalid signature is used. |
@@ -160,11 +160,11 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | ID | Test | Expected |
 |---|---|---|
 | EVAL-01 | Exact and LSH same gallery/query vectors | Input sets identical |
-| EVAL-02 | Approved Recall@r formula on tiny fixture | Matches manual result |
+| EVAL-02 | D-042 Candidate Recall@5, final Top-5 overlap and Top-1 neighbour overlap on a tiny Face ID fixture | Numerators/denominator `min(5,n)` and Top-1 indicator match manual calculation; no Person ID needed. |
 | EVAL-03 | Person Top-1 accuracy | Requires verified query and gallery Person IDs; joins truth only after prediction or remains blocked |
-| EVAL-04 | K/L grid loader | Runs every approved pair exactly once per requested seed/repeat |
+| EVAL-04 | D-042 K/L grid loader | Builds exactly 4 K values × 5 L values × 3 seeds = 60 indexes; each index serves both frozen query splits without changing its gallery or configuration; no missing/duplicate combination. |
 | EVAL-05 | K/L change | Correct number of hyperplanes/tables used |
-| EVAL-06 | Hyperplane seed repeat under D-041 | Same seed/config/toolchain regenerates the same sequence; concrete multi-seed experiment variance policy is separately approved and recorded. |
+| EVAL-06 | Hyperplane seed repeat under D-041/D-042 | Same seed/config/toolchain regenerates the same sequence; all three seeds {1,2,3} are present and seed variation is reported without cherry-picking. |
 | EVAL-07 | Query time boundary | Measures only agreed C++ operations |
 | EVAL-08 | Exact comparison counter | n comparisons per query (or approved defined count) |
 | EVAL-09 | LSH comparison counter | Equals number of unique candidates actually cosine-scored |
@@ -179,7 +179,8 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | EVAL-18 | In-gallery and out-of-gallery validation fixture | Rejection criterion is selected only from approved validation data; final test labels do not tune it |
 | EVAL-19 | Known/unknown decision with verified truth | False identifications and rejection outcomes are calculated separately from neighbour Recall@r and person Top-1 accuracy |
 | EVAL-20 | Missing identity mapping | Unknown-person validation and false-identification metrics are blocked and clearly reported, never inferred from embeddings |
-| EVAL-21 | Label-independent K/L fixture | Candidate/final neighbour Recall@r and work metrics recompute from Face IDs and exact results without a Person ID field |
+| EVAL-21 | Label-independent D-042 K/L fixture | Candidate/final Recall@5, Top-1 neighbour overlap and work metrics recompute from Face IDs and exact results without a Person ID field. |
+| EVAL-22 | D-037 selected query image fails D-035 preprocessing | Actual accepted validation/test counts and rejection reason are recorded; query is not silently replaced, and all K/L/exact runs use the same accepted vectors. |
 
 ## K. Python/C++ IPC and API (D-039/D-040 framing and lifecycle approved)
 

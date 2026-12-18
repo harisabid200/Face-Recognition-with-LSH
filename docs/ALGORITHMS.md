@@ -22,7 +22,7 @@ For each of L tables:
 4. Concatenate the K bits in a fixed, documented order to obtain the signature key.
 5. Insert the Face ID or record index into the bucket for that key in that table's custom hash table.
 
-**Approved by D-041:** draw every normal independently as `w ~ N(0,I_128)` using one caller-seeded `std::mt19937_64` and one `std::normal_distribution<double>` in table → hyperplane → component order. Normal generation fails the index build on a non-finite or all-zero normal. Hyperplane j produces bit j in D-031's packed key: byte `j/8`, bit `j%8`. D-004's sign rule gives 0 for negative dot and 1 for zero or positive dot. The caller records seed, actual K/L, compiler/build and distribution; benchmark seed values and K/L grid remain open. This theory-aligned choice is not an empirical claim of best performance on CelebA.
+**Approved by D-041:** draw every normal independently as `w ~ N(0,I_128)` using one caller-seeded `std::mt19937_64` and one `std::normal_distribution<double>` in table → hyperplane → component order. Normal generation fails the index build on a non-finite or all-zero normal. Hyperplane j produces bit j in D-031's packed key: byte `j/8`, bit `j%8`. D-004's sign rule gives 0 for negative dot and 1 for zero or positive dot. The caller records seed, actual K/L, compiler/build and distribution; D-042 fixes benchmark K/L values and seeds. This theory-aligned choice is not an empirical claim of best performance on CelebA.
 
 For two nonzero vectors separated by angle `theta`, one standard random hyperplane gives the same sign with probability `p = 1 - theta/pi`. Under independent hyperplanes, the probability of the same K-bit signature in one table is `p^K`; with L independent tables, the probability of colliding in at least one table is `1 - (1 - p^K)^L`. This is theoretical intuition for why K and L affect recall/candidate volume, not a substitute for the measured dataset experiment. The cited literature describes the one-hyperplane collision probability. Do not make all L tables share the same hyperplanes.
 
@@ -46,17 +46,17 @@ For each query, calculate cosine similarity against every gallery embedding, the
 
 ## 5. K/L experiment
 
-For each approved pair `(K,L)`:
+For every D-042 pair K={4,8,12,16} × L={1,2,4,8,16} and each seed in {1,2,3} (60 indexed runs):
 
 1. Build the LSH index against one fixed gallery.
 2. Record index build time and memory according to the approved measurement method.
 3. Run the same held-out query embedding set through LSH.
 4. Run exact search against the same gallery/query vectors.
-5. Calculate agreed nearest-neighbour Recall@r and person-level identification metrics.
+5. Calculate Face ID Candidate Recall@5, final Top-5 exact-neighbour overlap and Top-1 neighbour overlap. Compute person-level identification metrics only if verified Person IDs later permit them.
 6. Record per-query and aggregate timing, unique candidate counts and cosine comparisons.
 7. Save raw records and produce comparison tables/charts.
 
-The query embeddings are precomputed for the algorithm benchmark so image decoding/model inference/HTTP overhead does not distort LSH-vs-exact comparison. Candidate/final neighbour Recall@r compares Face IDs against exact search without Person IDs. Person accuracy and rejection/cluster truth require verified Person IDs and remain blocked without them. End-to-end timing may be reported separately.
+The query embeddings are precomputed for the algorithm benchmark so image decoding/model inference/HTTP overhead does not distort LSH-vs-exact comparison. D-042 uses every successfully embedded image from the frozen 1,000-path validation and 1,000-path final-test selections, recording failures and actual counts; any preferred setting is selected using validation only. Candidate/final neighbour Recall@5 compares Face IDs against exact search without Person IDs. Person accuracy and rejection/cluster truth require verified Person IDs and remain blocked without them. End-to-end timing may be reported separately.
 
 ## 6. Similarity
 

@@ -39,6 +39,7 @@
    **Task 5d outcome:** D-040 fixes configurable 300s/60s startup/search deadlines, no silent retry and fresh worker before a later request after failure. The offline/pipe specification is complete; implementation remains in its predefined later stages.
 6. **LSH and evaluation contract:** approve hyperplane distribution/seed, K/L grid, Recall@r definitions, timing/memory procedure and reproducibility manifest; verify formulas on toy examples.
    **Task 6a outcome:** D-041 approves independent Gaussian hyperplanes, limited `<random>` facilities, caller-supplied 64-bit seed and packed-bit mapping. Concrete K/L/seed grid, metrics and timing remain for later bounded Stage 1 tasks.
+   **Task 6b outcome:** D-042 approves the full 4×5 K/L grid and seeds {1,2,3}, all accepted frozen validation/final-test queries, benchmark r=5 and Face ID neighbour metrics. Timing/warm-up/memory and trade-off selection remain for later bounded Stage 1 tasks.
 7. **Grouping, rejection and API contract:** approve Union-Find pair/union/threshold semantics, known/unknown validation and empty-candidate policy, confidence decision, Swagger response fields and local image references; verify accepted/rejected examples against the response contract.
 8. **Gate review:** reconcile requirements, test IDs, acceptance criteria and open questions; record results and request explicit approval before Stage 2.
 

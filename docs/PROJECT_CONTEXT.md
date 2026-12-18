@@ -75,7 +75,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - Query each table's exact matching bucket, merge candidates, deduplicate Face IDs, cosine-score candidates and rank with custom Max Heap.
 - No neighboring-bucket probing or exact fallback is approved.
 - D-041 approves independent `N(0,I_128)` normals using the named C++ generator, caller-supplied 64-bit seed, table/hyperplane/component draw order and bit-j packing. This is theoretically appropriate for cosine LSH, not a measured claim of optimality for this slice.
-- D-031 approves an owned packed-bit key that supports more than 64 bits and a separate-chaining collision policy. Concrete benchmark seed values, exact K/L grid and empty-candidate policy remain open.
+- D-031 approves an owned packed-bit key that supports more than 64 bits and a separate-chaining collision policy. D-042 fixes benchmark K/L grid and seeds; empty-candidate policy remains open.
 
 ## 9. Ranking and exact baseline
 
@@ -94,14 +94,14 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 
 ## 11. Mandatory K/L trade-off experiment
 
-- Vary both K and L over a user-approved grid (no default grid is locked).
+- Vary both K and L over D-042's full K={4,8,12,16} × L={1,2,4,8,16} grid with seeds {1,2,3}: 60 indexed runs.
 - Use precomputed held-out query embeddings and one frozen gallery for every configuration and the exact baseline.
 - For each configuration, build the index; query all approved embeddings; record per-query and aggregate measures.
 - Distinguish approximate-neighbour recall from actual person-identification accuracy.
-- Required measures: Candidate Recall@r, final LSH Top-r overlap with exact Top-r, Top-1 Person-ID accuracy, C++ query time, speedup against exact, unique candidate count, cosine comparisons, index build time and memory where reliable/measurable.
+- Required measures: D-042 Candidate Recall@5, final LSH Top-5 overlap and Top-1 neighbour overlap with exact; Top-1 Person-ID accuracy only when verified labels exist; C++ query time, speedup against exact, unique candidate count, cosine comparisons, index build time and memory where reliable/measurable.
 - Raw observations, reproducibility manifest, summary tables, recall-vs-time/speedup plots, K/L recall and latency charts, and written interpretation are required.
 - Image embedding, FastAPI upload and IPC overhead must not contaminate algorithm-only search timing; report end-to-end time separately if useful.
-- K/L grid, r, number of queries, seeds, repeats, timing statistic, warm-ups, memory method, best-tradeoff rule and acceptance thresholds remain open.
+- D-042 fixes the K/L grid, three seeds, benchmark r=5 and use of every accepted query from the frozen validation/test selections. Timing repetitions/statistic, warm-ups, memory method, best-tradeoff rule and numeric acceptance thresholds remain open.
 
 ## 12. Union-Find clustering
 
@@ -117,4 +117,4 @@ Slide-level query shorthand was `O(L*K*d + c + c*d + c log c)`, where d=128 and 
 
 ## 14. Explicitly not selected / not permitted without approval
 
-The future identity annotation source and identity-aware split, K/L grid and concrete benchmark seeds, numeric r policy, unknown-person criterion, clustering relationship/threshold/evaluation rule, numeric targets and thumbnail gallery design remain open. D-028/D-029 approve initial C++ tooling and facilities; D-030/D-031/D-032/D-034 approve all four custom-structure primitive contracts; D-035/D-036 approve the dlib model/pipeline/source-build specification; D-037 approves the label-independent image slice; D-038 approves the versioned offline gallery CSV and opaque Face IDs; D-039/D-040 approve counted-line runtime framing and worker lifecycle; D-041 approves Gaussian LSH hyperplanes and bit order. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.
+The future identity annotation source and identity-aware split, runtime result-count default/limit, unknown-person criterion, clustering relationship/threshold/evaluation rule, benchmark timing/memory/statistic protocol, numeric targets and thumbnail gallery design remain open. D-028/D-029 approve initial C++ tooling and facilities; D-030/D-031/D-032/D-034 approve all four custom-structure primitive contracts; D-035/D-036 approve the dlib model/pipeline/source-build specification; D-037 approves the label-independent image slice; D-038 approves the versioned offline gallery CSV and opaque Face IDs; D-039/D-040 approve counted-line runtime framing and worker lifecycle; D-041 approves Gaussian LSH hyperplanes and bit order; D-042 approves the benchmark grid/seeds and r=5 neighbour metrics. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.

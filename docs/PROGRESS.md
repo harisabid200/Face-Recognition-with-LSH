@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d and 6a complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a and 6b complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -30,13 +30,14 @@
 - D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. No exporter/importer source exists yet.
 - D-039/D-040 freeze versioned counted ASCII pipe framing, serialized requests, configurable 300s startup/60s search deadlines, no current-query retry and later-request worker restart. No IPC source exists yet.
 - D-041 freezes independent Gaussian hyperplanes, one caller-supplied 64-bit seed, table/hyperplane/component draw order and packed bit order; `<random>` is approved only for the named engine/distribution. No LSH source exists yet.
+- D-042 fixes K={4,8,12,16} × L={1,2,4,8,16} and seeds {1,2,3} (60 indexed runs), all accepted validation/final-test query vectors and r=5 Face ID neighbour metrics. No benchmark has run; identity metrics remain blocked without labels.
 
 ## Blocking facts/questions
 
 1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1 and the remaining Stage 1 sequence under D-033. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
 2. dlib model/detector/preprocessing and official source package are selected; Stage 4 must check/install approved Windows x64 build prerequisites, download official weights, pin hashes and verify actual 128-D output before inference claims.
 3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four structure primitive contracts are approved; implementation awaits the Stage 2 gate.
-4. Gaussian hyperplane distribution/generator/bit order approved by D-041. Concrete K/L grid, benchmark seed values and timing/metric protocol remain open.
+4. Gaussian hyperplane distribution/generator/bit order approved by D-041 and grid/seeds/r=5 neighbour metrics by D-042. Timing repetitions, warm-ups, memory method and selection criterion remain open.
 5. Approve Union-Find pair generation/union rule/threshold and group display details.
 6. Approve known/unknown validation and rejection criterion, including an empty-LSH-candidate retrieval method; verified identity labels are needed for false-identification evaluation.
 
@@ -45,17 +46,22 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d and 6a complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice, offline CSV, IPC and Gaussian LSH primitive contract. K/L/evaluation, grouping, rejection and API decisions remain open; no DSA implementation. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c, 5d, 6a and 6b complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice, offline CSV, IPC, Gaussian LSH and full K/L grid. Timing/memory, grouping, rejection and API decisions remain open; no DSA implementation. |
 | 2 — custom C++ DSA structures | BLOCKED | All four primitive rules approved; Stage 1 gate remains open. No structure implementation approved. |
 | 3 — standalone C++ engine | BLOCKED | Hyperplane generator/bit order specified; remaining LSH/query/ranking/exact and grouping contracts, plus earlier stage gates, still open. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | Service contract and result image mapping need approval. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | Architecture approved; route schema/error/display details open. |
-| 8 — K/L evaluation and group assessment | BLOCKED | Grid, seeds, repeats, metrics and Union-Find semantics need approval. |
+| 8 — K/L evaluation and group assessment | BLOCKED | Grid/seeds/r=5 neighbour metrics approved; timing/memory/repeats and Union-Find semantics still need approval, and earlier stage gates remain pending. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-18 — Stage 1 Task 6b: K/L benchmark grid and label-independent query rule
+
+- User approved D-042's full 20-combination K/L grid, three seeds (60 indexed runs), all accepted vectors from the frozen validation/final-test selections, r=5 Candidate/Final neighbour recall and Top-1 neighbour overlap. Any preferred setting is selected on validation only; final test remains held out. Missing labels continue to block person metrics.
+- Updated experiment/result contracts and EVAL-02/04/06/21/22 future tests. Documentation assertions passed 12/12; synthetic fixture verified 60 unique indexed configurations and Candidate/Final Recall@5 = 0.5 with Top-1 overlap = 0; stale-live-rule scan found none; `git diff --check` passed. Executable evaluation tests: 0 run, pending Stage 8. No experiment or model inference was run. AC-1-05 remains partial until timing/memory/reproducibility details are approved.
 
 ### 2026-12-18 — Stage 1 Task 6a: Gaussian LSH hyperplanes and bit order
 
