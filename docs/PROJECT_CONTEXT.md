@@ -45,7 +45,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - Standard output is reserved for framed protocol messages; diagnostics go to standard error.
 - **CONFIRMED:** Local-only. Bind FastAPI to loopback (`127.0.0.1`); no remote deployment/cloud.
 - Direct bindings (pybind11/ctypes) are not in the current plan.
-- **D-039 APPROVED:** Versioned counted ASCII stdin/stdout protocol, request IDs and single outstanding request. Timeout values/restart policy, response image references and whether Swagger JSON is sufficient or a simple HTML thumbnail gallery is also wanted remain open.
+- **D-039/D-040 APPROVED:** Versioned counted ASCII stdin/stdout protocol, request IDs, single outstanding request, configurable 300s startup/60s search deadlines and no-retry/later-request restart policy. Response image references and whether Swagger JSON is sufficient or a simple HTML thumbnail gallery is also wanted remain open.
 
 ## 6. Embeddings and image handling
 
@@ -117,4 +117,4 @@ Slide-level query shorthand was `O(L*K*d + c + c*d + c log c)`, where d=128 and 
 
 ## 14. Explicitly not selected / not permitted without approval
 
-The future identity annotation source and identity-aware split, pipe timeout/restart values, K/L grid, algorithm seed and hyperplane distribution, hyperplane-to-bit order, numeric r policy, unknown-person criterion, clustering relationship/threshold/evaluation rule, numeric targets and thumbnail gallery design remain open. D-028/D-029 approve initial C++ tooling and facilities; D-030/D-031/D-032/D-034 approve all four custom-structure primitive contracts; D-035/D-036 approve the dlib model/pipeline/source-build specification; D-037 approves the label-independent image slice; D-038 approves the versioned offline gallery CSV and opaque Face IDs; D-039 approves counted-line runtime framing. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.
+The future identity annotation source and identity-aware split, K/L grid, algorithm seed and hyperplane distribution, hyperplane-to-bit order, numeric r policy, unknown-person criterion, clustering relationship/threshold/evaluation rule, numeric targets and thumbnail gallery design remain open. D-028/D-029 approve initial C++ tooling and facilities; D-030/D-031/D-032/D-034 approve all four custom-structure primitive contracts; D-035/D-036 approve the dlib model/pipeline/source-build specification; D-037 approves the label-independent image slice; D-038 approves the versioned offline gallery CSV and opaque Face IDs; D-039/D-040 approve counted-line runtime framing and worker lifecycle. No alternative ANN method, ML training, React frontend, database, cloud deployment or direct language binding is approved.

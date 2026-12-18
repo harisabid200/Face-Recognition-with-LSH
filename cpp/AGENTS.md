@@ -6,7 +6,7 @@
 - Implement required structures under root `templates/`; never use STL containers/algorithms as substitutes.
 - Follow the exact C++ facility allowlist in D-029 and `docs/DSA_DESIGN.md`; unlisted standard-library and C file/memory APIs require separate approval. D-028 selects C++14 with the installed MinGW.org toolchain for initial independent builds.
 - Keep the C++ engine independently buildable/testable without Python/FastAPI.
-- For runtime, implement the D-039 counted ASCII stdin/stdout protocol at its approved stage, after the remaining timeout/restart policy is approved. stdout is protocol-only; diagnostics go to stderr. No query Person ID is accepted.
+- For runtime, implement the D-039 counted ASCII stdin/stdout protocol at its approved stage. Python owns D-040 startup/search deadlines and later-request worker restarts. stdout is protocol-only; diagnostics go to stderr. No query Person ID is accepted.
 - Validate 128 finite values; never accept query ground-truth Person ID.
 - Do not invent hyperplane distribution; `N(0,I_128)` is proposed and awaits approval.
 - Use deterministic fixtures for signatures, bucket retrieval, ranking, exact baseline and Union-Find behavior.

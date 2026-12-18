@@ -67,7 +67,7 @@ Whether Swagger's JSON response with photo paths/URLs is sufficient, or a simple
 - Subsequent sequential requests reuse the existing gallery/index; do not restart/rebuild per query.
 - Python validates response framing, handles process exit and rejects malformed responses.
 - Gallery data is transferred offline via the agreed file contract. Query embeddings are sent over the pipes as individual runtime requests.
-- D-039 fixes framing, field grammar, a 4,096-byte line limit, request correlation and sequential processing. The user requested different startup/search timeout numbers; failure/restart policy confirmation and those values remain open. Startup command-line option syntax, K/L seed and timing details are addressed in later Stage 1 tasks.
+- D-039 fixes framing, field grammar, a 4,096-byte line limit, request correlation and sequential processing. D-040 fixes configurable 300-second startup and 60-second search defaults, no retry of a failed query, and fresh-worker startup before a later request. Startup command-line option syntax, K/L seed and algorithm timing details are addressed in later Stage 1 tasks.
 - pybind11/ctypes/direct bindings are not used in the current architecture.
 
 ## 5. FastAPI/local interaction (approved)

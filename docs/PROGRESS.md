@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b and 5c complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
+**Stage 0 PASS — user approved the audit gate. Stage 1 IN PROGRESS; Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c and 5d complete.** No DSA implementation, model installation, benchmark or measured result is claimed.
 
 ## Confirmed design decisions
 
@@ -28,7 +28,7 @@
 - D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. No package or model weights have been installed/downloaded. The Windows x64 extension-build prerequisites and actual model output remain to be verified in Stage 4.
 - D-037 freezes the label-independent 8,000/1,000/1,000 CelebA gallery/validation/final-test image selection. The deterministic rule, source CSV hash and selected-list hashes are in `DATASET_VALIDATION.md`; no Person IDs are available or inferred.
 - D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. No exporter/importer source exists yet.
-- D-039 freezes versioned counted ASCII pipe framing and one outstanding request at a time. Startup/search timeout values and restart policy are pending the user's requested alternative numbers.
+- D-039/D-040 freeze versioned counted ASCII pipe framing, serialized requests, configurable 300s startup/60s search deadlines, no current-query retry and later-request worker restart. No IPC source exists yet.
 
 ## Blocking facts/questions
 
@@ -44,17 +44,22 @@
 | Stage | Status | Notes |
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
-| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b and 5c complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice, offline CSV and counted-line IPC framing. Timeout/restart, LSH/evaluation, grouping, rejection and API decisions remain open; no DSA implementation. |
+| 1 — freeze specification/foundation | IN PROGRESS | Tasks 1, 2, 3a, 3b, 3c, 3d, 4, 5a, 5b, 5c and 5d complete: label path, C++14 toolchain/allowlist, four structure primitive rules, dlib pipeline, label-independent slice, offline CSV and complete IPC contract. LSH/evaluation, grouping, rejection and API decisions remain open; no DSA implementation. |
 | 2 — custom C++ DSA structures | BLOCKED | All four primitive rules approved; Stage 1 gate remains open. No structure implementation approved. |
 | 3 — standalone C++ engine | BLOCKED | LSH/query/ranking/exact paths; synthetic fixtures only until integration. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
-| 5 — Python/C++ integration | BLOCKED | Offline CSV and counted-line pipe framing approved; startup/search timeout values and restart/failure contract open. |
+| 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | Service contract and result image mapping need approval. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | Architecture approved; route schema/error/display details open. |
 | 8 — K/L evaluation and group assessment | BLOCKED | Grid, seeds, repeats, metrics and Union-Find semantics need approval. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-18 — Stage 1 Task 5d: worker deadlines and recovery
+
+- User approved configurable 300-second startup and 60-second per-search defaults, no silent current-query retry, and fresh-worker startup before a later request after failure (D-040). These are hang safeguards, not search latency targets.
+- Specified timeout/EOF/crash/malformed-response handling and IPC-09/10 future tests with injected short deadlines. Documentation assertions passed 10/10 and `git diff --check` passed; executable IPC-09/10 tests: 0 run, pending Stage 5. No worker, dependency or dataset file was changed. AC-1-04 is now complete at specification level.
 
 ### 2026-12-18 — Stage 1 Task 5c: persistent pipe framing
 
