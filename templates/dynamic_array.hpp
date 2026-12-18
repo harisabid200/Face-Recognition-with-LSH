@@ -171,6 +171,8 @@ private:
     }
 
     static Allocation allocate(std::size_t count) {
+        // Old MinGW C++14 new may not align a type such as alignas(64).
+        // Keep the original pointer for delete and move the element start forward.
         const std::size_t bytes = count * sizeof(T) + alignof(T) - 1;
         void* raw = SFR_DA_ALLOCATE(bytes);
         const std::uintptr_t address = reinterpret_cast<std::uintptr_t>(raw);

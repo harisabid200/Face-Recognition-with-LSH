@@ -26,7 +26,7 @@
 **Proposed bounded task breakdown (Stage 0 output; not approved yet):** undertake one task at a time, record its decision and verification before the next.
 
 1. **Identity pathway:** apply D-021: approve annotation source and coverage rule, or explicitly approve bounded label-independent tasks. Verify any supplied mapping against selected image names; outcome is a documented label-dependent blocker/pass status, not a waiver of required identity metrics.
-   **Task 1 outcome:** D-026/D-027 record no labels currently available and a generic 128-D label-independent search contract. A future valid identity mapping and its coverage of D-037's frozen slice remain open; Stage 2 and later implementation tasks still require their normal approvals.
+   **Task 1 outcome:** D-026/D-027 record no labels currently available and a generic 128-D label-independent search contract. A future valid identity mapping and its coverage of D-037's frozen slice remain open. D-055 later authorized Stage 2 completion; Stage 3 and later retain their normal gates.
 2. **Toolchain and language boundary:** approve C++ standard/compiler/build/test approach and exact standard-library/C API allowlist. Verify compiler availability and a minimal approved smoke test; outcome is a reproducible command and reviewed boundary.
    **Task 2 outcome:** D-028/D-029 select the installed MinGW.org C++14/`mingw32-make` setup and an explicit facility allowlist. `mingw32-make smoke` verifies the initial build; final dataset-scale suitability of its `mingw32` target remains to be assessed before that workload.
 3. **Custom structure contracts:** approve one structure's API, invariants, ownership and test cases at a time (Dynamic Array, Hash Table, Max Heap, Union-Find); outcome is a testable specification for Stage 2.
@@ -73,6 +73,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 **Task 3 outcome:** D-032's custom Max Heap passes HEAP-01..07 with C++14 synthetic fixtures and an optimized run. AC-2-03 passes. The remaining Stage 2 structure is the D-034 Union-Find primitive.
 
 **Task 4 outcome:** D-034's custom Union-Find primitive passes UF-01..12 with C++14 synthetic fixtures and an optimized run. AC-2-04 passes. A separate Stage 2 gate review must confirm all structure tests, no-STL compliance, documentation and clean ownership before Stage 3 can be proposed.
+
+**Gate outcome:** All four structures passed their predefined C++14 cases in a forced rebuild; production allocation fixtures, shared-header compilation, allowed-facility/no-STL review and documentation checks passed. AC-2-01..06 are PASS. D-055 supplies the user's Stage 2 completion authorization. Stage 3 retains a separate gate and task-specific approval requirement.
 
 **Exit:** All structure contracts/tests pass; user approves Stage 3.
 

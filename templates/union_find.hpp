@@ -2,6 +2,7 @@
 #define SFR_UNION_FIND_HPP
 
 #include <cstddef>
+#include <utility>
 
 #include "dynamic_array.hpp"
 
@@ -13,16 +14,16 @@ public:
     UnionFind& operator=(const UnionFind&) = delete;
 
     UnionFind(UnionFind&& other) noexcept
-        : parent_(static_cast<DynamicArray<std::size_t>&&>(other.parent_)),
-          root_size_(static_cast<DynamicArray<std::size_t>&&>(other.root_size_)),
+        : parent_(std::move(other.parent_)),
+          root_size_(std::move(other.root_size_)),
           component_count_(other.component_count_) {
         other.component_count_ = 0;
     }
 
     UnionFind& operator=(UnionFind&& other) noexcept {
         if (this != &other) {
-            parent_ = static_cast<DynamicArray<std::size_t>&&>(other.parent_);
-            root_size_ = static_cast<DynamicArray<std::size_t>&&>(other.root_size_);
+            parent_ = std::move(other.parent_);
+            root_size_ = std::move(other.root_size_);
             component_count_ = other.component_count_;
             other.component_count_ = 0;
         }
@@ -36,8 +37,8 @@ public:
             const std::size_t one = 1;
             if (!new_parent.push_back(i) || !new_size.push_back(one)) return false;
         }
-        parent_ = static_cast<DynamicArray<std::size_t>&&>(new_parent);
-        root_size_ = static_cast<DynamicArray<std::size_t>&&>(new_size);
+        parent_ = std::move(new_parent);
+        root_size_ = std::move(new_size);
         component_count_ = count;
         return true;
     }

@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 IN PROGRESS — all four custom structure tasks complete; gate review pending.** D-055 authorizes autonomous Stage 2 completion one tested/pushed task at a time. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS — all four custom structures implemented and verified.** D-055 authorized autonomous Stage 2 completion and gate review. Stage 3 has not started and requires its separate gate/task method. No model installation, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -44,7 +44,7 @@
 
 1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1 and the remaining Stage 1 sequence under D-033. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
 2. dlib model/detector/preprocessing and official source package are selected; Stage 4 must check/install approved Windows x64 build prerequisites, download official weights, pin hashes and verify actual 128-D output before inference claims.
-3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four custom structure primitives are implemented/tested; the Stage 2 gate review remains.
+3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four custom structure primitives and the Stage 2 gate pass; dataset-scale suitability is a later-stage preflight.
 4. Gaussian hyperplanes, grid/seeds/r=5 neighbour metrics, timing/repeats/warm-ups, storage/aggregation/run order, validation Pareto reporting and optimized-build preflight are approved by D-041..D-045. The MinGW 32-bit target's final full-gallery suitability remains unverified; a single runtime default awaits a later quality/speed preference.
 5. D-046..D-053 approve label-independent Union-Find pair/edge/tau/build, raw top-hit members, requested-build failure and unverified/confidence-gated display. Identity-aware tau and known/unknown confidence calibration remain blocked without valid labels, an approved split and an objective. No unlabeled group is a verified same-person identity.
 6. The service's exact fallback for empty normal LSH candidates is fixed by D-052; actual executable checks await Stages 6–9. Valid identity labels are needed for false-identification evaluation.
@@ -55,8 +55,8 @@
 |---|---|---|
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
-| 2 — custom C++ DSA structures | IN PROGRESS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12; AC-2-01..04 pass. The Stage 2 gate review is pending. |
-| 3 — standalone C++ engine | BLOCKED | Algorithm, numeric and raw grouping contracts specified; implementation awaits Stage 2 and a task-specific approval. |
+| 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
+| 3 — standalone C++ engine | BLOCKED | Algorithm, numeric and raw grouping contracts specified; implementation awaits a separate Stage 3 gate and task-specific approval. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
@@ -65,6 +65,14 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-18 — Stage 2 acceptance gate PASS and plain-C++ review
+
+- The user requested completing all of Stage 2 autonomously and keeping the C++ plain enough for a DSA course student. The four headers use direct arrays, linked nodes, loops and small helper functions. Replaced long move casts with the D-029-approved `std::move` for readability. The Dynamic Array's raw allocation/alignment code is retained because the approved C++14 MinGW toolchain failed a 64-byte alignment probe without it; no STL container, third-party structure or advanced framework was added.
+- Forced complete rebuild: `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find` **PASS** with no compiler warnings: DA **8/8**, HASH **6/6**, LSH-08 **1/1**, HEAP **7/7**, UF **12/12**, four production-allocation fixtures **4/4**, and toolchain smoke **1/1**. Total named structure cases **34/34**, plus five smoke/production checks. A separate C++14 one-translation-unit fixture included all four headers, performed one basic operation per structure and exited 0; its temporary executable was removed. No Stage 2 test was skipped.
+- Read-only include/no-STL/documentation gate script **14/14 PASS** after adding the missing explicit `HashTable`/`MaxHeap` class names to `DSA_DESIGN.md`. Its first run was 13/14 solely because `MaxHeap` was not named literally in that document; the documented API already existed, and the corrected review passed. Source scan found only the D-029-approved facilities: `size_t`, fixed-width integers, `numeric_limits`, `isfinite` and `move`.
+- Acceptance checklist: **AC-2-01 PASS** (Dynamic Array boundaries/growth/copy/move/failure/alignment/stress); **AC-2-02 PASS** (Hash Table key/collision/buckets/rehash/failure/move); **AC-2-03 PASS** (Max Heap invariant/ties/top-r/failure); **AC-2-04 PASS** (Union-Find singleton/compression/size/tie/duplicate/transitivity/reset failure); **AC-2-05 PASS** (all four structures genuinely custom, no STL container/algorithm substitute); **AC-2-06 PASS** (APIs, invariants, ownership, costs and implementation details aligned in `DSA_DESIGN.md` and tests). This gate covers primitives only; Stage 3 search/grouping logic and dataset-backed performance remain unimplemented.
+- **Gate conclusion: Stage 2 PASS under D-055.** Stage 3 remains blocked pending its own task-specific approval; absent Person IDs do not affect the completed primitive tests.
 
 ### 2026-12-18 — Stage 2 Task 4: custom Union-Find primitive
 

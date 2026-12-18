@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <limits>
 #include <new>
+#include <utility>
 
 #include "dynamic_array.hpp"
 
@@ -36,7 +37,7 @@ public:
         for (std::size_t i = 0; i < byte_count; ++i) {
             if (!replacement.push_back(bytes[i])) return false;
         }
-        bytes_ = static_cast<DynamicArray<std::uint8_t>&&>(replacement);
+        bytes_ = std::move(replacement);
         bit_count_ = bit_count;
         return true;
     }

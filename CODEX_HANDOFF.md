@@ -2,9 +2,9 @@
 
 ## Stage 0 audit instructions (completed and approved)
 
-Stage 0 evidence is in `docs/PROGRESS.md` and `docs/DATASET_VALIDATION.md`. The user approved its gate. Stage 1 task planning is authorized, but implementation requires separate approval for the specific task under root `AGENTS.md`. The following instructions describe the completed audit task and are retained for traceability.
+Stage 0 evidence is in `docs/PROGRESS.md` and `docs/DATASET_VALIDATION.md`. Stages 0, 1 and 2 have passed; Stage 2 contains all four independently tested custom C++ structures. The audit instructions below are historical and retained for traceability. Current task rules and remaining blockers are in root `AGENTS.md`, `docs/STAGES.md` and `docs/OPEN_QUESTIONS.md`; Stage 3 requires its separate gate.
 
-Read root `AGENTS.md` and every path in `FILE_INDEX.md`. Do not write implementation code yet.
+For the completed Stage 0 audit, the agent read root `AGENTS.md` and every path in `FILE_INDEX.md` before any implementation. The numbered audit instructions below describe that completed task; current development follows the stage gates in `docs/STAGES.md`.
 
 1. Inspect the actual repository structure, existing code, compiler/toolchain, build/test system, data directories and existing agent instructions. Preserve all user work.
 2. Inspect the already-downloaded CelebA archive contents in place. Do not redownload it. Record its actual file listing, image count, filename format and whether `identity_CelebA.txt` or another documented filename-to-Person-ID mapping is present. Do not infer identity labels.
@@ -24,7 +24,7 @@ Given a query face photo, return an identified person's gallery photo group when
 - exact matching-bucket candidate retrieval and deduplication;
 - cosine similarity and custom Max Heap re-ranking;
 - exact/brute-force gallery scan as baseline;
-- Union-Find clustering of same-person photos under a still-to-be-approved pair-generation/union rule.
+- Union-Find clustering of predicted gallery-photo components under the approved D-046..D-051 pair, cosine, explicit-tau and build rules; unlabeled groups are unverified.
 
 The user selected a sliced/subset of CelebA from Kaggle. On confident identification, return multiple gallery photos for the identified person. If confidence fails, say no confident identification was found and show ranked closest available gallery candidates as unconfirmed. Ground-truth Person IDs are for evaluation only, not prediction or cluster construction.
 
@@ -38,7 +38,7 @@ The user selected a sliced/subset of CelebA from Kaggle. On confident identifica
 - FastAPI calls a Python application service. It does not own image embedding or C++ algorithms.
 - Python starts and manages one persistent C++ executable and communicates via stdin/stdout pipes.
 - The C++ executable is developed and tested independently before Python integration.
-- Gallery embeddings are exported/imported offline through an approved documented file format (format still open).
+- Gallery embeddings are exported/imported offline through D-038's approved versioned CSV format.
 - At runtime Python generates a fresh validated 128-D query embedding for each image and sends only that vector plus approved search parameters to the already-running C++ process. The C++ process loads/builds the gallery index once and reuses it across sequential queries.
 - Direct binding via pybind11/ctypes is not part of this implementation.
 - The complete system runs locally only; do not deploy or expose it remotely.
@@ -61,27 +61,20 @@ A single successful query is not completion. Run a user-approved K/L parameter g
 
 - Candidate Recall@r;
 - final top-r neighbour overlap with exact search;
-- Top-1 person-identification accuracy (and any additionally approved metric);
+- Top-1 person-identification accuracy only after valid identity labels and an approved identity-aware split; label-independent Face ID neighbour metrics are already specified by D-042;
 - C++ algorithm query time and speedup;
 - candidate count and cosine-comparison count;
 - index build time and memory where measurable.
 
-Produce raw per-query/configuration data, a summary table, recall-vs-time/speedup plot, K/L recall and latency displays, and a written interpretation. Keep embedding/API latency separate from algorithm-only timing. Do not choose the K/L grid, seeds, repeats, sample sizes or numeric pass thresholds without approval.
+Produce raw per-query/configuration data, a summary table, recall-vs-time/speedup plot, K/L recall and latency displays, and a written interpretation. Keep embedding/API latency separate from algorithm-only timing. D-037 and D-042..D-045 approve the slice, K/L grid, seeds, repeats and metric/timing method; do not invent numeric performance results or pass targets.
 
-## Unresolved choices — ask at the relevant stage
+## Remaining choices — ask at the relevant stage
 
-- No identity mapping exists in the inspected extract and the user currently has no labels; a future valid external annotation source and access terms remain open.
-- Exact subset/split and image-level closed-set query policy.
-- Embedding model/version, detector/alignment/preprocessing and Python dependencies.
-- D-028/D-029 select initial C++14/`mingw32-make` tooling and the narrow C++ facility allowlist. Final dataset-scale suitability of the `mingw32` target and any later request for additional facilities remain open.
-- C++ compiler/standard/build/test setup.
-- Gallery export format and byte-level framing for pipes.
-- Random hyperplane distribution: recommend independent `N(0,I_128)` normals (canonical cosine random-hyperplane family), but user approval is still required. Record deterministic seeds.
-- K/L grid, number of seeds/repeats/queries, Recall@r denominator, timing/memory method and acceptance criteria.
-- Union-Find candidate-pair generation, similarity/union rule, threshold selection, cluster evaluation metric and when clustering is run.
-- Exact result-group behavior, image reference/thumbnail delivery through Swagger, and whether a small HTML gallery is desired (not currently approved).
-- Error policy for no face/multiple faces, zero-norm vectors, empty LSH candidates and C++ process failure; unknown-person rejection behavior is confirmed, but threshold and empty-candidate retrieval mechanism are open.
-- Known/unknown validation split and method for establishing a confidence/rejection criterion without tuning on final test data.
+- No identity mapping exists in the inspected extract; verified annotation provenance/coverage and an identity-aware split are needed before person-level metrics, confidence calibration or ground-truth cluster evaluation.
+- Official dlib model/source-build availability and actual 128-D output must be verified in Stage 4 before inference claims.
+- D-028/D-029 select initial C++14/`mingw32-make` tooling and a narrow facility allowlist. Final dataset-scale suitability of the 32-bit target must be checked before benchmark claims.
+- A single runtime K/L setting needs a later quality/speed preference based on measured validation results. Identity-aware tau and confidence objectives need valid labels and a separate approved validation protocol.
+- The exact compatible `python-multipart` version/install is a Stage 7 task. D-053 already approves the local Swagger JSON/photo/error contract; no HTML gallery is approved.
 
 ## Development policy
 

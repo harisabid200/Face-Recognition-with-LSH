@@ -3,6 +3,7 @@
 
 #include <cmath>
 #include <cstddef>
+#include <utility>
 
 #include "dynamic_array.hpp"
 
@@ -19,14 +20,14 @@ public:
     MaxHeap& operator=(const MaxHeap&) = delete;
 
     MaxHeap(MaxHeap&& other) noexcept
-        : entries_(static_cast<DynamicArray<ScoreEntry>&&>(other.entries_)),
+        : entries_(std::move(other.entries_)),
           heap_size_(other.heap_size_) {
         other.heap_size_ = 0;
     }
 
     MaxHeap& operator=(MaxHeap&& other) noexcept {
         if (this != &other) {
-            entries_ = static_cast<DynamicArray<ScoreEntry>&&>(other.entries_);
+            entries_ = std::move(other.entries_);
             heap_size_ = other.heap_size_;
             other.heap_size_ = 0;
         }
@@ -44,7 +45,7 @@ public:
                 --i;
                 sift_down(replacement, entries.size(), i);
             }
-            entries_ = static_cast<DynamicArray<ScoreEntry>&&>(replacement);
+            entries_ = std::move(replacement);
             heap_size_ = entries.size();
             return true;
         } catch (...) {
