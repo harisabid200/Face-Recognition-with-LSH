@@ -66,6 +66,13 @@
 
 ## Session log
 
+### 2026-12-19 — Stage 3 first-task proposal (planning only)
+
+- Stage 2 remains PASS and the repository is ready to propose Stage 3. The user asked what comes next; Stage 3 entry and its first implementation task still require explicit approval under the task-specific loop.
+- Proposed first bounded task: define a dataset-independent C++ gallery record with an opaque Face ID and fixed 128-double embedding, plus record-level validation and synthetic C++14 tests. This establishes the data type for the later offline CSV importer and engine without implementing LSH, CSV parsing, query search or grouping in the same task.
+- Recommended representation for approval: `std::string face_id` and `double embedding[128]`, stored in the existing custom `DynamicArray<GalleryRecord>`. Validate exactly 64 lowercase hex ID characters and 128 finite values at the record boundary. CSV field count, duplicate IDs, row count and numeric token parsing are reserved for the later importer task; cosine zero-norm handling follows D-051 in the scoring task.
+- No source code, dependency, model, dataset file, new decision or test result was produced by this planning step. The move-only L-table ownership choice does not affect the gallery-record task and remains for a later Stage 3 task.
+
 ### 2026-12-18 — Stage 2 C++ style alignment and Dynamic Array scope clarification
 
 - The user supplied a simple Dynamic Array example as a writing-style reference and clarified that the project needs all array operations and element types actually used within its approved scope. Recorded D-056/D-057. The example's ownership, bounds and growth behavior is not used as a correctness contract.
