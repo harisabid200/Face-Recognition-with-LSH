@@ -1,6 +1,6 @@
 # Union-Find Clustering Plan
 
-**Structure choice: CONFIRMED — custom Union-Find (Disjoint Set Union).** The user also confirmed the system must return a group of photos belonging to the identified person. D-046 fixes candidate-pair generation; the similarity/union threshold and validation rule remain open.
+**Structure choice: CONFIRMED — custom Union-Find (Disjoint Set Union).** The user also confirmed the system must return a group of photos belonging to the identified person. D-046 fixes candidate pairs and D-047 fixes the cosine-threshold union predicate; the numeric threshold and its validation rule remain open.
 
 ## Intended behavior
 
@@ -15,7 +15,7 @@
 ## Decisions required before cluster implementation
 
 1. **Pair generation — RESOLVED by D-046:** after building one fixed LSH index, enumerate every unordered pair of distinct gallery indices co-occurring in a bucket. Canonicalize `(min(i,j),max(i,j))`; use a custom deduplication structure so repeated co-occurrences across buckets/tables yield one candidate pair. Rebuild predicted components if K/L/seed changes; Person IDs never generate pairs. Record counts. A pair absent from all shared buckets cannot be joined by this source.
-2. **Union condition:** cosine similarity threshold between pair embeddings, repeated bucket co-occurrence, or another defined criterion? An LSH bucket collision alone is not necessarily proof that two photos show the same person.
+2. **Union condition — RESOLVED by D-047:** compute cosine once for each unique D-046 pair using the same 128-D score definition/numeric policy as search. Call custom `union` only for a finite score `>= tau`, where tau is a separately approved configurable threshold; equality joins. Record candidate/scored/accepted pair counts and expose transitive chain merges. A shared bucket alone never joins photos. Numeric tau and calibration remain open.
 3. **Threshold selection:** choose from validation data only; never tune on final test data. Exact selection method and threshold remain open.
 4. **Clustering timing:** build groups once during offline gallery index setup, or update/recompute after each change to gallery? Initial system is static local gallery unless user approves dynamic gallery editing.
 5. **Query resolution:** should the system return the component containing the top-1 matched face, or merge votes/multiple top-r matches to choose a component?
@@ -30,12 +30,12 @@ Union-Find creates transitive components. A-B and B-C unions put A, B and C toge
 
 ## Recommended minimal rule (PROPOSAL ONLY)
 
-- D-046 already approves LSH bucket co-membership and custom pair deduplication. Proposed next: calculate cosine similarity once per unique candidate pair and union pairs meeting a validation-selected threshold.
+- D-046/D-047 approve co-bucket pair generation, custom deduplication and the inclusive cosine-threshold edge rule. The numeric tau and validation method still require approval before gallery grouping can claim identity quality.
 - Run clustering after the LSH gallery index has been built and before runtime searches.
 - Map the top-ranked query match to its component and return the component's photo members.
 - Evaluate predicted components against identity annotations using a user-approved metric such as pairwise precision/recall/F1 or B-cubed; do not select metrics without approval.
 
-The remaining union rule, threshold protocol, query-to-component rule and metric require user approval. D-046 does not verify that any predicted component contains one person.
+The numeric threshold/protocol, query-to-component rule and truth metric require user approval. D-046/D-047 do not verify that any predicted component contains one person.
 
 ## Required tests
 

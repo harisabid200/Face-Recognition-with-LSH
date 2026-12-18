@@ -61,7 +61,7 @@ The owned packed `SignatureKey` is approved by D-031 for LSH hash-table keys. D-
 
 ## No-STL rule
 
-No STL container/algorithm may be used as the implementation of a required custom structure. D-029 permits language `new`/`delete` and the listed non-container headers/facilities: `<string>` for IDs/messages/serialization; `<iostream>`, `<fstream>`, `<sstream>` for I/O; `<cmath>`, `<limits>`, `<cstdint>`, `<cstddef>`, `<new>` and `<utility>` for move utilities. D-041 additionally permits `<random>` only for `std::mt19937_64` and `std::normal_distribution<double>` in LSH hyperplane generation, not as a DSA container/algorithm substitute. STL containers/algorithms, smart pointers, exception-library types, and C file/memory APIs remain unapproved. Ask before using another facility.
+No STL container/algorithm may be used as the implementation of a required custom structure. D-029 permits language `new`/`delete` and the listed non-container headers/facilities: `<string>` for IDs/messages/serialization; `<iostream>`, `<fstream>`, `<sstream>` for I/O; `<cmath>`, `<limits>`, `<cstdint>`, `<cstddef>`, `<new>` and `<utility>` for move utilities. D-041 additionally permits `<random>` only for `std::mt19937_64` and `std::normal_distribution<double>` in LSH hyperplane generation. D-043 additionally permits named `<chrono>` `steady_clock` and duration conversion facilities for algorithm/build timing. These facilities cannot substitute for a custom DSA. STL containers/algorithms, smart pointers, exception-library types, and C file/memory APIs remain unapproved. Ask before using another facility.
 
 ## Required explanation
 
