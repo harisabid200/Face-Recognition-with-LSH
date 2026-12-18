@@ -10,6 +10,10 @@ Let:
 - `c` = unique candidate count after deduplication;
 - `r` = requested number of ranked results.
 
+## Gallery record (Stage 3 Task 1)
+
+One `GalleryRecord` stores 128 binary64 values and an opaque Face ID string. Record-level validation scans 64 ID characters and 128 coordinates, so it is O(128) time and O(1) additional storage; it performs no CSV parsing or duplicate-ID check. A custom Dynamic Array of n records owns O(n * 128) embedding storage plus Face ID string storage and array capacity overhead. These are design bounds, not measured memory values.
+
 ## Index construction
 
 Computing signatures for all n gallery embeddings costs `O(n * L * K * d)` dot-product work. Under D-031, each table uses separate chaining with a packed key of `ceil(K/8)` bytes. Hashing a key costs `O(K/8)`; expected insertion lookup is `O(K/8)` under a suitably distributed hash and bounded distinct-key load factor, while a chain containing all distinct keys has worst-case `O(u*K/8)` lookup cost for `u` keys. Bucket append is amortized O(1), with O(bucket size) growth. Hyperplane storage is `O(L*K*d)`; embeddings are `O(n*d)`; bucket entries are `O(n*L)` plus distinct-key bytes, slot arrays and node overhead. These are design bounds, not measurements.

@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS — all four custom structures implemented and verified.** D-055 authorized autonomous Stage 2 completion and gate review. Stage 3 has not started and requires its separate gate/task method. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery-record Task 1 complete.** D-058 approved Stage 3 entry and its first bounded task. The remaining Stage 3 tasks require their own approval. No model installation, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -56,7 +56,7 @@
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
-| 3 — standalone C++ engine | BLOCKED | Algorithm, numeric and raw grouping contracts specified; implementation awaits a separate Stage 3 gate and task-specific approval. |
+| 3 — standalone C++ engine | IN PROGRESS | D-058 approved Task 1; gallery record and REC-01..05 pass. CSV import, LSH, search and grouping remain separate tasks. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 3 Task 1: C++ gallery record and validation
+
+- User approved Stage 3 entry and the first task as D-058. Implemented `GalleryRecord` with an opaque `std::string` Face ID and fixed 128-double embedding, plus a record validator for 64 lowercase-hex ID characters and finite coordinates. The record contains no Person ID, dataset filename or image path. The type and tests use the approved plain C++ style and D-029 facilities only.
+- Test-first red command `mingw32-make test-gallery-record` failed because `cpp/gallery_record.hpp` did not exist. After implementation, `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record` passed without compiler warnings: REC-01..05 **5/5**, prior named structure cases **34/34**, four production allocation checks **4/4** and toolchain smoke **1/1**. `g++ -std=c++14 -Wall -Wextra -pedantic -O2 -DNDEBUG tests/test_gallery_record.cpp -o test_gallery_record_opt.exe` and `.\test_gallery_record_opt.exe` passed REC-01..05 **5/5**; the temporary optimized executable was removed. No applicable task test was skipped.
+- Task acceptance PASS: fixed 128-value representation, valid ID/finite-value acceptance, malformed/non-finite rejection, custom Dynamic Array storage/order and deep copy verified. AC-3-01 is partial because only this standalone C++ component exists; AC-3-02..08 remain for later engine tasks. CSV field count, duplicate IDs and numeric token parsing remain for the importer. Finite zero-norm rejection is governed by the later D-051 cosine task.
 
 ### 2026-12-19 — Stage 3 first-task proposal (planning only)
 

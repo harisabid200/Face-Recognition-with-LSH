@@ -46,6 +46,16 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | DATA-14 | D-038 fixed CelebA example `000001.jpg` under `celeba-kaggle-29561-37705-v1` | Face ID equals `0a7182b6fd76437338dc45e94c83c73d6140e103759683c670ba836d7191a42d`; no Person ID is derived. |
 | DATA-15 | One selected gallery image is rejected by D-035 before export | Local report records its source key/reason; header equals actual accepted rows; no replacement image is selected; every K/L and exact run uses the same frozen accepted gallery. |
 
+### Stage 3 gallery-record fixture (approved Task 1)
+
+| ID | Test | Expected |
+|---|---|---|
+| REC-01 | Default C++ record and fixed embedding storage | Empty Face ID, exactly 128 initialized doubles; invalid until a Face ID is supplied. |
+| REC-02 | D-038 opaque Face ID with finite values, including finite binary64 limits | Record-level validation succeeds without dataset filename or Person ID. |
+| REC-03 | Short/long, uppercase, non-hex, embedded-zero and non-ASCII Face IDs | Record-level validation fails. |
+| REC-04 | NaN and positive/negative infinity at a coordinate | Record-level validation fails; no non-finite embedding is accepted. |
+| REC-05 | Two records stored/copied with the custom Dynamic Array | Face IDs, all coordinates and insertion order are retained; a copy owns independent values. |
+
 ## B. Dynamic Array
 
 | ID | Test | Expected |

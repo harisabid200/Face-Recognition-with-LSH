@@ -10,7 +10,7 @@ The user supplied `https://github.com/harisabid200/Face-Recognition-with-LSH` an
 
 The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,599 images and the four reported CSVs; no filename-to-Person-ID mapping exists among its extracted files. The original ZIP was not inspected. D-037 selected a label-independent 10,000-image slice. Python 3.13.0, MinGW.org g++ 6.3.0 and `mingw32-make` are available; the C++14 toolchain smoke build exists under D-028. The user approved the full `docs/STAGE1_CLOSURE_PROPOSAL.md` contract as D-051..D-053. Numbered questions below now distinguish approved label-independent rules from later implementation and identity-label blockers.
 
-**Current Stage 3 gate (2026-12-19):** Stage 2 has passed. Stage 3 entry and Task 1 are pending explicit user approval. The proposed first task needs approval of a fixed 128-double gallery record with an opaque `std::string` Face ID and record-level validation; the later L-table ownership and move-only-array question does not block this task.
+**Current Stage 3 gate (2026-12-19):** Stage 2 has passed and the user approved Stage 3 entry plus Task 1 as D-058. The fixed 128-double gallery record and record-level validation passed synthetic tests. The offline CSV importer and L-table ownership/move-only-array choice remain separate Stage 3 tasks requiring their own approval.
 
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|

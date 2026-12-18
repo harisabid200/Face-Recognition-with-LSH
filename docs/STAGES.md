@@ -91,6 +91,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 - Implement the approved Union-Find grouping rule if Stage 1 finalized it; otherwise build/test only the Union-Find structure and keep group logic blocked.
 - Synthetic deterministic 128-D fixtures and hand-checkable tests; no dataset results claimed.
 
+**Task 1 outcome:** D-058 approved Stage 3 entry and the dataset-independent gallery record. `cpp/gallery_record.hpp` and REC-01..05 establish the opaque Face ID plus fixed 128-double representation and record-level validation. The offline CSV importer, duplicate-ID check, index, search and grouping remain later bounded tasks.
+
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 
 ## Stage 4 — Python gallery/query embedding pipeline

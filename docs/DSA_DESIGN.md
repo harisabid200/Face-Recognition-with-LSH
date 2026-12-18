@@ -62,7 +62,7 @@ D-046..D-049 specify co-bucket pair generation, inclusive finite-cosine edge cri
 
 ## Other helpers
 
-The owned packed `SignatureKey` is approved by D-031 for LSH hash-table keys. D-041 fixes which generated hyperplane becomes each numbered packed bit; it does not change the custom hash-table structure. A fixed-size 128-float record representation or any other helper still requires its own need and approval. Do not create additional custom containers or abstractions silently.
+The owned packed `SignatureKey` is approved by D-031 for LSH hash-table keys. D-041 fixes which generated hyperplane becomes each numbered packed bit; it does not change the custom hash-table structure. D-058 approves `GalleryRecord` in `cpp/gallery_record.hpp`: one `std::string` opaque Face ID and exactly 128 `double` embedding values. Its validator checks a 64-character lowercase-hex ID and finite coordinates in O(128) time. It does not establish ID uniqueness, parse CSV fields or reject a finite zero vector; the later importer and D-051 cosine task own those checks. No Person ID or dataset filename enters this record. Any other helper still needs a concrete project need and approval.
 
 ## No-STL rule
 
