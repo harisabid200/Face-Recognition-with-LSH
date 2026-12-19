@@ -103,6 +103,7 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | LSH-08 | Packed key with more than 64 bits, unequal bit counts, and nonzero unused high padding | Hash-table key representation retains all valid bits and distinguishes unequal lengths; bit `i` occupies byte `i/8` at bit `i%8`; inconsistent byte count or high padding is rejected. D-041's hyperplane-to-bit-position rule is verified in LSH-04; the concrete K grid is approved separately. |
 | LSH-09 | D-041 generator with same seed/K/L under the pinned compiler, then changed seed and multiple tables | Same inputs produce identical normal sequence and signatures; different seed fixture changes generated sequence; each normal has 128 finite components and nonzero norm. Record compiler and seed. |
 | LSH-10 | Inject an all-zero or non-finite normal into index construction | Index build fails before publishing any partial index; no invalid signature is used. |
+| LSH-11 | Inject custom Dynamic Array allocation failure during normal generation and signature creation | Both operations report resource failure and preserve their previously published output. |
 
 ## D. Candidate retrieval/dedup
 

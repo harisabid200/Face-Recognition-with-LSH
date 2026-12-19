@@ -10,3 +10,5 @@
 /test_gallery_record.exe
 /test_gallery_import.exe
 /test_gallery_import_failure.exe
+/test_lsh_signature.exe
+/test_lsh_signature_failure.exe

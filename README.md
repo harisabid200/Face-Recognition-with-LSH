@@ -1,6 +1,6 @@
 # Scalable Face Recognition Using Smart Hashing
 
-This repository contains the project specifications, four custom C++ DSA structures and the first standalone C++ gallery components. The structures, gallery record and offline CSV importer are tested independently; LSH search, the Python embedding pipeline and local API are later work.
+This repository contains the project specifications, four custom C++ DSA structures and standalone C++ gallery/signature components. The structures, gallery record, offline CSV importer and Gaussian LSH signature primitive are tested independently; the full search index, Python embedding pipeline and local API are later work.
 
 ## Current entry point
 
@@ -57,4 +57,4 @@ project-root/
 
 ## Status
 
-Stage 2's Dynamic Array, Hash Table, Max Heap and Union-Find implementations are complete. Stage 3's gallery record and offline importer pass synthetic tests; the search index and engine remain to be built. Run `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import` for the current C++14 regression suite. Evidence and limitations are in `docs/PROGRESS.md`.
+Stage 2's Dynamic Array, Hash Table, Max Heap and Union-Find implementations are complete. Stage 3's gallery record, offline importer and LSH signature primitive pass synthetic tests; the search index and engine remain to be built. Run `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature` for the current C++14 regression suite. Evidence and limitations are in `docs/PROGRESS.md`.

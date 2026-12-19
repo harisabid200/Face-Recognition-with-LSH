@@ -18,6 +18,8 @@ The D-060 importer parses 128 decimal fields and validates one 64-hex ID per row
 
 ## Index construction
 
+D-061 hyperplane generation draws and stores `L*K*128` doubles in O(L*K*128) time and O(L*K*128) owned storage, with temporary storage until publication. One table's packed signature scans K normals and 128 coordinates in O(K*128) time and uses O(ceil(K/8)) temporary key bytes; the caller supplies at least K contiguous normals. These are standalone primitive costs, before hash-table indexing.
+
 Computing signatures for all n gallery embeddings costs `O(n * L * K * d)` dot-product work. Under D-031, each table uses separate chaining with a packed key of `ceil(K/8)` bytes. Hashing a key costs `O(K/8)`; expected insertion lookup is `O(K/8)` under a suitably distributed hash and bounded distinct-key load factor, while a chain containing all distinct keys has worst-case `O(u*K/8)` lookup cost for `u` keys. Bucket append is amortized O(1), with O(bucket size) growth. Hyperplane storage is `O(L*K*d)`; embeddings are `O(n*d)`; bucket entries are `O(n*L)` plus distinct-key bytes, slot arrays and node overhead. These are design bounds, not measurements.
 
 ## LSH query

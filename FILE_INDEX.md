@@ -54,6 +54,9 @@
 - `cpp/gallery_import.hpp` and `cpp/gallery_import.cpp` — D-038/D-060 transactional offline ASCII/LF CSV importer.
 - `tests/test_gallery_import.cpp` — IMP-01..08 valid/malformed/duplicate/numeric/transaction tests.
 - `tests/test_gallery_import_failure.cpp` — IMP-09 injected allocation-failure transaction check.
+- `cpp/lsh_signature.hpp` and `cpp/lsh_signature.cpp` — D-041/D-061 Gaussian hyperplane generation and canonical packed signatures.
+- `tests/test_lsh_signature.cpp` — deterministic LSH-01..05/09..10 sign, bit-order, draw-order and numeric tests.
+- `tests/test_lsh_signature_failure.cpp` — LSH-11 injected allocation-failure transaction check.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

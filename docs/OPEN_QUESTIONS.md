@@ -12,7 +12,9 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Current Stage 3 gate (2026-12-19):** Stage 2 has passed and the user approved Stage 3 entry plus Task 1 as D-058. The fixed 128-double gallery record and record-level validation passed synthetic tests. The offline CSV importer and L-table ownership/move-only-array choice remain separate Stage 3 tasks requiring their own approval.
 
-**Task 2 resolved:** D-059 authorized Stage 3 implementation and delegated technical choices to a project-grounded subagent. The subagent resolved D-038 importer choices as D-060. The transactional CSV importer passed IMP-01..09; the Python-exporter round trip and worker readiness remain later-stage tests. The next Stage 3 decision is L-table ownership and any needed move-only Dynamic Array support; obtain a new subagent answer before relying on a choice.
+**Task 2 resolved:** D-059 authorized Stage 3 implementation and delegated technical choices to a project-grounded subagent. The subagent resolved D-038 importer choices as D-060. The transactional CSV importer passed IMP-01..09; the Python-exporter round trip and worker readiness remain later-stage tests. D-061's subagent review resolved L-table ownership via a custom index class owning `new HashTable[L]`/`delete[]`; no move-only Dynamic Array extension is needed for that design.
+
+**Task 3 resolved:** D-061's subagent review also fixed table-major copyable hyperplane storage and the signature primitive interface. LSH-01..05/09..11 pass on synthetic fixtures. The next bounded Stage 3 task is index construction and exact-bucket lookup; it must verify LSH-06/07 and the index-build part of LSH-10 before moving to candidate merging.
 
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|

@@ -12,8 +12,10 @@ UF_DEFAULT_EXE := test_union_find_default.exe
 RECORD_TEST_EXE := test_gallery_record.exe
 IMPORT_TEST_EXE := test_gallery_import.exe
 IMPORT_FAILURE_EXE := test_gallery_import_failure.exe
+LSH_SIGNATURE_EXE := test_lsh_signature.exe
+LSH_FAILURE_EXE := test_lsh_signature_failure.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 
@@ -39,6 +41,10 @@ test-gallery-record: $(RECORD_TEST_EXE)
 test-gallery-import: $(IMPORT_TEST_EXE) $(IMPORT_FAILURE_EXE)
 	.\$(IMPORT_TEST_EXE)
 	.\$(IMPORT_FAILURE_EXE)
+
+test-lsh-signature: $(LSH_SIGNATURE_EXE) $(LSH_FAILURE_EXE)
+	.\$(LSH_SIGNATURE_EXE)
+	.\$(LSH_FAILURE_EXE)
 
 $(SMOKE_EXE): cpp/toolchain_smoke.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
@@ -75,3 +81,9 @@ $(IMPORT_TEST_EXE): tests/test_gallery_import.cpp cpp/gallery_import.cpp cpp/gal
 
 $(IMPORT_FAILURE_EXE): tests/test_gallery_import_failure.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
 	$(CXX) $(CXXFLAGS) tests/test_gallery_import_failure.cpp -o $@
+
+$(LSH_SIGNATURE_EXE): tests/test_lsh_signature.cpp cpp/lsh_signature.cpp cpp/lsh_signature.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
+	$(CXX) $(CXXFLAGS) tests/test_lsh_signature.cpp cpp/lsh_signature.cpp -o $@
+
+$(LSH_FAILURE_EXE): tests/test_lsh_signature_failure.cpp cpp/lsh_signature.cpp cpp/lsh_signature.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
+	$(CXX) $(CXXFLAGS) tests/test_lsh_signature_failure.cpp -o $@

@@ -95,6 +95,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 2 outcome:** D-059 authorized autonomous Stage 3 continuation and a decision subagent resolved importer details as D-060. `cpp/gallery_import.hpp/.cpp` and IMP-01..09 implement/test the D-038 offline CSV reader with full-format checks, custom duplicate detection and transactional replacement. Index, search and grouping remain later bounded tasks.
 
+**Task 3 outcome:** A D-059 decision subagent resolved hyperplane storage/signature and later L-table ownership as D-061. `cpp/lsh_signature.hpp/.cpp` and LSH-01..05/09..11 verify table-major Gaussian draws, sign/bit order, numeric checks and transactional outputs. LSH-06/07 and the index-build portion of LSH-10 remain for the next index task.
+
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 
 ## Stage 4 — Python gallery/query embedding pipeline
