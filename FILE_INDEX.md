@@ -93,6 +93,8 @@
 - `tests/test_gallery_export_roundtrip.cpp` — test-only stdin harness for exact binary64/order verification through the existing C++ importer.
 - `python/embedding_validation.py` — D-075 shared 128-finite-binary64 descriptor validator for later gallery/query inference and current exporter.
 - `tests/test_embedding_validation.py` — synthetic PY-05 dimension/type/finite/binary64 boundary checks.
+- `python/face_embedding.py` — D-076 path-based approved dlib gallery/query image-to-descriptor adapter, with lazy model loading and typed failures.
+- `tests/test_face_embedding.py` — fake-dlib PY-02..05 synthetic control-flow and failure fixtures; real PY-01/PY-06 inference remains pending.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

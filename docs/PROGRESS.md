@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen image manifest, synthetic CSV export, model preflight and shared descriptor validation completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-074 records missing inference prerequisites. No model installation, image embedding, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, model preflight, descriptor validation and fake-dlib adapter completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-074 records missing inference prerequisites. No model installation, actual image embedding, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -57,7 +57,7 @@
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
 | 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
-| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075 validated the frozen manifest, synthetic D-038 round trip and 128-finite descriptor boundary. D-074/PY-09A preflight documented absent build/model prerequisites. AC-4-03/05/07 have partial or synthetic evidence. Actual inference and identity-aware criteria remain open. |
+| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075/D-076 validate the frozen manifest, synthetic D-038 round trip, descriptor boundary and fake-dlib image path. D-074/PY-09A documented absent build/model prerequisites. AC-4-02/03/05/06/07 have partial or synthetic evidence. Actual inference and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 4 Task 5: shared path-based dlib adapter
+
+- **Stage/status: IN PROGRESS; Task 5 PASS on fake-dlib fixtures.** D-076's project-grounded subagent checked the official dlib API/example and selected a single gallery/query path method. `python/face_embedding.py` loads detector/predictor/recognizer once and performs RGB load, one-upsample frontal detection, exactly-one-face enforcement, five-point landmarks, 150×150 chip with 0.25 padding, aligned-chip descriptor with zero jitter and D-075 validation. It returns only a complete tuple or D-035's typed `IMAGE_READ_ERROR`, `NO_FACE`, `MULTIPLE_FACES`, `MODEL_ERROR` or `INVALID_EMBEDDING`. No Person ID enters the path.
+- **Tests:** `$env:CELEBA_DATASET_ROOT='C:\Users\DELL\Downloads\archive'; python -m unittest discover -s tests -p 'test_*.py' -v` passed 25/25 (six new fake-dlib adapter cases plus 19 existing Stage 4 cases), failed 0, skipped 0. Tests checked exact call order, one-time construction, repeated fresh gallery/query inference calls, early stop on zero/multiple faces, image/model failure paths and bad descriptors. The selected-dataset check and C++ importer round trip still pass. `git diff --check` passed.
+- **Acceptance:** AC-4-02/03/06 have synthetic control-flow/error evidence only; PY-01/PY-06 actual output/repeatability and PY-09 remain blocked until approved official dlib/weight setup. Uploaded-byte decoding for the later local API is not part of this path-based task. No package/weight installation or real image inference was performed.
 
 ### 2026-12-19 — Stage 4 Task 4: shared descriptor validation
 

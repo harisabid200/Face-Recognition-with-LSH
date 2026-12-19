@@ -4,7 +4,7 @@ This repository contains the project specifications, four custom C++ DSA structu
 
 ## Current entry point
 
-Stages 0, 1, 2 and 3 are complete. Stage 4 is in progress under D-071's bounded agentic sequence. Its completed tasks validate the frozen CelebA image manifest, synthetic offline gallery CSV round trip and shared 128-D descriptor boundary; D-074 records the model/build preflight. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md`, `docs/PROGRESS.md` and `docs/STAGE4_MODEL_PREFLIGHT.md` before the next bounded task. Stage 5 requires separate approval.
+Stages 0, 1, 2 and 3 are complete. Stage 4 is in progress under D-071's bounded agentic sequence. Its completed tasks validate the frozen CelebA manifest, synthetic offline gallery CSV round trip, shared 128-D descriptor boundary and a fake-dlib image adapter; D-074 records the model/build preflight. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md`, `docs/PROGRESS.md` and `docs/STAGE4_MODEL_PREFLIGHT.md` before the next bounded task. Stage 5 requires separate approval.
 
 Project GitHub remote: `https://github.com/harisabid200/Face-Recognition-with-LSH`, branch `main`. Completed work is committed with a relevant message and pushed after review, as required by root `AGENTS.md`. Dataset images, identity labels, embeddings and model weights remain outside commits unless separately approved.
 

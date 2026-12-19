@@ -133,6 +133,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 4 outcome:** Under D-075, `python/embedding_validation.py` now enforces one 128-finite-binary64 descriptor boundary with typed `INVALID_EMBEDDING`, and the D-073 exporter reuses it. Four new synthetic PY-05 cases plus the existing manifest/exporter cases passed (19/19 combined, including the read-only selected-dataset check and one-shot C++ importer fixture). No Python norm/cosine search, real dlib inference or Person ID was added.
 
+**Task 5 outcome:** D-076's project-grounded subagent checked the official dlib API/example and selected one path-based gallery/query adapter. `python/face_embedding.py` lazily constructs the detector, five-point predictor and ResNet recognizer once, then follows RGB load → one-upsample detection → exactly one face → landmarks → 150×150 chip/0.25 padding → zero-jitter aligned-chip descriptor → D-075 validation for each image. Six fake-dlib tests cover call order, reuse and typed failure paths; the combined Stage 4 suite passed 25/25. Real inference and uploaded-byte decoding are still unverified or deferred.
+
 - Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
 - Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.
 - Apply same approved detection/alignment/preprocessing and pretrained model to gallery and query images.
