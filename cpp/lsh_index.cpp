@@ -144,6 +144,27 @@ bool LshIndex::test_build_with_normals(
 {
     return build_internal(gallery, k, l, seed, &normals, error);
 }
+
+bool LshIndex::test_insert_bucket_index(std::size_t table,
+                                        const double* query,
+                                        std::size_t dimension,
+                                        std::size_t record_index)
+{
+    if (!ready_ || table >= l_ || query == nullptr ||
+        dimension != FACE_EMBEDDING_DIMENSION ||
+        !nonzero_finite_embedding(query))
+    {
+        return false;
+    }
+    SignatureKey key;
+    LshSignatureError problem = LshSignatureError::NONE;
+    if (!compute_signature(normals_.get(table * k_), k_, query,
+                           dimension, key, &problem))
+    {
+        return false;
+    }
+    return tables_[table].insert(key, record_index);
+}
 #endif
 
 bool LshIndex::build_internal(const DynamicArray<GalleryRecord>& gallery,

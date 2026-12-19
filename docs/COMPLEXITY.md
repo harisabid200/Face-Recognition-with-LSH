@@ -28,7 +28,7 @@ D-062 builds a complete replacement before publishing it, so a rebuild can tempo
 
 Signature calculation: `O(L*K*d)`.
 
-Bucket traversal: `O(B)` plus deduplication cost, which depends on the approved custom dedup structure.
+Bucket traversal and D-063 epoch-stamp deduplication: `O(B+c)` per query after `O(n)` collector initialization, excluding signature/hash lookup work. The custom stamp array costs `O(n)` storage and the output costs `O(c)`. Epoch wrap adds an `O(n)` reset on that query. B counts duplicate bucket entries; c counts unique indices.
 
 Candidate cosine scoring: `O(c*d)`.
 
@@ -36,7 +36,7 @@ Under D-032, all c scored candidates are bottom-up heapified in the custom Max H
 
 A useful high-level query expression is therefore:
 
-`O(L*K*d + B + dedup(B) + c*d + c + min(r,c)*log(c+1))`.
+`O(L*K*d + B + c*d + c + min(r,c)*log(c+1))` in the expected hash-lookup case, after initialization and except an epoch-wrap reset.
 
 The earlier slide-level shorthand `O(L*K*d + c + c*d + c log c)` is a rough upper-level expression, not a guaranteed implementation bound.
 

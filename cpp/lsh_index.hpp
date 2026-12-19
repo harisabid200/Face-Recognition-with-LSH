@@ -56,6 +56,9 @@ public:
                                  std::uint64_t seed,
                                  const DynamicArray<Hyperplane>& normals,
                                  LshIndexError* error);
+    bool test_insert_bucket_index(std::size_t table, const double* query,
+                                  std::size_t dimension,
+                                  std::size_t record_index);
 #endif
 
 private:

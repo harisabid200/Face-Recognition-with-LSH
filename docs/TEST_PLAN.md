@@ -125,6 +125,15 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | CAND-05 | Bucket references invalid record | Controlled validation failure, no invalid access |
 | CAND-06 | Count bucket entries vs unique candidates | Counters match fixture |
 
+Stage 3 Task 5 collector cases:
+
+| ID | Test | Expected |
+|---|---|---|
+| COL-01 | Unready collector and empty ready gallery | Typed not-ready failure, then successful empty raw result. |
+| COL-02 | Epoch wrap and repeated query | Old marks are cleared at wrap; both passes return the same unique indices. |
+| COL-03 | Gallery-count mismatch and impossible reinitialization | Typed errors leave prior output, counters and collector gallery size intact. |
+| COL-04 | Inject custom Dynamic Array allocation failure | Failed collection and reinitialization preserve prior public state; later collection succeeds. |
+
 ## E. Cosine similarity
 
 | ID | Test | Expected |

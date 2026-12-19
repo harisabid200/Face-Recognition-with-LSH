@@ -16,8 +16,10 @@ LSH_SIGNATURE_EXE := test_lsh_signature.exe
 LSH_FAILURE_EXE := test_lsh_signature_failure.exe
 LSH_INDEX_EXE := test_lsh_index.exe
 LSH_INDEX_FAILURE_EXE := test_lsh_index_failure.exe
+CANDIDATE_TEST_EXE := test_candidates.exe
+CANDIDATE_FAILURE_EXE := test_candidates_failure.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 
@@ -51,6 +53,10 @@ test-lsh-signature: $(LSH_SIGNATURE_EXE) $(LSH_FAILURE_EXE)
 test-lsh-index: $(LSH_INDEX_EXE) $(LSH_INDEX_FAILURE_EXE)
 	.\$(LSH_INDEX_EXE)
 	.\$(LSH_INDEX_FAILURE_EXE)
+
+test-candidates: $(CANDIDATE_TEST_EXE) $(CANDIDATE_FAILURE_EXE)
+	.\$(CANDIDATE_TEST_EXE)
+	.\$(CANDIDATE_FAILURE_EXE)
 
 $(SMOKE_EXE): cpp/toolchain_smoke.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
@@ -99,3 +105,9 @@ $(LSH_INDEX_EXE): tests/test_lsh_index.cpp cpp/lsh_index.cpp cpp/lsh_index.hpp c
 
 $(LSH_INDEX_FAILURE_EXE): tests/test_lsh_index_failure.cpp cpp/lsh_index.cpp cpp/lsh_index.hpp cpp/lsh_signature.cpp cpp/lsh_signature.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
 	$(CXX) $(CXXFLAGS) tests/test_lsh_index_failure.cpp cpp/lsh_signature.cpp -o $@
+
+$(CANDIDATE_TEST_EXE): tests/test_candidates.cpp cpp/candidate_collector.cpp cpp/candidate_collector.hpp cpp/lsh_index.cpp cpp/lsh_index.hpp cpp/lsh_signature.cpp cpp/lsh_signature.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
+	$(CXX) $(CXXFLAGS) -DSFR_LSH_TEST_ACCESS -DSFR_CAND_TEST_ACCESS tests/test_candidates.cpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp -o $@
+
+$(CANDIDATE_FAILURE_EXE): tests/test_candidates_failure.cpp cpp/candidate_collector.cpp cpp/candidate_collector.hpp cpp/lsh_index.cpp cpp/lsh_index.hpp cpp/lsh_signature.cpp cpp/lsh_signature.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
+	$(CXX) $(CXXFLAGS) tests/test_candidates_failure.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp -o $@

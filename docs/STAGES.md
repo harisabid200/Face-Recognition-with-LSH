@@ -99,6 +99,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 4 outcome:** A D-059 decision subagent resolved transactional index/bucket boundaries as D-062. `cpp/lsh_index.hpp/.cpp` and LSH-06/07/10, CAND-01/04 and INDEX-01..04 verify complete L-table construction, exact bucket lookup, empty gallery, invalid input, move ownership and failed rebuild preservation. Candidate merging/deduplication, cosine ranking, exact search and grouping remain later bounded tasks.
 
+**Task 5 outcome:** A D-059 decision subagent selected D-063's reusable epoch-stamp collector. `cpp/candidate_collector.hpp/.cpp` and CAND-02/03/05/06, COL-01..04 verify deterministic table/bucket traversal, duplicate removal, counters, invalid indices, epoch wrap and transactional failure behavior. Cosine ranking, exact search and grouping remain later bounded tasks.
+
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 
 ## Stage 4 — Python gallery/query embedding pipeline

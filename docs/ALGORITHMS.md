@@ -38,6 +38,8 @@ For two nonzero vectors separated by angle `theta`, one standard random hyperpla
 2. Compute its K-bit signature for every table using that table's hyperplanes.
 3. Retrieve the bucket with the exact matching signature from each table.
 4. Merge retrieved records and deduplicate Face IDs.
+
+   **Stage 3 Task 5 implementation (D-063):** `CandidateCollector` binds to the frozen gallery count and owns a custom Dynamic Array of per-index epoch stamps. For each query it visits L tables in order and each matching bucket in stored order, counts every entry, validates the gallery index and appends that index only on first encounter. A nonzero epoch advances each query; on wrap all stamps are cleared. Failed collections abandon their epoch and leave the caller's candidate array and counters unchanged. Empty raw bucket results remain empty; this step does not score, rank or invoke application fallback.
 5. Calculate cosine similarity between the query and every unique candidate.
 6. Build the custom Max Heap from all deduplicated finite-score face candidates. Under D-032, greater scores rank first and an exact tie favors the smaller frozen-gallery record index.
 7. Pop `min(r,c)` ranked faces for requested r and c candidates; D-053 sets API r default 5 and maximum 50 (also bounded by accepted gallery count). D-050 selects the top-ranked gallery Face ID's complete raw component when a built component set exists; D-052 controls service display/rejection.

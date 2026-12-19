@@ -35,6 +35,8 @@ Purpose: map a K-bit signature key to a bucket. Each bucket stores all Face IDs/
 
 ### 3. Custom Max Heap
 
+**Stage 3 candidate merge (D-063):** The engine's `CandidateCollector` is a project-owned helper above the LSH index. It allocates one `DynamicArray<std::size_t>` of epoch stamps for the frozen gallery count, then visits matching buckets in deterministic table/bucket order. A gallery index is appended to a temporary custom array only if its stamp differs from the current nonzero epoch. The collector publishes candidates and counters together only after all buckets succeed. No STL set or hash map substitutes for this storage. Initialization is O(n), normal per-query work O(B+c), and scratch O(n+c); epoch wrap adds an O(n) clear.
+
 Purpose: re-rank candidates by cosine similarity and return the agreed top-r results.
 
 **Approved Stage 1 contract (D-032; implemented and tested in Stage 2 Task 3):**

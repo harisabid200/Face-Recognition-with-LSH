@@ -60,6 +60,9 @@
 - `cpp/lsh_index.hpp` and `cpp/lsh_index.cpp` — D-062 transactional L-table index and exact-bucket lookup.
 - `tests/test_lsh_index.cpp` — LSH-06/07/10, CAND-01/04 and INDEX-01..03 synthetic index fixtures.
 - `tests/test_lsh_index_failure.cpp` — INDEX-04 injected failed-rebuild preservation check.
+- `cpp/candidate_collector.hpp` and `cpp/candidate_collector.cpp` — D-063 reusable epoch-stamp candidate merge and deduplication.
+- `tests/test_candidates.cpp` — CAND-02/03/05/06 and COL-01..03 deterministic collector tests.
+- `tests/test_candidates_failure.cpp` — COL-04 injected allocation-failure preservation check.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

@@ -14,3 +14,5 @@
 /test_lsh_signature_failure.exe
 /test_lsh_index.exe
 /test_lsh_index_failure.exe
+/test_candidates.exe
+/test_candidates_failure.exe
