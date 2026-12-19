@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import, signature, index, candidate collector, shared cosine, raw LSH ranking, exact baseline, pair source, predicted components, raw group output and full-path C++ fixture complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS — standalone C++ engine and full-path synthetic fixture verified.** D-058 approved Stage 3 entry; D-059 authorized its bounded tasks with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -34,7 +34,7 @@
 - D-043 fixes `steady_clock` timing, 20 warm-up queries and three timed passes per split/mode/configuration, per-query medians and split/seed median/p95, exact baseline reuse and index-build boundary. No benchmark has run.
 - D-044 fixes accounted C++ storage, nearest-rank p95, median-ratio speedup and ascending K/L/seed sequential builds with both splits per index. No benchmark has run.
 - D-045 fixes validation Pareto reporting without invented performance targets and tested optimized-build timing after a full-gallery/largest-index preflight. Actual toolchain suitability and any future runtime default preference remain open.
-- D-046 fixes gallery pair generation from shared LSH buckets with canonical custom deduplication and rebuild on index K/L/seed change. No union threshold or same-person validity claim is approved.
+- D-046 fixes gallery pair generation from shared LSH buckets with canonical custom deduplication and rebuild on index K/L/seed change. D-048 later approved an explicit tau for predicted groups; no same-person validity claim follows from unlabeled groups.
 - D-047 fixes inclusive finite cosine-threshold edges for unique co-bucket pairs, with one score per pair and explicit transitive chain behavior. D-048 resolves unlabeled tau input; identity-aware calibration remains open.
 - D-048 requires explicit finite tau in [-1,1] to build unlabeled predicted/unverified groups, with no default; missing tau leaves search available with grouping unavailable and an explicit reason. Identity-aware tau calibration remains blocked without valid labels and a separate metric decision.
 - D-049 fixes one static complete component build after index construction, keyed by accepted gallery manifest/K/L/seed/tau, with singleton rebuild on input change and no partial publication.
@@ -56,7 +56,7 @@
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
-| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060..D-070 Tasks 1..12 include the complete standalone C++ path and ENGINE-01 synthetic integration fixture. Final Stage 3 gate review remains. |
+| 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. Stage 4 awaits separate approval. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
@@ -65,6 +65,23 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 3 standalone C++ engine gate
+
+**Stage/status: PASS under D-059.** The forced command `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration` passed 114/114 named synthetic cases, 4/4 production allocation checks and 1/1 C++14 smoke check with no compiler warnings. Applicable Stage 3 tests skipped: 0. `git diff --check` and a source scan found no prohibited STL container/algorithm substitution; named standard headers match D-029/D-041/D-060. ENGINE-01 links and runs the complete standalone C++ path without Python/FastAPI.
+
+| Criterion | Status | Evidence |
+|---|---|---|
+| AC-3-01 independent C++ engine | PASS | ENGINE-01 imports synthetic CSV and runs production index, both search modes, components and raw group in one C++ binary. |
+| AC-3-02 configurable K/L and counters | PASS | INDEX-01 covers approved grid/seed propagation; QUERY-01 and ENGINE-01 check actual K/L/seed and candidate/comparison counts. |
+| AC-3-03 independent hyperplanes and canonical signature | PASS | LSH-01..11 and INDEX-01..05 check draw order, sign/bit order, table independence and numeric validity. |
+| AC-3-04 exact buckets and deduplication | PASS | CAND-01..06, COL-01..04 and ENGINE-01 check exact bucket retrieval, repeated hits, missing buckets, corruption and counts. |
+| AC-3-05 cosine and custom Heap ranking | PASS | COS-01..07 where applicable, HEAP-01..07, QUERY-02/06 and ENGINE-01 check scores, ties and top-r order. |
+| AC-3-06 exact full-gallery baseline | PASS | QUERY-03..05, EXACT-01/02 and ENGINE-01 check n comparisons and full ranking. |
+| AC-3-07 shared score/tie semantics | PASS | QUERY-05 and ENGINE-01 compare LSH/exact outputs; D-064 scorer and custom Max Heap are shared. |
+| AC-3-08 approved Union-Find grouping | PASS | D-046..D-050 rules implemented; PAIR/CLUST/COMP/GROUP/RESOLVE cases and ENGINE-01 check explicit tau, transitivity, complete members and unverified raw output. |
+
+The gate covers synthetic standalone C++ behavior. The approved 8,000/1,000/1,000 CelebA embedding workload, full K/L benchmark, compiler memory preflight, Python pipeline, persistent worker, Swagger display and identity-aware evaluation belong to later stages. The extracted dataset has no valid Person ID mapping; no person accuracy, calibrated rejection threshold or verified same-person group is claimed. Stage 4 requires separate user approval.
 
 ### 2026-12-19 — Stage 3 Task 12: standalone C++ full-path fixture
 

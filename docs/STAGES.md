@@ -115,6 +115,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 12 outcome:** A D-059 gate-review subagent selected D-070's final standalone C++ integration fixture. `tests/test_engine_integration.cpp` and ENGINE-01 run synthetic CSV import through production LSH index, raw LSH/exact search, explicit-tau components and raw group output in one binary. It checks hand-calculated cosine, counters and member order, closing the AC-3-01 full-path evidence gap without beginning Stage 4/5/8.
 
+**Gate outcome:** Stage 3 PASS under D-059. A forced C++14 rebuild ran 114/114 named synthetic cases, 4/4 production allocation checks and the toolchain smoke. ENGINE-01 verified the complete standalone C++ path. AC-3-01..08 are PASS; no STL container/algorithm substitute, Python, IPC, model or dataset metric was used. Stage 4 retains its separate user approval gate.
+
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 
 ## Stage 4 — Python gallery/query embedding pipeline

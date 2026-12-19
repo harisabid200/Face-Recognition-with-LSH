@@ -4,7 +4,7 @@ This repository contains the project specifications, four custom C++ DSA structu
 
 ## Current entry point
 
-Stages 0, 1 and 2 are complete. Stage 3 is in progress under D-059's user-authorized sequential task method. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before the next bounded task. Stage 4 still requires its separate gate.
+Stages 0, 1, 2 and 3 are complete. Stage 3 passed its standalone C++ acceptance gate under D-059/D-070 with synthetic fixtures. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before the next bounded task. Stage 4 requires the user's separate approval.
 
 Project GitHub remote: `https://github.com/harisabid200/Face-Recognition-with-LSH`, branch `main`. Completed work is committed with a relevant message and pushed after review, as required by root `AGENTS.md`. Dataset images, identity labels, embeddings and model weights remain outside commits unless separately approved.
 
