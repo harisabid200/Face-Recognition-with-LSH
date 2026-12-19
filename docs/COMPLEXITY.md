@@ -46,7 +46,9 @@ The earlier slide-level shorthand `O(L*K*d + c + c*d + c log c)` is a rough uppe
 
 ## Exact query
 
-Cosine scoring against every gallery item costs `O(n*d)`. The approved heap ranking adds `O(n + min(r,n)*log(n+1))` for bottom-up build and up to r pops.
+D-066's exact implementation validates the query in O(d), scores n records in O(n*d), bottom-up heapifies n entries in O(n), and pops min(r,n) in O(min(r,n)*log(n+1)). It stores O(n) scored and heap entries plus O(min(r,n)) output. It performs exactly n cosine comparisons even when r=0.
+
+These are implementation bounds, not measured latency or memory figures.
 
 ## Union-Find primitive
 

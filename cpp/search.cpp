@@ -133,3 +133,78 @@ bool search_lsh(const DynamicArray<GalleryRecord>& gallery,
         return fail_search(error, SearchError::RESOURCE_FAILURE);
     }
 }
+
+bool search_exact(const DynamicArray<GalleryRecord>& gallery,
+                  const double* query, std::size_t dimension, std::size_t r,
+                  SearchResult& output, SearchError* error)
+{
+    if (error != nullptr)
+    {
+        *error = SearchError::NONE;
+    }
+    double query_norm = 0.0;
+    CosineError cosine_error = CosineError::NONE;
+    if (!validate_cosine_vector(query, dimension, &query_norm, &cosine_error))
+    {
+        return fail_search(error,
+            cosine_error == CosineError::INVALID_VECTOR
+                ? SearchError::INVALID_QUERY
+                : SearchError::NUMERIC_FAILURE);
+    }
+
+    try
+    {
+        DynamicArray<ScoreEntry> scored;
+        for (std::size_t i = 0; i < gallery.size(); ++i)
+        {
+            const GalleryRecord& record = *gallery.get(i);
+            if (!valid_gallery_record(record))
+            {
+                return fail_search(error, SearchError::INVALID_GALLERY);
+            }
+            double score = 0.0;
+            cosine_error = CosineError::NONE;
+            if (!cosine_similarity(query, record.embedding, dimension,
+                                   &score, &cosine_error))
+            {
+                return fail_search(error,
+                    cosine_error == CosineError::INVALID_VECTOR
+                        ? SearchError::INVALID_GALLERY
+                        : SearchError::NUMERIC_FAILURE);
+            }
+            const ScoreEntry entry = {score, i};
+            if (!scored.push_back(entry))
+            {
+                return fail_search(error, SearchError::RESOURCE_FAILURE);
+            }
+        }
+
+        MaxHeap heap;
+        if (!heap.build(scored))
+        {
+            return fail_search(error, SearchError::RESOURCE_FAILURE);
+        }
+        SearchResult replacement;
+        const std::size_t limit = r < gallery.size() ? r : gallery.size();
+        for (std::size_t i = 0; i < limit; ++i)
+        {
+            ScoreEntry entry = {0.0, 0};
+            if (!heap.pop(&entry) || !replacement.ranked.push_back(entry))
+            {
+                return fail_search(error, SearchError::RESOURCE_FAILURE);
+            }
+        }
+        replacement.bucket_entries_visited = 0;
+        replacement.candidate_count = gallery.size();
+        replacement.comparison_count = gallery.size();
+        replacement.k = 0;
+        replacement.l = 0;
+        replacement.seed = 0;
+        output = std::move(replacement);
+        return true;
+    }
+    catch (...)
+    {
+        return fail_search(error, SearchError::RESOURCE_FAILURE);
+    }
+}

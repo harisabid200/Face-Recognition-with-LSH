@@ -69,6 +69,8 @@
 - `cpp/search.hpp` and `cpp/search.cpp` — D-065 raw ranked LSH search and result counters.
 - `tests/test_search_lsh.cpp` — QUERY-01/02/06..08 and RANK-01/02 deterministic search tests.
 - `tests/test_search_lsh_failure.cpp` — RANK-03 injected allocation-failure result preservation check.
+- `tests/test_search_exact.cpp` — QUERY-03..05 and EXACT-01 deterministic baseline and raw-LSH comparison tests.
+- `tests/test_search_exact_failure.cpp` — EXACT-02 injected allocation-failure result preservation check.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

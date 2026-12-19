@@ -36,4 +36,8 @@ bool search_lsh(const DynamicArray<GalleryRecord>& gallery,
                 const double* query, std::size_t dimension, std::size_t r,
                 SearchResult& output, SearchError* error);
 
+bool search_exact(const DynamicArray<GalleryRecord>& gallery,
+                  const double* query, std::size_t dimension, std::size_t r,
+                  SearchResult& output, SearchError* error);
+
 #endif

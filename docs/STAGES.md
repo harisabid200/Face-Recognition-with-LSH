@@ -105,6 +105,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 7 outcome:** A D-059 decision subagent selected D-065's transactional raw ranked LSH search. `cpp/search.hpp/.cpp`, QUERY-01/02/06..08 and RANK-01..03 verify candidate/score/heap composition, tie order, r=0/r>c, counters, empty raw result and failure preservation. Exact baseline and grouping remain separate tasks.
 
+**Task 8 outcome:** A D-059 decision subagent selected D-066's exact all-gallery baseline. `search_exact`, QUERY-03..05 and EXACT-01/02 verify n comparisons, shared cosine/heap ties, raw LSH recall loss, r bounds, zero K/L and transactional input/allocation failures. Union-Find grouping remains a separate task.
+
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 
 ## Stage 4 — Python gallery/query embedding pipeline

@@ -20,3 +20,5 @@
 /test_cosine_index.exe
 /test_search_lsh.exe
 /test_search_lsh_failure.exe
+/test_search_exact.exe
+/test_search_exact_failure.exe

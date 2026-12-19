@@ -54,6 +54,8 @@ For normal image queries, Python freshly generates the 128-D vector. D-052 makes
 
 For each query, calculate cosine similarity against every gallery embedding, then produce the same result type and ranking semantics as the LSH path. The exact baseline must use the same embedding records, score definition, tie policy and timing environment as LSH.
 
+**Stage 3 Task 8 implementation (D-066):** `search_exact` validates the query even for an empty gallery, scores all n gallery records once with D-064 cosine, heapifies all n with the same custom Max Heap used by raw LSH, then pops at most r. It publishes n candidates/comparisons, zero bucket visits, K=L=0 and unused internal seed=0 only after full success. A fixed fixture shows the best exact neighbour absent from raw LSH candidates; no fallback is added to the raw result.
+
 ## 5. K/L experiment
 
 For every D-042 pair K={4,8,12,16} × L={1,2,4,8,16} and each seed in {1,2,3} (60 indexed runs):
