@@ -1,0 +1,135 @@
+#include "search.hpp"
+
+#include <cstddef>
+#include <utility>
+
+#include "cosine.hpp"
+
+static bool fail_search(SearchError* error, SearchError reason)
+{
+    if (error != nullptr)
+    {
+        *error = reason;
+    }
+    return false;
+}
+
+static SearchError map_candidate_error(CandidateError error)
+{
+    if (error == CandidateError::NOT_READY)
+    {
+        return SearchError::NOT_READY;
+    }
+    if (error == CandidateError::INVALID_QUERY)
+    {
+        return SearchError::INVALID_QUERY;
+    }
+    if (error == CandidateError::INVALID_BUCKET_INDEX)
+    {
+        return SearchError::INVALID_BUCKET_INDEX;
+    }
+    if (error == CandidateError::NUMERIC_FAILURE)
+    {
+        return SearchError::NUMERIC_FAILURE;
+    }
+    if (error == CandidateError::RESOURCE_FAILURE)
+    {
+        return SearchError::RESOURCE_FAILURE;
+    }
+    if (error == CandidateError::COUNTER_OVERFLOW)
+    {
+        return SearchError::COUNTER_OVERFLOW;
+    }
+    return SearchError::INVALID_CONFIGURATION;
+}
+
+bool search_lsh(const DynamicArray<GalleryRecord>& gallery,
+                const LshIndex& index, CandidateCollector& collector,
+                const double* query, std::size_t dimension, std::size_t r,
+                SearchResult& output, SearchError* error)
+{
+    if (error != nullptr)
+    {
+        *error = SearchError::NONE;
+    }
+    if (!index.ready())
+    {
+        return fail_search(error, SearchError::NOT_READY);
+    }
+    if (gallery.size() != index.gallery_count() ||
+        collector.gallery_count() != gallery.size())
+    {
+        return fail_search(error, SearchError::INVALID_CONFIGURATION);
+    }
+
+    try
+    {
+        DynamicArray<std::size_t> candidates;
+        CandidateStats candidate_stats = {0, 0};
+        CandidateError candidate_error = CandidateError::NONE;
+        if (!collector.collect(index, query, dimension, candidates,
+                               candidate_stats, &candidate_error))
+        {
+            return fail_search(error, map_candidate_error(candidate_error));
+        }
+
+        DynamicArray<ScoreEntry> scored;
+        for (std::size_t i = 0; i < candidates.size(); ++i)
+        {
+            const std::size_t record_index = *candidates.get(i);
+            if (record_index >= gallery.size())
+            {
+                return fail_search(error, SearchError::INVALID_BUCKET_INDEX);
+            }
+            const GalleryRecord& record = *gallery.get(record_index);
+            if (!valid_gallery_record(record))
+            {
+                return fail_search(error, SearchError::INVALID_GALLERY);
+            }
+            double score = 0.0;
+            CosineError cosine_error = CosineError::NONE;
+            if (!cosine_similarity(query, record.embedding, dimension,
+                                   &score, &cosine_error))
+            {
+                return fail_search(error,
+                    cosine_error == CosineError::INVALID_VECTOR
+                        ? SearchError::INVALID_GALLERY
+                        : SearchError::NUMERIC_FAILURE);
+            }
+            const ScoreEntry entry = {score, record_index};
+            if (!scored.push_back(entry))
+            {
+                return fail_search(error, SearchError::RESOURCE_FAILURE);
+            }
+        }
+
+        MaxHeap heap;
+        if (!heap.build(scored))
+        {
+            return fail_search(error, SearchError::RESOURCE_FAILURE);
+        }
+        SearchResult replacement;
+        const std::size_t limit = r < candidates.size() ? r : candidates.size();
+        for (std::size_t i = 0; i < limit; ++i)
+        {
+            ScoreEntry entry = {0.0, 0};
+            if (!heap.pop(&entry) || !replacement.ranked.push_back(entry))
+            {
+                return fail_search(error, SearchError::RESOURCE_FAILURE);
+            }
+        }
+        replacement.bucket_entries_visited =
+            candidate_stats.bucket_entries_visited;
+        replacement.candidate_count = candidates.size();
+        replacement.comparison_count = candidates.size();
+        replacement.k = index.k();
+        replacement.l = index.l();
+        replacement.seed = index.seed();
+        output = std::move(replacement);
+        return true;
+    }
+    catch (...)
+    {
+        return fail_search(error, SearchError::RESOURCE_FAILURE);
+    }
+}

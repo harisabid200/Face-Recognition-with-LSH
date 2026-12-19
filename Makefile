@@ -20,8 +20,10 @@ CANDIDATE_TEST_EXE := test_candidates.exe
 CANDIDATE_FAILURE_EXE := test_candidates_failure.exe
 COSINE_TEST_EXE := test_cosine.exe
 COSINE_INDEX_EXE := test_cosine_index.exe
+SEARCH_LSH_EXE := test_search_lsh.exe
+SEARCH_LSH_FAILURE_EXE := test_search_lsh_failure.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 
@@ -63,6 +65,16 @@ test-candidates: $(CANDIDATE_TEST_EXE) $(CANDIDATE_FAILURE_EXE)
 test-cosine: $(COSINE_TEST_EXE) $(COSINE_INDEX_EXE)
 	.\$(COSINE_TEST_EXE)
 	.\$(COSINE_INDEX_EXE)
+
+test-search-lsh: $(SEARCH_LSH_EXE) $(SEARCH_LSH_FAILURE_EXE)
+	.\$(SEARCH_LSH_EXE)
+	.\$(SEARCH_LSH_FAILURE_EXE)
+
+$(SEARCH_LSH_EXE): tests/test_search_lsh.cpp cpp/search.cpp cpp/search.hpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
+	$(CXX) $(CXXFLAGS) -DSFR_LSH_TEST_ACCESS tests/test_search_lsh.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
+
+$(SEARCH_LSH_FAILURE_EXE): tests/test_search_lsh_failure.cpp cpp/search.cpp cpp/search.hpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
+	$(CXX) $(CXXFLAGS) tests/test_search_lsh_failure.cpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
 
 $(COSINE_TEST_EXE): tests/test_cosine.cpp cpp/cosine.cpp cpp/cosine.hpp cpp/gallery_record.hpp
 	$(CXX) $(CXXFLAGS) -DSFR_COS_TEST_ACCESS tests/test_cosine.cpp cpp/cosine.cpp -o $@

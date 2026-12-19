@@ -36,6 +36,8 @@ D-064's shared cosine validator and scorer each scan exactly `d=128` coordinates
 
 Under D-032, all c scored candidates are bottom-up heapified in the custom Max Heap in `O(c)` time. Popping `min(r,c)` results costs `O(min(r,c) * log(c+1))`; ranking storage is `O(c)`. The numeric value of r remains an application/evaluation decision.
 
+D-065's raw ranked LSH function implements this sequence directly. It holds O(c) candidate indices, O(c) scored entries, O(c) heap entries and O(min(r,c)) output, while the reusable collector owns O(n) stamps. It performs exactly c cosine comparisons even when r=0.
+
 A useful high-level query expression is therefore:
 
 `O(L*K*d + B + c*d + c + min(r,c)*log(c+1))` in the expected hash-lookup case, after initialization and except an epoch-wrap reset.

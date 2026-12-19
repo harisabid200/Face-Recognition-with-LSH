@@ -66,6 +66,9 @@
 - `cpp/cosine.hpp` and `cpp/cosine.cpp` — D-064 shared direct binary64 norm validation and cosine scoring.
 - `tests/test_cosine.cpp` — COS-01..04/06..07 deterministic numeric and clamp checks.
 - `tests/test_cosine_index.cpp` — INDEX-05 index preflight and failed-rebuild preservation check.
+- `cpp/search.hpp` and `cpp/search.cpp` — D-065 raw ranked LSH search and result counters.
+- `tests/test_search_lsh.cpp` — QUERY-01/02/06..08 and RANK-01/02 deterministic search tests.
+- `tests/test_search_lsh_failure.cpp` — RANK-03 injected allocation-failure result preservation check.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

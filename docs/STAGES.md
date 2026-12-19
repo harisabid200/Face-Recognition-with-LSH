@@ -103,6 +103,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 6 outcome:** A D-059 decision subagent selected D-064's shared direct binary64 cosine scorer and norm preflight. `cpp/cosine.hpp/.cpp`, COS-01..04/06..07 and INDEX-05 verify numeric boundaries, output preservation and index gallery/query preflight. COS-05 cross-path reuse remains for ranking, exact search and grouping tasks.
 
+**Task 7 outcome:** A D-059 decision subagent selected D-065's transactional raw ranked LSH search. `cpp/search.hpp/.cpp`, QUERY-01/02/06..08 and RANK-01..03 verify candidate/score/heap composition, tie order, r=0/r>c, counters, empty raw result and failure preservation. Exact baseline and grouping remain separate tasks.
+
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 
 ## Stage 4 — Python gallery/query embedding pipeline

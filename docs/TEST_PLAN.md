@@ -171,6 +171,9 @@ Stage 3 Task 5 collector cases:
 | QUERY-06 | Repeated fixed inputs/hyperplanes | Same signatures/candidates/ranking, including D-032 tie order. |
 | QUERY-07 | Query dimension not 128 | Explicit validation failure |
 | QUERY-08 | Invalid/NaN query | Rejected |
+| RANK-01 | Corrupt bucket index during ranked LSH search | Typed error and prior result preserved. |
+| RANK-02 | No exact-signature bucket match | Successful empty raw result with zero candidate/comparison counts; no fallback. |
+| RANK-03 | Inject custom Dynamic Array allocation failure while scoring | Prior result preserved; later retry succeeds. |
 
 ## H. Python image pipeline
 

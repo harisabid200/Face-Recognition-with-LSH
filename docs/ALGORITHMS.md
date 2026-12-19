@@ -46,6 +46,8 @@ For two nonzero vectors separated by angle `theta`, one standard random hyperpla
 
 No neighboring-bucket probing is approved. D-052 permits a separate, explicitly flagged exact-search fallback in the application service when a normal LSH search returns no candidates and the gallery is nonempty. The D-042 raw LSH benchmark remains unchanged; fallback must never be counted as LSH retrieval.
 
+**Stage 3 Task 7 implementation (D-065):** `search_lsh` uses the frozen gallery and built index, collects exact-bucket candidates once, scores each unique candidate with D-064 cosine, bottom-up builds the custom Max Heap and pops up to r entries. The raw result owns ranked gallery indices/scores plus visited-bucket, unique-candidate, cosine-comparison and actual K/L/seed counters. A failed step leaves the caller's result untouched. The engine permits r=0 and scores candidates anyway. Empty raw candidates return empty; service fallback, grouping and IPC remain separate.
+
 For normal image queries, Python freshly generates the 128-D vector. D-052 makes the Python application service the confidence-decision owner. Without verified identity labels and a validation-established rule, return `UNVERIFIED` with the approved no-confident-identification wording and unconfirmed ranked candidates; a D-048 component may appear only as `candidate_group_unverified`, never an identified person's group. A future `CONFIDENT` result may expose `identified_group` only under an identity-aware validation-selected criterion; `REJECTED` exposes no identified group. No numeric confidence threshold is approved from the current unlabeled data. Cosine score is not a calibrated probability.
 
 ## 4. Exact/brute-force baseline (C++)
