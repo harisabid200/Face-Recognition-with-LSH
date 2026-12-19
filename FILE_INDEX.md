@@ -63,6 +63,9 @@
 - `cpp/candidate_collector.hpp` and `cpp/candidate_collector.cpp` — D-063 reusable epoch-stamp candidate merge and deduplication.
 - `tests/test_candidates.cpp` — CAND-02/03/05/06 and COL-01..03 deterministic collector tests.
 - `tests/test_candidates_failure.cpp` — COL-04 injected allocation-failure preservation check.
+- `cpp/cosine.hpp` and `cpp/cosine.cpp` — D-064 shared direct binary64 norm validation and cosine scoring.
+- `tests/test_cosine.cpp` — COS-01..04/06..07 deterministic numeric and clamp checks.
+- `tests/test_cosine_index.cpp` — INDEX-05 index preflight and failed-rebuild preservation check.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

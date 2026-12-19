@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import, signature, index and candidate collector tasks complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import, signature, index, candidate collector and shared cosine tasks complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -27,9 +27,9 @@
 - D-033 authorizes completing remaining Stage 1 tasks sequentially; D-055 extends bounded autonomous completion to Stage 2. D-034 specifies the Union-Find primitive with path compression, union-by-size and deterministic equal-size ties; Stage 2 Task 4 implements/tests it in `templates/union_find.hpp`.
 - D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. No package or model weights have been installed/downloaded. The Windows x64 extension-build prerequisites and actual model output remain to be verified in Stage 4.
 - D-037 freezes the label-independent 8,000/1,000/1,000 CelebA gallery/validation/final-test image selection. The deterministic rule, source CSV hash and selected-list hashes are in `DATASET_VALIDATION.md`; no Person IDs are available or inferred.
-- D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. No exporter/importer source exists yet.
+- D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. The C++ importer is implemented; the Python exporter remains for Stage 4.
 - D-039/D-040 freeze versioned counted ASCII pipe framing, serialized requests, configurable 300s startup/60s search deadlines, no current-query retry and later-request worker restart. No IPC source exists yet.
-- D-041 freezes independent Gaussian hyperplanes, one caller-supplied 64-bit seed, table/hyperplane/component draw order and packed bit order; `<random>` is approved only for the named engine/distribution. No LSH source exists yet.
+- D-041 freezes independent Gaussian hyperplanes, one caller-supplied 64-bit seed, table/hyperplane/component draw order and packed bit order; `<random>` is approved only for the named engine/distribution. Standalone LSH signatures and index are implemented.
 - D-042 fixes K={4,8,12,16} × L={1,2,4,8,16} and seeds {1,2,3} (60 indexed runs), all accepted validation/final-test query vectors and r=5 Face ID neighbour metrics. No benchmark has run; identity metrics remain blocked without labels.
 - D-043 fixes `steady_clock` timing, 20 warm-up queries and three timed passes per split/mode/configuration, per-query medians and split/seed median/p95, exact baseline reuse and index-build boundary. No benchmark has run.
 - D-044 fixes accounted C++ storage, nearest-rank p95, median-ratio speedup and ascending K/L/seed sequential builds with both splits per index. No benchmark has run.
@@ -56,7 +56,7 @@
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
-| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060..D-063 Tasks 1..5 gallery, import, signature, exact-bucket index and candidate collector pass synthetic fixtures. Cosine ranking, exact search and grouping remain separate tasks. |
+| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060..D-064 Tasks 1..6 gallery, import, signature, index, candidate collector and shared cosine pass synthetic fixtures. Ranked LSH search, exact search and grouping remain separate tasks. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 3 Task 6: shared cosine and index numeric preflight
+
+- Under D-059, a decision subagent selected D-064's shared direct binary64 cosine scorer, transactional output and index norm preflight. `cpp/cosine.hpp/.cpp` validates exact 128-D finite nonzero vectors and direct squared norms, checks dot and norm-product intermediates, then clamps only approved endpoint overshoot. `LshIndex` now rejects unusable finite gallery/query vectors before build or lookup, preserving a ready old index on failed rebuild.
+- Test-first red command `mingw32-make test-cosine` failed because `cpp/cosine.cpp` was absent. Focused command `mingw32-make test-cosine test-lsh-index test-candidates` passed. Forced full command `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine` passed without compiler warnings: named cases **80/80**, production allocation checks **4/4**, C++14 smoke **1/1**. No applicable Task 6 test was skipped.
+- Task 6 PASS on synthetic fixtures: COS-01..04/06..07 and INDEX-05 verify score values, small/large representable values, zero/non-finite/overflow/underflow errors, endpoint clamp and unchanged output. COS-05 cross-path reuse remains for later ranked/exact/grouping tasks. No dataset-backed metric or identity claim is made.
 
 ### 2026-12-19 — Stage 3 Task 5: candidate merge and deduplication
 

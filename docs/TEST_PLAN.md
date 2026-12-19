@@ -145,6 +145,7 @@ Stage 3 Task 5 collector cases:
 | COS-05 | 128-D fixture used in LSH, exact and grouping pair scoring | All paths use the same direct binary64 dot-product cosine and match an independent reference. |
 | COS-06 | Small/large finite coordinates that underflow or overflow a direct dot or norm | A representable finite result matches the direct-formula reference; zero norm or non-finite intermediate is a controlled error, not a fabricated score. |
 | COS-07 | Computed cosine just beyond ±1 and beyond the allowed overshoot | Clamp only overshoot within `1e-12` of an endpoint; larger out-of-range result is an error. |
+| INDEX-05 | Finite gallery/query vectors whose direct squared norm underflows or overflows | Typed numeric failure; failed rebuild preserves the old index and old query lookup. |
 
 ## F. Custom Max Heap
 

@@ -16,3 +16,5 @@
 /test_lsh_index_failure.exe
 /test_candidates.exe
 /test_candidates_failure.exe
+/test_cosine.exe
+/test_cosine_index.exe

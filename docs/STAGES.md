@@ -101,6 +101,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 5 outcome:** A D-059 decision subagent selected D-063's reusable epoch-stamp collector. `cpp/candidate_collector.hpp/.cpp` and CAND-02/03/05/06, COL-01..04 verify deterministic table/bucket traversal, duplicate removal, counters, invalid indices, epoch wrap and transactional failure behavior. Cosine ranking, exact search and grouping remain later bounded tasks.
 
+**Task 6 outcome:** A D-059 decision subagent selected D-064's shared direct binary64 cosine scorer and norm preflight. `cpp/cosine.hpp/.cpp`, COS-01..04/06..07 and INDEX-05 verify numeric boundaries, output preservation and index gallery/query preflight. COS-05 cross-path reuse remains for ranking, exact search and grouping tasks.
+
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 
 ## Stage 4 — Python gallery/query embedding pipeline

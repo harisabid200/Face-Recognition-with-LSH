@@ -1,4 +1,5 @@
 #include "lsh_index.hpp"
+#include "cosine.hpp"
 
 #include <cmath>
 #include <cstddef>
@@ -13,23 +14,6 @@ static bool fail_index(LshIndexError* error, LshIndexError reason)
         *error = reason;
     }
     return false;
-}
-
-static bool nonzero_finite_embedding(const double* embedding)
-{
-    bool nonzero = false;
-    for (std::size_t i = 0; i < FACE_EMBEDDING_DIMENSION; ++i)
-    {
-        if (!std::isfinite(embedding[i]))
-        {
-            return false;
-        }
-        if (embedding[i] != 0.0)
-        {
-            nonzero = true;
-        }
-    }
-    return nonzero;
 }
 
 static bool valid_normal(const Hyperplane& plane)
@@ -150,9 +134,10 @@ bool LshIndex::test_insert_bucket_index(std::size_t table,
                                         std::size_t dimension,
                                         std::size_t record_index)
 {
-    if (!ready_ || table >= l_ || query == nullptr ||
-        dimension != FACE_EMBEDDING_DIMENSION ||
-        !nonzero_finite_embedding(query))
+    double norm = 0.0;
+    CosineError cosine_error = CosineError::NONE;
+    if (!ready_ || table >= l_ ||
+        !validate_cosine_vector(query, dimension, &norm, &cosine_error))
     {
         return false;
     }
@@ -186,10 +171,19 @@ bool LshIndex::build_internal(const DynamicArray<GalleryRecord>& gallery,
     for (std::size_t i = 0; i < gallery.size(); ++i)
     {
         const GalleryRecord& record = *gallery.get(i);
-        if (!valid_gallery_record(record) ||
-            !nonzero_finite_embedding(record.embedding))
+        if (!valid_gallery_record(record))
         {
             return fail_index(error, LshIndexError::INVALID_GALLERY);
+        }
+        double norm = 0.0;
+        CosineError cosine_error = CosineError::NONE;
+        if (!validate_cosine_vector(record.embedding,
+                                    FACE_EMBEDDING_DIMENSION,
+                                    &norm, &cosine_error))
+        {
+            return fail_index(error, cosine_error == CosineError::NUMERIC_FAILURE
+                                        ? LshIndexError::NUMERIC_FAILURE
+                                        : LshIndexError::INVALID_GALLERY);
         }
     }
 
@@ -278,10 +272,13 @@ bool LshIndex::lookup_bucket(std::size_t table, const double* query,
     {
         return fail_index(error, LshIndexError::INVALID_CONFIGURATION);
     }
-    if (query == nullptr || dimension != FACE_EMBEDDING_DIMENSION ||
-        !nonzero_finite_embedding(query))
+    double norm = 0.0;
+    CosineError cosine_error = CosineError::NONE;
+    if (!validate_cosine_vector(query, dimension, &norm, &cosine_error))
     {
-        return fail_index(error, LshIndexError::INVALID_QUERY);
+        return fail_index(error, cosine_error == CosineError::NUMERIC_FAILURE
+                                    ? LshIndexError::NUMERIC_FAILURE
+                                    : LshIndexError::INVALID_QUERY);
     }
 
     SignatureKey key;

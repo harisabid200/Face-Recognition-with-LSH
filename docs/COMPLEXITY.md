@@ -32,6 +32,8 @@ Bucket traversal and D-063 epoch-stamp deduplication: `O(B+c)` per query after `
 
 Candidate cosine scoring: `O(c*d)`.
 
+D-064's shared cosine validator and scorer each scan exactly `d=128` coordinates and use O(1) additional storage. Index build validates each gallery vector once in O(n*d) before signature insertion; each raw bucket lookup validates the query in O(d) before computing its table signature. These costs are already within the displayed `O(L*K*d)` query term and index build bound.
+
 Under D-032, all c scored candidates are bottom-up heapified in the custom Max Heap in `O(c)` time. Popping `min(r,c)` results costs `O(min(r,c) * log(c+1))`; ranking storage is `O(c)`. The numeric value of r remains an application/evaluation decision.
 
 A useful high-level query expression is therefore:

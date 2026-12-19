@@ -10,7 +10,7 @@ The user supplied `https://github.com/harisabid200/Face-Recognition-with-LSH` an
 
 The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,599 images and the four reported CSVs; no filename-to-Person-ID mapping exists among its extracted files. The original ZIP was not inspected. D-037 selected a label-independent 10,000-image slice. Python 3.13.0, MinGW.org g++ 6.3.0 and `mingw32-make` are available; the C++14 toolchain smoke build exists under D-028. The user approved the full `docs/STAGE1_CLOSURE_PROPOSAL.md` contract as D-051..D-053. Numbered questions below now distinguish approved label-independent rules from later implementation and identity-label blockers.
 
-**Current Stage 3 gate (2026-12-19):** Stage 2 passed and D-058 approved Stage 3 entry. D-059 authorizes completing its bounded tasks sequentially with subagent answers for technical decisions. Gallery record, importer, signatures, index and candidate collector have passed synthetic tests. Cosine ranking, exact baseline and grouping remain.
+**Current Stage 3 gate (2026-12-19):** Stage 2 passed and D-058 approved Stage 3 entry. D-059 authorizes completing its bounded tasks sequentially with subagent answers for technical decisions. Gallery record, importer, signatures, index, candidate collector and shared cosine scorer have passed synthetic tests. Ranked LSH search, exact baseline and grouping remain.
 
 **Task 2 resolved:** D-059 authorized Stage 3 implementation and delegated technical choices to a project-grounded subagent. The subagent resolved D-038 importer choices as D-060. The transactional CSV importer passed IMP-01..09; the Python-exporter round trip and worker readiness remain later-stage tests. D-061's subagent review resolved L-table ownership via a custom index class owning `new HashTable[L]`/`delete[]`; no move-only Dynamic Array extension is needed for that design.
 
@@ -18,7 +18,9 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Task 4 resolved:** D-062's subagent review fixed transactional L-table ownership and raw exact-bucket lookup. LSH-06/07/10, CAND-01/04 and INDEX-01..04 pass on synthetic fixtures. Candidate merging/deduplication was completed in Task 5; full direct cosine-norm preflight remains with the later shared D-051 scorer task. No Person ID is needed for these label-independent primitives.
 
-**Task 5 resolved:** D-063's subagent review selected reusable custom epoch stamps for candidate deduplication. CAND-02/03/05/06 and COL-01..04 pass on synthetic fixtures, including corrupt bucket indices, epoch wrap and allocation failure. The next bounded Stage 3 task is the shared D-051 cosine scorer and numeric preflight; it requires no Person IDs.
+**Task 5 resolved:** D-063's subagent review selected reusable custom epoch stamps for candidate deduplication. CAND-02/03/05/06 and COL-01..04 pass on synthetic fixtures, including corrupt bucket indices, epoch wrap and allocation failure. Shared D-051 cosine scoring and preflight followed in Task 6.
+
+**Task 6 resolved:** D-064's subagent review selected one direct binary64 cosine and a reusable norm validator. COS-01..04/06..07 and INDEX-05 pass, including numerical failure, clamp and failed-rebuild preservation. COS-05 cross-path use awaits ranked LSH, exact and grouping implementation. The next bounded Stage 3 task is ranked LSH search using the existing custom Max Heap.
 
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|
