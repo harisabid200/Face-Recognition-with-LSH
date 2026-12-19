@@ -31,8 +31,14 @@ GROUP_FAILURE_EXE := test_predicted_components_failure.exe
 RAW_GROUP_EXE := test_raw_group.exe
 RAW_GROUP_FAILURE_EXE := test_raw_group_failure.exe
 ENGINE_INTEGRATION_EXE := test_engine_integration.exe
+EXPORT_ROUNDTRIP_EXE := test_gallery_export_roundtrip.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration build-gallery-export-roundtrip
+
+build-gallery-export-roundtrip: $(EXPORT_ROUNDTRIP_EXE)
+
+$(EXPORT_ROUNDTRIP_EXE): tests/test_gallery_export_roundtrip.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
+	$(CXX) $(CXXFLAGS) tests/test_gallery_export_roundtrip.cpp cpp/gallery_import.cpp -o $@
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 

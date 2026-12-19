@@ -87,6 +87,9 @@
 - `python/__init__.py` — Python pipeline package marker.
 - `python/celeba_manifest.py` — D-037/D-038 immutable in-memory frozen CelebA image manifest and opaque Face ID derivation.
 - `tests/test_celeba_manifest.py` — synthetic and read-only extracted-dataset manifest checks (DSDATA-02/07/11/12, DATA-04/09/13/14).
+- `python/gallery_export.py` — D-038 in-memory Python gallery CSV encoder with complete selected-image acceptance/rejection accounting.
+- `tests/test_gallery_export.py` — synthetic exporter validation and one-shot C++ importer round-trip (DATA-01..05/07/08/15 where applicable).
+- `tests/test_gallery_export_roundtrip.cpp` — test-only stdin harness for exact binary64/order verification through the existing C++ importer.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

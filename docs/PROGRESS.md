@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen CelebA image manifest verified.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. Task 1 generated and validated the approved label-independent selection in memory. No model installation, image embedding, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen image manifest and synthetic gallery CSV export verified.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. Tasks 1 and 2 validated the approved label-independent selection and offline format without model inference. No model installation, image embedding, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -27,7 +27,7 @@
 - D-033 authorizes completing remaining Stage 1 tasks sequentially; D-055 extends bounded autonomous completion to Stage 2. D-034 specifies the Union-Find primitive with path compression, union-by-size and deterministic equal-size ties; Stage 2 Task 4 implements/tests it in `templates/union_find.hpp`.
 - D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. No package or model weights have been installed/downloaded. The Windows x64 extension-build prerequisites and actual model output remain to be verified in Stage 4.
 - D-037 freezes the label-independent 8,000/1,000/1,000 CelebA gallery/validation/final-test image selection. The deterministic rule, source CSV hash and selected-list hashes are in `DATASET_VALIDATION.md`; no Person IDs are available or inferred.
-- D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. The C++ importer is implemented; the Python exporter remains for Stage 4.
+- D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. The C++ importer and D-073 synthetic Python exporter round trip are implemented; real embedding export remains for later Stage 4 work.
 - D-039/D-040 freeze versioned counted ASCII pipe framing, serialized requests, configurable 300s startup/60s search deadlines, no current-query retry and later-request worker restart. No IPC source exists yet.
 - D-041 freezes independent Gaussian hyperplanes, one caller-supplied 64-bit seed, table/hyperplane/component draw order and packed bit order; `<random>` is approved only for the named engine/distribution. Standalone LSH signatures and index are implemented.
 - D-042 fixes K={4,8,12,16} × L={1,2,4,8,16} and seeds {1,2,3} (60 indexed runs), all accepted validation/final-test query vectors and r=5 Face ID neighbour metrics. No benchmark has run; identity metrics remain blocked without labels.
@@ -57,7 +57,7 @@
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
 | 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
-| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072 Task 1 generated/validated the 8,000/1,000/1,000 image manifest. AC-4-05 is partly covered. Official dlib source-build prerequisites, weights, inference and identity-aware criteria remain open. |
+| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073 Tasks 1/2 validated the frozen image manifest and synthetic D-038 exporter/importer round trip. AC-4-05 is partly covered and AC-4-07 has synthetic format evidence. Official dlib source-build prerequisites, weights, inference and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 4 Task 2: synthetic offline gallery export
+
+- **Stage/status: IN PROGRESS; Task 2 PASS.** D-073's project-grounded subagent chose a standard-library Python encoder for the approved D-038 offline gallery format. `python/gallery_export.py` requires every selected gallery Face ID to have one accepted 128-finite binary64 vector or a recorded rejection reason, validates duplicate/unknown IDs and frozen order, and returns ASCII/LF bytes with actual accepted count and `.17g` coordinates. Rejected source references/reasons stay in a Python report; no Person ID or path enters the C++ CSV.
+- **Tests:** `mingw32-make -B build-gallery-export-roundtrip` built the C++14 test-only stdin harness without compiler warnings. `$env:CELEBA_DATASET_ROOT='C:\Users\DELL\Downloads\archive'; python -m unittest discover -s tests -p 'test_*.py' -v` passed 15/15 Stage 4 Python cases (6 Task 2 synthetic cases and 9 Task 1 cases, including the real dataset read-only check), failed 0, skipped 0. The one-shot harness imported Python-produced bytes through the existing C++ importer and checked both Face IDs, row order, all 128 coordinates and exact binary64 normal/subnormal boundary values. DATA-01/02/03/04/05/07/08/15 have task-level synthetic evidence. An initial status-message assertion failed on Windows CRLF translation; the corrected platform-neutral check passed. No persistent worker protocol was exercised.
+- **Acceptance:** AC-4-07's offline format round trip has synthetic evidence; actual dlib gallery export remains pending. The exporter returns bytes in memory only. No real embeddings, persistent gallery CSV, package/model install, worker or Person ID were created.
 
 ### 2026-12-19 — Stage 4 Task 1: frozen image manifest
 

@@ -127,6 +127,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 1 outcome:** `python/celeba_manifest.py` generated the exact D-037 selection read-only from the supplied extract: 8,000 gallery, 1,000 validation and 1,000 final-test existing paths with the recorded source and selected-list hashes. Nine Python tests passed, including synthetic drift, missing path, duplicate/split leakage, opaque Face ID and path-escape cases. This is only an in-memory image manifest; no image was decoded and no embedding or Person ID was produced.
 
+**Task 2 outcome:** D-073's project-grounded subagent selected the D-038 Python gallery CSV encoder. `python/gallery_export.py` validates each selected gallery Face ID as accepted or rejected with a reason, emits only accepted 128-finite-vector rows in frozen order with the actual count and `.17g` ASCII/LF fields, and retains rejection/source details outside the C++ file. Six Python tests and a test-only one-shot C++ importer harness passed, including exact binary64 boundary round-trip. No persistent worker, gallery file or real embedding was produced.
+
 - Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
 - Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.
 - Apply same approved detection/alignment/preprocessing and pretrained model to gallery and query images.
