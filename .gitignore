@@ -24,3 +24,5 @@
 /test_search_exact_failure.exe
 /test_co_bucket_pairs.exe
 /test_co_bucket_pairs_failure.exe
+/test_predicted_components.exe
+/test_predicted_components_failure.exe

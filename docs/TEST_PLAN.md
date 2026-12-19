@@ -219,6 +219,7 @@ Stage 3 Task 5 collector cases:
 | CLUST-19 | D-049 no tau | Component construction is skipped; gallery search remains available and grouping unavailability has an explicit reason. |
 | CLUST-20 | D-051 explicit tau and failure during requested component build | No partial components or `READY` are published; startup fails with a diagnostic and Python reports the approved typed worker error. |
 | CLUST-21 | D-051 component fixture with and without verified identity metadata | Without labels, report component count, singleton count, largest size and size distribution only. With labels joined after prediction, report manual TP/FP/FN, pairwise precision/recall/F1 and mixed-component count; undefined denominators retain raw counts. |
+| GROUP-01 | Three accepted pair edges close a cycle | Count three accepted edges, two effective unions, one redundant edge and one nonsingleton merge. |
 
 ## J. Parameter sweep and evaluation
 

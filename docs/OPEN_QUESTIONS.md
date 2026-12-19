@@ -10,7 +10,7 @@ The user supplied `https://github.com/harisabid200/Face-Recognition-with-LSH` an
 
 The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,599 images and the four reported CSVs; no filename-to-Person-ID mapping exists among its extracted files. The original ZIP was not inspected. D-037 selected a label-independent 10,000-image slice. Python 3.13.0, MinGW.org g++ 6.3.0 and `mingw32-make` are available; the C++14 toolchain smoke build exists under D-028. The user approved the full `docs/STAGE1_CLOSURE_PROPOSAL.md` contract as D-051..D-053. Numbered questions below now distinguish approved label-independent rules from later implementation and identity-label blockers.
 
-**Current Stage 3 gate (2026-12-19):** Stage 2 passed and D-058 approved Stage 3 entry. D-059 authorizes completing its bounded tasks sequentially with subagent answers for technical decisions. Gallery record, importer, signatures, index, candidate collector, shared cosine scorer, raw ranked LSH search, exact baseline and co-bucket pair source have passed synthetic tests. Cosine-threshold Union-Find grouping remains.
+**Current Stage 3 gate (2026-12-19):** Stage 2 passed and D-058 approved Stage 3 entry. D-059 authorizes completing its bounded tasks sequentially with subagent answers for technical decisions. Gallery record, importer, signatures, index, candidate collector, shared cosine scorer, raw ranked LSH search, exact baseline, co-bucket pair source and predicted component build have passed synthetic tests. Raw query-to-group output and the standalone engine gate remain.
 
 **Task 2 resolved:** D-059 authorized Stage 3 implementation and delegated technical choices to a project-grounded subagent. The subagent resolved D-038 importer choices as D-060. The transactional CSV importer passed IMP-01..09; the Python-exporter round trip and worker readiness remain later-stage tests. D-061's subagent review resolved L-table ownership via a custom index class owning `new HashTable[L]`/`delete[]`; no move-only Dynamic Array extension is needed for that design.
 
@@ -26,7 +26,9 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Task 8 resolved:** D-066's subagent review selected exact all-gallery scoring and custom-heap ranking with n comparisons, K=L=0 and unused internal seed=0. QUERY-03..05 and EXACT-01/02 pass, including a raw LSH recall-loss fixture and allocation failure. D-046 pair generation followed in Task 9.
 
-**Task 9 resolved:** D-067's subagent review selected a checked custom packed triangular bitmap for co-bucket pair deduplication. CLUST-09/10/11-pairs and PAIR-01..03 pass, including index-change rebuild, corrupt bucket and allocation-failure preservation. The next bounded Stage 3 task is D-047/D-048 cosine-threshold Union-Find component construction using an explicitly supplied tau; identity labels are not needed for predicted/unverified groups.
+**Task 9 resolved:** D-067's subagent review selected a checked custom packed triangular bitmap for co-bucket pair deduplication. CLUST-09/10/11-pairs and PAIR-01..03 pass, including index-change rebuild, corrupt bucket and allocation-failure preservation. D-047/D-048 cosine-threshold Union-Find construction followed in Task 10.
+
+**Task 10 resolved:** D-068's subagent review selected a transactional predicted-component owner keyed by caller-supplied accepted-gallery manifest identifier, n/K/L/seed/tau. CLUST-12..15/17/18/20-component and GROUP-01 pass, including threshold equality, transitive chain, redundant edges, unlabeled histogram, missing/invalid tau, index-change rebuild and allocation-failure preservation. The next bounded Stage 3 task is D-050 raw top-hit group member resolution for LSH and exact results, with strict key matching. Worker `READY` on requested-build failure belongs to Stage 5 integration.
 
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|

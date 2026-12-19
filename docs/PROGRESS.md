@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import, signature, index, candidate collector, shared cosine, raw LSH ranking, exact baseline and co-bucket pair-source tasks complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import, signature, index, candidate collector, shared cosine, raw LSH ranking, exact baseline, pair source and predicted component-build tasks complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -56,7 +56,7 @@
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
-| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060..D-067 Tasks 1..9 gallery, import, signature, index, candidate collector, shared cosine, raw ranked LSH, exact baseline and co-bucket pair source pass synthetic fixtures. Cosine-threshold Union-Find grouping remains. |
+| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060..D-068 Tasks 1..10 gallery, import, signature, index, candidate collector, shared cosine, raw ranked LSH, exact baseline, pair source and predicted component build pass synthetic fixtures. Raw query-to-group resolution and the Stage 3 gate remain. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 3 Task 10: predicted Union-Find component build
+
+- Under D-059, a decision subagent selected D-068's transactional component owner keyed by a caller-supplied nonempty accepted-gallery manifest identifier, n/K/L/seed/tau. `cpp/predicted_components.hpp/.cpp` generates D-067 pairs, scores each unique pair once with D-064 cosine, unions only edges with score >= explicit finite tau in fresh custom Union-Find state, then publishes a complete set and unlabeled component-size histogram. Missing tau clears grouping; requested-build failure preserves prior complete state internally for key-checked use only. No Person IDs or verified identity claims enter construction.
+- Test-first red command `mingw32-make test-predicted-components` failed because `cpp/predicted_components.cpp` was absent. `mingw32-make test-predicted-components` passed CLUST-12..15/17/18, GROUP-01 and CLUST-20-component **8/8**. Forced full command `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components` passed without compiler warnings: named cases **107/107**, production allocation checks **4/4**, C++14 smoke **1/1**. No applicable Task 10 test was skipped.
+- Task 10 PASS on synthetic fixtures. D-047/D-048/D-049 C++ component build, threshold equality, transitive chain and transactional rebuild are verified. CLUST-20's worker `READY` behavior awaits Stage 5; CLUST-21's label-dependent truth metrics remain blocked without verified Person IDs. D-050 query-to-group member resolution remains the next Stage 3 task.
 
 ### 2026-12-19 — Stage 3 Task 9: co-bucket pair generation
 

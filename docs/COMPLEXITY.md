@@ -54,6 +54,8 @@ These are implementation bounds, not measured latency or memory figures.
 
 D-067 pair generation performs one exact-bucket lookup per gallery record per L table: O(L*n*K*d) signature work plus expected hash lookup, then O(P_raw) bucket-entry visits. It allocates O(n) row offsets and ceil(n*(n-1)/2/8) packed bytes, with checked limits; streaming all marked pairs scans O(n²) bit positions in ascending index order. At n=8,000 the 31,996,000 possible pairs require 3,999,500 bitmap bytes before Dynamic Array capacity/alignment and row-offset storage. This is a design calculation, not measured memory. Pair-source coverage is limited to shared buckets.
 
+D-068 scores each of the P_unique marked pairs once in O(P_unique*d) and performs at most P_unique Union-Find operations at amortized O(alpha(n)) each. It builds a fresh O(n) parent/size state and O(n) size histogram. The complete build also pays D-067's O(n²) bitmap scan. No same-person quality follows from this complexity bound.
+
 For n gallery records, D-034's custom parent and root-size arrays use O(n) space. Reset and clear take O(n); element/component counts take O(1). Path-compressed find, union-by-size and component-size lookup take amortized O(alpha(n)) time, with O(log n) worst-case parent depth before compression. Enumerating one component by checking every gallery index takes O(n * alpha(n)) amortized time. Pair generation, cosine verification and grouping timing are separate, still-open algorithm costs.
 
 ## Evaluation interpretation

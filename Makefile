@@ -26,8 +26,10 @@ SEARCH_EXACT_EXE := test_search_exact.exe
 SEARCH_EXACT_FAILURE_EXE := test_search_exact_failure.exe
 PAIR_TEST_EXE := test_co_bucket_pairs.exe
 PAIR_FAILURE_EXE := test_co_bucket_pairs_failure.exe
+GROUP_TEST_EXE := test_predicted_components.exe
+GROUP_FAILURE_EXE := test_predicted_components_failure.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 
@@ -81,6 +83,16 @@ test-search-exact: $(SEARCH_EXACT_EXE) $(SEARCH_EXACT_FAILURE_EXE)
 test-co-bucket-pairs: $(PAIR_TEST_EXE) $(PAIR_FAILURE_EXE)
 	.\$(PAIR_TEST_EXE)
 	.\$(PAIR_FAILURE_EXE)
+
+test-predicted-components: $(GROUP_TEST_EXE) $(GROUP_FAILURE_EXE)
+	.\$(GROUP_TEST_EXE)
+	.\$(GROUP_FAILURE_EXE)
+
+$(GROUP_TEST_EXE): tests/test_predicted_components.cpp cpp/predicted_components.cpp cpp/predicted_components.hpp cpp/co_bucket_pairs.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
+	$(CXX) $(CXXFLAGS) -DSFR_LSH_TEST_ACCESS tests/test_predicted_components.cpp cpp/predicted_components.cpp cpp/co_bucket_pairs.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
+
+$(GROUP_FAILURE_EXE): tests/test_predicted_components_failure.cpp cpp/predicted_components.cpp cpp/predicted_components.hpp cpp/co_bucket_pairs.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
+	$(CXX) $(CXXFLAGS) tests/test_predicted_components_failure.cpp cpp/co_bucket_pairs.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
 
 $(PAIR_TEST_EXE): tests/test_co_bucket_pairs.cpp cpp/co_bucket_pairs.cpp cpp/co_bucket_pairs.hpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
 	$(CXX) $(CXXFLAGS) -DSFR_LSH_TEST_ACCESS tests/test_co_bucket_pairs.cpp cpp/co_bucket_pairs.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@

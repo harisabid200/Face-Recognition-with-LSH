@@ -74,6 +74,9 @@
 - `cpp/co_bucket_pairs.hpp` and `cpp/co_bucket_pairs.cpp` — D-067 custom packed co-bucket pair deduplication and stream.
 - `tests/test_co_bucket_pairs.cpp` — CLUST-09/10/11-pairs and PAIR-01/02 deterministic pair-source tests.
 - `tests/test_co_bucket_pairs_failure.cpp` — PAIR-03 failed-rebuild preservation test.
+- `cpp/predicted_components.hpp` and `cpp/predicted_components.cpp` — D-068 transactional cosine-threshold custom Union-Find component owner.
+- `tests/test_predicted_components.cpp` — CLUST-12..15/17/18 and GROUP-01 synthetic component tests.
+- `tests/test_predicted_components_failure.cpp` — CLUST-20 component allocation-failure preservation check.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

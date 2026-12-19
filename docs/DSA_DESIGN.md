@@ -52,6 +52,8 @@ Purpose: re-rank candidates by cosine similarity and return the agreed top-r res
 
 **Stage 3 pair-source helper (D-067):** `CoBucketPairs` uses custom Dynamic Arrays for checked triangular row offsets and a packed byte bitmap of canonical unordered gallery-index pairs. It uses exact LSH bucket lookup for each gallery index instead of adding a Hash Table iteration API. It counts repeated raw co-bucket occurrences but streams each marked pair once in ascending index order. A failed rebuild retains the prior pair set. This helper does not assign Person IDs or union photos.
 
+**Stage 3 component owner (D-068):** `PredictedComponents` owns the custom Union-Find plus an O(n) custom size histogram and a copied opaque accepted-gallery manifest key. It creates fresh singleton state, applies only explicitly thresholded D-064 cosine edges, then publishes a complete set with gallery count/K/L/seed/tau. Requested-build failure retains the prior complete set, which may be used only if its key matches the active session; missing tau explicitly clears grouping. No STL graph or Person ID labels participate.
+
 Purpose: maintain predicted components of gallery photo records and let an accepted query resolve to a component. The user explicitly selected Union-Find.
 
 **Approved Stage 1 primitive contract (D-034; implemented and tested in Stage 2 Task 4):**

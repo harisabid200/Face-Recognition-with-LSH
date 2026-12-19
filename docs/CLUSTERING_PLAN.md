@@ -28,6 +28,8 @@
 
 **Stage 3 Task 9 implementation (D-067):** `CoBucketPairs` uses a checked triangular packed bitmap and row offsets in custom Dynamic Arrays. It revisits each gallery record's matching LSH bucket per table, counts each larger-index co-bucket occurrence, marks each unordered pair once and streams marked pairs in gallery-index order. It is a pair source only; cosine threshold and Union-Find components are the next bounded grouping work.
 
+**Stage 3 Task 10 implementation (D-068):** `PredictedComponents` requires a caller-supplied nonempty accepted-gallery manifest identifier and explicit finite tau in [-1,1]. It scores each unique pair once, joins edges with score >= tau in fresh custom Union-Find state, and publishes only a complete component set. It records {manifest,n,K,L,seed,tau}, edge/union counters and an unlabeled component-size histogram. Missing tau clears grouping; a requested-build failure leaves prior complete state internally but must prevent worker `READY`, and later group resolution must refuse a mismatched saved key. The caller must keep the accepted gallery/index frozen; the opaque identifier is not an inferred Person ID.
+
 Union-Find creates transitive components. A-B and B-C unions put A, B and C together even if A-C is below the pair threshold. This can create chain merges. Tests and cluster evaluation must expose this behavior; do not suppress or hide it.
 
 ## Approved minimal rule
