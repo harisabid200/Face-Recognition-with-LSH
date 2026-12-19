@@ -109,7 +109,9 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 9 outcome:** A D-059 decision subagent selected D-067's custom triangular packed bitmap for D-046 co-bucket pair generation. `cpp/co_bucket_pairs.hpp/.cpp`, CLUST-09/10/11-pairs and PAIR-01..03 verify canonical deduplication, limited pair-source coverage, index-change rebuild, empty/singleton, corruption and allocation failure. Cosine-threshold unions and query group resolution remain later bounded tasks.
 
-**Task 10 outcome:** A D-059 decision subagent selected D-068's transactional predicted component owner. `cpp/predicted_components.hpp/.cpp`, CLUST-12..15/17/18/20-component and GROUP-01 verify inclusive tau, transitive and redundant unions, manifest/index/tau keying, unlabeled size summary, missing/invalid tau, fresh rebuild and allocation-failure preservation. Query-to-group resolution and worker readiness remain later tasks.
+**Task 10 outcome:** A D-059 decision subagent selected D-068's transactional predicted component owner. `cpp/predicted_components.hpp/.cpp`, CLUST-12..15/17/18/20-component and COMP-01 verify inclusive tau, transitive and redundant unions, manifest/index/tau keying, unlabeled size summary, missing/invalid tau, fresh rebuild and allocation-failure preservation. Query-to-group resolution and worker readiness remain later tasks.
+
+**Task 11 outcome:** A D-059 decision subagent selected D-069's raw top-hit group resolution. `cpp/raw_group.hpp/.cpp`, GROUP-01/02/07/08 and RESOLVE-01/02 verify LSH/exact top-hit selection, complete ordered Face IDs, no-hit/missing-tau statuses, stale/corrupt errors and transactional allocation failure. Worker readiness, Python confidence display and photo URL mapping remain their predefined later stages.
 
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 

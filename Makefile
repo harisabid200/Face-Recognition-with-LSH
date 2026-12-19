@@ -28,8 +28,10 @@ PAIR_TEST_EXE := test_co_bucket_pairs.exe
 PAIR_FAILURE_EXE := test_co_bucket_pairs_failure.exe
 GROUP_TEST_EXE := test_predicted_components.exe
 GROUP_FAILURE_EXE := test_predicted_components_failure.exe
+RAW_GROUP_EXE := test_raw_group.exe
+RAW_GROUP_FAILURE_EXE := test_raw_group_failure.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 
@@ -87,6 +89,16 @@ test-co-bucket-pairs: $(PAIR_TEST_EXE) $(PAIR_FAILURE_EXE)
 test-predicted-components: $(GROUP_TEST_EXE) $(GROUP_FAILURE_EXE)
 	.\$(GROUP_TEST_EXE)
 	.\$(GROUP_FAILURE_EXE)
+
+test-raw-group: $(RAW_GROUP_EXE) $(RAW_GROUP_FAILURE_EXE)
+	.\$(RAW_GROUP_EXE)
+	.\$(RAW_GROUP_FAILURE_EXE)
+
+$(RAW_GROUP_EXE): tests/test_raw_group.cpp cpp/raw_group.cpp cpp/raw_group.hpp cpp/predicted_components.cpp cpp/co_bucket_pairs.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
+	$(CXX) $(CXXFLAGS) -DSFR_LSH_TEST_ACCESS -DSFR_GROUP_TEST_ACCESS tests/test_raw_group.cpp cpp/raw_group.cpp cpp/predicted_components.cpp cpp/co_bucket_pairs.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
+
+$(RAW_GROUP_FAILURE_EXE): tests/test_raw_group_failure.cpp cpp/raw_group.cpp cpp/raw_group.hpp cpp/predicted_components.cpp cpp/co_bucket_pairs.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
+	$(CXX) $(CXXFLAGS) tests/test_raw_group_failure.cpp cpp/predicted_components.cpp cpp/co_bucket_pairs.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
 
 $(GROUP_TEST_EXE): tests/test_predicted_components.cpp cpp/predicted_components.cpp cpp/predicted_components.hpp cpp/co_bucket_pairs.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
 	$(CXX) $(CXXFLAGS) -DSFR_LSH_TEST_ACCESS tests/test_predicted_components.cpp cpp/predicted_components.cpp cpp/co_bucket_pairs.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@

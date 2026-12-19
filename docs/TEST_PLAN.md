@@ -219,7 +219,7 @@ Stage 3 Task 5 collector cases:
 | CLUST-19 | D-049 no tau | Component construction is skipped; gallery search remains available and grouping unavailability has an explicit reason. |
 | CLUST-20 | D-051 explicit tau and failure during requested component build | No partial components or `READY` are published; startup fails with a diagnostic and Python reports the approved typed worker error. |
 | CLUST-21 | D-051 component fixture with and without verified identity metadata | Without labels, report component count, singleton count, largest size and size distribution only. With labels joined after prediction, report manual TP/FP/FN, pairwise precision/recall/F1 and mixed-component count; undefined denominators retain raw counts. |
-| GROUP-01 | Three accepted pair edges close a cycle | Count three accepted edges, two effective unions, one redundant edge and one nonsingleton merge. |
+| COMP-01 | Three accepted pair edges close a cycle | Count three accepted edges, two effective unions, one redundant edge and one nonsingleton merge. |
 
 ## J. Parameter sweep and evaluation
 
@@ -308,6 +308,8 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 | GROUP-06 | Rejected query | No component is presented as an identified person's photo group; ranked candidates remain available and unconfirmed |
 | GROUP-07 | D-050 no ranked hit or no component set because tau is missing | Raw group count is zero and the application gives the appropriate availability reason; gallery search remains available when tau is absent. |
 | GROUP-08 | D-050 valid top-ranked Face ID has missing/corrupt component | Search reports an error instead of a successful empty group. |
+| RESOLVE-01 | Saved manifest/tau key differs or top gallery index is invalid | Typed stale-key or invalid-top error; prior group result remains unchanged. |
+| RESOLVE-02 | Inject custom Dynamic Array failure while collecting member Face IDs | Prior group result survives; a later retry returns the complete ordered component. |
 
 ## N. Python application service
 

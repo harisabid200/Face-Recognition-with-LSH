@@ -58,6 +58,13 @@ public:
     std::size_t largest_size() const noexcept;
     const DynamicArray<std::size_t>* size_histogram() const noexcept;
 
+#ifdef SFR_GROUP_TEST_ACCESS
+    void test_corrupt_sets() noexcept
+    {
+        sets_.clear();
+    }
+#endif
+
 private:
     UnionFind sets_;
     DynamicArray<std::size_t> histogram_;

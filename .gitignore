@@ -26,3 +26,5 @@
 /test_co_bucket_pairs_failure.exe
 /test_predicted_components.exe
 /test_predicted_components_failure.exe
+/test_raw_group.exe
+/test_raw_group_failure.exe

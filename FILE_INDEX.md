@@ -75,8 +75,11 @@
 - `tests/test_co_bucket_pairs.cpp` — CLUST-09/10/11-pairs and PAIR-01/02 deterministic pair-source tests.
 - `tests/test_co_bucket_pairs_failure.cpp` — PAIR-03 failed-rebuild preservation test.
 - `cpp/predicted_components.hpp` and `cpp/predicted_components.cpp` — D-068 transactional cosine-threshold custom Union-Find component owner.
-- `tests/test_predicted_components.cpp` — CLUST-12..15/17/18 and GROUP-01 synthetic component tests.
+- `tests/test_predicted_components.cpp` — CLUST-12..15/17/18 and COMP-01 synthetic component tests.
 - `tests/test_predicted_components_failure.cpp` — CLUST-20 component allocation-failure preservation check.
+- `cpp/raw_group.hpp` and `cpp/raw_group.cpp` — D-069 raw top-hit component Face ID output.
+- `tests/test_raw_group.cpp` — GROUP-01/02/07/08 and RESOLVE-01 synthetic resolution tests.
+- `tests/test_raw_group_failure.cpp` — RESOLVE-02 injected allocation-failure preservation check.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

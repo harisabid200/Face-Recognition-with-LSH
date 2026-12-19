@@ -182,7 +182,7 @@ int main()
     const Test cases[] = {clust12, clust13, clust14, clust15, clust17,
                           clust18, group01};
     const char* names[] = {"CLUST-12", "CLUST-13", "CLUST-14",
-                           "CLUST-15", "CLUST-17", "CLUST-18", "GROUP-01"};
+                           "CLUST-15", "CLUST-17", "CLUST-18", "COMP-01"};
     int passed = 0;
     for (std::size_t i = 0; i < 7; ++i)
     {

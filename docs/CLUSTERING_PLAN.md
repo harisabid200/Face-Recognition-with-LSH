@@ -30,6 +30,8 @@
 
 **Stage 3 Task 10 implementation (D-068):** `PredictedComponents` requires a caller-supplied nonempty accepted-gallery manifest identifier and explicit finite tau in [-1,1]. It scores each unique pair once, joins edges with score >= tau in fresh custom Union-Find state, and publishes only a complete component set. It records {manifest,n,K,L,seed,tau}, edge/union counters and an unlabeled component-size histogram. Missing tau clears grouping; a requested-build failure leaves prior complete state internally but must prevent worker `READY`, and later group resolution must refuse a mismatched saved key. The caller must keep the accepted gallery/index frozen; the opaque identifier is not an inferred Person ID.
 
+**Stage 3 Task 11 implementation (D-069):** `resolve_raw_group` uses the top-ranked gallery record from either raw LSH or exact search and returns every Face ID in its predicted component once in frozen gallery order. It checks the complete component key before reading roots. NO_HIT and MISSING_TAU are distinct empty results; a stale key or corrupt valid-top component is an error. The Python service later decides whether any group can be presented as identified; without labels it remains unverified.
+
 Union-Find creates transitive components. A-B and B-C unions put A, B and C together even if A-C is below the pair threshold. This can create chain merges. Tests and cluster evaluation must expose this behavior; do not suppress or hide it.
 
 ## Approved minimal rule
