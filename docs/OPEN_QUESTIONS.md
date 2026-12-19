@@ -12,7 +12,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Current Stage 3 gate (2026-12-19):** Stage 2 has passed and the user approved Stage 3 entry plus Task 1 as D-058. The fixed 128-double gallery record and record-level validation passed synthetic tests. The offline CSV importer and L-table ownership/move-only-array choice remain separate Stage 3 tasks requiring their own approval.
 
-**Current Task 2 proposal:** approval is pending for the D-038 offline CSV importer, including (1) reuse of the custom `HashTable` with 256-bit packed Face ID bytes to reject duplicates, and (2) the narrow addition of `<locale>`/`std::locale::classic` for deterministic decimal parsing in C++ streams. Neither choice changes the CSV schema or authorizes an STL container. The later L-table ownership choice does not block Task 2.
+**Task 2 resolved:** D-059 authorized Stage 3 implementation and delegated technical choices to a project-grounded subagent. The subagent resolved D-038 importer choices as D-060. The transactional CSV importer passed IMP-01..09; the Python-exporter round trip and worker readiness remain later-stage tests. The next Stage 3 decision is L-table ownership and any needed move-only Dynamic Array support; obtain a new subagent answer before relying on a choice.
 
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|

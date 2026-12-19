@@ -14,6 +14,8 @@ Let:
 
 One `GalleryRecord` stores 128 binary64 values and an opaque Face ID string. Record-level validation scans 64 ID characters and 128 coordinates, so it is O(128) time and O(1) additional storage; it performs no CSV parsing or duplicate-ID check. A custom Dynamic Array of n records owns O(n * 128) embedding storage plus Face ID string storage and array capacity overhead. These are design bounds, not measured memory values.
 
+The D-060 importer parses 128 decimal fields and validates one 64-hex ID per row. With a suitably distributed custom Hash Table, duplicate lookup is expected O(32) per row and the total import is expected O(n * 128) plus file I/O. A degenerate collision chain can make duplicate lookup O(n * 32) per row and O(n² * 32) overall. Temporary storage includes the n-record custom gallery and a 256-bit-key Hash Table with n bucket indices; the largest input line and stream/string allocations add further storage. This is an offline cost, excluded from D-043 query and index-build timing.
+
 ## Index construction
 
 Computing signatures for all n gallery embeddings costs `O(n * L * K * d)` dot-product work. Under D-031, each table uses separate chaining with a packed key of `ceil(K/8)` bytes. Hashing a key costs `O(K/8)`; expected insertion lookup is `O(K/8)` under a suitably distributed hash and bounded distinct-key load factor, while a chain containing all distinct keys has worst-case `O(u*K/8)` lookup cost for `u` keys. Bucket append is amortized O(1), with O(bucket size) growth. Hyperplane storage is `O(L*K*d)`; embeddings are `O(n*d)`; bucket entries are `O(n*L)` plus distinct-key bytes, slot arrays and node overhead. These are design bounds, not measurements.

@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery-record Task 1 complete.** D-058 approved Stage 3 entry and its first bounded task. The remaining Stage 3 tasks require their own approval. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery-record and offline-import tasks complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -56,7 +56,7 @@
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
-| 3 — standalone C++ engine | IN PROGRESS | D-058 approved Task 1; gallery record and REC-01..05 pass. CSV import, LSH, search and grouping remain separate tasks. |
+| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060 Task 1/2 gallery record and CSV import pass REC-01..05 and IMP-01..09. LSH, search and grouping remain separate tasks. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
@@ -65,6 +65,16 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 3 Task 2: transactional C++ gallery importer
+
+- Under D-059, a decision subagent reviewed the approved D-038 format, D-029 facility boundary and local MinGW C++14 behavior. Its project-grounded recommendation was recorded as D-060: classic-locale C++ decimal parsing, existing custom Hash Table with full 256-bit Face ID keys for duplicate rejection, strict ASCII/LF and complete-file transactional publication. A nonzero decimal that underflows to zero fails; finite zero vectors remain format-valid until D-051 numeric validation before cosine use. No STL container, external dependency or dataset-specific column enters the importer.
+- Test-first red command `mingw32-make test-gallery-import` failed because `cpp/gallery_import.cpp` was absent. After implementation, `mingw32-make -B test-gallery-import` passed IMP-01..09 **9/9** including Hash Table/Dynamic Array injected allocation failures. The forced full command `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import` passed without compiler warnings: named cases **48/48**, four production allocation checks **4/4** and C++14 smoke **1/1**. No applicable task test was skipped.
+- Task 2 PASS: valid rows preserve count/order/IDs/128 values, malformed and duplicate input is rejected with typed errors, and failed imports leave a preexisting gallery unchanged. AC-3-01 remains partial because index/search/grouping are not implemented. DATA-01..08 C++ importer behavior is covered by synthetic fixtures; the actual Python exporter round trip, C++ worker readiness and dataset-scale preflight remain for later stages. No real CelebA embeddings or identity labels were used.
+
+### 2026-12-19 — Stage 3 autonomous completion authorization
+
+- The user approved the remainder of Stage 3 without returning for each routine task and explicitly directed subagent review/answers wherever a technical decision is needed. Appended D-059 and aligned root/stage instructions. The one-task-at-a-time, test, documentation, commit/push and Stage 4 gate rules remain in force. An importer decision subagent is reviewing the current D-038 parsing and duplicate-detection choices before implementation.
 
 ### 2026-12-19 — Stage 3 Task 2 proposal: offline gallery CSV importer
 

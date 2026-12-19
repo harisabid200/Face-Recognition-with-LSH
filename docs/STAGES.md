@@ -1,6 +1,6 @@
 # Staged Development Plan
 
-**Execution rule:** One bounded task and one stage at a time. Stage approval permits task planning only. Before each task, present its deliverable, reason, expected files, acceptance criteria, tests and blockers; wait for explicit task-specific approval before implementation except in the user-authorized Stage 1 and Stage 2 sequences (D-033/D-055). Then implement only that task, run its tests, fix failures, update Markdown and commit/push it before the next task. Do not build later stages as a bonus.
+**Execution rule:** One bounded task and one stage at a time. Stage approval permits task planning only. Before each task, present its deliverable, reason, expected files, acceptance criteria, tests and blockers; wait for explicit task-specific approval before implementation except in the user-authorized Stage 1, Stage 2 and Stage 3 sequences (D-033/D-055/D-059). D-059 requires a subagent's project-grounded answer for an unsettled Stage 3 decision. Then implement only that task, run its tests, fix failures, update Markdown and commit/push it before the next task. Do not build later stages as a bonus.
 
 **Stage 1 authorization (D-033):** The user subsequently authorized completing the remaining Stage 1 tasks sequentially without another routine task approval at each boundary. Each bounded task still requires its own verification, documentation, commit and push. Genuinely unsettled choices still need a focused answer; Stage 2 still requires its separate gate.
 
@@ -92,6 +92,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 - Synthetic deterministic 128-D fixtures and hand-checkable tests; no dataset results claimed.
 
 **Task 1 outcome:** D-058 approved Stage 3 entry and the dataset-independent gallery record. `cpp/gallery_record.hpp` and REC-01..05 establish the opaque Face ID plus fixed 128-double representation and record-level validation. The offline CSV importer, duplicate-ID check, index, search and grouping remain later bounded tasks.
+
+**Task 2 outcome:** D-059 authorized autonomous Stage 3 continuation and a decision subagent resolved importer details as D-060. `cpp/gallery_import.hpp/.cpp` and IMP-01..09 implement/test the D-038 offline CSV reader with full-format checks, custom duplicate detection and transactional replacement. Index, search and grouping remain later bounded tasks.
 
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 

@@ -6,10 +6,10 @@ Every requirement must map to at least one test or review acceptance item. A mis
 
 | Requirement | Coverage |
 |---|---|
-| FR-01/02 Dataset source, Face ID and Person ID integrity | DSDATA-01 to DSDATA-08, DATA-01 to DATA-10, REC-01..05 |
+| FR-01/02 Dataset source, Face ID and Person ID integrity | DSDATA-01 to DSDATA-08, DATA-01 to DATA-10, REC-01..05, IMP-01..09 |
 | FR-03/04 Gallery preprocessing and 128-D embeddings | PY-01 to PY-08, AC-4-01..04 |
 | FR-05 Query uses same pipeline | PY-01, PY-06, E2E-01 |
-| FR-06 Offline data exchange | DATA-08, IPC-01, IPC-02 |
+| FR-06 Offline data exchange | DATA-08, IMP-01..09, IPC-01, IPC-02 |
 | FR-07 Custom DSA | DA-01..DA-08, HASH-01..06, HEAP-01..HEAP-07, UF-01..UF-12, DS-01..DS-08 |
 | FR-08/09 LSH construction/signature | LSH-01..08 |
 | FR-10 Candidate retrieval/dedup | CAND-01..06 |
@@ -34,7 +34,7 @@ Every requirement must map to at least one test or review acceptance item. A mis
 | NFR-01 Explainability | DOC-01..DOC-05; viva walkthrough; algorithm/design review |
 | NFR-02 Reproducibility | EVAL-04..17, EVAL-23..29; DATA-08..10; run-manifest review |
 | NFR-03 Fair comparison | EVAL-01, EVAL-07..10 |
-| NFR-04 Data integrity | DATA-01..08, REC-01..05, IPC-02, SERVICE-02 |
+| NFR-04 Data integrity | DATA-01..08, REC-01..05, IMP-01..09, IPC-02, SERVICE-02 |
 | NFR-05 No leakage | DATA-09..10, PY-08, EVAL-03, UF-09 |
 | NFR-06 Custom DSA | DS-01..DS-08; DA/HASH/HEAP/UF structure tests |
 | NFR-07 Evidence | all test logs, raw run outputs, DOC-06..DOC-08 |

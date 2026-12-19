@@ -56,6 +56,20 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | REC-04 | NaN and positive/negative infinity at a coordinate | Record-level validation fails; no non-finite embedding is accepted. |
 | REC-05 | Two records stored/copied with the custom Dynamic Array | Face IDs, all coordinates and insertion order are retained; a copy owns independent values. |
 
+### Stage 3 gallery import (D-038/D-060)
+
+| ID | Test | Expected |
+|---|---|---|
+| IMP-01 | Empty and two-row valid D-038 streams | Import succeeds, replaces prior gallery, preserves count/order/IDs and all 128 values per row. |
+| IMP-02 | Unsupported version/dimension, negative or overflowing count, missing or extra rows | Import fails with a header/row error and publishes no partial gallery. |
+| IMP-03 | 127/129 embedding fields and an empty field | Import rejects every malformed row without padding or truncation. |
+| IMP-04 | Malformed or duplicate opaque Face IDs | Import rejects bad IDs and duplicate full 256-bit keys using the custom Hash Table. |
+| IMP-05 | NaN/infinity, overflowing/underflowing, whitespace or trailing-junk numeric tokens | Import rejects malformed or non-finite binary64 tokens after full consumption. |
+| IMP-06 | Maximum finite binary64, minimum positive subnormal and negative zero encoded as decimal | Values round-trip to the expected binary64 values. |
+| IMP-07 | CRLF, missing final LF and non-ASCII header bytes | D-038 ASCII/LF format is enforced. |
+| IMP-08 | Duplicate after a valid row and stream read failure with preexisting gallery | Failure leaves the prior gallery unchanged and reports an error. |
+| IMP-09 | Inject custom Hash Table and Dynamic Array allocation failures | Import reports resource failure and leaves the prior gallery unchanged. |
+
 ## B. Dynamic Array
 
 | ID | Test | Expected |

@@ -12,6 +12,8 @@ The query pipeline uses the identical dlib processing/model version. Reject unre
 
 ## 2. Random-hyperplane LSH indexing (C++)
 
+Before indexing, D-060's C++ gallery importer validates the versioned D-038 ASCII/LF CSV and transactionally fills the custom gallery record array. The approved `GalleryRecord` carries only an opaque Face ID and 128 binary64 embedding values; duplicate IDs use the existing custom Hash Table as a 256-bit key set. Import failure publishes no partial gallery. The later numeric/index task must reject zero-norm vectors before cosine use under D-051.
+
 The index consumes approved stable Face IDs and 128-D embeddings. Its construction and query logic do not depend on dataset-specific filenames, CelebA CSV fields or Person ID availability; verified labels can be joined outside prediction for later evaluation.
 
 For each of L tables:

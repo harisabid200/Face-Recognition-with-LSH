@@ -45,8 +45,15 @@
 - `templates/union_find.hpp` — D-034 custom parent/size Union-Find with path compression and deterministic union-by-size.
 - `tests/test_union_find.cpp` — deterministic UF-01..12 primitive tests, including reset failure and path inspection.
 - `tests/test_union_find_default.cpp` — isolated smoke check using the production Union-Find allocation path.
-- `Makefile` — approved C++14 smoke and Dynamic Array test targets.
+- `Makefile` — approved C++14 smoke and structure/Stage 3 component test targets.
 - `.gitignore` — excludes generated local test executables from Git.
+
+## Stage 3 implementation and checks
+- `cpp/gallery_record.hpp` — D-058 dataset-independent opaque Face ID and fixed 128-double record with record-level validation.
+- `tests/test_gallery_record.cpp` — REC-01..05 synthetic record validation/storage tests.
+- `cpp/gallery_import.hpp` and `cpp/gallery_import.cpp` — D-038/D-060 transactional offline ASCII/LF CSV importer.
+- `tests/test_gallery_import.cpp` — IMP-01..08 valid/malformed/duplicate/numeric/transaction tests.
+- `tests/test_gallery_import_failure.cpp` — IMP-09 injected allocation-failure transaction check.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

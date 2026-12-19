@@ -17,9 +17,9 @@ Build only the DSA course project defined in `docs/PROJECT_CONTEXT.md`, `docs/SC
 
 ## Non-negotiable rules
 
-1. **Do not assume. Ask.** If a requirement, interface detail, dependency, model, dataset split, data format, algorithm detail, edge-case policy, experiment value, metric, acceptance threshold, or environment detail is unsettled, stop and ask a focused question. Do not silently select a default.
+1. **Do not assume. Ask.** If a requirement, interface detail, dependency, model, dataset split, data format, algorithm detail, edge-case policy, experiment value, metric, acceptance threshold, or environment detail is unsettled, stop and ask a focused question. During the user-authorized D-059 Stage 3 sequence, put technical choices to a subagent for a project-grounded answer and record the selected rule. Do not silently select a default or let a subagent change confirmed scope/architecture.
 2. **No scope expansion.** Do not add React, a full frontend, another API framework, database, authentication, cloud hosting, model training, fine-tuning, alternative ANN algorithms, or unrelated abstractions without explicit approval. FastAPI + Swagger UI is approved; a visually rich photo gallery page is not yet approved.
-3. **No unapproved STL containers/algorithms.** Implement required structures yourself under `templates/`; never use `std::vector`, `std::unordered_map`, `std::map`, `std::priority_queue`, `std::sort` or equivalent as the implementation of a required structure. D-029 records the narrow approved C++ facility allowlist; D-041 adds only `std::mt19937_64` and `std::normal_distribution<double>` from `<random>` for LSH normal generation, and D-043 adds named `<chrono>` clock/duration facilities for timing. Other standard-library and C file/memory APIs require separate approval before use.
+3. **No unapproved STL containers/algorithms.** Implement required structures yourself under `templates/`; never use `std::vector`, `std::unordered_map`, `std::map`, `std::priority_queue`, `std::sort` or equivalent as the implementation of a required structure. D-029 records the narrow approved C++ facility allowlist; D-041 adds only `std::mt19937_64` and `std::normal_distribution<double>` from `<random>` for LSH normal generation, D-043 adds named `<chrono>` clock/duration facilities for timing, and D-060 adds only `<locale>`'s `std::locale::classic()` for gallery decimal parsing. Other standard-library and C file/memory APIs require separate approval before use.
 4. **Custom means implemented.** Never wrap an STL container and call it custom. Do not substitute third-party hash maps, heaps, ANN indexes or vector databases.
 5. **No unapproved dependencies.** Explain why a dependency/model/package is needed, list viable alternatives, then ask before installing/downloading it. D-053 approves `python-multipart` as the FastAPI upload parser, but its exact compatible version and installation require a separate Stage 7 approval.
 6. **No invented results.** Never fabricate recall, accuracy, latency, speedup, memory, dataset size, label mappings, cluster quality or completed work. Distinguish synthetic fixtures from dataset measurements.
@@ -30,13 +30,13 @@ Build only the DSA course project defined in `docs/PROJECT_CONTEXT.md`, `docs/SC
 11. **Person ID boundary.** Verified Person IDs are required only for identity-dependent tasks. Explicitly approved label-independent tasks may proceed without them. Retain labels as evaluation/validation metadata only; never send query ground-truth Person ID to C++ search or use it to assign predicted clusters. Never infer Person IDs from filenames, facial attributes, embeddings, clustering, or other indirect data.
 12. **Avoid leakage.** Gallery and query images must be image-disjoint. Use precomputed query embeddings for the K/L algorithm benchmark. Record the split and never train/tune on the final test set.
 13. **Maintain Markdown.** At the end of every session update `docs/PROGRESS.md`, `docs/OPEN_QUESTIONS.md` and relevant specs/tests. Append confirmed choices to `docs/DECISIONS.md`; do not rewrite history.
-14. **Do not silently repair contradictions.** If slides, notes, code, dataset metadata or this pack conflict, explain and ask which interpretation controls.
+14. **Do not silently repair contradictions.** If slides, notes, code, dataset metadata or this pack conflict, explain and ask which interpretation controls. For a Stage 3 technical contradiction under D-059, obtain the required subagent's documented resolution; escalate to the user if it would change confirmed architecture, scope or another stage's decision.
 15. **No direct binding now.** Do not add pybind11, ctypes or another direct Python/C++ binding. The approved runtime bridge is a persistent C++ subprocess with pipes.
 16. **Keep local-only.** Bind the FastAPI development server to loopback (`127.0.0.1`) unless the user explicitly changes this decision.
 17. **Validate rejection.** D-052 makes Python service the decision owner and approves explicit exact fallback when normal LSH returns no candidates. Establish any numeric confidence/rejection criterion with verified in-gallery and out-of-gallery validation truth, never final-test tuning. Without labels return `UNVERIFIED`; label-dependent validation stays blocked, with no invented threshold.
-18. **Task-specific approval is mandatory except for D-033 and D-055.** Approval to enter a stage authorizes planning only. Before implementing each bounded task, present the exact deliverable, why it is needed, expected files, acceptance criteria, tests, and unresolved decisions that affect it. Wait for the user's explicit approval of that specific task except within the user-authorized Stage 1 sequence in D-033 and autonomous Stage 2 sequence in D-055. D-055 permits routine Stage 2 choices under accepted contracts; it does not approve Stage 3 implementation.
+18. **Task-specific approval is mandatory except for D-033, D-055 and D-059.** Approval to enter a stage authorizes planning only. Before implementing each bounded task, present the exact deliverable, why it is needed, expected files, acceptance criteria, tests, and unresolved decisions that affect it. D-033, D-055 and D-059 authorize completing their respective stages one bounded task at a time without returning for each routine task approval. For an unsettled Stage 3 choice, D-059 requires a subagent to assess and answer it using project evidence; record the choice before relying on it. D-059 does not authorize Stage 4 or a change to confirmed architecture/scope.
 19. **Commit and push completed work.** The project GitHub repository is `https://github.com/harisabid200/Face-Recognition-with-LSH`; its agreed first branch is `main`. After each completed, tested and documented bounded task, commit only the reviewed project changes with a relevant descriptive message and push to the agreed remote branch before reporting completion. Record the commit SHA and push result. Do not force-push or silently overwrite remote history. Do not commit dataset images, labels, embeddings, model weights, secrets or local environment artifacts without separate approval. If a push is blocked, preserve the local commit and report the exact blocker; do not claim remote completion.
-20. **Stage sequence authorizations (D-033/D-055).** The user authorized the remaining Stage 1 specifications and then the remaining Stage 2 custom structures sequentially without pausing for routine task approvals. Keep each task bounded, verified, documented, committed and pushed. Stage 3 retains its separate gate and task-specific method.
+20. **Stage sequence authorizations (D-033/D-055/D-059).** The user authorized the remaining Stage 1 specifications, Stage 2 custom structures, and then the complete Stage 3 C++ engine sequentially without pausing for routine task approvals. Keep each task bounded, verified, documented, committed and pushed. Stage 3 decisions require a project-grounded subagent review under D-059. Stage 4 retains its separate gate and task-specific method.
 
 ## C++ writing style
 
@@ -46,9 +46,9 @@ Use the user's Dynamic Array example as a readability guide: clear class interfa
 
 1. Read the current stage in `docs/STAGES.md`, its criteria in `docs/ACCEPTANCE_CRITERIA.md`, relevant tests in `docs/TEST_PLAN.md`, and applicable instructions/skills.
 2. Identify the smallest independently testable task in that stage. Before implementation, explain exactly what will be built, why, expected files, acceptance criteria, tests, and only the unresolved decisions affecting that task.
-3. Stop and wait for explicit approval of the specific task. A stage gate approval alone does not authorize implementation, except for the user-authorized Stage 1 and Stage 2 sequences in D-033/D-055.
+3. Stop and wait for explicit approval of the specific task, except for the user-authorized Stage 1, Stage 2 and Stage 3 sequences in D-033/D-055/D-059. For a Stage 3 decision, obtain a project-grounded subagent answer and record the selected rule before implementation.
 4. After approval, implement only that task. Run its predefined tests, fix failures, and update relevant Markdown, including progress/open questions and any accepted decisions.
-5. Commit the completed task with a relevant message, push it to the agreed GitHub branch, and verify the remote result. Report changed files, commit SHA, push result, exact test commands and pass/fail/skip counts, acceptance status, limitations and remaining questions. Stop and wait for approval before proposing or starting another task, except within the authorized Stage 1 and Stage 2 sequences in D-033/D-055.
+5. Commit the completed task with a relevant message, push it to the agreed GitHub branch, and verify the remote result. Report changed files, commit SHA, push result, exact test commands and pass/fail/skip counts, acceptance status, limitations and remaining questions. Stop and wait for approval before proposing or starting another task, except within the authorized Stage 1, Stage 2 and Stage 3 sequences in D-033/D-055/D-059.
 6. At the stage gate, report evidence for every applicable criterion and wait for explicit approval before proceeding to the next stage. Apply this same loop to every stage.
 
 ## Before editing code
@@ -73,13 +73,13 @@ Use the user's Dynamic Array example as a readability guide: clear class interfa
 
 1. State exact stage and deliverable.
 2. Summarize confirmed inputs/constraints.
-3. Identify only the unresolved choices blocking that stage and ask.
+3. Identify only the unresolved choices blocking that stage and ask. During D-059 Stage 3, obtain a project-grounded subagent answer for technical choices and record it; escalate scope or architecture changes to the user.
 4. Propose a small plan for the approved stage.
 5. Implement only approved scope.
 6. Run predefined tests and regressions.
 7. Review STL usage, scope creep, ownership/memory defects, data leakage, complexity and documentation.
 8. Update Markdown records.
-9. Report evidence against each acceptance criterion and wait for approval, except at the Stage 1 and Stage 2 task boundaries authorized by D-033/D-055. Work on one bounded task at a time; fix its failures before the next task or stage.
+9. Report evidence against each acceptance criterion and wait for approval, except at the Stage 1, Stage 2 and Stage 3 task boundaries authorized by D-033/D-055/D-059. Work on one bounded task at a time; fix its failures before the next task or stage.
 
 ## Required stage report
 
@@ -104,4 +104,4 @@ Use the user's Dynamic Array example as a readability guide: clear class interfa
 - Tests/traceability/gates: `docs/TEST_PLAN.md`, `docs/TRACEABILITY_MATRIX.md`, `docs/ACCEPTANCE_CRITERIA.md`.
 - Decisions/questions/stages: `docs/DECISIONS.md`, `docs/OPEN_QUESTIONS.md`, `docs/STAGES.md`.
 
-If sources conflict, stop, ask, record the answer as a decision and update affected files before implementation.
+If sources conflict, stop, ask, record the answer as a decision and update affected files before implementation. D-059 delegates Stage 3 technical interpretation to a project-grounded subagent within confirmed scope; architecture/scope changes still need the user.

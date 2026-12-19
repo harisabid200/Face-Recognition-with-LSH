@@ -10,8 +10,10 @@ HEAP_DEFAULT_EXE := test_max_heap_default.exe
 UF_TEST_EXE := test_union_find.exe
 UF_DEFAULT_EXE := test_union_find_default.exe
 RECORD_TEST_EXE := test_gallery_record.exe
+IMPORT_TEST_EXE := test_gallery_import.exe
+IMPORT_FAILURE_EXE := test_gallery_import_failure.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 
@@ -33,6 +35,10 @@ test-union-find: $(UF_TEST_EXE) $(UF_DEFAULT_EXE)
 
 test-gallery-record: $(RECORD_TEST_EXE)
 	.\$(RECORD_TEST_EXE)
+
+test-gallery-import: $(IMPORT_TEST_EXE) $(IMPORT_FAILURE_EXE)
+	.\$(IMPORT_TEST_EXE)
+	.\$(IMPORT_FAILURE_EXE)
 
 $(SMOKE_EXE): cpp/toolchain_smoke.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
@@ -63,3 +69,9 @@ $(UF_DEFAULT_EXE): tests/test_union_find_default.cpp templates/union_find.hpp te
 
 $(RECORD_TEST_EXE): tests/test_gallery_record.cpp cpp/gallery_record.hpp templates/dynamic_array.hpp
 	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(IMPORT_TEST_EXE): tests/test_gallery_import.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
+	$(CXX) $(CXXFLAGS) tests/test_gallery_import.cpp cpp/gallery_import.cpp -o $@
+
+$(IMPORT_FAILURE_EXE): tests/test_gallery_import_failure.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
+	$(CXX) $(CXXFLAGS) tests/test_gallery_import_failure.cpp -o $@

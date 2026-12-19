@@ -1,10 +1,10 @@
 # Scalable Face Recognition Using Smart Hashing
 
-This repository contains the project specifications and the four custom C++ DSA structures required for the course project. The structures are tested independently; the search engine, Python embedding pipeline and local API are later stages.
+This repository contains the project specifications, four custom C++ DSA structures and the first standalone C++ gallery components. The structures, gallery record and offline CSV importer are tested independently; LSH search, the Python embedding pipeline and local API are later work.
 
 ## Current entry point
 
-Stages 0, 1 and 2 are complete. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before planning Stage 3. Stage 3 still requires its separate gate and task-specific approval.
+Stages 0, 1 and 2 are complete. Stage 3 is in progress under D-059's user-authorized sequential task method. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before the next bounded task. Stage 4 still requires its separate gate.
 
 Project GitHub remote: `https://github.com/harisabid200/Face-Recognition-with-LSH`, branch `main`. Completed work is committed with a relevant message and pushed after review, as required by root `AGENTS.md`. Dataset images, identity labels, embeddings and model weights remain outside commits unless separately approved.
 
@@ -57,4 +57,4 @@ project-root/
 
 ## Status
 
-Stage 2's Dynamic Array, Hash Table, Max Heap and Union-Find implementations are complete. Run `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find` for the full C++14 primitive regression suite. The gate evidence and limitations are recorded in `docs/PROGRESS.md`. Stage 3 has not started.
+Stage 2's Dynamic Array, Hash Table, Max Heap and Union-Find implementations are complete. Stage 3's gallery record and offline importer pass synthetic tests; the search index and engine remain to be built. Run `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import` for the current C++14 regression suite. Evidence and limitations are in `docs/PROGRESS.md`.
