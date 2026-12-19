@@ -76,7 +76,7 @@ Every raw observation must be traceable to:
 
 **Stage 3 Task 2 implementation (D-060):** `import_gallery(std::istream&, DynamicArray<GalleryRecord>&, GalleryImportError*)` in `cpp/gallery_import.hpp/.cpp` enforces the C++ side of this contract. It builds a temporary gallery, uses the existing custom Hash Table with the full 256-bit Face ID bytes to detect duplicates, and moves the gallery into place only after complete success. It enforces ASCII/LF, exact header/field/row counts, finite fully consumed classic-locale decimal tokens and unchanged prior output on failure. A nonzero decimal that underflows to zero is rejected. A finite all-zero vector remains format-valid but D-051 must reject it before cosine use. Python export/round-trip and worker readiness remain later stages.
 
-**Stage 3 Task 4 index boundary (D-062):** index construction borrows the accepted gallery in its frozen order, rejects an exact all-zero gallery vector and publishes a complete index only after every table/bucket succeeds. The caller must keep gallery records unchanged while that index is used; record indices in buckets refer to this same order. Full direct cosine-norm validation remains for the later shared D-051 numeric task.
+**Stage 3 Task 4/6 index boundary (D-062/D-064):** index construction borrows the accepted gallery in its frozen order and publishes a complete index only after every table/bucket succeeds. The caller must keep gallery records unchanged while that index is used; record indices in buckets refer to this same order. D-064's shared direct cosine-norm validator now rejects all-zero and finite but unusable gallery/query norms during index build and lookup.
 
 ## 6. Runtime pipe format — APPROVED framing (D-039)
 

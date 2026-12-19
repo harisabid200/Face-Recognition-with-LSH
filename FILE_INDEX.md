@@ -80,6 +80,7 @@
 - `cpp/raw_group.hpp` and `cpp/raw_group.cpp` — D-069 raw top-hit component Face ID output.
 - `tests/test_raw_group.cpp` — GROUP-01/02/07/08 and RESOLVE-01 synthetic resolution tests.
 - `tests/test_raw_group_failure.cpp` — RESOLVE-02 injected allocation-failure preservation check.
+- `tests/test_engine_integration.cpp` — ENGINE-01 synthetic CSV-to-search-to-group standalone C++ integration fixture.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

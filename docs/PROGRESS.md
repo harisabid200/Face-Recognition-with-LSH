@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import, signature, index, candidate collector, shared cosine, raw LSH ranking, exact baseline, pair source, predicted components and raw group-output tasks complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import, signature, index, candidate collector, shared cosine, raw LSH ranking, exact baseline, pair source, predicted components, raw group output and full-path C++ fixture complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -56,7 +56,7 @@
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
-| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060..D-069 Tasks 1..11 gallery, import, signature, index, candidate collector, shared cosine, raw ranked LSH, exact baseline, pair source, predicted components and raw group output pass synthetic fixtures. Stage 3 gate review remains. |
+| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060..D-070 Tasks 1..12 include the complete standalone C++ path and ENGINE-01 synthetic integration fixture. Final Stage 3 gate review remains. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 3 Task 12: standalone C++ full-path fixture
+
+- Under D-059, a gate-review subagent found AC-3-01 only indirectly covered by separate component binaries and selected D-070's one synthetic full-path C++ fixture. `tests/test_engine_integration.cpp` imports a D-038 CSV, builds a production K=4/L=2 Gaussian index, runs raw LSH and exact search, builds explicit-tau predicted components and resolves both raw top-hit groups. Hand-calculated scores 1/-1, tie order, candidate/comparison counts and ordered Face IDs are asserted. No Python, IPC, dataset images or Person IDs are used.
+- `mingw32-make test-engine-integration` passed ENGINE-01 **1/1**. This is a validation-only task, so no missing-source red command applies. Forced full command `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration` passed without compiler warnings: named cases **114/114**, production allocation checks **4/4**, C++14 smoke **1/1**. No applicable Task 12 test was skipped. D-064's completed norm preflight replaced stale wording in `docs/DATA_CONTRACT.md`.
+- Task 12 integration fixture PASS on synthetic data. AC-3-01 and COS-05 full-path evidence are ready for the final gate review. No dataset-backed accuracy, speed, person identity or confidence claim is made.
 
 ### 2026-12-19 — Stage 3 Task 11: raw top-hit photo-group Face IDs
 

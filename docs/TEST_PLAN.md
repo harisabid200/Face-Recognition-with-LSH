@@ -311,6 +311,12 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 | RESOLVE-01 | Saved manifest/tau key differs or top gallery index is invalid | Typed stale-key or invalid-top error; prior group result remains unchanged. |
 | RESOLVE-02 | Inject custom Dynamic Array failure while collecting member Face IDs | Prior group result survives; a later retry returns the complete ordered component. |
 
+### Stage 3 standalone C++ integration
+
+| ID | Test | Expected |
+|---|---|---|
+| ENGINE-01 | Import synthetic D-038 CSV, build production K=4/L=2 index, run raw LSH and exact, build explicit-tau predicted components and resolve both raw top-hit groups | One C++ binary links/runs without Python/FastAPI/IPC. Hand-check gallery order, K/L/seed, candidate/comparison counts, cosine scores 1/-1, exact tie order and complete ordered Face IDs. No dataset or identity claim. |
+
 ## N. Python application service
 
 | ID | Test | Expected |

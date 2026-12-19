@@ -1,6 +1,6 @@
 # Scalable Face Recognition Using Smart Hashing
 
-This repository contains the project specifications, four custom C++ DSA structures and standalone C++ gallery/search components. The structures, gallery record, offline CSV importer, Gaussian signatures, exact-bucket LSH index, candidate deduplication, shared cosine scorer, raw ranked LSH search, exact baseline, predicted Union-Find components and raw photo-group Face ID output are tested independently. The Python embedding pipeline and local API are later work.
+This repository contains the project specifications, four custom C++ DSA structures and a standalone C++ gallery/search engine. Its importer, production LSH index, raw LSH/exact search and predicted Union-Find group output pass independent component tests and a synthetic full-path C++ integration fixture. The Python embedding pipeline and local API are later work.
 
 ## Current entry point
 

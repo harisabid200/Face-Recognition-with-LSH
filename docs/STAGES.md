@@ -113,6 +113,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 11 outcome:** A D-059 decision subagent selected D-069's raw top-hit group resolution. `cpp/raw_group.hpp/.cpp`, GROUP-01/02/07/08 and RESOLVE-01/02 verify LSH/exact top-hit selection, complete ordered Face IDs, no-hit/missing-tau statuses, stale/corrupt errors and transactional allocation failure. Worker readiness, Python confidence display and photo URL mapping remain their predefined later stages.
 
+**Task 12 outcome:** A D-059 gate-review subagent selected D-070's final standalone C++ integration fixture. `tests/test_engine_integration.cpp` and ENGINE-01 run synthetic CSV import through production LSH index, raw LSH/exact search, explicit-tau components and raw group output in one binary. It checks hand-calculated cosine, counters and member order, closing the AC-3-01 full-path evidence gap without beginning Stage 4/5/8.
+
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 
 ## Stage 4 — Python gallery/query embedding pipeline
