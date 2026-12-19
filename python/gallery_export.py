@@ -1,11 +1,11 @@
 """Encode accepted gallery embeddings for the approved offline C++ importer."""
 
-import math
 import re
 from dataclasses import dataclass
 from typing import Sequence
 
 from .celeba_manifest import CelebaManifest
+from .embedding_validation import EmbeddingValidationError, validate_embedding
 
 
 class GalleryExportError(ValueError):
@@ -98,22 +98,11 @@ def encode_gallery_csv(
 
         record = accepted_by_id[entry.face_id]
         try:
-            if len(record.values) != 128:
-                raise GalleryExportError("embedding must have exactly 128 values")
-        except TypeError as error:
-            raise GalleryExportError("embedding must be a sized sequence") from error
+            coordinates = validate_embedding(record.values)
+        except EmbeddingValidationError as error:
+            raise GalleryExportError(str(error)) from error
 
-        decimals = []
-        for value in record.values:
-            if isinstance(value, bool) or not isinstance(value, (int, float)):
-                raise GalleryExportError("embedding values must be numeric binary64 inputs")
-            try:
-                number = float(value)
-            except (OverflowError, ValueError) as error:
-                raise GalleryExportError("embedding value cannot be represented as binary64") from error
-            if not math.isfinite(number):
-                raise GalleryExportError("embedding values must be finite")
-            decimals.append(format(number, ".17g"))
+        decimals = [format(number, ".17g") for number in coordinates]
 
         rows.append(entry.face_id + "," + ",".join(decimals) + "\n")
         accepted_ids.append(entry.face_id)

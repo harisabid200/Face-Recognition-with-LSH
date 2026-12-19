@@ -91,6 +91,8 @@
 - `python/gallery_export.py` — D-038 in-memory Python gallery CSV encoder with complete selected-image acceptance/rejection accounting.
 - `tests/test_gallery_export.py` — synthetic exporter validation and one-shot C++ importer round-trip (DATA-01..05/07/08/15 where applicable).
 - `tests/test_gallery_export_roundtrip.cpp` — test-only stdin harness for exact binary64/order verification through the existing C++ importer.
+- `python/embedding_validation.py` — D-075 shared 128-finite-binary64 descriptor validator for later gallery/query inference and current exporter.
+- `tests/test_embedding_validation.py` — synthetic PY-05 dimension/type/finite/binary64 boundary checks.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

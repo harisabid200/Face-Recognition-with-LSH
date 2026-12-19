@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen image manifest, synthetic gallery CSV export and model preflight completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. Tasks 1 and 2 validated the approved label-independent selection and offline format; D-074 records missing inference prerequisites. No model installation, image embedding, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen image manifest, synthetic CSV export, model preflight and shared descriptor validation completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-074 records missing inference prerequisites. No model installation, image embedding, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -57,7 +57,7 @@
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
 | 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
-| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073 Tasks 1/2 validated the frozen manifest and synthetic D-038 round trip. D-074/PY-09A preflight documented absent build/model prerequisites. AC-4-05 is partly covered and AC-4-07 has synthetic format evidence. Actual inference and identity-aware criteria remain open. |
+| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075 validated the frozen manifest, synthetic D-038 round trip and 128-finite descriptor boundary. D-074/PY-09A preflight documented absent build/model prerequisites. AC-4-03/05/07 have partial or synthetic evidence. Actual inference and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 4 Task 4: shared descriptor validation
+
+- **Stage/status: IN PROGRESS; Task 4 PASS on synthetic descriptors.** D-075's project-grounded subagent selected a shared `validate_embedding(values)` boundary while dependency approval is pending. `python/embedding_validation.py` returns an immutable 128-float tuple only for finite binary64 values and raises typed `INVALID_EMBEDDING` for wrong dimension, bool/nonnumeric input, overflow, NaN or infinity. The D-073 gallery exporter now calls this validator. No Person ID, Python cosine or model inference was added.
+- **Tests:** `$env:CELEBA_DATASET_ROOT='C:\Users\DELL\Downloads\archive'; python -m unittest discover -s tests -p 'test_*.py' -v` passed 19/19 (four new PY-05 synthetic cases plus 15 prior Stage 4 cases), failed 0, skipped 0. The existing exporter/C++ importer round trip and read-only frozen dataset check still pass. `git diff --check` passed.
+- **Acceptance:** AC-4-03 has synthetic shape/finite-value validation evidence, with real dlib output still blocked. AC-4-02's identical gallery/query inference remains open. Root-rule-5 installation/download approval is pending; no setup action was taken.
 
 ### 2026-12-19 — Stage 4 Task 3: official dlib/model prerequisite preflight
 

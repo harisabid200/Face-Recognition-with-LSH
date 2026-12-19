@@ -131,6 +131,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 3 outcome:** D-074's read-only PY-09 preflight recorded Python 3.13 x64, the official dlib 20.0.1 source SHA-256 and build requirements, official model sources, and missing local dlib/CMake/MSVC/weight prerequisites in `docs/STAGE4_MODEL_PREFLIGHT.md`. No installation or download occurred. PY-09's installed-package and actual weight-hash checks remain blocked pending the separate dependency approval required by root instructions.
 
+**Task 4 outcome:** Under D-075, `python/embedding_validation.py` now enforces one 128-finite-binary64 descriptor boundary with typed `INVALID_EMBEDDING`, and the D-073 exporter reuses it. Four new synthetic PY-05 cases plus the existing manifest/exporter cases passed (19/19 combined, including the read-only selected-dataset check and one-shot C++ importer fixture). No Python norm/cosine search, real dlib inference or Person ID was added.
+
 - Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
 - Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.
 - Apply same approved detection/alignment/preprocessing and pretrained model to gallery and query images.
