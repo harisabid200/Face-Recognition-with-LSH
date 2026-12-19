@@ -26,6 +26,8 @@
 
 ## Important behavior/risk
 
+**Stage 3 Task 9 implementation (D-067):** `CoBucketPairs` uses a checked triangular packed bitmap and row offsets in custom Dynamic Arrays. It revisits each gallery record's matching LSH bucket per table, counts each larger-index co-bucket occurrence, marks each unordered pair once and streams marked pairs in gallery-index order. It is a pair source only; cosine threshold and Union-Find components are the next bounded grouping work.
+
 Union-Find creates transitive components. A-B and B-C unions put A, B and C together even if A-C is below the pair threshold. This can create chain merges. Tests and cluster evaluation must expose this behavior; do not suppress or hide it.
 
 ## Approved minimal rule

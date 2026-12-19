@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import, signature, index, candidate collector, shared cosine, raw LSH ranking and exact baseline tasks complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import, signature, index, candidate collector, shared cosine, raw LSH ranking, exact baseline and co-bucket pair-source tasks complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -56,7 +56,7 @@
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
-| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060..D-066 Tasks 1..8 gallery, import, signature, index, candidate collector, shared cosine, raw ranked LSH and exact baseline pass synthetic fixtures. Union-Find grouping remains. |
+| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060..D-067 Tasks 1..9 gallery, import, signature, index, candidate collector, shared cosine, raw ranked LSH, exact baseline and co-bucket pair source pass synthetic fixtures. Cosine-threshold Union-Find grouping remains. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 3 Task 9: co-bucket pair generation
+
+- Under D-059, a decision subagent selected D-067's checked triangular packed bitmap backed by custom Dynamic Arrays. `cpp/co_bucket_pairs.hpp/.cpp` uses existing exact bucket lookup for each gallery index/table and considers only larger indices, counting raw observations and marking canonical pairs once. Its rewindable stream yields unique pairs in frozen gallery order. A full replacement is published only after all lookups, validations and allocations succeed. No cosine edge, union or Person ID inference is added.
+- Test-first red command `mingw32-make test-co-bucket-pairs` failed because `cpp/co_bucket_pairs.cpp` was absent. `mingw32-make test-co-bucket-pairs` passed CLUST-09/10/11-pairs and PAIR-01..03 **6/6**. Forced full command `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs` passed without compiler warnings: named cases **99/99**, production allocation checks **4/4**, C++14 smoke **1/1**. No applicable Task 9 test was skipped.
+- Task 9 PASS on synthetic fixtures. D-046 pair-source deduplication and explicit missed-pair limitation are verified. CLUST-11 component rebuild remains for the next grouping task. No dataset-backed cluster or identity claim is made.
 
 ### 2026-12-19 — Stage 3 Task 8: exact all-gallery baseline
 

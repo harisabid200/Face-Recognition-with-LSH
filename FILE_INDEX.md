@@ -71,6 +71,9 @@
 - `tests/test_search_lsh_failure.cpp` — RANK-03 injected allocation-failure result preservation check.
 - `tests/test_search_exact.cpp` — QUERY-03..05 and EXACT-01 deterministic baseline and raw-LSH comparison tests.
 - `tests/test_search_exact_failure.cpp` — EXACT-02 injected allocation-failure result preservation check.
+- `cpp/co_bucket_pairs.hpp` and `cpp/co_bucket_pairs.cpp` — D-067 custom packed co-bucket pair deduplication and stream.
+- `tests/test_co_bucket_pairs.cpp` — CLUST-09/10/11-pairs and PAIR-01/02 deterministic pair-source tests.
+- `tests/test_co_bucket_pairs_failure.cpp` — PAIR-03 failed-rebuild preservation test.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

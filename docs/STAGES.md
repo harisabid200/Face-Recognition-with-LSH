@@ -107,6 +107,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 8 outcome:** A D-059 decision subagent selected D-066's exact all-gallery baseline. `search_exact`, QUERY-03..05 and EXACT-01/02 verify n comparisons, shared cosine/heap ties, raw LSH recall loss, r bounds, zero K/L and transactional input/allocation failures. Union-Find grouping remains a separate task.
 
+**Task 9 outcome:** A D-059 decision subagent selected D-067's custom triangular packed bitmap for D-046 co-bucket pair generation. `cpp/co_bucket_pairs.hpp/.cpp`, CLUST-09/10/11-pairs and PAIR-01..03 verify canonical deduplication, limited pair-source coverage, index-change rebuild, empty/singleton, corruption and allocation failure. Cosine-threshold unions and query group resolution remain later bounded tasks.
+
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 
 ## Stage 4 — Python gallery/query embedding pipeline

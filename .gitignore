@@ -22,3 +22,5 @@
 /test_search_lsh_failure.exe
 /test_search_exact.exe
 /test_search_exact_failure.exe
+/test_co_bucket_pairs.exe
+/test_co_bucket_pairs_failure.exe

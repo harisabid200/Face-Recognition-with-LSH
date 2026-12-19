@@ -206,6 +206,9 @@ Stage 3 Task 5 collector cases:
 | CLUST-09 | D-046 two LSH buckets/tables share a gallery pair | Canonical unordered pair is emitted once through a custom deduplication structure; self-pairs and reversed duplicates are absent. |
 | CLUST-10 | D-046 two gallery photos never share any bucket | No candidate pair is emitted for them; pair-source coverage limitation is reported rather than an inferred same-person edge. |
 | CLUST-11 | D-046 same gallery with changed K/L/seed | Candidate pairs and predicted components are rebuilt for the new fixed index; stale components cannot survive a configuration change. |
+| PAIR-01 | Empty and singleton ready gallery indexes | Pair build succeeds with zero raw/unique counts and an empty stream. |
+| PAIR-02 | Duplicate/self and corrupt bucket entries | Self is skipped, duplicate canonical pairs are emitted once, and corrupt indices fail without replacing prior pairs. |
+| PAIR-03 | Inject custom Dynamic Array allocation failure during pair rebuild | Old complete pair set and stream survive. |
 | CLUST-12 | D-047 unique co-bucket pairs with cosine below, equal to and above configurable tau | Each unique pair is cosine-scored once; below-tau pair remains separate, equality and above-tau pairs call custom `union`; candidate/scored/accepted counts match. |
 | CLUST-13 | D-047 shared bucket with low cosine and transitive A-B/B-C chain | Bucket collision alone does not union; accepted A-B and B-C edges create the expected transitive component and chain-merge risk is surfaced. |
 | CLUST-14 | D-048 unlabeled gallery with explicit finite tau in `[-1,1]` | Components build under D-046/D-047, tau and gallery/K/L/seed are recorded, groups are marked predicted/unverified and no Person ID is generated. |

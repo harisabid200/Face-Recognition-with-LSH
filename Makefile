@@ -24,8 +24,10 @@ SEARCH_LSH_EXE := test_search_lsh.exe
 SEARCH_LSH_FAILURE_EXE := test_search_lsh_failure.exe
 SEARCH_EXACT_EXE := test_search_exact.exe
 SEARCH_EXACT_FAILURE_EXE := test_search_exact_failure.exe
+PAIR_TEST_EXE := test_co_bucket_pairs.exe
+PAIR_FAILURE_EXE := test_co_bucket_pairs_failure.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs
 smoke: $(SMOKE_EXE)
 	.\$(SMOKE_EXE)
 
@@ -75,6 +77,16 @@ test-search-lsh: $(SEARCH_LSH_EXE) $(SEARCH_LSH_FAILURE_EXE)
 test-search-exact: $(SEARCH_EXACT_EXE) $(SEARCH_EXACT_FAILURE_EXE)
 	.\$(SEARCH_EXACT_EXE)
 	.\$(SEARCH_EXACT_FAILURE_EXE)
+
+test-co-bucket-pairs: $(PAIR_TEST_EXE) $(PAIR_FAILURE_EXE)
+	.\$(PAIR_TEST_EXE)
+	.\$(PAIR_FAILURE_EXE)
+
+$(PAIR_TEST_EXE): tests/test_co_bucket_pairs.cpp cpp/co_bucket_pairs.cpp cpp/co_bucket_pairs.hpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
+	$(CXX) $(CXXFLAGS) -DSFR_LSH_TEST_ACCESS tests/test_co_bucket_pairs.cpp cpp/co_bucket_pairs.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
+
+$(PAIR_FAILURE_EXE): tests/test_co_bucket_pairs_failure.cpp cpp/co_bucket_pairs.cpp cpp/co_bucket_pairs.hpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
+	$(CXX) $(CXXFLAGS) tests/test_co_bucket_pairs_failure.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
 
 $(SEARCH_EXACT_EXE): tests/test_search_exact.cpp cpp/search.cpp cpp/search.hpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
 	$(CXX) $(CXXFLAGS) -DSFR_LSH_TEST_ACCESS tests/test_search_exact.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
