@@ -129,6 +129,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 2 outcome:** D-073's project-grounded subagent selected the D-038 Python gallery CSV encoder. `python/gallery_export.py` validates each selected gallery Face ID as accepted or rejected with a reason, emits only accepted 128-finite-vector rows in frozen order with the actual count and `.17g` ASCII/LF fields, and retains rejection/source details outside the C++ file. Six Python tests and a test-only one-shot C++ importer harness passed, including exact binary64 boundary round-trip. No persistent worker, gallery file or real embedding was produced.
 
+**Task 3 outcome:** D-074's read-only PY-09 preflight recorded Python 3.13 x64, the official dlib 20.0.1 source SHA-256 and build requirements, official model sources, and missing local dlib/CMake/MSVC/weight prerequisites in `docs/STAGE4_MODEL_PREFLIGHT.md`. No installation or download occurred. PY-09's installed-package and actual weight-hash checks remain blocked pending the separate dependency approval required by root instructions.
+
 - Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
 - Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.
 - Apply same approved detection/alignment/preprocessing and pretrained model to gallery and query images.

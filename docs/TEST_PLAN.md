@@ -190,6 +190,7 @@ Stage 3 Task 5 collector cases:
 | PY-07 | Gallery and query use different images of same identity | Identity-aware assertion runs only with verified Person IDs; otherwise blocked, while image-disjointness is tested by DATA-09 |
 | PY-08 | Ground-truth label omitted from engine message | No leakage |
 | PY-09 | Inspect approved package/model provenance before Stage 4 inference | Official dlib 20.0.1 source and official five-point/ResNet weight files are version/hash recorded; no third-party wheel silently substituted; Windows x64 build prerequisites are checked. |
+| PY-09A | Read-only D-074 preflight before dependency installation | Record installed Python architecture, package/toolchain/weight availability, authoritative official source hash and build requirements, and explicit blocked items; make no install/download claim. PY-09 remains blocked until actual installed package and weight hashes are verified. |
 
 ## I. Custom Union-Find clustering (approved label-independent pair and edge semantics)
 

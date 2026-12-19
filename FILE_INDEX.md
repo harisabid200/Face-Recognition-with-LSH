@@ -31,6 +31,7 @@
 - `docs/AI_AND_CHANGE_CONTROL.md` — AI-use disclosure and scope/change-control process.
 - `docs/REFERENCES.md` — algorithm/dataset/reference sources.
 - `docs/STAGE1_CLOSURE_PROPOSAL.md` — approved Stage 1 closing contract, recorded by D-051..D-053.
+- `docs/STAGE4_MODEL_PREFLIGHT.md` — D-074 read-only official dlib source/model/build-tool provenance and local prerequisite report.
 
 ## Stage 2 implementation and checks
 - `templates/dynamic_array.hpp` — D-030 custom contiguous Dynamic Array implementation.
