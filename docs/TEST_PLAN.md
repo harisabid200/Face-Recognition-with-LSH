@@ -105,6 +105,15 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 | LSH-10 | Inject an all-zero or non-finite normal into index construction | Index build fails before publishing any partial index; no invalid signature is used. |
 | LSH-11 | Inject custom Dynamic Array allocation failure during normal generation and signature creation | Both operations report resource failure and preserve their previously published output. |
 
+### Stage 3 transactional LSH index and raw bucket lookup (D-062)
+
+| ID | Test | Expected |
+|---|---|---|
+| INDEX-01 | Invalid K/L, K×L overflow, zero or non-finite gallery record during rebuild | Invalid build fails and leaves prior ready index/configuration unchanged. |
+| INDEX-02 | Unready/empty index, invalid table and invalid/zero/non-finite query | Empty gallery may build ready; an empty exact bucket is a successful null lookup, while invalid inputs return typed errors. |
+| INDEX-03 | Move construct and move assign a ready index | Table ownership and lookup transfer once; moved-from index is empty and safe to destroy. |
+| INDEX-04 | Inject custom Hash Table allocation failure during rebuild | Old ready index and its bucket lookup remain valid; no partial new index is published. |
+
 ## D. Candidate retrieval/dedup
 
 | ID | Test | Expected |

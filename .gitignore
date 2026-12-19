@@ -12,3 +12,5 @@
 /test_gallery_import_failure.exe
 /test_lsh_signature.exe
 /test_lsh_signature_failure.exe
+/test_lsh_index.exe
+/test_lsh_index_failure.exe

@@ -22,6 +22,8 @@ D-061 hyperplane generation draws and stores `L*K*128` doubles in O(L*K*128) tim
 
 Computing signatures for all n gallery embeddings costs `O(n * L * K * d)` dot-product work. Under D-031, each table uses separate chaining with a packed key of `ceil(K/8)` bytes. Hashing a key costs `O(K/8)`; expected insertion lookup is `O(K/8)` under a suitably distributed hash and bounded distinct-key load factor, while a chain containing all distinct keys has worst-case `O(u*K/8)` lookup cost for `u` keys. Bucket append is amortized O(1), with O(bucket size) growth. Hyperplane storage is `O(L*K*d)`; embeddings are `O(n*d)`; bucket entries are `O(n*L)` plus distinct-key bytes, slot arrays and node overhead. These are design bounds, not measurements.
 
+D-062 builds a complete replacement before publishing it, so a rebuild can temporarily hold the old and new index at once. The index owns normals and table/bucket storage but borrows the immutable gallery; gallery storage is accounted separately. Exact-bucket lookup for one table costs O(K*d) signature work plus expected O(ceil(K/8)) custom hash lookup, with collision-chain worst case O(u*ceil(K/8)) for u distinct signatures in that table. It returns a borrowed bucket without copying entries.
+
 ## LSH query
 
 Signature calculation: `O(L*K*d)`.

@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import and signature tasks complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 IN PROGRESS — gallery, import, signature and index tasks complete.** D-058 approved Stage 3 entry; D-059 authorizes completing its remaining bounded tasks sequentially with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -56,7 +56,7 @@
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
-| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060/D-061 Task 1/2/3 gallery record, CSV import and hyperplane/signature primitives pass REC-01..05, IMP-01..09 and LSH-01..05/09..11. Index, search and grouping remain separate tasks. |
+| 3 — standalone C++ engine | IN PROGRESS | D-058/D-060/D-061/D-062 Task 1..4 gallery, import, signature and exact-bucket index pass synthetic fixtures. Candidate deduplication, ranking, exact search and grouping remain separate tasks. |
 | 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 3 Task 4: transactional LSH index and raw bucket lookup
+
+- Under D-059, a decision subagent chose D-062's move-only `LshIndex` owner with one custom Hash Table per L table, table-major D-061 normals, checked K/L, temporary complete builds and borrowed exact-bucket lookups. The accepted gallery stays externally frozen; the index stores record indices, not Person IDs. A test-only fixed-normal seam supports hand-checkable and invalid-normal fixtures. Exact all-zero gallery/query vectors are rejected now; full D-051 direct cosine-norm preflight remains for the next scorer task.
+- Test-first red command `mingw32-make test-lsh-index` failed because `cpp/lsh_index.cpp` was absent. After implementation, `mingw32-make -B test-lsh-index` passed LSH-06/07/10-index, CAND-01/04 and INDEX-01..04 **9/9**, including a failed Hash Table allocation that preserved the old index. The forced full command `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index` passed without compiler warnings: executed named cases **65/65**, four production allocation checks **4/4** and C++14 smoke **1/1**. No applicable Task 4 test was skipped.
+- Task 4 PASS: all 20 D-042 K/L settings across seeds 1..3 built on a one-record synthetic fixture, actual K/L/seed/count matched, fixed table buckets held expected gallery indices, a normal miss returned null without fallback, and invalid builds did not replace a ready index. AC-3-02/03/04 are partial until the full search/query counters are built. No dataset-backed speed or recall is claimed.
 
 ### 2026-12-19 — Stage 3 Task 3: Gaussian hyperplanes and packed signatures
 

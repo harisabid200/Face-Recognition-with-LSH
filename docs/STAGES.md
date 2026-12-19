@@ -97,6 +97,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 3 outcome:** A D-059 decision subagent resolved hyperplane storage/signature and later L-table ownership as D-061. `cpp/lsh_signature.hpp/.cpp` and LSH-01..05/09..11 verify table-major Gaussian draws, sign/bit order, numeric checks and transactional outputs. LSH-06/07 and the index-build portion of LSH-10 remain for the next index task.
 
+**Task 4 outcome:** A D-059 decision subagent resolved transactional index/bucket boundaries as D-062. `cpp/lsh_index.hpp/.cpp` and LSH-06/07/10, CAND-01/04 and INDEX-01..04 verify complete L-table construction, exact bucket lookup, empty gallery, invalid input, move ownership and failed rebuild preservation. Candidate merging/deduplication, cosine ranking, exact search and grouping remain later bounded tasks.
+
 **Exit:** Standalone C++ engine builds/tests independently and matches its accepted contracts; user approves Stage 4.
 
 ## Stage 4 — Python gallery/query embedding pipeline

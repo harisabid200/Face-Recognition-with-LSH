@@ -57,6 +57,9 @@
 - `cpp/lsh_signature.hpp` and `cpp/lsh_signature.cpp` — D-041/D-061 Gaussian hyperplane generation and canonical packed signatures.
 - `tests/test_lsh_signature.cpp` — deterministic LSH-01..05/09..10 sign, bit-order, draw-order and numeric tests.
 - `tests/test_lsh_signature_failure.cpp` — LSH-11 injected allocation-failure transaction check.
+- `cpp/lsh_index.hpp` and `cpp/lsh_index.cpp` — D-062 transactional L-table index and exact-bucket lookup.
+- `tests/test_lsh_index.cpp` — LSH-06/07/10, CAND-01/04 and INDEX-01..03 synthetic index fixtures.
+- `tests/test_lsh_index_failure.cpp` — INDEX-04 injected failed-rebuild preservation check.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

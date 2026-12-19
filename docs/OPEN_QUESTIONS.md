@@ -16,6 +16,8 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Task 3 resolved:** D-061's subagent review also fixed table-major copyable hyperplane storage and the signature primitive interface. LSH-01..05/09..11 pass on synthetic fixtures. The next bounded Stage 3 task is index construction and exact-bucket lookup; it must verify LSH-06/07 and the index-build part of LSH-10 before moving to candidate merging.
 
+**Task 4 resolved:** D-062's subagent review fixed transactional L-table ownership and raw exact-bucket lookup. LSH-06/07/10, CAND-01/04 and INDEX-01..04 pass on synthetic fixtures. Candidate merging/deduplication is the next bounded Stage 3 task; full direct cosine-norm preflight remains with the later shared D-051 scorer task. No Person ID is needed for these label-independent primitives.
+
 | Questions | Stage and why choice matters | Options / recommendation (not approved) |
 |---|---|---|
 | 1, 25, 54 — Person ID source and permitted unlabeled work | **Partly resolved by D-026/D-027:** user has no labels now; dataset-independent label-free search path is approved. D-055 authorizes autonomous Stage 2 structures; identity-dependent Stage 4/6/8 work remains blocked. | Future annotation source, provenance, slice coverage and identity-aware split are open. No alternative dataset source or labels were selected. |

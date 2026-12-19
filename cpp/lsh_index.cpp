@@ -1,0 +1,300 @@
+#include "lsh_index.hpp"
+
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <limits>
+#include <utility>
+
+static bool fail_index(LshIndexError* error, LshIndexError reason)
+{
+    if (error != nullptr)
+    {
+        *error = reason;
+    }
+    return false;
+}
+
+static bool nonzero_finite_embedding(const double* embedding)
+{
+    bool nonzero = false;
+    for (std::size_t i = 0; i < FACE_EMBEDDING_DIMENSION; ++i)
+    {
+        if (!std::isfinite(embedding[i]))
+        {
+            return false;
+        }
+        if (embedding[i] != 0.0)
+        {
+            nonzero = true;
+        }
+    }
+    return nonzero;
+}
+
+static bool valid_normal(const Hyperplane& plane)
+{
+    bool nonzero = false;
+    for (std::size_t i = 0; i < FACE_EMBEDDING_DIMENSION; ++i)
+    {
+        if (!std::isfinite(plane.component[i]))
+        {
+            return false;
+        }
+        if (plane.component[i] != 0.0)
+        {
+            nonzero = true;
+        }
+    }
+    return nonzero;
+}
+
+static LshIndexError signature_error(LshSignatureError error, bool gallery_input)
+{
+    if (error == LshSignatureError::INVALID_VECTOR)
+    {
+        return gallery_input ? LshIndexError::INVALID_GALLERY
+                             : LshIndexError::INVALID_QUERY;
+    }
+    if (error == LshSignatureError::INVALID_NORMAL)
+    {
+        return LshIndexError::INVALID_NORMAL;
+    }
+    if (error == LshSignatureError::NUMERIC_FAILURE)
+    {
+        return LshIndexError::NUMERIC_FAILURE;
+    }
+    if (error == LshSignatureError::RESOURCE_FAILURE)
+    {
+        return LshIndexError::RESOURCE_FAILURE;
+    }
+    return LshIndexError::INVALID_CONFIGURATION;
+}
+
+LshIndex::LshIndex() noexcept
+    : normals_(), tables_(nullptr), k_(0), l_(0), seed_(0),
+      gallery_count_(0), ready_(false)
+{
+}
+
+LshIndex::~LshIndex() noexcept
+{
+    release();
+}
+
+LshIndex::LshIndex(LshIndex&& other) noexcept
+    : normals_(std::move(other.normals_)), tables_(other.tables_),
+      k_(other.k_), l_(other.l_), seed_(other.seed_),
+      gallery_count_(other.gallery_count_), ready_(other.ready_)
+{
+    other.tables_ = nullptr;
+    other.k_ = 0;
+    other.l_ = 0;
+    other.seed_ = 0;
+    other.gallery_count_ = 0;
+    other.ready_ = false;
+}
+
+LshIndex& LshIndex::operator=(LshIndex&& other) noexcept
+{
+    if (this != &other)
+    {
+        release();
+        normals_ = std::move(other.normals_);
+        tables_ = other.tables_;
+        k_ = other.k_;
+        l_ = other.l_;
+        seed_ = other.seed_;
+        gallery_count_ = other.gallery_count_;
+        ready_ = other.ready_;
+        other.tables_ = nullptr;
+        other.k_ = 0;
+        other.l_ = 0;
+        other.seed_ = 0;
+        other.gallery_count_ = 0;
+        other.ready_ = false;
+    }
+    return *this;
+}
+
+void LshIndex::release() noexcept
+{
+    delete[] tables_;
+    tables_ = nullptr;
+    normals_.clear();
+    k_ = 0;
+    l_ = 0;
+    seed_ = 0;
+    gallery_count_ = 0;
+    ready_ = false;
+}
+
+bool LshIndex::build(const DynamicArray<GalleryRecord>& gallery,
+                     std::size_t k, std::size_t l, std::uint64_t seed,
+                     LshIndexError* error)
+{
+    return build_internal(gallery, k, l, seed, nullptr, error);
+}
+
+#ifdef SFR_LSH_TEST_ACCESS
+bool LshIndex::test_build_with_normals(
+    const DynamicArray<GalleryRecord>& gallery, std::size_t k,
+    std::size_t l, std::uint64_t seed,
+    const DynamicArray<Hyperplane>& normals, LshIndexError* error)
+{
+    return build_internal(gallery, k, l, seed, &normals, error);
+}
+#endif
+
+bool LshIndex::build_internal(const DynamicArray<GalleryRecord>& gallery,
+                              std::size_t k, std::size_t l,
+                              std::uint64_t seed,
+                              const DynamicArray<Hyperplane>* supplied_normals,
+                              LshIndexError* error)
+{
+    if (error != nullptr)
+    {
+        *error = LshIndexError::NONE;
+    }
+    const std::size_t maximum = std::numeric_limits<std::size_t>::max();
+    if (k == 0 || l == 0 || k > maximum / l ||
+        l > maximum / sizeof(HashTable))
+    {
+        return fail_index(error, LshIndexError::INVALID_CONFIGURATION);
+    }
+    for (std::size_t i = 0; i < gallery.size(); ++i)
+    {
+        const GalleryRecord& record = *gallery.get(i);
+        if (!valid_gallery_record(record) ||
+            !nonzero_finite_embedding(record.embedding))
+        {
+            return fail_index(error, LshIndexError::INVALID_GALLERY);
+        }
+    }
+
+    try
+    {
+        LshIndex replacement;
+        if (supplied_normals != nullptr)
+        {
+            if (supplied_normals->size() != k * l)
+            {
+                return fail_index(error, LshIndexError::INVALID_CONFIGURATION);
+            }
+            replacement.normals_ = *supplied_normals;
+        }
+        else
+        {
+            LshSignatureError normal_error = LshSignatureError::NONE;
+            if (!generate_hyperplanes(k, l, seed, replacement.normals_,
+                                      &normal_error))
+            {
+                return fail_index(error, signature_error(normal_error, true));
+            }
+        }
+        for (std::size_t i = 0; i < replacement.normals_.size(); ++i)
+        {
+            if (!valid_normal(*replacement.normals_.get(i)))
+            {
+                return fail_index(error, LshIndexError::INVALID_NORMAL);
+            }
+        }
+
+        replacement.tables_ = new HashTable[l];
+        replacement.k_ = k;
+        replacement.l_ = l;
+        replacement.seed_ = seed;
+        replacement.gallery_count_ = gallery.size();
+        for (std::size_t table = 0; table < l; ++table)
+        {
+            const Hyperplane* first_normal = replacement.normals_.get(table * k);
+            for (std::size_t record = 0; record < gallery.size(); ++record)
+            {
+                SignatureKey key;
+                LshSignatureError signature_problem = LshSignatureError::NONE;
+                if (!compute_signature(first_normal, k,
+                                       gallery.get(record)->embedding,
+                                       FACE_EMBEDDING_DIMENSION, key,
+                                       &signature_problem))
+                {
+                    return fail_index(error, signature_error(signature_problem, true));
+                }
+                if (!replacement.tables_[table].insert(key, record))
+                {
+                    return fail_index(error, LshIndexError::RESOURCE_FAILURE);
+                }
+            }
+        }
+        replacement.ready_ = true;
+        *this = std::move(replacement);
+        return true;
+    }
+    catch (...)
+    {
+        return fail_index(error, LshIndexError::RESOURCE_FAILURE);
+    }
+}
+
+bool LshIndex::lookup_bucket(std::size_t table, const double* query,
+                             std::size_t dimension,
+                             const DynamicArray<std::size_t>** bucket,
+                             LshIndexError* error) const
+{
+    if (error != nullptr)
+    {
+        *error = LshIndexError::NONE;
+    }
+    if (bucket == nullptr)
+    {
+        return fail_index(error, LshIndexError::INVALID_CONFIGURATION);
+    }
+    *bucket = nullptr;
+    if (!ready_)
+    {
+        return fail_index(error, LshIndexError::NOT_READY);
+    }
+    if (table >= l_)
+    {
+        return fail_index(error, LshIndexError::INVALID_CONFIGURATION);
+    }
+    if (query == nullptr || dimension != FACE_EMBEDDING_DIMENSION ||
+        !nonzero_finite_embedding(query))
+    {
+        return fail_index(error, LshIndexError::INVALID_QUERY);
+    }
+
+    SignatureKey key;
+    LshSignatureError signature_problem = LshSignatureError::NONE;
+    if (!compute_signature(normals_.get(table * k_), k_, query, dimension,
+                           key, &signature_problem))
+    {
+        return fail_index(error, signature_error(signature_problem, false));
+    }
+    *bucket = tables_[table].find(key);
+    return true;
+}
+
+bool LshIndex::ready() const noexcept
+{
+    return ready_;
+}
+
+std::size_t LshIndex::k() const noexcept
+{
+    return k_;
+}
+
+std::size_t LshIndex::l() const noexcept
+{
+    return l_;
+}
+
+std::uint64_t LshIndex::seed() const noexcept
+{
+    return seed_;
+}
+
+std::size_t LshIndex::gallery_count() const noexcept
+{
+    return gallery_count_;
+}
