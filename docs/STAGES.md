@@ -1,6 +1,6 @@
 # Staged Development Plan
 
-**Execution rule:** One bounded task and one stage at a time. Stage approval permits task planning only. Before each task, present its deliverable, reason, expected files, acceptance criteria, tests and blockers; wait for explicit task-specific approval before implementation except in the user-authorized Stage 1, Stage 2 and Stage 3 sequences (D-033/D-055/D-059). D-059 requires a subagent's project-grounded answer for an unsettled Stage 3 decision. Then implement only that task, run its tests, fix failures, update Markdown and commit/push it before the next task. Do not build later stages as a bonus.
+**Execution rule:** One bounded task and one stage at a time. Stage approval normally permits task planning only. Before each task, present its deliverable, reason, expected files, acceptance criteria, tests and blockers; wait for explicit task-specific approval before implementation except in the user-authorized Stage 1, Stage 2, Stage 3 and Stage 4 sequences (D-033/D-055/D-059/D-071). D-059 and D-071 require a subagent's project-grounded answer for an unsettled technical decision in their respective stages. Then implement only that task, run its tests, fix failures, update Markdown and commit/push it before the next task. Do not build later stages as a bonus.
 
 **Stage 1 authorization (D-033):** The user subsequently authorized completing the remaining Stage 1 tasks sequentially without another routine task approval at each boundary. Each bounded task still requires its own verification, documentation, commit and push. Genuinely unsettled choices still need a focused answer; Stage 2 still requires its separate gate.
 
@@ -122,6 +122,10 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 ## Stage 4 — Python gallery/query embedding pipeline
 
 **Goal:** Produce trusted 128-D embeddings independently of the C++ engine.
+
+**Entry and task method:** The user approved Stage 4 under D-071 with the same bounded, project-grounded subagent, test, document, commit and push sequence used for Stage 3. Stage 5 still requires separate gate approval. Task 1 under D-072 builds the frozen label-independent CelebA image manifest in memory and validates the source digest, selected counts/checksums, disjointness, Face IDs and existing safe paths without dlib, decoding or Person IDs.
+
+**Task 1 outcome:** `python/celeba_manifest.py` generated the exact D-037 selection read-only from the supplied extract: 8,000 gallery, 1,000 validation and 1,000 final-test existing paths with the recorded source and selected-list hashes. Nine Python tests passed, including synthetic drift, missing path, duplicate/split leakage, opaque Face ID and path-escape cases. This is only an in-memory image manifest; no image was decoded and no embedding or Person ID was produced.
 
 - Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
 - Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.

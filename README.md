@@ -1,10 +1,10 @@
 # Scalable Face Recognition Using Smart Hashing
 
-This repository contains the project specifications, four custom C++ DSA structures and a standalone C++ gallery/search engine. Its importer, production LSH index, raw LSH/exact search and predicted Union-Find group output pass independent component tests and a synthetic full-path C++ integration fixture. The Python embedding pipeline and local API are later work.
+This repository contains the project specifications, four custom C++ DSA structures and a standalone C++ gallery/search engine. Its importer, production LSH index, raw LSH/exact search and predicted Union-Find group output pass independent component tests and a synthetic full-path C++ integration fixture. Stage 4 Python image preparation is in progress; the local API remains later work.
 
 ## Current entry point
 
-Stages 0, 1, 2 and 3 are complete. Stage 3 passed its standalone C++ acceptance gate under D-059/D-070 with synthetic fixtures. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before the next bounded task. Stage 4 requires the user's separate approval.
+Stages 0, 1, 2 and 3 are complete. Stage 4 is in progress under D-071's bounded agentic sequence. Its first task validates the frozen CelebA image manifest without labels or model inference. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before the next bounded task. Stage 5 requires separate approval.
 
 Project GitHub remote: `https://github.com/harisabid200/Face-Recognition-with-LSH`, branch `main`. Completed work is committed with a relevant message and pushed after review, as required by root `AGENTS.md`. Dataset images, identity labels, embeddings and model weights remain outside commits unless separately approved.
 

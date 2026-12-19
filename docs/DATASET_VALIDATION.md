@@ -68,6 +68,8 @@ Evidence commands (read-only): Python `os.walk`/filename and extension scan; `cs
 
 The 10,000 selected image paths were checked for existence; contents were not decoded in this Stage 1 task. The split supports image-disjoint exact-neighbour and K/L evaluation without identity labels. It does not establish in-gallery versus out-of-gallery identities, Person ID accuracy, rejection calibration or ground-truth cluster quality. If verified Person IDs arrive later, create a separately versioned identity-aware split with independently held-out test identities and record its own selection rule and checksums. Do not alter this frozen benchmark or infer labels from filenames or partitions.
 
+**Stage 4 Task 1 validation (D-072, 2026-12-19):** The new Python in-memory manifest recomputed the documented source CSV digest and all four selected-list digests from the supplied extracted directory. It returned 8,000 gallery, 1,000 validation and 1,000 final-test distinct existing image paths, with 10,000 unique D-038 opaque Face IDs. Eight synthetic tests covered source/salt drift, duplicates, split leakage, missing/escaping paths and Face ID rules; one real-dataset read-only test checked the frozen counts and hashes. All 9/9 passed. No image contents were decoded, no persistent manifest was written, and no Person ID was inferred.
+
 ## Stage 0 checks — do not infer
 
 - [x] Inspect actual extracted directory; record relative paths and filename pattern. Original ZIP remains unavailable for inspection.

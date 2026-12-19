@@ -29,3 +29,5 @@
 /test_raw_group.exe
 /test_raw_group_failure.exe
 /test_engine_integration.exe
+__pycache__/
+*.pyc

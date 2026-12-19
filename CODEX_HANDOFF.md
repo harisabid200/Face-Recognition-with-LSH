@@ -2,7 +2,7 @@
 
 ## Stage 0 audit instructions (completed and approved)
 
-Stage 0 evidence is in `docs/PROGRESS.md` and `docs/DATASET_VALIDATION.md`. Stages 0, 1 and 2 have passed; Stage 2 contains all four independently tested custom C++ structures. The audit instructions below are historical and retained for traceability. Current task rules and remaining blockers are in root `AGENTS.md`, `docs/STAGES.md` and `docs/OPEN_QUESTIONS.md`; Stage 3 requires its separate gate.
+Stage 0 evidence is in `docs/PROGRESS.md` and `docs/DATASET_VALIDATION.md`. Stages 0, 1, 2 and 3 have passed; Stage 4 is in progress under D-071. The audit instructions below are historical and retained for traceability. Current task rules and remaining blockers are in root `AGENTS.md`, `docs/STAGES.md` and `docs/OPEN_QUESTIONS.md`; Stage 5 requires its separate gate.
 
 For the completed Stage 0 audit, the agent read root `AGENTS.md` and every path in `FILE_INDEX.md` before any implementation. The numbered audit instructions below describe that completed task; current development follows the stage gates in `docs/STAGES.md`.
 

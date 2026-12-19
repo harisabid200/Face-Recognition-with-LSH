@@ -82,6 +82,12 @@
 - `tests/test_raw_group_failure.cpp` — RESOLVE-02 injected allocation-failure preservation check.
 - `tests/test_engine_integration.cpp` — ENGINE-01 synthetic CSV-to-search-to-group standalone C++ integration fixture.
 
+## Stage 4 implementation and checks
+
+- `python/__init__.py` — Python pipeline package marker.
+- `python/celeba_manifest.py` — D-037/D-038 immutable in-memory frozen CelebA image manifest and opaque Face ID derivation.
+- `tests/test_celeba_manifest.py` — synthetic and read-only extracted-dataset manifest checks (DSDATA-02/07/11/12, DATA-04/09/13/14).
+
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.
 - `cpp/AGENTS.md` — standalone C++ engine and IPC responsibilities.

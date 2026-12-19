@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS — standalone C++ engine and full-path synthetic fixture verified.** D-058 approved Stage 3 entry; D-059 authorized its bounded tasks with project-grounded subagent decisions. Stage 4 remains behind its separate gate. No model installation, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen CelebA image manifest verified.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. Task 1 generated and validated the approved label-independent selection in memory. No model installation, image embedding, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -56,8 +56,8 @@
 | 0 — repository and dataset audit | PASS | AC-0-01..05 recorded; user approved the gate on 2026-12-17. |
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
-| 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. Stage 4 awaits separate approval. |
-| 4 — Python embedding pipeline | BLOCKED | Model/detector and label-independent slice selected; official source-build prerequisites, weight download/verification and identity-aware criteria remain open. |
+| 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
+| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072 Task 1 generated/validated the 8,000/1,000/1,000 image manifest. AC-4-05 is partly covered. Official dlib source-build prerequisites, weights, inference and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-19 — Stage 4 Task 1: frozen image manifest
+
+- **Stage/status: IN PROGRESS; Task 1 PASS.** The user approved Stage 4 with the same bounded subagent method as Stage 3 (D-071). A project-grounded subagent selected D-072's smallest independent task: build the frozen CelebA manifest in memory before model inference. `python/celeba_manifest.py` pins the D-037 source CSV SHA-256, salt, partition counts and four selected-list hashes, checks existing contained image paths and unique D-038 opaque Face IDs, and returns immutable image-level entries without Person IDs. The actual extracted directory yielded 8,000 gallery, 1,000 validation and 1,000 final-test selected paths with the documented hashes; image files were not decoded or modified.
+- **Tests:** `$env:CELEBA_DATASET_ROOT='C:\Users\DELL\Downloads\archive'; python -m unittest discover -s tests -p test_celeba_manifest.py -v` passed 9/9 (8 synthetic and one real dataset read-only); failed 0, skipped 0. DSDATA-02/07/11/12 and DATA-04/09/13/14 are covered for this task. An initial synthetic test setup failed because the sandbox denied writes to temporary fixture directories; the tests now use in-memory fixtures, and a subsequent full run passed. The seven empty directories created by that failed setup were inspected and removed. `git diff --check` passed.
+- **Acceptance:** AC-4-05 image-disjoint selected paths and frozen membership are partially verified; Stage 4's embedding/model/export criteria remain open. Python 3.13.0 and the supplied dataset are available. Official `dlib` 20.0.1, CMake/`cl` build tools and the two approved weights were not found in the checked environment; no installation/download was attempted. Verified Person IDs remain absent, blocking only identity-dependent work. No persistent manifest file, image decode, inference or gallery export was added.
 
 ### 2026-12-19 — Stage 3 standalone C++ engine gate
 
