@@ -32,3 +32,5 @@
 /test_gallery_export_roundtrip.exe
 __pycache__/
 *.pyc
+/local_assets/
+/.venv/

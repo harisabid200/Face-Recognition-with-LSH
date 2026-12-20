@@ -135,6 +135,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 5 outcome:** D-076's project-grounded subagent checked the official dlib API/example and selected one path-based gallery/query adapter. `python/face_embedding.py` lazily constructs the detector, five-point predictor and ResNet recognizer once, then follows RGB load → one-upsample detection → exactly one face → landmarks → 150×150 chip/0.25 padding → zero-jitter aligned-chip descriptor → D-075 validation for each image. Six fake-dlib tests cover call order, reuse and typed failure paths; the combined Stage 4 suite passed 25/25. Real inference and uploaded-byte decoding are still unverified or deferred.
 
+**Task 6 outcome:** D-077's project-grounded review selected the explicit official VS 2022 x64 MSVC/CMake/Windows SDK installation route under the user's dependency approval. The signed Microsoft bootstrapper returned exit 0; `vswhere` found every requested component, and the x64 developer environment compiled and ran a C++17 smoke program. Actual versions, installer SHA-256 and drive-space readings are in `STAGE4_MODEL_PREFLIGHT.md`. This closes the toolchain prerequisite only; dlib and model weights are the next separate approved setup tasks.
+
 - Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
 - Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.
 - Apply same approved detection/alignment/preprocessing and pretrained model to gallery and query images.

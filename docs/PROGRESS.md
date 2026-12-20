@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, model preflight, descriptor validation and fake-dlib adapter completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-074 records missing inference prerequisites. No model installation, actual image embedding, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, model preflight, descriptor validation, fake-dlib adapter and official x64 build-tool setup completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-077 verifies MSVC/CMake/SDK; the dlib package and model weights are still pending. No actual image embedding, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -25,7 +25,7 @@
 - D-031/D-054 specify the custom Hash Table and packed SignatureKey construction; Stage 2 Task 2 implements/tests the table and bucket storage in `templates/hash_table.hpp`.
 - D-032 specifies the custom Max Heap API, all-candidate build, finite-score validation, deterministic score/index ranking, ownership and top-r extraction; Stage 2 Task 3 implements/tests it in `templates/max_heap.hpp`.
 - D-033 authorizes completing remaining Stage 1 tasks sequentially; D-055 extends bounded autonomous completion to Stage 2. D-034 specifies the Union-Find primitive with path compression, union-by-size and deterministic equal-size ties; Stage 2 Task 4 implements/tests it in `templates/union_find.hpp`.
-- D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. No package or model weights have been installed/downloaded. D-074 found the needed Windows x64 extension-build tools absent in checked locations; actual model output remains unverified.
+- D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. D-077 installed and verified the official VS 2022 x64 MSVC/CMake/SDK prerequisites after explicit user approval. No dlib package or model weights have been installed/downloaded; actual model output remains unverified.
 - D-037 freezes the label-independent 8,000/1,000/1,000 CelebA gallery/validation/final-test image selection. The deterministic rule, source CSV hash and selected-list hashes are in `DATASET_VALIDATION.md`; no Person IDs are available or inferred.
 - D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. The C++ importer and D-073 synthetic Python exporter round trip are implemented; real embedding export remains for later Stage 4 work.
 - D-039/D-040 freeze versioned counted ASCII pipe framing, serialized requests, configurable 300s startup/60s search deadlines, no current-query retry and later-request worker restart. No IPC source exists yet.
@@ -43,7 +43,7 @@
 ## Blocking facts/questions
 
 1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1 and the remaining Stage 1 sequence under D-033. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
-2. dlib model/detector/preprocessing and official source package are selected. D-074 checked the Windows x64 build prerequisites and found CMake/MSVC/dlib/weights absent in the checked locations. Separate installation/download approval, actual file hashes and verified 128-D output remain required before inference claims.
+2. dlib model/detector/preprocessing and official source package are selected. D-077 has closed the Windows x64 build-tool prerequisite under the user's explicit setup approval. The approved dlib source build, model downloads, actual file hashes and verified 128-D output remain required before inference claims.
 3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four custom structure primitives and the Stage 2 gate pass; dataset-scale suitability is a later-stage preflight.
 4. Gaussian hyperplanes, grid/seeds/r=5 neighbour metrics, timing/repeats/warm-ups, storage/aggregation/run order, validation Pareto reporting and optimized-build preflight are approved by D-041..D-045. The MinGW 32-bit target's final full-gallery suitability remains unverified; a single runtime default awaits a later quality/speed preference.
 5. D-046..D-053 approve label-independent Union-Find pair/edge/tau/build, raw top-hit members, requested-build failure and unverified/confidence-gated display. Identity-aware tau and known/unknown confidence calibration remain blocked without valid labels, an approved split and an objective. No unlabeled group is a verified same-person identity.

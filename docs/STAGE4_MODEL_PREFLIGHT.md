@@ -1,8 +1,16 @@
 # Stage 4 Model and Build Preflight — 2026-12-19
 
+## Approved toolchain setup — 2026-12-20 (D-077)
+
+After the user explicitly approved the official Build Tools/source-build/model setup, Stage 4 Task 6 installed **only** the Visual Studio 2022 x64 build prerequisites. Microsoft's VS 2022 bootstrapper reported ProductVersion `Visual Studio 2022`, a valid Microsoft Corporation Authenticode signature, 4,472,384 bytes, and SHA-256 `83FD908A87523ED6430A7AB69473FF075EE55F04B69D7C6EE0CEE1B9A30AA2F0`. The bootstrapper is under ignored `local_assets/toolchain/`; it is not committed.
+
+The elevated installer returned exit code **0** with explicit `Microsoft.VisualStudio.Workload.VCTools`, `Microsoft.VisualStudio.Component.VC.Tools.x86.x64`, `Microsoft.VisualStudio.Component.VC.CMake.Project`, and `Microsoft.VisualStudio.Component.Windows11SDK.26100`. Install/cache/shared paths were directed to `D:\VS2022BuildTools`, `D:\VS2022Cache` and `D:\VS2022Shared` with `--nocache`; Windows still placed some SDK/installer files on C:. `vswhere -requires` resolved all four components at `D:\VS2022BuildTools`, installation version `17.14.38010.16`. The Windows SDK include directory `10.0.26100.0` exists. The x64 developer environment reported MSVC `19.44.35230.0` and CMake `3.31.6-msvc6`. A C++17 program compiled under `HostX64\x64` and printed pointer size `8`; Python 3.13.0 also reports 64-bit. Free disk changed from C: 15.64 GiB / D: 47.58 GiB before installation to C: 13.00 GiB / D: 44.63 GiB after installation/verification (rounded readings).
+
+Toolchain task result: **PASS** (component detection, x64 C++17 compile/run: 2/2). An initial `cl /Bv` call without a source filename returned D8003; the corrected `/Bv` compile passed. No dlib package or model weights were installed/downloaded in this task, and no image inference was claimed. The next bounded task is the approved official dlib 20.0.1 source download, SHA-256 verification, local Python 3.13 build and `import dlib` check; official weights follow separately.
+
 ## Scope and status
 
-This is a read-only PY-09 preflight under D-035/D-036/D-071. No package, build tool or model file was installed or downloaded. The selected pipeline is the official dlib 20.0.1 source build, frontal detector, official five-point predictor and official 128-D ResNet weights; gallery and query must use the same RGB, 150×150 aligned-chip path with 0.25 padding and no random jitter. This preflight does not establish actual inference output.
+The original 2026-12-19 PY-09 preflight was read-only under D-035/D-036/D-071. At that time, no package, build tool or model file was installed or downloaded. The selected pipeline is the official dlib 20.0.1 source build, frontal detector, official five-point predictor and official 128-D ResNet weights; gallery and query must use the same RGB, 150×150 aligned-chip path with 0.25 padding and no random jitter. The later D-077 toolchain installation is recorded above. Neither task establishes actual inference output.
 
 ## Verified local state
 
@@ -27,6 +35,6 @@ Read-only commands included `python -c` checks of `sys.version`, bitness and `im
 
 ## Gate and next action
 
-The PY-09 source/toolchain inventory is complete, but PY-09's installed package and actual model-file hash checks remain **BLOCKED**. AC-4-01..03/06 and real AC-4-07 cannot pass until the approved package and weights are available and tested. The label-independent manifest/export tasks can pass without them; verified Person IDs are still needed only for identity-aware criteria.
+The original PY-09 inventory is complete. D-077 subsequently closed the build-tool prerequisite, while PY-09's installed dlib package and actual model-file hash checks remain **BLOCKED**. AC-4-01..03/06 and real AC-4-07 cannot pass until the approved package and weights are available and tested. The label-independent manifest/export tasks can pass without them; verified Person IDs are still needed only for identity-aware criteria.
 
-Root `AGENTS.md` rule 5 requires separate permission before installing/downloading dependencies or weights, despite D-071's routine task authorization. The reviewable request is to approve the official VS 2022 C++ Build Tools x64/CMake route, the PyPI dlib 20.0.1 source archive verified against the hash above, and the two named files from the official dlib model repository. After approval, record actual installer/package/weight versions and hashes, build into the local Python 3.13 environment, verify `import dlib`, then run a bounded real 128-D single-face inference test. A provided compliant toolchain and already downloaded official weights would also be usable after provenance/hash checks.
+Root `AGENTS.md` rule 5 required separate permission before installing/downloading dependencies or weights, despite D-071's routine task authorization. The user subsequently approved the official VS 2022 C++ Build Tools x64/CMake route, the PyPI dlib 20.0.1 source archive verified against the hash above, and the two named files from the official dlib model repository. The Build Tools portion is complete under D-077. Next, record the actual package/weight hashes, build dlib for local Python 3.13, verify `import dlib`, then run a bounded real 128-D single-face inference test.
