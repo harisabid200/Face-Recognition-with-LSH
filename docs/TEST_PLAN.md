@@ -191,6 +191,7 @@ Stage 3 Task 5 collector cases:
 | PY-08 | Ground-truth label omitted from engine message | No leakage |
 | PY-09 | Inspect approved package/model provenance before Stage 4 inference | Official dlib 20.0.1 source and official five-point/ResNet weight files are version/hash recorded; no third-party wheel silently substituted; Windows x64 build prerequisites are checked. |
 | PY-09A | Read-only D-074 preflight before dependency installation | Record installed Python architecture, package/toolchain/weight availability, authoritative official source hash and build requirements, and explicit blocked items; make no install/download claim. PY-09 remains blocked until actual installed package and weight hashes are verified. |
+| PY-10 | D-080 bounded real-dlib probe of at most the first 10 frozen entries per gallery/validation/final-test split, plus corrupt local image | Record each attempt and typed rejection; at least one accepted image per split must produce exactly 128 finite values and repeat identically through the same embedder. Corrupt image yields `IMAGE_READ_ERROR`; no benchmark or identity claim. |
 
 ## I. Custom Union-Find clustering (approved label-independent pair and edge semantics)
 

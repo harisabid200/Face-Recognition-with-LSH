@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, descriptor validation, fake-dlib adapter and approved dlib toolchain/source/weight setup completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-077..D-079 verify MSVC/CMake/SDK, the local dlib 20.0.1 x64 extension and both official model weights. No actual image embedding, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, descriptor validation, fake-dlib adapter, approved model setup and bounded real image inference completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-077..D-079 verify MSVC/CMake/SDK, the local dlib 20.0.1 x64 extension and both official model weights. D-080 confirms 128-finite, exactly repeatable output on three frozen images; no dataset-wide embedding, benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -43,7 +43,7 @@
 ## Blocking facts/questions
 
 1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1 and the remaining Stage 1 sequence under D-033. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
-2. dlib model/detector/preprocessing and official source package are selected. D-077..D-079 closed the Windows x64 build-tool, dlib-source and official weight prerequisites under the user's explicit setup approval. Verified 128-D output and identical real gallery/query processing remain required before inference claims.
+2. dlib model/detector/preprocessing and official source package are selected. D-077..D-079 closed the Windows x64 build-tool, dlib-source and official weight prerequisites under the user's explicit setup approval. D-080 verified 128-finite and repeatable output through one shared adapter on a three-image smoke probe. Dataset-wide accepted/rejected accounting, offline gallery export and held-out query precomputation remain open.
 3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four custom structure primitives and the Stage 2 gate pass; dataset-scale suitability is a later-stage preflight.
 4. Gaussian hyperplanes, grid/seeds/r=5 neighbour metrics, timing/repeats/warm-ups, storage/aggregation/run order, validation Pareto reporting and optimized-build preflight are approved by D-041..D-045. The MinGW 32-bit target's final full-gallery suitability remains unverified; a single runtime default awaits a later quality/speed preference.
 5. D-046..D-053 approve label-independent Union-Find pair/edge/tau/build, raw top-hit members, requested-build failure and unverified/confidence-gated display. Identity-aware tau and known/unknown confidence calibration remain blocked without valid labels, an approved split and an objective. No unlabeled group is a verified same-person identity.
@@ -57,7 +57,7 @@
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
 | 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
-| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075/D-076 validate the frozen manifest, synthetic D-038 round trip, descriptor boundary and fake-dlib image path. D-074/PY-09A documented initial prerequisites; D-077..D-079 verified official x64 build tools, local dlib source build and both weights. AC-4-02/03/05/06/07 have partial or synthetic evidence. Actual inference and identity-aware criteria remain open. |
+| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075/D-076 validate the frozen manifest, synthetic D-038 round trip, descriptor boundary and fake-dlib image path. D-074/PY-09A documented initial prerequisites; D-077..D-079 verified official setup. D-080 added real small-sample AC-4-02/03/06 evidence. Bulk embeddings/export and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-20 — Stage 4 Task 9: bounded real-dlib image inference
+
+- **Stage/status: IN PROGRESS; Task 9 PASS.** D-080's project-grounded subagent selected a first-10-per-split smoke bound using the frozen manifest, existing adapter and approved model files. The first gallery, validation and final-test images all yielded 128 finite binary64 values and exactly equal repeat descriptors using the same embedder. A corrupt local file returned typed `IMAGE_READ_ERROR`. Image references, opaque Face IDs and actual source-image SHA-256 hashes are in `STAGE4_REAL_INFERENCE.md`; no Person ID, benchmark or dataset-wide quality result was inferred.
+- **Tests/commands:** `$env:RUN_DLIB_REAL_TESTS='1'; $env:CELEBA_DATASET_ROOT='C:\Users\DELL\Downloads\archive'; .venv\Scripts\python.exe -m unittest discover -s tests -p test_face_embedding_real.py -v` passed 2/2; `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -v` passed 27/27. Both runs had 0 failed/0 skipped. `Get-FileHash -Algorithm SHA256` recorded the three source images; `git diff --check` passed.
+- **Acceptance:** PY-01/PY-04/PY-06 and PY-10 have actual bounded evidence. AC-4-01/02/03/05/06/10 have relevant partial evidence, with bulk acceptance/rejection accounting, real CSV exporter round trip, held-out query files and label-dependent criteria still open. This task added tests and Markdown only; the selected dataset and approved model path were not changed.
 
 ### 2026-12-20 — Stage 4 Task 8: official dlib model weights
 
