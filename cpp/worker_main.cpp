@@ -6,10 +6,18 @@
 #include <limits>
 #include <sstream>
 #include <string>
+#include <stdio.h>
+#include <io.h>
+#include <fcntl.h>
 
 #include "gallery_import.hpp"
 #include "lsh_index.hpp"
 #include "predicted_components.hpp"
+#include "search_executor.hpp"
+#include "search_request.hpp"
+
+// MinGW.org hides this approved CRT declaration under C++14 strict ANSI.
+extern "C" int _fileno(FILE* stream);
 
 struct WorkerOptions
 {
@@ -246,8 +254,10 @@ static bool parse_options(int argc, char** argv, WorkerOptions* options)
            options->has_seed && options->has_tau == options->has_gallery_key;
 }
 
-// Only QUIT is supported in this bounded startup task. SEARCH follows later.
-static bool read_bounded_line(char* line, bool* too_long)
+// Read physical input bytes through LF. A rejected long line is drained so the
+// next complete request starts at a clean boundary.
+static bool read_bounded_line(char* line, std::size_t* content_length,
+                              bool* too_long)
 {
     std::size_t length = 0;
     *too_long = false;
@@ -256,22 +266,10 @@ static bool read_bounded_line(char* line, bool* too_long)
     {
         if (next == '\n')
         {
-            if (length != 0 && line[length - 1] == '\r')
-            {
-                --length;
-            }
-            for (std::size_t i = 0; i < length; ++i)
-            {
-                const unsigned char byte = static_cast<unsigned char>(line[i]);
-                if (byte < 32 || byte > 126)
-                {
-                    *too_long = true;
-                }
-            }
-            line[length] = '\0';
+            *content_length = length;
             return true;
         }
-        if (length < 4095 && !*too_long)
+        if (length < 4095)
         {
             line[length] = next;
             ++length;
@@ -282,6 +280,35 @@ static bool read_bounded_line(char* line, bool* too_long)
         }
     }
     return false;
+}
+
+static ProtocolErrorCode map_request_error(RequestErrorCode code)
+{
+    if (code == RequestErrorCode::BAD_MODE)
+    {
+        return ProtocolErrorCode::BAD_MODE;
+    }
+    if (code == RequestErrorCode::BAD_RESULT_COUNT)
+    {
+        return ProtocolErrorCode::BAD_RESULT_COUNT;
+    }
+    if (code == RequestErrorCode::BAD_VECTOR)
+    {
+        return ProtocolErrorCode::BAD_VECTOR;
+    }
+    return ProtocolErrorCode::BAD_REQUEST;
+}
+
+static bool send_error(std::uint64_t request_id, ProtocolErrorCode code)
+{
+    std::string frame;
+    ResponseEncodeError response_error = ResponseEncodeError::NONE;
+    if (!encode_error(request_id, code, frame, &response_error))
+    {
+        return false;
+    }
+    std::cout << frame << std::flush;
+    return static_cast<bool>(std::cout);
 }
 
 int main(int argc, char** argv)
@@ -317,13 +344,14 @@ int main(int argc, char** argv)
     }
 
     PredictedComponents components;
+    std::string manifest_key;
     if (options.has_tau)
     {
         GroupBuildError group_error = GroupBuildError::NONE;
         bool built = false;
         try
         {
-            const std::string manifest_key(options.gallery_key);
+            manifest_key = options.gallery_key;
             built = components.build(gallery, index, manifest_key,
                                      options.tau, &group_error);
         }
@@ -343,17 +371,90 @@ int main(int argc, char** argv)
         components.clear_for_missing_tau();
     }
 
+    CandidateCollector collector;
+    CandidateError candidate_error = CandidateError::NONE;
+    if (!collector.initialize(gallery.size(), &candidate_error))
+    {
+        std::cerr << "candidate collector initialization failed: "
+                  << static_cast<int>(candidate_error) << '\n';
+        return 1;
+    }
+    if (_setmode(_fileno(stdin), _O_BINARY) == -1)
+    {
+        std::cerr << "binary stdin initialization failed\n";
+        return 1;
+    }
+
     std::cout << "READY,1," << gallery.size() << '\n' << std::flush;
+    if (!std::cout)
+    {
+        std::cerr << "worker output failed before request\n";
+        return 1;
+    }
     char line[4096];
     bool too_long = false;
-    while (read_bounded_line(line, &too_long))
+    std::size_t content_length = 0;
+    std::uint64_t last_request_id = 0;
+    while (read_bounded_line(line, &content_length, &too_long))
     {
-        if (!too_long && same_text(line, "QUIT"))
+        if (!too_long &&
+            ((content_length == 4 && line[0] == 'Q' && line[1] == 'U' &&
+              line[2] == 'I' && line[3] == 'T') ||
+             (content_length == 5 && line[0] == 'Q' && line[1] == 'U' &&
+              line[2] == 'I' && line[3] == 'T' && line[4] == '\r')))
         {
             std::cout << "BYE,1\n" << std::flush;
-            return 0;
+            return std::cout ? 0 : 1;
         }
-        std::cout << "ERROR,0,BAD_REQUEST\n" << std::flush;
+
+        SearchRequest request;
+        RequestParseError request_error;
+        // The parser rejects content_length 4096 before reading past the
+        // retained 4095 bytes; its ID recovery is bounded to that prefix.
+        const std::size_t parse_length = too_long ? 4096 : content_length;
+        if (!parse_search_request(line, parse_length, gallery.size(),
+                                  request, &request_error))
+        {
+            const std::uint64_t id = request_error.request_id_or_0;
+            const ProtocolErrorCode code =
+                id != 0 && id <= last_request_id
+                    ? ProtocolErrorCode::BAD_REQUEST
+                    : map_request_error(request_error.code);
+            if (id > last_request_id)
+            {
+                last_request_id = id;
+            }
+            if (!send_error(id, code))
+            {
+                std::cerr << "worker error output failed\n";
+                return 1;
+            }
+            continue;
+        }
+        if (request.request_id <= last_request_id)
+        {
+            if (!send_error(request.request_id, ProtocolErrorCode::BAD_REQUEST))
+            {
+                std::cerr << "worker duplicate-id output failed\n";
+                return 1;
+            }
+            continue;
+        }
+        last_request_id = request.request_id;
+        std::string frame;
+        if (!execute_search_request(request, gallery, index, collector,
+                                    components, manifest_key, options.has_tau,
+                                    options.tau, frame, nullptr))
+        {
+            std::cerr << "worker search framing failed\n";
+            return 1;
+        }
+        std::cout << frame << std::flush;
+        if (!std::cout)
+        {
+            std::cerr << "worker search output failed\n";
+            return 1;
+        }
     }
     std::cerr << "worker input ended before QUIT\n";
     return 1;

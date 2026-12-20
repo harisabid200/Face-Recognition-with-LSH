@@ -171,3 +171,5 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 Codex must not ask all of these at once. Ask only questions that block the current approved task or stage.
 
 Stage 5 Task 5 (D-091) used the approved search-only timing boundary and existing C++ APIs. EXEC-01..06 passed, including same-collector repeated LSH calls and a checked decimal timing field. The user approved D-092 binary stdin mode for the next live worker task, closing the physical-byte facility question; implementation and IPC-04 proof remain open. No identity labels or numeric tau were inferred.
+
+Stage 5 Task 6 resolved the live worker byte/framing question under D-092/D-093: binary stdin enforces the 4,096-byte physical request cap; overlong complete lines are drained and malformed correlated errors do not poison a later request. IPC-14..18 live synthetic tests passed. The optional real 7,750-record gallery startup test also passed with its artifact opt-in enabled. Python worker ownership, deadline/restart behavior and validation of counted responses remain open in this same stage. No dataset-backed search or identity metric has been measured.

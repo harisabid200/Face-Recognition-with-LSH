@@ -298,6 +298,11 @@ Stage 3 Task 5 collector cases:
 | EXEC-04 | Invalid vector then stale component key | Typed `BAD_VECTOR` and `SEARCH_FAILED` frames replace prior output without publishing partial result rows. |
 | EXEC-05 | Invalid prevalidated request ID or mode | Zero ID is fatal and preserves output; unsupported mode gives a typed `BAD_MODE` error/status without running search. |
 | EXEC-06 | Empty raw LSH bucket and same-vector exact search | LSH response stays empty with no C++ fallback; exact response independently returns ranked gallery matches. |
+| IPC-14 | Live worker receives sequential LSH, LSH and EXACT requests in one process | Same ready index and collector serve correlated complete counted frames with actual K/L, counts, decimal algorithm nanoseconds and no Person ID. |
+| IPC-15 | Live worker receives malformed mode/r/vector, duplicate or older request IDs, then valid SEARCH | One typed correlated ERROR per invalid line, no partial RESULT and valid later request succeeds; IDs consumed by correlated errors cannot be reused. |
+| IPC-16 | Live worker receives 4,095 content bytes plus LF, then same content plus CRLF | First valid SEARCH succeeds; physically 4,097-byte CRLF line is BAD_REQUEST and drained, then a later valid request succeeds. |
+| IPC-17 | Live worker receives EOF before SEARCH LF, or QUIT with optional CR | Incomplete request yields nonzero exit with no partial result; exact QUIT/QUIT-CR returns BYE and exits cleanly. |
+| IPC-18 | Live worker starts with explicit tau and grouping key | A ranked raw top-hit frame includes every predicted PHOTO member in gallery order; no Person ID, calibrated confidence or confirmed identity is claimed. |
 | API-01 | `GET /health` with ready/unready worker | Reports Python/worker readiness and accepted gallery count without local paths. |
 | API-02 | Valid JPEG/PNG multipart upload with mode/r defaults and explicit values | Thin route returns the service result; fresh embedding runs once, `LSH`/r=5 defaults apply, and r must be in 1..50 and at most accepted gallery count. |
 | API-03 | Oversize, unsupported media, corrupt/no-face/multi-face image, bad parameter and worker failure fixtures | Stable `{code,message}` body uses approved 400/413/415/422/503/504/500 mapping; no traceback or path disclosure. |

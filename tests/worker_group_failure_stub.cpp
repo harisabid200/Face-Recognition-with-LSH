@@ -19,3 +19,19 @@ bool PredictedComponents::build(const DynamicArray<GalleryRecord>&,
 void PredictedComponents::clear_for_missing_tau() noexcept
 {
 }
+
+bool PredictedComponents::ready() const noexcept
+{
+    return false;
+}
+
+bool PredictedComponents::matches_key(const std::string&,
+                                      const LshIndex&, double) const noexcept
+{
+    return false;
+}
+
+bool PredictedComponents::component_root(std::size_t, std::size_t*) noexcept
+{
+    return false;
+}

@@ -136,7 +136,7 @@ class WorkerStartupTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr.decode("ascii", errors="replace"))
             self.assertEqual(
                 result.stdout.decode("ascii").splitlines(),
-                ["READY,1,1", "ERROR,0,BAD_REQUEST", "ERROR,0,BAD_REQUEST",
+                ["READY,1,1", "ERROR,1,BAD_REQUEST", "ERROR,0,BAD_REQUEST",
                  "ERROR,0,BAD_REQUEST", "ERROR,0,BAD_REQUEST", "BYE,1"],
             )
 

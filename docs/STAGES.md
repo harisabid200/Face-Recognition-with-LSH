@@ -177,6 +177,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 5 outcome:** D-091's standalone C++ executor composes the existing raw LSH/exact search, top-hit group resolver and counted response encoder. It times only the search call, reuses the initialized collector, preserves empty raw LSH results, and emits typed error frames for invalid vectors or failed search/group/serialization. EXEC-01..06 pass on synthetic fixtures. Live worker SEARCH wiring and Python lifecycle remain later bounded Stage 5 tasks.
 
+**Task 6 outcome:** D-092/D-093 connect SEARCH to the same ready C++ worker, initialize its reusable collector before READY, count binary stdin bytes exactly and enforce increasing session request IDs. Synthetic live-pipe tests cover sequential LSH/EXACT, correlated typed errors and recovery, 4,096-byte physical line boundary, truncated EOF, optional predicted group and QUIT with CRLF. Python process ownership, response validation and restart/deadlines remain later tasks.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.

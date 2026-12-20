@@ -61,13 +61,13 @@ $(SEARCH_REQUEST_TEST_EXE): tests/test_search_request.cpp cpp/search_request.cpp
 
 build-worker-group-failure: $(WORKER_GROUP_FAILURE_EXE)
 
-$(WORKER_GROUP_FAILURE_EXE): cpp/worker_main.cpp tests/worker_group_failure_stub.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
-	$(CXX) $(CXXFLAGS) cpp/worker_main.cpp tests/worker_group_failure_stub.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
+$(WORKER_GROUP_FAILURE_EXE): cpp/worker_main.cpp tests/worker_group_failure_stub.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp
+	$(CXX) $(CXXFLAGS) cpp/worker_main.cpp tests/worker_group_failure_stub.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp -o $@
 
 build-worker: $(WORKER_EXE)
 
-$(WORKER_EXE): cpp/worker_main.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/lsh_index.cpp cpp/lsh_index.hpp cpp/lsh_signature.cpp cpp/lsh_signature.hpp cpp/cosine.cpp cpp/cosine.hpp cpp/co_bucket_pairs.cpp cpp/co_bucket_pairs.hpp cpp/predicted_components.cpp cpp/predicted_components.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp templates/union_find.hpp
-	$(CXX) $(CXXFLAGS) cpp/worker_main.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp cpp/co_bucket_pairs.cpp cpp/predicted_components.cpp -o $@
+$(WORKER_EXE): cpp/worker_main.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/lsh_index.cpp cpp/lsh_index.hpp cpp/lsh_signature.cpp cpp/lsh_signature.hpp cpp/cosine.cpp cpp/cosine.hpp cpp/co_bucket_pairs.cpp cpp/co_bucket_pairs.hpp cpp/predicted_components.cpp cpp/predicted_components.hpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp templates/union_find.hpp
+	$(CXX) $(CXXFLAGS) cpp/worker_main.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp cpp/co_bucket_pairs.cpp cpp/predicted_components.cpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp -o $@
 
 build-real-gallery-import: $(REAL_IMPORT_EXE)
 
