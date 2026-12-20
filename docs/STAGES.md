@@ -169,6 +169,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 1 outcome:** D-086's startup worker accepts explicit gallery/K/L/seed arguments, imports D-038 in binary mode, builds one LSH index, flushes `READY` only after success, stays live, and handles `QUIT`/`BYE`. Invalid startup fails without READY; unsupported lines receive bounded `ERROR,0,BAD_REQUEST` until SEARCH is separately implemented. Synthetic and real 7,750-record startup tests cover import/index failures, strict CLI, live readiness, malformed lines and clean shutdown. Full search framing, optional tau and Python ownership remain later Stage 5 tasks.
 
+**Task 2 outcome:** D-087/D-088 add an optional explicit tau with a required opaque gallery CSV digest key, and build predicted Union-Find components before READY when requested. Invalid tau/key or a failed requested build produces no READY; absence of tau retains the ready search path without components. Four focused synthetic tests cover finite thresholds, numeric edge cases, key rules and injected component-build failure; the existing seven component cases and CLUST-20 failure case pass. The later Python client must verify the audit/file digest and pass its key, and SEARCH framing remains a separate task.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.

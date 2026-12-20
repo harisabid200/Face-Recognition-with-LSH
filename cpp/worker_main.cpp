@@ -1,11 +1,15 @@
 #include <cstddef>
 #include <cstdint>
+#include <cmath>
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <sstream>
+#include <string>
 
 #include "gallery_import.hpp"
 #include "lsh_index.hpp"
+#include "predicted_components.hpp"
 
 struct WorkerOptions
 {
@@ -13,14 +17,19 @@ struct WorkerOptions
     std::size_t k;
     std::size_t l;
     std::uint64_t seed;
+    double tau;
+    const char* gallery_key;
     bool has_gallery;
     bool has_k;
     bool has_l;
     bool has_seed;
+    bool has_tau;
+    bool has_gallery_key;
 
     WorkerOptions()
-        : gallery_path(nullptr), k(0), l(0), seed(0),
-          has_gallery(false), has_k(false), has_l(false), has_seed(false)
+        : gallery_path(nullptr), k(0), l(0), seed(0), tau(0.0),
+          gallery_key(nullptr), has_gallery(false), has_k(false),
+          has_l(false), has_seed(false), has_tau(false), has_gallery_key(false)
     {
     }
 };
@@ -81,9 +90,96 @@ static bool parse_size(const char* token, std::size_t* value)
     return true;
 }
 
+static bool valid_gallery_key(const char* token)
+{
+    if (token == nullptr)
+    {
+        return false;
+    }
+    for (std::size_t i = 0; i < 64; ++i)
+    {
+        const char value = token[i];
+        if (!((value >= '0' && value <= '9') ||
+              (value >= 'a' && value <= 'f')))
+        {
+            return false;
+        }
+    }
+    return token[64] == '\0';
+}
+
+static bool parse_tau(const char* token, double* value)
+{
+    if (token == nullptr || value == nullptr)
+    {
+        return false;
+    }
+    std::size_t position = token[0] == '-' ? 1 : 0;
+    std::size_t digits = 0;
+    int integer_magnitude = 0;
+    bool any_nonzero = false;
+    while (token[position] >= '0' && token[position] <= '9')
+    {
+        const int digit = token[position] - '0';
+        if (digit != 0)
+        {
+            any_nonzero = true;
+        }
+        if (integer_magnitude <= 1)
+        {
+            integer_magnitude = integer_magnitude * 10 + digit;
+        }
+        ++position;
+        ++digits;
+    }
+    if (digits == 0)
+    {
+        return false;
+    }
+    if (token[position] == '.')
+    {
+        ++position;
+        std::size_t fraction_digits = 0;
+        bool fraction_nonzero = false;
+        while (token[position] >= '0' && token[position] <= '9')
+        {
+            if (token[position] != '0')
+            {
+                any_nonzero = true;
+                fraction_nonzero = true;
+            }
+            ++position;
+            ++fraction_digits;
+        }
+        if (fraction_digits == 0)
+        {
+            return false;
+        }
+        if (integer_magnitude == 1 && fraction_nonzero)
+        {
+            return false;
+        }
+    }
+    if (token[position] != '\0' || integer_magnitude > 1)
+    {
+        return false;
+    }
+
+    std::istringstream input(token);
+    double parsed = 0.0;
+    input >> parsed;
+    if (input.fail() || !input.eof() || !std::isfinite(parsed) ||
+        parsed < -1.0 || parsed > 1.0 || (parsed == 0.0 && any_nonzero))
+    {
+        return false;
+    }
+    *value = parsed;
+    return true;
+}
+
 static bool parse_options(int argc, char** argv, WorkerOptions* options)
 {
-    if (options == nullptr || argc != 9)
+    if (options == nullptr || (argc != 9 && argc != 13))
     {
         return false;
     }
@@ -124,12 +220,30 @@ static bool parse_options(int argc, char** argv, WorkerOptions* options)
             }
             options->has_seed = true;
         }
+        else if (same_text(flag, "--tau"))
+        {
+            if (options->has_tau || !parse_tau(value, &options->tau))
+            {
+                return false;
+            }
+            options->has_tau = true;
+        }
+        else if (same_text(flag, "--gallery-key"))
+        {
+            if (options->has_gallery_key || !valid_gallery_key(value))
+            {
+                return false;
+            }
+            options->gallery_key = value;
+            options->has_gallery_key = true;
+        }
         else
         {
             return false;
         }
     }
-    return options->has_gallery && options->has_k && options->has_l && options->has_seed;
+    return options->has_gallery && options->has_k && options->has_l &&
+           options->has_seed && options->has_tau == options->has_gallery_key;
 }
 
 // Only QUIT is supported in this bounded startup task. SEARCH follows later.
@@ -200,6 +314,33 @@ int main(int argc, char** argv)
     {
         std::cerr << "index build failed: " << static_cast<int>(index_error) << '\n';
         return 1;
+    }
+
+    PredictedComponents components;
+    if (options.has_tau)
+    {
+        GroupBuildError group_error = GroupBuildError::NONE;
+        bool built = false;
+        try
+        {
+            const std::string manifest_key(options.gallery_key);
+            built = components.build(gallery, index, manifest_key,
+                                     options.tau, &group_error);
+        }
+        catch (...)
+        {
+            std::cerr << "component build resource failure\n";
+            return 1;
+        }
+        if (!built)
+        {
+            std::cerr << "component build failed: " << static_cast<int>(group_error) << '\n';
+            return 1;
+        }
+    }
+    else
+    {
+        components.clear_for_missing_tau();
     }
 
     std::cout << "READY,1," << gallery.size() << '\n' << std::flush;

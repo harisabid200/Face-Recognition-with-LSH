@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086's first persistent C++ worker task imports the gallery, builds one index and sends READY only after success; it handles QUIT while SEARCH, optional tau and Python ownership remain later tasks. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086/D-087/D-088 give the persistent C++ worker gallery/index startup, optional transactional predicted components and READY/QUIT behavior. SEARCH framing and Python process ownership remain later tasks. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -28,7 +28,7 @@
 - D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. D-077 installed and verified the official VS 2022 x64 MSVC/CMake/SDK prerequisites after explicit user approval. D-078 built the verified official dlib 20.0.1 source in ignored `.venv` and checked the x64 extension/import. D-079 downloaded/hashed both official weights and loaded their constructors. D-080 verified real 128-finite output; D-084 persisted the complete frozen-slice vectors.
 - D-037 freezes the label-independent 8,000/1,000/1,000 CelebA gallery/validation/final-test image selection. The deterministic rule, source CSV hash and selected-list hashes are in `DATASET_VALIDATION.md`; no Person IDs are available or inferred.
 - D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. The C++ importer and D-073 synthetic Python exporter round trip are implemented; D-084 completed the real local gallery export.
-- D-039/D-040 freeze versioned counted ASCII pipe framing, serialized requests, configurable 300s startup/60s search deadlines, no current-query retry and later-request worker restart. D-086 implements the C++ startup/READY/QUIT slice; SEARCH and Python lifecycle remain later Stage 5 work.
+- D-039/D-040 freeze versioned counted ASCII pipe framing, serialized requests, configurable 300s startup/60s search deadlines, no current-query retry and later-request worker restart. D-086/D-087 implement the C++ startup/READY/QUIT and requested component-build slice; SEARCH and Python lifecycle remain later Stage 5 work.
 - D-041 freezes independent Gaussian hyperplanes, one caller-supplied 64-bit seed, table/hyperplane/component draw order and packed bit order; `<random>` is approved only for the named engine/distribution. Standalone LSH signatures and index are implemented.
 - D-042 fixes K={4,8,12,16} × L={1,2,4,8,16} and seeds {1,2,3} (60 indexed runs), all accepted validation/final-test query vectors and r=5 Face ID neighbour metrics. No benchmark has run; identity metrics remain blocked without labels.
 - D-043 fixes `steady_clock` timing, 20 warm-up queries and three timed passes per split/mode/configuration, per-query medians and split/seed median/p95, exact baseline reuse and index-build boundary. No benchmark has run.
@@ -58,13 +58,19 @@
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
 | 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
 | 4 — Python embedding pipeline | IN PROGRESS | D-084/PY-14 completed and verified the full 10,000-image label-independent path; AC-4-01..03/05..08/10 and the Face ID part of 04 have evidence. AC-4-04's Person ID portion and AC-4-09's identity partitions remain blocked without valid labels. D-085 approved Stage 5's label-independent path. |
-| 5 — Python/C++ integration | IN PROGRESS | D-085 authorizes bounded Stage 5 tasks. D-086 Task 1 covers C++ persistent startup/READY/QUIT and real gallery import/index; SEARCH, optional tau and Python client remain. |
+| 5 — Python/C++ integration | IN PROGRESS | D-085 authorizes bounded Stage 5 tasks. D-086/D-087 Tasks 1/2 cover C++ persistent startup, real gallery import/index, optional transactional tau grouping and READY/QUIT; SEARCH and Python client remain. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
 | 8 — K/L evaluation and group assessment | BLOCKED | Label-independent grid, metrics, timing, accounted storage, validation Pareto, optimized-build preflight and predicted grouping contracts approved; actual runs await earlier gates. Identity evaluation remains blocked without labels. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-20 — Stage 5 Task 2: optional tau component startup
+
+- **Stage/status: IN PROGRESS; Task 2 PASS on synthetic requested-group fixtures.** A project-grounded decision agent selected D-087's `--tau` plus required `--gallery-key` CLI and the D-082 gallery CSV digest as the opaque accepted-gallery component key. C++ validates key shape but does not calculate SHA; the later Python client must verify the audit/file hash. The worker builds `PredictedComponents` after import/index and before READY when tau is supplied, otherwise keeps grouping unavailable. A code-review agent identified binary64 rounding across ±1 and nonzero underflow; D-088 added lexical magnitude and underflow checks before accepting tau. A test-linked builder failure proves requested grouping failure exits without READY; the existing real builder's CLUST-20 allocation-failure test remains a separate primitive check. No grouping quality is inferred.
+- **Tests/commands:** `mingw32-make build-worker` and `mingw32-make build-worker-group-failure` compiled C++14 without warnings. `.venv\Scripts\python.exe -m unittest discover -s tests -p test_worker_tau.py -v` passed 4/4, failed 0, skipped 0. `mingw32-make test-predicted-components` passed seven named component cases and CLUST-20's injected allocation failure. With `$env:RUN_DLIB_REAL_TESTS='1'; $env:RUN_CELEBA_ARTIFACT_TESTS='1'; $env:CELEBA_DATASET_ROOT='C:\Users\DELL\Downloads\archive'`, `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q` passed 60/60, failed 0, skipped 0. `git diff --check` passed.
+- **Acceptance:** IPC-13's tau/key and requested-build failure paths PASS. AC-5-01 has stronger C++-side readiness evidence, and AC-5-04 retains partial C++-side evidence. Python's validated digest handoff, SEARCH messages, group output, worker lifecycle/timeouts and service behavior remain later tasks. No new C++ standard-library facility, dependency or Person ID was introduced.
 
 ### 2026-12-20 — Stage 5 Task 1: persistent C++ startup worker
 
