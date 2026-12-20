@@ -303,6 +303,12 @@ Stage 3 Task 5 collector cases:
 | IPC-16 | Live worker receives 4,095 content bytes plus LF, then same content plus CRLF | First valid SEARCH succeeds; physically 4,097-byte CRLF line is BAD_REQUEST and drained, then a later valid request succeeds. |
 | IPC-17 | Live worker receives EOF before SEARCH LF, or QUIT with optional CR | Incomplete request yields nonzero exit with no partial result; exact QUIT/QUIT-CR returns BYE and exits cleanly. |
 | IPC-18 | Live worker starts with explicit tau and grouping key | A ranked raw top-hit frame includes every predicted PHOTO member in gallery order; no Person ID, calibrated confidence or confirmed identity is claimed. |
+| PYRESP-01 | Complete valid LSH response and optional CRLF | Decoder returns immutable raw counts, timing, ranked Face IDs/scores and ordered group members. |
+| PYRESP-02 | Exact no-tau, empty raw LSH and r=0 exact responses | Exact K/L zero and no group are accepted; empty LSH stays raw empty, while r=0 may retain positive candidate counters with zero ranked rows. |
+| PYRESP-03 | Synthetic 1,000-member predicted group | Every PHOTO member survives in gallery order without r-based truncation. |
+| PYRESP-04 | Typed worker ERROR | Only a single known code with the outstanding positive request ID is a correlated completion; ID zero/mismatch/extra row fails. |
+| PYRESP-05 | Truncated, extra, overlong, non-ASCII, bad-count/mode/K/L/END frames, including short ranked results with positive candidates | Decoder rejects before publishing a partial result or triggering a false empty-LSH fallback. |
+| PYRESP-06 | Unknown/duplicate/out-of-order MATCH or PHOTO, invalid cosine or wrong tau state | Decoder rejects malformed ranked/group data and never invents an identified person. |
 | API-01 | `GET /health` with ready/unready worker | Reports Python/worker readiness and accepted gallery count without local paths. |
 | API-02 | Valid JPEG/PNG multipart upload with mode/r defaults and explicit values | Thin route returns the service result; fresh embedding runs once, `LSH`/r=5 defaults apply, and r must be in 1..50 and at most accepted gallery count. |
 | API-03 | Oversize, unsupported media, corrupt/no-face/multi-face image, bad parameter and worker failure fixtures | Stable `{code,message}` body uses approved 400/413/415/422/503/504/500 mapping; no traceback or path disclosure. |

@@ -179,6 +179,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 6 outcome:** D-092/D-093 connect SEARCH to the same ready C++ worker, initialize its reusable collector before READY, count binary stdin bytes exactly and enforce increasing session request IDs. Synthetic live-pipe tests cover sequential LSH/EXACT, correlated typed errors and recovery, 4,096-byte physical line boundary, truncated EOF, optional predicted group and QUIT with CRLF. Python process ownership, response validation and restart/deadlines remain later tasks.
 
+**Task 7 outcome:** D-094 adds a pure-Python counted response decoder, independently tested against valid raw LSH/EXACT/no-hit/large-group and malformed ID/count/score/group/line cases. It validates expected configuration and frozen Face ID membership without any process, image, Person ID or service confidence. Python worker ownership and request/lifecycle handling remain later bounded Stage 5 tasks.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.

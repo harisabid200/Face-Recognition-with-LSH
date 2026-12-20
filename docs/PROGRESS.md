@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-088 give the persistent C++ worker gallery/index startup and optional transactional components; D-089..D-093 add SEARCH parsing, counted-response serialization, execution and live worker framing. Python process ownership remains a later task. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-093 give the persistent C++ worker gallery/index startup, SEARCH parsing/execution and live framing; D-094 adds standalone Python response decoding. Python process ownership remains a later task. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-20 — Stage 5 Task 7: pure Python counted response decoder
+
+- **Stage/status: IN PROGRESS; Task 7 PASS on synthetic frames.** D-094's immutable decoder validates one complete D-039 RESULT or correlated typed ERROR against expected request/configuration and ordered frozen gallery IDs. It checks physical bytes, field counts, unsigned ranges, finite scores, ranked tie order, full predicted group membership/order and tau/no-hit consistency. It contains no subprocess, image, C++ algorithm or Person ID logic.
+- **Tests:** `python -m unittest tests.test_response_protocol -v` passed PYRESP-01..06 **6/6**, failed **0**, skipped **0**; the project-grounded review found a short-ranked-frame gap, which was fixed and rerun. `python -m unittest discover -s tests -p 'test_*.py' -q` passed **65/71**, failed **0**, skipped **6** opt-in real-artifact/dlib cases. The large-group test uses 1,000 synthetic Face IDs; no dataset-backed quality or timing is claimed.
+- **Acceptance:** This supplies standalone Python validation evidence toward AC-5-02/05. Live Python process ownership, deadlines and restart are still required for the Stage 5 gate.
 
 ### 2026-12-20 — Stage 5 Task 6: live worker SEARCH framing
 
