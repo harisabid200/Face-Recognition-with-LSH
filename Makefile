@@ -33,8 +33,14 @@ RAW_GROUP_FAILURE_EXE := test_raw_group_failure.exe
 ENGINE_INTEGRATION_EXE := test_engine_integration.exe
 EXPORT_ROUNDTRIP_EXE := test_gallery_export_roundtrip.exe
 REAL_IMPORT_EXE := check_real_gallery_import.exe
+WORKER_EXE := sfr_worker.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration build-gallery-export-roundtrip build-real-gallery-import
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration build-gallery-export-roundtrip build-real-gallery-import build-worker
+
+build-worker: $(WORKER_EXE)
+
+$(WORKER_EXE): cpp/worker_main.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/lsh_index.cpp cpp/lsh_index.hpp cpp/lsh_signature.cpp cpp/lsh_signature.hpp cpp/cosine.cpp cpp/cosine.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
+	$(CXX) $(CXXFLAGS) cpp/worker_main.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
 
 build-real-gallery-import: $(REAL_IMPORT_EXE)
 

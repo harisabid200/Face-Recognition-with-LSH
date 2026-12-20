@@ -1,6 +1,6 @@
 # Staged Development Plan
 
-**Execution rule:** One bounded task and one stage at a time. Stage approval normally permits task planning only. Before each task, present its deliverable, reason, expected files, acceptance criteria, tests and blockers; wait for explicit task-specific approval before implementation except in the user-authorized Stage 1, Stage 2, Stage 3 and Stage 4 sequences (D-033/D-055/D-059/D-071). D-059 and D-071 require a subagent's project-grounded answer for an unsettled technical decision in their respective stages. Then implement only that task, run its tests, fix failures, update Markdown and commit/push it before the next task. Do not build later stages as a bonus.
+**Execution rule:** One bounded task and one stage at a time. Stage approval normally permits task planning only. Before each task, present its deliverable, reason, expected files, acceptance criteria, tests and blockers; wait for explicit task-specific approval before implementation except in the user-authorized Stage 1, Stage 2, Stage 3, Stage 4 and Stage 5 sequences (D-033/D-055/D-059/D-071/D-085). D-059, D-071 and D-085 require a subagent's project-grounded answer for an unsettled technical decision in their respective stages. Then implement only that task, run its tests, fix failures, update Markdown and commit/push it before the next task. Do not build later stages as a bonus.
 
 **Stage 1 authorization (D-033):** The user subsequently authorized completing the remaining Stage 1 tasks sequentially without another routine task approval at each boundary. Each bounded task still requires its own verification, documentation, commit and push. Genuinely unsettled choices still need a focused answer; Stage 2 still requires its separate gate.
 
@@ -151,7 +151,7 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 13 outcome:** D-084/PY-14 completed the exact frozen 8,000/1,000/1,000 image run and published an ignored local artifact bundle containing 7,750 gallery, 967 validation and 971 final-test accepted 128-D vectors, with every rejection recorded. Strict readback and a one-shot production C++14 importer check of the actual gallery CSV passed; the full Python suite passed 48/48 with opt-in real-artifact tests enabled. Counts, reasons, file hashes and timing limits are in `STAGE4_DATA_RUN.md`. The label-independent Stage 4 path is complete. AC-4-04's Person ID portion and AC-4-09's known/unknown identity partitions remain blocked without valid labels; Stage 5 still requires its separate user gate.
 
-**Gate status:** Stage 4 remains **IN PROGRESS** under the complete acceptance list because verified identity annotations are absent. The approved label-independent pipeline and its real export/precomputed-query criteria passed. No identity-dependent criterion is waived, and Stage 5 work has not started. A user decision on proceeding with the label-independent Stage 5 path is required before implementation there.
+**Gate status:** Stage 4 remains **IN PROGRESS** under the complete acceptance list because verified identity annotations are absent. The approved label-independent pipeline and its real export/precomputed-query criteria passed. No identity-dependent criterion is waived. The user subsequently approved the label-independent Stage 5 path as D-085.
 
 - Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
 - Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.
@@ -164,6 +164,10 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 ## Stage 5 — Python/C++ integration
 
 **Goal:** Join the independently working components.
+
+**Entry and task method:** The user approved the label-independent Stage 5 path under D-085 and requested the same bounded agentic sequence as Stage 3/4. A project-grounded subagent reviews unsettled Stage 5 technical choices; each task is tested, documented, committed and pushed before the next. Stage 6 retains a separate user gate. Task 1 under D-086 builds the persistent C++ worker startup/READY/QUIT slice only, using explicit gallery/K/L/seed CLI arguments and the existing importer/index. SEARCH, optional tau and the Python client remain later bounded tasks.
+
+**Task 1 outcome:** D-086's startup worker accepts explicit gallery/K/L/seed arguments, imports D-038 in binary mode, builds one LSH index, flushes `READY` only after success, stays live, and handles `QUIT`/`BYE`. Invalid startup fails without READY; unsupported lines receive bounded `ERROR,0,BAD_REQUEST` until SEARCH is separately implemented. Synthetic and real 7,750-record startup tests cover import/index failures, strict CLI, live readiness, malformed lines and clean shutdown. Full search framing, optional tau and Python ownership remain later Stage 5 tasks.
 
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.

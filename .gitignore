@@ -31,6 +31,7 @@
 /test_engine_integration.exe
 /test_gallery_export_roundtrip.exe
 /check_real_gallery_import.exe
+/sfr_worker.exe
 __pycache__/
 *.pyc
 /local_assets/
