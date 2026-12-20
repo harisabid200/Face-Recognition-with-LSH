@@ -292,6 +292,12 @@ Stage 3 Task 5 collector cases:
 | RESP-05 | Corrupt ranked index/duplicate/nonfinite/out-of-range score or missing/duplicate/unknown/out-of-order PHOTO ID | Transactional encoder rejects input and leaves previous output unchanged. |
 | RESP-06 | Wrong mode-specific K/L, exact counts or request ID | No malformed success frame is published. |
 | RESP-07 | Typed error codes and request ID zero | Approved ERROR line is emitted; ID 0 is allowed only with BAD_REQUEST; unknown code leaves prior output unchanged. |
+| EXEC-01 | Valid exact request without tau | One complete counted exact response has three ranked matches, zero PHOTO rows and matching END. |
+| EXEC-02 | Sequential LSH, second LSH, then exact with a built component set | Same initialized index/collector serves all three; different LSH queries verify epoch reuse, and each frame has its own ID, correct counters and complete top-hit group in gallery order. |
+| EXEC-03 | Valid LSH request with r=0 | Search counters remain accurate but no ranked match or PHOTO member is emitted. |
+| EXEC-04 | Invalid vector then stale component key | Typed `BAD_VECTOR` and `SEARCH_FAILED` frames replace prior output without publishing partial result rows. |
+| EXEC-05 | Invalid prevalidated request ID or mode | Zero ID is fatal and preserves output; unsupported mode gives a typed `BAD_MODE` error/status without running search. |
+| EXEC-06 | Empty raw LSH bucket and same-vector exact search | LSH response stays empty with no C++ fallback; exact response independently returns ranked gallery matches. |
 | API-01 | `GET /health` with ready/unready worker | Reports Python/worker readiness and accepted gallery count without local paths. |
 | API-02 | Valid JPEG/PNG multipart upload with mode/r defaults and explicit values | Thin route returns the service result; fresh embedding runs once, `LSH`/r=5 defaults apply, and r must be in 1..50 and at most accepted gallery count. |
 | API-03 | Oversize, unsupported media, corrupt/no-face/multi-face image, bad parameter and worker failure fixtures | Stable `{code,message}` body uses approved 400/413/415/422/503/504/500 mapping; no traceback or path disclosure. |

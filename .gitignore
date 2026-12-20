@@ -35,6 +35,7 @@
 /test_worker_group_failure.exe
 /test_search_request.exe
 /test_response_protocol.exe
+/test_search_executor.exe
 __pycache__/
 *.pyc
 /local_assets/

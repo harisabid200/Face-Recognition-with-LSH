@@ -169,3 +169,5 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 55. **RESOLVED by D-021:** Person ID is required only for identity-dependent tasks; explicitly approved label-independent tasks may proceed. The embedding skill and `python/AGENTS.md` have been aligned. No implementation approval is implied.
 
 Codex must not ask all of these at once. Ask only questions that block the current approved task or stage.
+
+Stage 5 Task 5 (D-091) used the approved search-only timing boundary and existing C++ APIs. EXEC-01..06 passed, including same-collector repeated LSH calls and a checked decimal timing field. The user approved D-092 binary stdin mode for the next live worker task, closing the physical-byte facility question; implementation and IPC-04 proof remain open. No identity labels or numeric tau were inferred.

@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086/D-087/D-088 give the persistent C++ worker gallery/index startup, optional transactional predicted components and READY/QUIT behavior; D-089/D-090 add standalone SEARCH parsing and counted-response serialization. Worker SEARCH execution and Python process ownership remain later tasks. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-088 give the persistent C++ worker gallery/index startup and optional transactional components; D-089..D-091 add standalone SEARCH parsing, counted-response serialization and search execution. Live worker SEARCH wiring and Python process ownership remain later tasks. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-20 — Stage 5 Task 5: standalone C++ search executor
+
+- **Stage/status: IN PROGRESS; Task 5 PASS on synthetic fixtures.** D-091 composes the existing C++ LSH/exact search, D-050 raw group resolution and D-090 counted response encoder. A reusable initialized collector and static index handle sequential requests. Only the search function is timed with D-043 `steady_clock`; group expansion and formatting follow the stop timestamp. Invalid vectors and stale component keys produce complete typed errors. Empty raw LSH remains empty for the later Python service to handle.
+- **Tests:** `mingw32-make -B test-search-executor test-search-request test-response-protocol test-engine-integration` passed EXEC-01..06 **6/6**, REQ-01..07 **7/7**, RESP-01..07 **7/7** and ENGINE-01 **1/1** without warnings. EXEC-02 exercises two LSH requests through the same collector; the counted header test checks a decimal `algorithm_ns` field. No applicable test was skipped. `git diff --check` passed. This task does not claim live IPC, Python process reuse, identity confidence or dataset-backed performance.
+- **Acceptance:** Standalone execution/framing evidence supports the future AC-5-02/03 path; those Stage 5 criteria remain open until live worker and Python integration tests. The user approved D-092 binary stdin mode for the next worker task; physical-byte enforcement has not yet been implemented or tested.
 
 ## Confirmed design decisions
 

@@ -175,6 +175,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 4 outcome:** D-090's standalone `cpp/response_protocol.hpp/.cpp` transactionally encodes D-039 counted RESULT/MATCH/PHOTO/END frames and typed ERROR lines from existing C++ result types. RESP-01..07 pass synthetic LSH/EXACT/no-hit, score/ID/count/group-order, 1,000-member group and error-ID cases. The serializer requires a complete D-038 imported gallery with unique Face IDs, and the later worker supplies algorithm-only timing. It is not yet wired into the live worker or Python client.
 
+**Task 5 outcome:** D-091's standalone C++ executor composes the existing raw LSH/exact search, top-hit group resolver and counted response encoder. It times only the search call, reuses the initialized collector, preserves empty raw LSH results, and emits typed error frames for invalid vectors or failed search/group/serialization. EXEC-01..06 pass on synthetic fixtures. Live worker SEARCH wiring and Python lifecycle remain later bounded Stage 5 tasks.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.
