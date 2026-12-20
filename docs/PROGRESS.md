@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, descriptor validation, fake-dlib adapter, approved model setup, bounded real inference and in-memory batch accounting completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-077..D-079 verify MSVC/CMake/SDK, the local dlib 20.0.1 x64 extension and both official model weights. D-080 confirms 128-finite, repeatable output on three frozen images; D-081 accounts for all outcomes in synthetic batches. No dataset-wide embedding, benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, descriptor validation, fake-dlib adapter, approved model setup, bounded real inference, in-memory batch accounting and synthetic-tested local artifact persistence completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-077..D-079 verify official toolchain/package/weights; D-080 confirms 128-finite, repeatable output on three frozen images; D-081/D-082 account for every synthetic outcome and validate a versioned local bundle. No dataset-wide embedding, benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -57,7 +57,7 @@
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
 | 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
-| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075/D-076 validate the frozen manifest, synthetic D-038 round trip, descriptor boundary and fake-dlib image path. D-074/PY-09A documented initial prerequisites; D-077..D-079 verified official setup. D-080 added real small-sample AC-4-02/03/06 evidence; D-081 added ordered in-memory batch accounting. Bulk embeddings/export and identity-aware criteria remain open. |
+| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075/D-076 validate the frozen manifest, synthetic D-038 round trip, descriptor boundary and fake-dlib image path. D-074/PY-09A documented initial prerequisites; D-077..D-079 verified official setup. D-080 added real small-sample AC-4-02/03/06 evidence; D-081/D-082 added ordered batch accounting and a validated local bundle. The full frozen-data run and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-20 — Stage 4 Task 11: versioned local embedding artifacts
+
+- **Stage/status: IN PROGRESS; Task 11 PASS on synthetic records.** D-082's project-grounded subagent selected a new local bundle while retaining D-038 gallery bytes. `python/embedding_artifacts.py` writes gallery, validation-query and test-query CSVs plus version-1 audit JSON with frozen-slice/model/file digests and one accepted/rejected entry per selected image. A strict reader validates count/order/finite canonical decimals, audit coverage and SHA-256 before a new staging directory is renamed to an immutable final run. There is no Person ID, vector or absolute dataset path in audit. A failed staging write leaves no published final directory; an existing run cannot be overwritten.
+- **Tests/commands:** `mingw32-make build-gallery-export-roundtrip` found the test harness ready. `python -m unittest discover -s tests -p test_embedding_artifacts.py -v` passed 8/8, including the C++ importer, zero-accepted query, tampered digest/order/nonfinite/blank CSV, failed write and existing-run cases. With `$env:RUN_DLIB_REAL_TESTS='1'; $env:CELEBA_DATASET_ROOT='C:\Users\DELL\Downloads\archive'`, `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q` passed 39/39, failed 0, skipped 0. `git diff --check` passed.
+- **Acceptance:** PY-12 and D-082 synthetic persistence PASS; AC-4-07 has an additional synthetic gallery-on-disk C++ importer check. AC-4-08's precomputed full query files and real AC-4-07 remain open until the full frozen-data run. No dataset-wide embedding, worker IPC or benchmark was added. Any local derived/staging artifacts are ignored under `local_assets/`; the tests remove their own fixtures.
 
 ### 2026-12-20 — Stage 4 Task 10: in-memory embedding batch accounting
 
