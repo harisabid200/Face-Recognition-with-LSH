@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, descriptor validation, fake-dlib adapter, approved model setup and bounded real image inference completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-077..D-079 verify MSVC/CMake/SDK, the local dlib 20.0.1 x64 extension and both official model weights. D-080 confirms 128-finite, exactly repeatable output on three frozen images; no dataset-wide embedding, benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, descriptor validation, fake-dlib adapter, approved model setup, bounded real inference and in-memory batch accounting completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-077..D-079 verify MSVC/CMake/SDK, the local dlib 20.0.1 x64 extension and both official model weights. D-080 confirms 128-finite, repeatable output on three frozen images; D-081 accounts for all outcomes in synthetic batches. No dataset-wide embedding, benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -57,7 +57,7 @@
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
 | 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
-| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075/D-076 validate the frozen manifest, synthetic D-038 round trip, descriptor boundary and fake-dlib image path. D-074/PY-09A documented initial prerequisites; D-077..D-079 verified official setup. D-080 added real small-sample AC-4-02/03/06 evidence. Bulk embeddings/export and identity-aware criteria remain open. |
+| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075/D-076 validate the frozen manifest, synthetic D-038 round trip, descriptor boundary and fake-dlib image path. D-074/PY-09A documented initial prerequisites; D-077..D-079 verified official setup. D-080 added real small-sample AC-4-02/03/06 evidence; D-081 added ordered in-memory batch accounting. Bulk embeddings/export and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-20 — Stage 4 Task 10: in-memory embedding batch accounting
+
+- **Stage/status: IN PROGRESS; Task 10 PASS.** D-081's project-grounded subagent selected the smallest path toward complete selected-image accounting without defining an unapproved query file format. `python/embedding_batch.py` preflights one split's entries, opaque IDs, unique source/image references and paths, then calls the same embedder for each entry and returns immutable ordered accepted vectors or D-035 typed rejections. A structural failure, unknown rejection code or unexpected exception aborts without returning a partial batch. No Person ID is read or produced.
+- **Tests/commands:** `python -m unittest discover -s tests -p test_embedding_batch.py -v` passed 4/4 synthetic cases (mixed outcomes, duplicate/unsafe/mixed-split preflight, unknown/unexpected failure, shared gallery/query and empty batch). With `$env:RUN_DLIB_REAL_TESTS='1'; $env:CELEBA_DATASET_ROOT='C:\Users\DELL\Downloads\archive'`, `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -v` passed 31/31, 0 failed, 0 skipped. `git diff --check` passed.
+- **Acceptance:** PY-11 and D-081 in-memory accounting PASS; AC-4-03/04/05/10 have partial synthetic evidence. The approved D-038 gallery CSV can consume these accepted/rejected records after adaptation in a later task. Query-vector persistence and the full frozen-data run remain open; no benchmark or identity result was claimed.
 
 ### 2026-12-20 — Stage 4 Task 9: bounded real-dlib image inference
 

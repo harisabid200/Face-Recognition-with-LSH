@@ -143,6 +143,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 9 outcome:** D-080's project-grounded review selected a bounded first-10-per-split real-dlib smoke probe. `tests/test_face_embedding_real.py` used one loaded embedder for frozen gallery/validation/final-test paths; the first image in each split succeeded with 128 finite values and exactly repeatable output, and a corrupt local image returned `IMAGE_READ_ERROR`. Focused tests passed 2/2 and the complete Stage 4 Python suite passed 27/27. Exact image references/hashes and limits are in `STAGE4_REAL_INFERENCE.md`. Bulk export and held-out query precomputation remain separate tasks; no identity or benchmark result is claimed.
 
+**Task 10 outcome:** D-081's project-grounded review selected one in-memory batch-accounting path before persistent files or the 10,000-image run. `python/embedding_batch.py` preflights manifest IDs, split consistency, duplicates and path containment, then records each accepted 128-finite vector or approved typed D-035 rejection in original order. Four focused synthetic tests and the full 31/31 Stage 4 Python suite passed with real-dlib probes enabled. No dataset-wide batch or query file format was created; those remain separate bounded tasks.
+
 - Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
 - Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.
 - Apply same approved detection/alignment/preprocessing and pretrained model to gallery and query images.
