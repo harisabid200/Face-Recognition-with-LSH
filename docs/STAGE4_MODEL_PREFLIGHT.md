@@ -1,5 +1,16 @@
 # Stage 4 Model and Build Preflight — 2026-12-19
 
+## Official model weights — 2026-12-20 (D-079)
+
+Stage 4 Task 8 downloaded only the two user-approved [official dlib model files](https://github.com/davisking/dlib-models) from repository commit `fd81b6308a6a73d4ce08859eb2f4b628a21e27a2` (observed by `git ls-remote ... HEAD` before download). The pinned source prefix was `https://raw.githubusercontent.com/davisking/dlib-models/fd81b6308a6a73d4ce08859eb2f4b628a21e27a2/`. Python standard-library `bz2` extracted the files to ignored `local_assets/models/` through temporary files; no partial `.dat` was published. These are observed hashes, not externally published SHA-256 claims.
+
+| Model file | Compressed bytes / SHA-256 | Extracted bytes / SHA-256 |
+|---|---|---|
+| `shape_predictor_5_face_landmarks.dat` | 5,706,710 / `6e787bbebf5c9efdb793f6cd1f023230c4413306605f24f299f12869f95aa472` | 9,150,489 / `c4b1e9804792707d3a405c2c16a80a20269e6675021f64a41d30fffafbc41888` |
+| `dlib_face_recognition_resnet_model_v1.dat` | 21,428,389 / `abb1f61041e434465855ce81c2bd546e830d28bcbed8d27ffbe5bb408b11553a` | 22,466,066 / `55533b28a95800a551ba546ba62fe69625c7e95a7061c338adffead08719da30` |
+
+Both extracted files loaded successfully through `.venv`'s `dlib.shape_predictor(path)` and `dlib.face_recognition_model_v1(path)` constructors. Four file-size/hash checks plus two constructor checks passed (6/6); no image was processed, so 128-D output is still unverified. No weights were committed to Git. PY-09 package/weight provenance checks are now PASS; PY-01/PY-06 and applicable real AC-4 criteria require the next bounded inference test.
+
 ## Approved official dlib source build — 2026-12-20 (D-078)
 
 Stage 4 Task 7 downloaded PyPI's sole official `dlib` 20.0.1 source archive, `dlib-20.0.1.tar.gz` (3,327,542 bytes), to ignored `local_assets/dlib-source/`. The measured SHA-256 is `7cb2a09467de032332c743bc967007f016598c66c9c9ebc54a5b66d3d9e46d54`, equal to [PyPI's published digest](https://pypi.org/pypi/dlib/20.0.1/json). The official tag's [build metadata](https://raw.githubusercontent.com/davisking/dlib/v20.0.1/pyproject.toml) lists setuptools, wheel, packaging and Python cmake for isolated builds. To avoid an unapproved extra package download, the build used already installed setuptools 75.6.0 and packaging 24.2, the approved Microsoft CMake, an ignored `.venv` with system site packages, and `pip install --no-build-isolation --no-deps --no-index --no-cache-dir` against the verified local archive. No Python package index or transitive dependency was contacted during installation.
@@ -43,6 +54,6 @@ Read-only commands included `python -c` checks of `sys.version`, bitness and `im
 
 ## Gate and next action
 
-The original PY-09 inventory is complete. D-077 and D-078 subsequently closed the build-tool and installed dlib package prerequisites. PY-09's actual model-file hash checks remain **BLOCKED**. AC-4-01..03/06 and real AC-4-07 cannot pass until the approved weights are available and tested. The label-independent manifest/export tasks can pass without them; verified Person IDs are still needed only for identity-aware criteria.
+The original PY-09 inventory is complete. D-077/D-078/D-079 subsequently verified the build tools, installed dlib package and both official model files. PY-09 is **PASS** for provenance and availability. AC-4-01..03/06 and real AC-4-07 still require actual image inference and gallery/query output tests. Verified Person IDs are needed only for identity-aware criteria.
 
-Root `AGENTS.md` rule 5 required separate permission before installing/downloading dependencies or weights, despite D-071's routine task authorization. The user subsequently approved the official VS 2022 C++ Build Tools x64/CMake route, the PyPI dlib 20.0.1 source archive verified against the hash above, and the two named files from the official dlib model repository. The Build Tools and dlib source-build portions are complete under D-077/D-078. Next, download the two official weights, record their actual compressed/decompressed hashes, then run a bounded real 128-D single-face inference test.
+Root `AGENTS.md` rule 5 required separate permission before installing/downloading dependencies or weights, despite D-071's routine task authorization. The user subsequently approved the official VS 2022 C++ Build Tools x64/CMake route, the PyPI dlib 20.0.1 source archive verified against the hash above, and the two named files from the official dlib model repository. All three setup portions are complete under D-077/D-078/D-079. Next, run a bounded real 128-D single-face inference test on the selected dataset without Person IDs.

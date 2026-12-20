@@ -139,6 +139,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 7 outcome:** D-078's project-grounded review selected a SHA-256-verified official PyPI 20.0.1 source build in an ignored local Python 3.13 x64 environment with pip dependency/index/build isolation disabled. The offline MSVC/CMake build succeeded; the local import/version/API checks and AMD64 extension header passed. Source, wheel and installed extension digests are in `STAGE4_MODEL_PREFLIGHT.md`. Model weights and real inference remain separate Task 8 work.
 
+**Task 8 outcome:** D-079's project-grounded review selected only the two official dlib-models files at pinned repository commit `fd81b6308a6a73d4ce08859eb2f4b628a21e27a2`. Both `.bz2` files were downloaded, extracted with Python's standard-library bz2 and hashed in compressed/decompressed form under ignored local storage. The local dlib five-point predictor and ResNet constructors loaded the extracted files. Exact hashes and sizes are in `STAGE4_MODEL_PREFLIGHT.md`. No image inference or dataset embedding was performed; the next bounded task verifies real 128-D output.
+
 - Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
 - Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.
 - Apply same approved detection/alignment/preprocessing and pretrained model to gallery and query images.

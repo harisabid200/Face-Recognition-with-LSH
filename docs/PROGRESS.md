@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, model preflight, descriptor validation, fake-dlib adapter, official x64 build-tool setup and official dlib source build completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-077/D-078 verify MSVC/CMake/SDK and the local dlib 20.0.1 x64 extension; model weights are still pending. No actual image embedding, dataset benchmark or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS — frozen manifest, synthetic CSV/export, descriptor validation, fake-dlib adapter and approved dlib toolchain/source/weight setup completed.** D-071 approved bounded Stage 4 work with project-grounded subagent decisions. D-077..D-079 verify MSVC/CMake/SDK, the local dlib 20.0.1 x64 extension and both official model weights. No actual image embedding, dataset benchmark or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -25,7 +25,7 @@
 - D-031/D-054 specify the custom Hash Table and packed SignatureKey construction; Stage 2 Task 2 implements/tests the table and bucket storage in `templates/hash_table.hpp`.
 - D-032 specifies the custom Max Heap API, all-candidate build, finite-score validation, deterministic score/index ranking, ownership and top-r extraction; Stage 2 Task 3 implements/tests it in `templates/max_heap.hpp`.
 - D-033 authorizes completing remaining Stage 1 tasks sequentially; D-055 extends bounded autonomous completion to Stage 2. D-034 specifies the Union-Find primitive with path compression, union-by-size and deterministic equal-size ties; Stage 2 Task 4 implements/tests it in `templates/union_find.hpp`.
-- D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. D-077 installed and verified the official VS 2022 x64 MSVC/CMake/SDK prerequisites after explicit user approval. D-078 built the verified official dlib 20.0.1 source in ignored `.venv` and checked the x64 extension/import. Model weights have not been downloaded; actual model output remains unverified.
+- D-035/D-036 select the official dlib 128-D ResNet weights, frontal detector, five-point landmark alignment and `dlib` 20.0.1 source-build route. D-077 installed and verified the official VS 2022 x64 MSVC/CMake/SDK prerequisites after explicit user approval. D-078 built the verified official dlib 20.0.1 source in ignored `.venv` and checked the x64 extension/import. D-079 downloaded/hashed both official weights and loaded their constructors. Actual model output remains unverified.
 - D-037 freezes the label-independent 8,000/1,000/1,000 CelebA gallery/validation/final-test image selection. The deterministic rule, source CSV hash and selected-list hashes are in `DATASET_VALIDATION.md`; no Person IDs are available or inferred.
 - D-038 freezes the versioned offline gallery CSV and Python-derived opaque Face ID rule. Source/image references and any future verified Person IDs stay in Python metadata; C++ imports only IDs and 128-D vectors. The C++ importer and D-073 synthetic Python exporter round trip are implemented; real embedding export remains for later Stage 4 work.
 - D-039/D-040 freeze versioned counted ASCII pipe framing, serialized requests, configurable 300s startup/60s search deadlines, no current-query retry and later-request worker restart. No IPC source exists yet.
@@ -43,7 +43,7 @@
 ## Blocking facts/questions
 
 1. The extracted directory contains no Person ID mapping. The user approved the label-independent path for Stage 1 Task 1 and the remaining Stage 1 sequence under D-033. Label-dependent splits, person metrics, unknown-person validation and ground-truth cluster evaluation remain blocked pending valid annotations. The original ZIP has not been inspected.
-2. dlib model/detector/preprocessing and official source package are selected. D-077/D-078 closed the Windows x64 build-tool and dlib-source prerequisites under the user's explicit setup approval. The approved model downloads, actual weight-file hashes and verified 128-D output remain required before inference claims.
+2. dlib model/detector/preprocessing and official source package are selected. D-077..D-079 closed the Windows x64 build-tool, dlib-source and official weight prerequisites under the user's explicit setup approval. Verified 128-D output and identical real gallery/query processing remain required before inference claims.
 3. Reassess the approved initial `mingw32` toolchain for the final dataset-scale workload before running it; any additional C++/C facility needs explicit approval before use. All four custom structure primitives and the Stage 2 gate pass; dataset-scale suitability is a later-stage preflight.
 4. Gaussian hyperplanes, grid/seeds/r=5 neighbour metrics, timing/repeats/warm-ups, storage/aggregation/run order, validation Pareto reporting and optimized-build preflight are approved by D-041..D-045. The MinGW 32-bit target's final full-gallery suitability remains unverified; a single runtime default awaits a later quality/speed preference.
 5. D-046..D-053 approve label-independent Union-Find pair/edge/tau/build, raw top-hit members, requested-build failure and unverified/confidence-gated display. Identity-aware tau and known/unknown confidence calibration remain blocked without valid labels, an approved split and an objective. No unlabeled group is a verified same-person identity.
@@ -57,7 +57,7 @@
 | 1 — freeze specification/foundation | PASS | D-026..D-053 resolve the approved label-independent contracts; AC-1-01..09 pass at specification level. Identity-aware evaluation remains separately blocked without valid labels. No DSA implementation. |
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
 | 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
-| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075/D-076 validate the frozen manifest, synthetic D-038 round trip, descriptor boundary and fake-dlib image path. D-074/PY-09A documented initial prerequisites; D-077/D-078 verified official x64 build tools and local dlib source build. AC-4-02/03/05/06/07 have partial or synthetic evidence. Actual inference and identity-aware criteria remain open. |
+| 4 — Python embedding pipeline | IN PROGRESS | D-071 authorizes bounded tasks; D-072/D-073/D-075/D-076 validate the frozen manifest, synthetic D-038 round trip, descriptor boundary and fake-dlib image path. D-074/PY-09A documented initial prerequisites; D-077..D-079 verified official x64 build tools, local dlib source build and both weights. AC-4-02/03/05/06/07 have partial or synthetic evidence. Actual inference and identity-aware criteria remain open. |
 | 5 — Python/C++ integration | BLOCKED | Offline CSV and D-039/D-040 pipe/lifecycle contracts approved; Stage 5 implementation awaits earlier gates. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
@@ -65,6 +65,12 @@
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-20 — Stage 4 Task 8: official dlib model weights
+
+- **Stage/status: IN PROGRESS; Task 8 PASS.** D-079's project-grounded subagent selected the official five-point predictor and ResNet weight files, pinned to observed dlib-models commit `fd81b6308a6a73d4ce08859eb2f4b628a21e27a2`. Both `.bz2` archives and extracted `.dat` files were written under ignored `local_assets/models/` with no partial published file. Exact source URLs, sizes and SHA-256 hashes are in `STAGE4_MODEL_PREFLIGHT.md`. No other model or package was added.
+- **Tests/commands:** `git ls-remote https://github.com/davisking/dlib-models.git HEAD` pinned the commit; `Get-FileHash -Algorithm SHA256` checked all four files; `python local_assets\models\extract_models.py` streamed and validated both bz2 files; `.venv\Scripts\python.exe -c` loaded each extracted model with the corresponding dlib constructor. Four file hash/size and two constructor checks passed (6/6), failed 0, skipped 0; `git diff --check` passed. No dataset image was read.
+- **Acceptance:** PY-09 source/toolchain/weight availability and provenance PASS. AC-4-01..03/06 and real AC-4-07 remain pending until real inference and export tests; Person IDs remain absent and are not needed for those label-independent checks. Only Markdown was changed; archives and models remain ignored and local.
 
 ### 2026-12-20 — Stage 4 Task 7: official dlib 20.0.1 source build
 
