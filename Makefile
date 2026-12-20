@@ -32,8 +32,14 @@ RAW_GROUP_EXE := test_raw_group.exe
 RAW_GROUP_FAILURE_EXE := test_raw_group_failure.exe
 ENGINE_INTEGRATION_EXE := test_engine_integration.exe
 EXPORT_ROUNDTRIP_EXE := test_gallery_export_roundtrip.exe
+REAL_IMPORT_EXE := check_real_gallery_import.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration build-gallery-export-roundtrip
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration build-gallery-export-roundtrip build-real-gallery-import
+
+build-real-gallery-import: $(REAL_IMPORT_EXE)
+
+$(REAL_IMPORT_EXE): tests/check_real_gallery_import.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp
+	$(CXX) $(CXXFLAGS) tests/check_real_gallery_import.cpp cpp/gallery_import.cpp -o $@
 
 build-gallery-export-roundtrip: $(EXPORT_ROUNDTRIP_EXE)
 
