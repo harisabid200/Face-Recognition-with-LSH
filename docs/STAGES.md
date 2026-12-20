@@ -171,6 +171,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 2 outcome:** D-087/D-088 add an optional explicit tau with a required opaque gallery CSV digest key, and build predicted Union-Find components before READY when requested. Invalid tau/key or a failed requested build produces no READY; absence of tau retains the ready search path without components. Four focused synthetic tests cover finite thresholds, numeric edge cases, key rules and injected component-build failure; the existing seven component cases and CLUST-20 failure case pass. The later Python client must verify the audit/file digest and pass its key, and SEARCH framing remains a separate task.
 
+**Task 3 outcome:** D-089's standalone `cpp/search_request.hpp/.cpp` parses raw D-039 SEARCH line content into an owned 128-D request without running search or touching the worker loop. REQ-01..07 pass for byte/field limits, request ID/mode/r, finite decimal and shared cosine-norm validation, typed errors and unchanged output on failure. Worker SEARCH execution/response framing and Windows pipe-byte behavior remain separate Stage 5 tasks.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.

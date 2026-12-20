@@ -35,8 +35,15 @@ EXPORT_ROUNDTRIP_EXE := test_gallery_export_roundtrip.exe
 REAL_IMPORT_EXE := check_real_gallery_import.exe
 WORKER_EXE := sfr_worker.exe
 WORKER_GROUP_FAILURE_EXE := test_worker_group_failure.exe
+SEARCH_REQUEST_TEST_EXE := test_search_request.exe
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration build-gallery-export-roundtrip build-real-gallery-import build-worker build-worker-group-failure
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration test-search-request build-gallery-export-roundtrip build-real-gallery-import build-worker build-worker-group-failure
+
+test-search-request: $(SEARCH_REQUEST_TEST_EXE)
+	.\$(SEARCH_REQUEST_TEST_EXE)
+
+$(SEARCH_REQUEST_TEST_EXE): tests/test_search_request.cpp cpp/search_request.cpp cpp/search_request.hpp cpp/cosine.cpp cpp/cosine.hpp cpp/gallery_record.hpp
+	$(CXX) $(CXXFLAGS) tests/test_search_request.cpp cpp/search_request.cpp cpp/cosine.cpp -o $@
 
 build-worker-group-failure: $(WORKER_GROUP_FAILURE_EXE)
 

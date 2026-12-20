@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086/D-087/D-088 give the persistent C++ worker gallery/index startup, optional transactional predicted components and READY/QUIT behavior. SEARCH framing and Python process ownership remain later tasks. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086/D-087/D-088 give the persistent C++ worker gallery/index startup, optional transactional predicted components and READY/QUIT behavior; D-089 adds a standalone SEARCH request parser. Worker SEARCH execution/result framing and Python process ownership remain later tasks. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
 
 ## Confirmed design decisions
 
@@ -58,13 +58,19 @@
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
 | 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
 | 4 — Python embedding pipeline | IN PROGRESS | D-084/PY-14 completed and verified the full 10,000-image label-independent path; AC-4-01..03/05..08/10 and the Face ID part of 04 have evidence. AC-4-04's Person ID portion and AC-4-09's identity partitions remain blocked without valid labels. D-085 approved Stage 5's label-independent path. |
-| 5 — Python/C++ integration | IN PROGRESS | D-085 authorizes bounded Stage 5 tasks. D-086/D-087 Tasks 1/2 cover C++ persistent startup, real gallery import/index, optional transactional tau grouping and READY/QUIT; SEARCH and Python client remain. |
+| 5 — Python/C++ integration | IN PROGRESS | D-085 authorizes bounded Stage 5 tasks. D-086/D-087 Tasks 1/2 cover C++ persistent startup, real gallery import/index, optional transactional tau grouping and READY/QUIT; D-089 Task 3 adds standalone request parsing. Worker SEARCH/result framing and Python client remain. |
 | 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
 | 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
 | 8 — K/L evaluation and group assessment | BLOCKED | Label-independent grid, metrics, timing, accounted storage, validation Pareto, optimized-build preflight and predicted grouping contracts approved; actual runs await earlier gates. Identity evaluation remains blocked without labels. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
 
 ## Session log
+
+### 2026-12-20 — Stage 5 Task 3: standalone SEARCH request parser
+
+- **Stage/status: IN PROGRESS; Task 3 PASS on raw synthetic lines.** D-089's project-grounded decision agent selected a separate parser boundary before live worker wiring. `cpp/search_request.hpp/.cpp` validates raw line length/ASCII/132 fields, positive uint64 request ID, LSH/EXACT mode, r<=gallery count and 128 finite D-038-compatible decimal tokens. It uses the shared D-051 vector preflight, reports typed D-039 parse errors with a recoverable ID and preserves prior output on failure. The review agent found no contract defect and suggested the added finite squared-norm overflow case. No runtime SEARCH response or Person ID was added.
+- **Tests/commands:** `mingw32-make test-search-request` compiled without warnings and passed REQ-01..07 (**7/7**, 0 failed, 0 skipped), including the exact 4,095-content-byte boundary, malformed fields, nonfinite/underflow/zero-norm/overflow vectors and output preservation. `mingw32-make test-engine-integration` passed ENGINE-01. With `$env:RUN_CELEBA_ARTIFACT_TESTS='1'`, `.venv\Scripts\python.exe -m unittest discover -s tests -p test_worker_*.py -q` passed 12/12, failed 0, skipped 0. `git diff --check` passed.
+- **Acceptance:** The standalone request-validation portion of IPC-02/04 has evidence, but neither IPC criterion is claimed complete until the worker uses it and sends counted results. AC-5-02/05/06 remain open. The parser's explicit byte length cannot prove the Windows worker's physical pipe-byte cap; that must be resolved at worker integration. Allocation failure within small bounded token strings is not yet a typed parser result, and final worker failure handling remains later scope.
 
 ### 2026-12-20 — Stage 5 Task 2: optional tau component startup
 
