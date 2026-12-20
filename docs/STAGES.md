@@ -137,6 +137,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 6 outcome:** D-077's project-grounded review selected the explicit official VS 2022 x64 MSVC/CMake/Windows SDK installation route under the user's dependency approval. The signed Microsoft bootstrapper returned exit 0; `vswhere` found every requested component, and the x64 developer environment compiled and ran a C++17 smoke program. Actual versions, installer SHA-256 and drive-space readings are in `STAGE4_MODEL_PREFLIGHT.md`. This closes the toolchain prerequisite only; dlib and model weights are the next separate approved setup tasks.
 
+**Task 7 outcome:** D-078's project-grounded review selected a SHA-256-verified official PyPI 20.0.1 source build in an ignored local Python 3.13 x64 environment with pip dependency/index/build isolation disabled. The offline MSVC/CMake build succeeded; the local import/version/API checks and AMD64 extension header passed. Source, wheel and installed extension digests are in `STAGE4_MODEL_PREFLIGHT.md`. Model weights and real inference remain separate Task 8 work.
+
 - Read approved CelebA slice and any verified identity metadata. Explicitly approved label-independent image/embedding work may proceed without Person IDs; identity-aware splits and validation remain blocked until valid annotations exist.
 - Build image-disjoint gallery/validation/query manifest, including known/unknown identity partitions only where verified labels permit.
 - Apply same approved detection/alignment/preprocessing and pretrained model to gallery and query images.
