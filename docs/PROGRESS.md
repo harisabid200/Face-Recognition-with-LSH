@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-093 give the persistent C++ worker gallery/index startup, SEARCH parsing/execution and live framing; D-094 adds standalone Python response decoding. Python process ownership remains a later task. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-093 give the persistent C++ worker gallery/index startup, SEARCH parsing/execution and live framing; D-094/D-095 add standalone Python response decoding and request encoding. Python process ownership remains a later task. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-20 — Stage 5 Task 8: pure Python SEARCH request encoder
+
+- **Stage/status: IN PROGRESS; Task 8 PASS on synthetic and one-shot live-worker fixtures.** D-095 encodes only request ID/mode/r and 128 validated finite binary64 coordinates as a bounded 132-field ASCII/LF byte line. It applies D-051-compatible norm preflight and `.17g` formatting, with no Person ID, image path or search algorithm.
+- **Tests:** `python -m unittest tests.test_search_request_protocol -v` passed PYREQ-01..05 **5/5**, failed **0**, skipped **0**. PYREQ-05 passed through the live C++ worker and D-094 decoder on a synthetic 3-record gallery. A project-grounded review found a non-string mode equality edge case, which was fixed and covered by PYREQ-02. `python -m unittest discover -s tests -p 'test_*.py' -q` then passed **70/76**, failed **0**, skipped **6** opt-in real-asset cases.
+- **Acceptance:** Request encoding and C++ parser compatibility have direct evidence toward AC-5-02/06. Persistent Python process reuse, deadline/restart/error handling remain open.
 
 ### 2026-12-20 — Stage 5 Task 7: pure Python counted response decoder
 

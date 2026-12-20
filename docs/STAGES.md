@@ -181,6 +181,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 7 outcome:** D-094 adds a pure-Python counted response decoder, independently tested against valid raw LSH/EXACT/no-hit/large-group and malformed ID/count/score/group/line cases. It validates expected configuration and frozen Face ID membership without any process, image, Person ID or service confidence. Python worker ownership and request/lifecycle handling remain later bounded Stage 5 tasks.
 
+**Task 8 outcome:** D-095 adds a pure-Python 132-field SEARCH encoder that validates ID/mode/r/128-D vector and returns bounded ASCII/LF bytes. PYREQ-01..05 pass, including a one-shot encoded request through the live C++ worker and D-094 decoder. Persistent Python process ownership, deadlines and restart remain later Stage 5 tasks.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.
