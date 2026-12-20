@@ -34,6 +34,7 @@
 /sfr_worker.exe
 /test_worker_group_failure.exe
 /test_search_request.exe
+/test_response_protocol.exe
 __pycache__/
 *.pyc
 /local_assets/

@@ -285,6 +285,13 @@ Stage 3 Task 5 collector cases:
 | REQ-05 | Valid signed/exponent decimal and optional terminal CR | Accepted as D-039 raw content with full-token parsing. |
 | REQ-06 | Valid 4,095-byte content versus 4,096-byte content before LF | First is accepted if fields are valid; second is `BAD_REQUEST`. This tests raw parser input only, not Windows pipe physical bytes. |
 | REQ-07 | Embedded NUL/CR, non-ASCII or null input | `BAD_REQUEST`, preserving prior output and reporting a recoverable ID when possible. |
+| RESP-01 | D-090 synthetic LSH ranked matches and ordered group | Exact counted RESULT/MATCH/PHOTO/END ASCII/LF frame with request ID, actual K/L, candidate/comparison counts, caller algorithm nanoseconds and every member. |
+| RESP-02 | Exact result with no tau | K=L=0, finite score, ranked match and zero group members in a complete frame. |
+| RESP-03 | Empty raw LSH result | Zero ranked/group rows and a matching END; no invented fallback inside C++. |
+| RESP-04 | Synthetic 1,000-member component | All PHOTO rows are emitted once in gallery order after the ranked rows; `r` limits matches only. |
+| RESP-05 | Corrupt ranked index/duplicate/nonfinite/out-of-range score or missing/duplicate/unknown/out-of-order PHOTO ID | Transactional encoder rejects input and leaves previous output unchanged. |
+| RESP-06 | Wrong mode-specific K/L, exact counts or request ID | No malformed success frame is published. |
+| RESP-07 | Typed error codes and request ID zero | Approved ERROR line is emitted; ID 0 is allowed only with BAD_REQUEST; unknown code leaves prior output unchanged. |
 | API-01 | `GET /health` with ready/unready worker | Reports Python/worker readiness and accepted gallery count without local paths. |
 | API-02 | Valid JPEG/PNG multipart upload with mode/r defaults and explicit values | Thin route returns the service result; fresh embedding runs once, `LSH`/r=5 defaults apply, and r must be in 1..50 and at most accepted gallery count. |
 | API-03 | Oversize, unsupported media, corrupt/no-face/multi-face image, bad parameter and worker failure fixtures | Stable `{code,message}` body uses approved 400/413/415/422/503/504/500 mapping; no traceback or path disclosure. |
