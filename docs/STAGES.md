@@ -191,13 +191,15 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 11 outcome:** D-099 adds later-request recovery after a failed query, failed startup or worker exit between requests. A replacement must pass the same frozen gallery digest/Face ID and READY checks before a new query is sent; the failed query is never retried. PYRESTART-01..06 cover query failure, timeout, bad replacement READY, changed bundle, concurrent later callers, never-started state and explicit close. The label-independent Stage 5 integration path is ready for its acceptance review; Stage 6 remains a separate user gate.
 
+**Gate status:** Stage 5 **PASS** under D-100. AC-5-01..06 have passing IPC evidence in `docs/PROGRESS.md`, including startup against the actual 7,750-record gallery. Stage 6 application-service tests remain in Stage 6; its separate user approval has not been given.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.
 - Send only 128-D query vector plus approved options, never ground-truth Person ID.
 - Verify multiple sequential queries reuse the index.
 
-**Exit:** IPC and end-to-end service-level integration tests pass; user approves Stage 6.
+**Exit:** Stage 5 IPC integration tests and AC-5-01..06 pass. Application-service integration tests belong to Stage 6. User approval is required before Stage 6 begins.
 
 ## Stage 6 — Python application service
 

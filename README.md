@@ -1,10 +1,10 @@
 # Scalable Face Recognition Using Smart Hashing
 
-This repository contains the project specifications, four custom C++ DSA structures, a standalone C++ gallery/search engine, and the approved Python embedding pipeline. The label-independent Stage 4 run persisted 9,688 accepted 128-D vectors. Stage 5 Python/C++ integration is in progress; the local API remains later work.
+This repository contains the project specifications, four custom C++ DSA structures, a standalone C++ gallery/search engine, and the approved Python embedding pipeline. The label-independent Stage 4 run persisted 9,688 accepted 128-D vectors. Stage 5 Python/C++ integration passed its IPC gate; the application service and local API remain later work.
 
 ## Current entry point
 
-Stages 0, 1, 2 and 3 are complete. Stage 4's label-independent image/embedding path is complete, while its identity criteria remain blocked without verified Person IDs. The user approved Stage 5 under D-085; the C++ worker handles persistent SEARCH, and Python has strict request/response codecs, startup/QUIT, sequential raw SEARCH and later-request recovery. The Stage 5 acceptance review is next. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before each bounded task. Stage 6 still needs a separate gate.
+Stages 0, 1, 2, 3 and 5 passed their applicable gates. Stage 4's label-independent image/embedding path is complete, while its identity criteria remain blocked without verified Person IDs. The C++ worker handles persistent SEARCH, and Python has strict request/response codecs, startup/QUIT, sequential raw SEARCH and later-request recovery. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before each bounded task. Stage 6 still needs separate approval.
 
 Project GitHub remote: `https://github.com/harisabid200/Face-Recognition-with-LSH`, branch `main`. Completed work is committed with a relevant message and pushed after review, as required by root `AGENTS.md`. Dataset images, identity labels, embeddings and model weights remain outside commits unless separately approved.
 
@@ -58,4 +58,4 @@ project-root/
 
 ## Status
 
-Stage 5 is in progress. Run `mingw32-make build-worker smoke test-engine-integration test-search-executor` for representative C++ checks and `python -m unittest discover -s tests -p 'test_*.py' -q` for the Python suite. Generated test executables go to ignored `tests/bin/`; the runtime `sfr_worker.exe` remains at the root. Evidence and limitations are in `docs/PROGRESS.md`.
+Stage 5 passed its IPC gate. Run `mingw32-make build-worker smoke test-engine-integration test-search-executor` for representative C++ checks and `python -m unittest discover -s tests -p 'test_*.py' -q` for the Python suite. Generated test executables go to ignored `tests/bin/`; the runtime `sfr_worker.exe` remains at the root. Evidence and limitations are in `docs/PROGRESS.md`.
