@@ -12,7 +12,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Current gate (2026-12-22):** Stage 3 PASS under D-059; Stage 4's label-independent path completed D-084/PY-14, while AC-4-04's Person ID portion and AC-4-09 remain BLOCKED without valid labels. Stage 5 passed under D-100. The user approved Stage 6's bounded agentic sequence as D-101; D-102's gallery catalog is the first tested task. Stage 7 retains its own user gate; no identity confidence or benchmark claim is unblocked.
 
-**Stage 6 fallback wording conflict (awaiting user answer):** `docs/PROJECT_CONTEXT.md` says no exact fallback is approved, but its next line and accepted D-052 approve an exact fallback at the Python service only when a normal LSH application search has no candidates. Recommendation, not an approved edit: clarify that raw C++ LSH and benchmark results have no fallback, while preserving the separately marked D-052 service fallback. Do not implement fallback until the user resolves this wording.
+**Stage 6 fallback wording conflict (resolved as D-103):** The user approved clarifying that raw C++ LSH and benchmark observations have no internal fallback, while D-052's separately marked Python service EXACT request remains approved for an empty normal LSH application result.
 
 **Stage 5 exit conflict (resolved as D-100):** The user approved aligning Stage 5 exit with its IPC acceptance criteria. Application-service integration tests remain in Stage 6. This clarification closes Stage 5; it does not authorize Stage 6 work.
 

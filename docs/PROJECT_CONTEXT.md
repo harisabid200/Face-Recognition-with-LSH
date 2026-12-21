@@ -73,7 +73,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - Concatenate bits in a fixed documented order to form the key.
 - Each custom hash-table key points to a bucket of face-record references/indices.
 - Query each table's exact matching bucket, merge candidates, deduplicate Face IDs, cosine-score candidates and rank with custom Max Heap.
-- No neighboring-bucket probing or exact fallback is approved.
+- No neighboring-bucket probing or fallback is performed inside raw C++ LSH search. D-052 separately approves a Python application-service EXACT request when a normal LSH search returns no candidates; raw LSH benchmark results remain unchanged.
 - D-041 approves independent `N(0,I_128)` normals using the named C++ generator, caller-supplied 64-bit seed, table/hyperplane/component draw order and bit-j packing. This is theoretically appropriate for cosine LSH, not a measured claim of optimality for this slice.
 - D-031 approves an owned packed-bit key that supports more than 64 bits and a separate-chaining collision policy. D-042 fixes benchmark K/L grid and seeds; D-052 fixes explicit exact fallback for an empty normal LSH candidate set while preserving raw benchmark results.
 

@@ -2,7 +2,12 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102 adds the first bounded Stage 6 service prerequisite: safe artifact-backed gallery photo resolution. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. The approved service fallback has a conflicting older sentence in `docs/PROJECT_CONTEXT.md`; user clarification is pending before fallback implementation. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102 adds the first bounded Stage 6 service prerequisite: safe artifact-backed gallery photo resolution. D-103 resolves the stale fallback wording without changing the approved D-052 service policy. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 6 fallback contract clarification
+
+- **Stage/status: IN PROGRESS; documentation clarification PASS.** D-103 records the user's answer: no neighboring-bucket probing or exact fallback occurs inside raw C++ LSH; a separate Python service EXACT request is approved only for an empty normal application LSH result. Raw benchmark results stay unchanged.
+- **Verification:** Targeted cross-document search and `git diff --check` were used; no source code or tests changed in this bounded documentation task.
 
 ### 2026-12-22 — Stage 6 Task 1: gallery photo catalog
 
