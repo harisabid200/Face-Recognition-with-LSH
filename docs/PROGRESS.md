@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100.** D-085 authorized bounded Stage 5 tasks with project-grounded agent review. D-086..D-093 give the persistent C++ worker gallery/index startup, SEARCH parsing/execution and live framing; D-094/D-095 add Python response decoding and request encoding; D-096/D-099 add Python startup, raw sequential SEARCH and later-request recovery. The user resolved the Stage 5 exit wording: service-level integration tests belong to Stage 6, whose gate still needs separate approval. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102 adds the first bounded Stage 6 service prerequisite: safe artifact-backed gallery photo resolution. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. The approved service fallback has a conflicting older sentence in `docs/PROJECT_CONTEXT.md`; user clarification is pending before fallback implementation. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 6 Task 1: gallery photo catalog
+
+- **Stage/status: IN PROGRESS; Task 1 PASS on synthetic fixtures.** D-101 records the user's Stage 6 agentic-sequence authorization. D-102 adds accepted-gallery-only catalog construction from a verified artifact bundle and current contained-file checks on every Face ID resolution. Internal typed errors distinguish invalid catalog, unknown ID, unavailable photo and root escape; no HTTP, query embedding, worker call, fallback or Person ID was added.
+- **Tests:** Test-first `python -m unittest tests.test_gallery_catalog -q` failed as expected before `python/gallery_catalog.py` existed. An initial temporary-directory fixture was blocked by Windows permissions; six verified empty test directories were removed. A nested bundle fixture then failed the existing publisher's direct-child rule and was corrected. `python -m unittest tests.test_gallery_catalog tests.test_embedding_artifacts -q` passed **14/14**, failed **0**, skipped **0**. CAT-04 uses an actual symlink when available and a deterministic resolve mock when Windows disallows symlink creation.
+- **Acceptance:** AC-6-03/SERVICE-03 mapping prerequisite has focused evidence. Full service orchestration, runtime query inference, unverified result display, fallback and Stage 6 gate remain open. The unresolved D-052 wording conflict does not affect this catalog task.
 
 ### 2026-12-22 — Stage 5 acceptance review
 

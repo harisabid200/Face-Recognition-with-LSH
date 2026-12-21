@@ -388,6 +388,12 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 
 | ID | Test | Expected |
 |---|---|---|
+| CAT-01 | Construct catalog from a strict synthetic artifact bundle | Only accepted gallery Face IDs resolve in frozen order to the correct relative references and contained existing files. |
+| CAT-02 | Rejected gallery, query or unknown Face ID | No photo resolves; typed UNKNOWN_FACE_ID is returned. |
+| CAT-03 | Gallery photo deleted after catalog construction | Per-request resolution reports PHOTO_UNAVAILABLE. |
+| CAT-04 | Photo symlink or resolved path escapes configured root | Per-request resolution reports PHOTO_OUTSIDE_ROOT; use a deterministic resolve fixture if Windows symlink creation is unavailable. |
+| CAT-05 | Missing image root or tampered artifact bundle | Catalog construction fails with typed INVALID_CATALOG before lookup. |
+| CAT-06 | Unsafe audit image reference | Strict artifact validation blocks catalog construction. |
 | SERVICE-01 | Service receives valid query image | Calls approved embedding pipeline exactly once then C++ client |
 | SERVICE-02 | Query embedding passed to C++ | Exactly 128 finite values; no Person ID field |
 | SERVICE-03 | C++ returns ranked/group Face IDs | Service resolves IDs to gallery photo references accurately |

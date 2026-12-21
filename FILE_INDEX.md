@@ -107,6 +107,11 @@
 - `tests/test_search_request_protocol.py`, `tests/test_response_protocol.py` — Python pipe codec fixtures, including one-shot live worker round trip.
 - `tests/bin/` — ignored local output directory for 37 generated test/smoke/importer executables; `sfr_worker.exe` is the separate runtime worker at root.
 
+## Stage 6 implementation and checks
+
+- `python/gallery_catalog.py` — verified accepted-gallery Face ID to relative image reference and contained local file resolver.
+- `tests/test_gallery_catalog.py` — synthetic CAT-01..06 catalog, safety and artifact-integrity fixtures.
+
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.
 - `cpp/AGENTS.md` — standalone C++ engine and IPC responsibilities.
