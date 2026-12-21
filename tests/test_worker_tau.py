@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKER = ROOT / "sfr_worker.exe"
-FAILURE_WORKER = ROOT / "test_worker_group_failure.exe"
+FAILURE_WORKER = ROOT / "tests" / "bin" / "test_worker_group_failure.exe"
 TEST_TEMP_ROOT = ROOT / "local_assets" / "test_artifacts"
 KEY = "a" * 64
 

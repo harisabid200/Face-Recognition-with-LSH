@@ -1,19 +1,19 @@
 # Scalable Face Recognition Using Smart Hashing
 
-This repository contains the project specifications, four custom C++ DSA structures and a standalone C++ gallery/search engine. Its importer, production LSH index, raw LSH/exact search and predicted Union-Find group output pass independent component tests and a synthetic full-path C++ integration fixture. Stage 4 Python image preparation is in progress; the local API remains later work.
+This repository contains the project specifications, four custom C++ DSA structures, a standalone C++ gallery/search engine, and the approved Python embedding pipeline. The label-independent Stage 4 run persisted 9,688 accepted 128-D vectors. Stage 5 Python/C++ integration is in progress; the local API remains later work.
 
 ## Current entry point
 
-Stages 0, 1, 2 and 3 are complete. Stage 4 is in progress under D-071's bounded agentic sequence. Its completed tasks validate the frozen CelebA manifest, synthetic offline gallery CSV round trip, shared 128-D descriptor boundary and a fake-dlib image adapter; D-074 records the model/build preflight. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md`, `docs/PROGRESS.md` and `docs/STAGE4_MODEL_PREFLIGHT.md` before the next bounded task. Stage 5 requires separate approval.
+Stages 0, 1, 2 and 3 are complete. Stage 4's label-independent image/embedding path is complete, while its identity criteria remain blocked without verified Person IDs. The user approved Stage 5 under D-085; the C++ worker now handles persistent SEARCH, and Python has strict request/response codecs plus verified worker startup/QUIT. Python SEARCH lifecycle and recovery are next. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before each bounded task. Stage 6 still needs a separate gate.
 
 Project GitHub remote: `https://github.com/harisabid200/Face-Recognition-with-LSH`, branch `main`. Completed work is committed with a relevant message and pushed after review, as required by root `AGENTS.md`. Dataset images, identity labels, embeddings and model weights remain outside commits unless separately approved.
 
 ## Confirmed decisions
 
 - Project: **Scalable Face Recognition Using Smart Hashing**.
-- Dataset source supplied by user: Kaggle `jessicali9530/celeba-dataset`, storage resource/version `29561/37705`. Stage 0 inspected 202,599 extracted images and four CSVs with no identity mapping. D-037 freezes an image-disjoint 8,000/1,000/1,000 label-independent slice; accepted embedding counts await Stage 4.
+- Dataset source supplied by user: Kaggle `jessicali9530/celeba-dataset`, storage resource/version `29561/37705`. Stage 0 inspected 202,599 extracted images and four CSVs with no identity mapping. D-037 freezes an image-disjoint 8,000/1,000/1,000 label-independent slice; Stage 4 accepted 7,750 gallery, 967 validation and 971 final-test embeddings, with every rejection recorded.
 - Output: return the person's gallery photo group on confident identification; otherwise explicitly report no confident identification and show ranked closest available candidates as unconfirmed.
-- Embeddings: D-035/D-036 select official dlib's pretrained 128-dimensional ResNet descriptor, frontal detector and five-point alignment. Model/build installation and actual inference await Stage 4.
+- Embeddings: D-035/D-036 select official dlib's pretrained 128-dimensional ResNet descriptor, frontal detector and five-point alignment. The approved source build and weights were verified, and the frozen image run completed under D-084.
 - Python: face image preprocessing and 128-D embedding extraction for gallery and runtime queries.
 - C++: all identification, LSH, candidate retrieval, cosine ranking, Max Heap, exact-search and Union-Find clustering logic.
 - Custom structures under repository-root `templates/`: Dynamic Array, Hash Table/buckets, Max Heap and Union-Find. All four pass their Stage 2 primitive tests.
@@ -36,7 +36,7 @@ The search contract is dataset-independent for approved 128-D Face ID/embedding 
 
 ## Remaining blockers
 
-Valid identity annotations are absent, so person-level accuracy, calibrated unknown-person rejection and ground-truth cluster quality remain blocked. The official dlib source build/model output and the final dataset-scale suitability of the initial 32-bit MinGW target need later-stage verification. A measured runtime K/L preference and identity-aware threshold objective await their relevant evaluation stages. Current decisions and remaining questions are in `docs/DECISIONS.md` and `docs/OPEN_QUESTIONS.md`.
+Valid identity annotations are absent, so person-level accuracy, calibrated unknown-person rejection and ground-truth cluster quality remain blocked. The final dataset-scale suitability of the initial 32-bit MinGW target needs later-stage verification. A measured runtime K/L preference and identity-aware threshold objective await their relevant evaluation stages. Current decisions and remaining questions are in `docs/DECISIONS.md` and `docs/OPEN_QUESTIONS.md`.
 
 ## Suggested repository layout
 
@@ -51,10 +51,11 @@ project-root/
 ├── cpp/             # standalone C++ engine
 ├── python/          # image/embedding pipeline and app service
 ├── tests/
+│   └── bin/          # ignored generated test executables
 ├── evaluation/      # K/L experiments and report outputs
 └── .agents/skills/  # project-specific Codex skills
 ```
 
 ## Status
 
-Stage 2's Dynamic Array, Hash Table, Max Heap and Union-Find implementations are complete. Stage 3's gallery record, offline importer, LSH signatures and exact-bucket index pass synthetic tests; candidate ranking and the complete engine remain to be built. Run `mingw32-make -B smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index` for the current C++14 regression suite. Evidence and limitations are in `docs/PROGRESS.md`.
+Stage 5 is in progress. Run `mingw32-make build-worker smoke test-engine-integration test-search-executor` for representative C++ checks and `python -m unittest discover -s tests -p 'test_*.py' -q` for the Python suite. Generated test executables go to ignored `tests/bin/`; the runtime `sfr_worker.exe` remains at the root. Evidence and limitations are in `docs/PROGRESS.md`.

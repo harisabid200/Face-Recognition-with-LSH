@@ -46,8 +46,8 @@
 - `templates/union_find.hpp` — D-034 custom parent/size Union-Find with path compression and deterministic union-by-size.
 - `tests/test_union_find.cpp` — deterministic UF-01..12 primitive tests, including reset failure and path inspection.
 - `tests/test_union_find_default.cpp` — isolated smoke check using the production Union-Find allocation path.
-- `Makefile` — approved C++14 smoke and structure/Stage 3 component test targets.
-- `.gitignore` — excludes generated local test executables from Git.
+- `Makefile` — approved C++14 smoke, engine and worker test targets; generated test executables are built under ignored `tests/bin/`.
+- `.gitignore` — excludes generated local test executables and runtime worker from Git.
 
 ## Stage 3 implementation and checks
 - `cpp/gallery_record.hpp` — D-058 dataset-independent opaque Face ID and fixed 128-double record with record-level validation.
@@ -94,7 +94,18 @@
 - `python/embedding_validation.py` — D-075 shared 128-finite-binary64 descriptor validator for later gallery/query inference and current exporter.
 - `tests/test_embedding_validation.py` — synthetic PY-05 dimension/type/finite/binary64 boundary checks.
 - `python/face_embedding.py` — D-076 path-based approved dlib gallery/query image-to-descriptor adapter, with lazy model loading and typed failures.
-- `tests/test_face_embedding.py` — fake-dlib PY-02..05 synthetic control-flow and failure fixtures; real PY-01/PY-06 inference remains pending.
+- `tests/test_face_embedding.py` — fake-dlib PY-02..05 synthetic control-flow and failure fixtures.
+- `tests/test_face_embedding_real.py` — opt-in real dlib inference fixtures; the frozen Stage 4 run is recorded in `docs/STAGE4_DATA_RUN.md`.
+
+## Stage 5 implementation and checks
+
+- `cpp/worker_main.cpp` — persistent local C++ worker with READY/QUIT, bounded SEARCH pipe framing and optional predicted components.
+- `cpp/search_request.hpp/.cpp`, `cpp/search_executor.hpp/.cpp`, `cpp/response_protocol.hpp/.cpp` — raw request parsing, C++ search/group composition and counted response encoding.
+- `python/search_request_protocol.py`, `python/response_protocol.py` — pure Python SEARCH encoder and counted response decoder.
+- `python/worker_client.py` — verified artifact preflight and Python startup/QUIT ownership; SEARCH lifecycle remains later Stage 5 work.
+- `tests/test_worker_startup.py`, `tests/test_worker_tau.py`, `tests/test_worker_search.py`, `tests/test_worker_client.py` — worker startup, live SEARCH and lifecycle failure fixtures.
+- `tests/test_search_request_protocol.py`, `tests/test_response_protocol.py` — Python pipe codec fixtures, including one-shot live worker round trip.
+- `tests/bin/` — ignored local output directory for 37 generated test/smoke/importer executables; `sfr_worker.exe` is the separate runtime worker at root.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

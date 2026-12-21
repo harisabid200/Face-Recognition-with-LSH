@@ -11,7 +11,7 @@ from python.embedding_artifacts import read_artifacts
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "local_assets" / "derived" / "celeba_d037_dlib2001_v1"
-IMPORTER = ROOT / "check_real_gallery_import.exe"
+IMPORTER = ROOT / "tests" / "bin" / "check_real_gallery_import.exe"
 
 
 @unittest.skipUnless(os.environ.get("RUN_CELEBA_ARTIFACT_TESTS") == "1", "real artifacts are opt-in")

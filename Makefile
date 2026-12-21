@@ -1,43 +1,51 @@
 CXX := g++
 CXXFLAGS := -std=c++14 -Wall -Wextra -pedantic
-SMOKE_EXE := toolchain_smoke.exe
-DA_TEST_EXE := test_dynamic_array.exe
-DA_DEFAULT_EXE := test_dynamic_array_default.exe
-HASH_TEST_EXE := test_hash_table.exe
-HASH_DEFAULT_EXE := test_hash_table_default.exe
-HEAP_TEST_EXE := test_max_heap.exe
-HEAP_DEFAULT_EXE := test_max_heap_default.exe
-UF_TEST_EXE := test_union_find.exe
-UF_DEFAULT_EXE := test_union_find_default.exe
-RECORD_TEST_EXE := test_gallery_record.exe
-IMPORT_TEST_EXE := test_gallery_import.exe
-IMPORT_FAILURE_EXE := test_gallery_import_failure.exe
-LSH_SIGNATURE_EXE := test_lsh_signature.exe
-LSH_FAILURE_EXE := test_lsh_signature_failure.exe
-LSH_INDEX_EXE := test_lsh_index.exe
-LSH_INDEX_FAILURE_EXE := test_lsh_index_failure.exe
-CANDIDATE_TEST_EXE := test_candidates.exe
-CANDIDATE_FAILURE_EXE := test_candidates_failure.exe
-COSINE_TEST_EXE := test_cosine.exe
-COSINE_INDEX_EXE := test_cosine_index.exe
-SEARCH_LSH_EXE := test_search_lsh.exe
-SEARCH_LSH_FAILURE_EXE := test_search_lsh_failure.exe
-SEARCH_EXACT_EXE := test_search_exact.exe
-SEARCH_EXACT_FAILURE_EXE := test_search_exact_failure.exe
-PAIR_TEST_EXE := test_co_bucket_pairs.exe
-PAIR_FAILURE_EXE := test_co_bucket_pairs_failure.exe
-GROUP_TEST_EXE := test_predicted_components.exe
-GROUP_FAILURE_EXE := test_predicted_components_failure.exe
-RAW_GROUP_EXE := test_raw_group.exe
-RAW_GROUP_FAILURE_EXE := test_raw_group_failure.exe
-ENGINE_INTEGRATION_EXE := test_engine_integration.exe
-EXPORT_ROUNDTRIP_EXE := test_gallery_export_roundtrip.exe
-REAL_IMPORT_EXE := check_real_gallery_import.exe
+TEST_BIN_DIR := tests/bin
+SMOKE_EXE := $(TEST_BIN_DIR)/toolchain_smoke.exe
+DA_TEST_EXE := $(TEST_BIN_DIR)/test_dynamic_array.exe
+DA_DEFAULT_EXE := $(TEST_BIN_DIR)/test_dynamic_array_default.exe
+HASH_TEST_EXE := $(TEST_BIN_DIR)/test_hash_table.exe
+HASH_DEFAULT_EXE := $(TEST_BIN_DIR)/test_hash_table_default.exe
+HEAP_TEST_EXE := $(TEST_BIN_DIR)/test_max_heap.exe
+HEAP_DEFAULT_EXE := $(TEST_BIN_DIR)/test_max_heap_default.exe
+UF_TEST_EXE := $(TEST_BIN_DIR)/test_union_find.exe
+UF_DEFAULT_EXE := $(TEST_BIN_DIR)/test_union_find_default.exe
+RECORD_TEST_EXE := $(TEST_BIN_DIR)/test_gallery_record.exe
+IMPORT_TEST_EXE := $(TEST_BIN_DIR)/test_gallery_import.exe
+IMPORT_FAILURE_EXE := $(TEST_BIN_DIR)/test_gallery_import_failure.exe
+LSH_SIGNATURE_EXE := $(TEST_BIN_DIR)/test_lsh_signature.exe
+LSH_FAILURE_EXE := $(TEST_BIN_DIR)/test_lsh_signature_failure.exe
+LSH_INDEX_EXE := $(TEST_BIN_DIR)/test_lsh_index.exe
+LSH_INDEX_FAILURE_EXE := $(TEST_BIN_DIR)/test_lsh_index_failure.exe
+CANDIDATE_TEST_EXE := $(TEST_BIN_DIR)/test_candidates.exe
+CANDIDATE_FAILURE_EXE := $(TEST_BIN_DIR)/test_candidates_failure.exe
+COSINE_TEST_EXE := $(TEST_BIN_DIR)/test_cosine.exe
+COSINE_INDEX_EXE := $(TEST_BIN_DIR)/test_cosine_index.exe
+SEARCH_LSH_EXE := $(TEST_BIN_DIR)/test_search_lsh.exe
+SEARCH_LSH_FAILURE_EXE := $(TEST_BIN_DIR)/test_search_lsh_failure.exe
+SEARCH_EXACT_EXE := $(TEST_BIN_DIR)/test_search_exact.exe
+SEARCH_EXACT_FAILURE_EXE := $(TEST_BIN_DIR)/test_search_exact_failure.exe
+PAIR_TEST_EXE := $(TEST_BIN_DIR)/test_co_bucket_pairs.exe
+PAIR_FAILURE_EXE := $(TEST_BIN_DIR)/test_co_bucket_pairs_failure.exe
+GROUP_TEST_EXE := $(TEST_BIN_DIR)/test_predicted_components.exe
+GROUP_FAILURE_EXE := $(TEST_BIN_DIR)/test_predicted_components_failure.exe
+RAW_GROUP_EXE := $(TEST_BIN_DIR)/test_raw_group.exe
+RAW_GROUP_FAILURE_EXE := $(TEST_BIN_DIR)/test_raw_group_failure.exe
+ENGINE_INTEGRATION_EXE := $(TEST_BIN_DIR)/test_engine_integration.exe
+EXPORT_ROUNDTRIP_EXE := $(TEST_BIN_DIR)/test_gallery_export_roundtrip.exe
+REAL_IMPORT_EXE := $(TEST_BIN_DIR)/check_real_gallery_import.exe
 WORKER_EXE := sfr_worker.exe
-WORKER_GROUP_FAILURE_EXE := test_worker_group_failure.exe
-SEARCH_REQUEST_TEST_EXE := test_search_request.exe
-RESPONSE_TEST_EXE := test_response_protocol.exe
-SEARCH_EXECUTOR_EXE := test_search_executor.exe
+WORKER_GROUP_FAILURE_EXE := $(TEST_BIN_DIR)/test_worker_group_failure.exe
+SEARCH_REQUEST_TEST_EXE := $(TEST_BIN_DIR)/test_search_request.exe
+RESPONSE_TEST_EXE := $(TEST_BIN_DIR)/test_response_protocol.exe
+SEARCH_EXECUTOR_EXE := $(TEST_BIN_DIR)/test_search_executor.exe
+
+TEST_EXES := $(SMOKE_EXE) $(DA_TEST_EXE) $(DA_DEFAULT_EXE) $(HASH_TEST_EXE) $(HASH_DEFAULT_EXE) $(HEAP_TEST_EXE) $(HEAP_DEFAULT_EXE) $(UF_TEST_EXE) $(UF_DEFAULT_EXE) $(RECORD_TEST_EXE) $(IMPORT_TEST_EXE) $(IMPORT_FAILURE_EXE) $(LSH_SIGNATURE_EXE) $(LSH_FAILURE_EXE) $(LSH_INDEX_EXE) $(LSH_INDEX_FAILURE_EXE) $(CANDIDATE_TEST_EXE) $(CANDIDATE_FAILURE_EXE) $(COSINE_TEST_EXE) $(COSINE_INDEX_EXE) $(SEARCH_LSH_EXE) $(SEARCH_LSH_FAILURE_EXE) $(SEARCH_EXACT_EXE) $(SEARCH_EXACT_FAILURE_EXE) $(PAIR_TEST_EXE) $(PAIR_FAILURE_EXE) $(GROUP_TEST_EXE) $(GROUP_FAILURE_EXE) $(RAW_GROUP_EXE) $(RAW_GROUP_FAILURE_EXE) $(ENGINE_INTEGRATION_EXE) $(EXPORT_ROUNDTRIP_EXE) $(REAL_IMPORT_EXE) $(WORKER_GROUP_FAILURE_EXE) $(SEARCH_REQUEST_TEST_EXE) $(RESPONSE_TEST_EXE) $(SEARCH_EXECUTOR_EXE)
+
+$(TEST_EXES): | $(TEST_BIN_DIR)
+
+$(TEST_BIN_DIR):
+	if not exist "$(subst /,\,$(TEST_BIN_DIR))" mkdir "$(subst /,\,$(TEST_BIN_DIR))"
 
 .PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration test-search-request test-response-protocol test-search-executor build-gallery-export-roundtrip build-real-gallery-import build-worker build-worker-group-failure
 

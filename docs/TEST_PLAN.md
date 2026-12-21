@@ -320,6 +320,7 @@ Stage 3 Task 5 collector cases:
 | PYSTART-04 | Fake worker bad version/count/line/EOF, stderr flood or exit just after READY | Invalid readiness is rejected and reaped; heavy stderr cannot block valid READY/QUIT. |
 | PYSTART-05 | Fake worker delays READY or output-monitor thread cannot start | Configurable short deadline/failure closes and reaps the child without exposing stale metadata. |
 | PYSTART-06 | Fake worker sends bad/missing BYE or stalls after BYE | Close reports controlled failure and terminates/reaps the process within the configured shutdown deadline. |
+| LAYOUT-01 | Build and run tests after moving generated executables | Root retains only `sfr_worker.exe`; 37 ignored test/smoke/importer EXEs live under `tests/bin/`; a fresh directory rule builds; Python and C++ target regressions pass without stale root binary paths. |
 | API-01 | `GET /health` with ready/unready worker | Reports Python/worker readiness and accepted gallery count without local paths. |
 | API-02 | Valid JPEG/PNG multipart upload with mode/r defaults and explicit values | Thin route returns the service result; fresh embedding runs once, `LSH`/r=5 defaults apply, and r must be in 1..50 and at most accepted gallery count. |
 | API-03 | Oversize, unsupported media, corrupt/no-face/multi-face image, bad parameter and worker failure fixtures | Stable `{code,message}` body uses approved 400/413/415/422/503/504/500 mapping; no traceback or path disclosure. |

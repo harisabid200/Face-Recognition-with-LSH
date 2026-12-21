@@ -185,6 +185,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 9 outcome:** D-096 adds Python worker startup/QUIT ownership with strict D-082 artifact/digest preflight, explicit CLI arguments, optional tau/key, background bounded READY/BYE reads, continuous stderr draining, monotonic configurable deadlines and reaped failure cleanup. PYSTART-01..06 pass on real C++ and fake worker fixtures. SEARCH lifecycle, request serialization under a lock, full response assembly and later-request restart remain separate Stage 5 work.
 
+**Maintenance H1 outcome:** D-097 moved 37 ignored generated test/smoke/importer executables from the project root to `tests/bin/`, updated Makefile and five active Python harness paths, and retained only the runtime `sfr_worker.exe` at root. Fresh directory creation, the full available Python suite and all existing C++ test targets passed. Stage 5 SEARCH lifecycle remains the next development task.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.

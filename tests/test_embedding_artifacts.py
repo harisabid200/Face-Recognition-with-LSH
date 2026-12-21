@@ -92,7 +92,7 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual((audit["splits"]["gallery"]["selected"], audit["splits"]["gallery"]["rejected"]), (3, 1))
         self.assertNotIn("person_id", (self.target / "audit.json").read_text().lower())
         self.assertNotIn("C:\\", (self.target / "audit.json").read_text())
-        executable = ROOT / "test_gallery_export_roundtrip.exe"
+        executable = ROOT / "tests" / "bin" / "test_gallery_export_roundtrip.exe"
         self.assertTrue(executable.is_file(), "build with mingw32-make build-gallery-export-roundtrip")
         result = subprocess.run([str(executable)], input=expected, capture_output=True, timeout=10, check=False)
         self.assertEqual(result.returncode, 0, result.stderr.decode("ascii", errors="replace"))

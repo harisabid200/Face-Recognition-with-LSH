@@ -36,6 +36,7 @@
 /test_search_request.exe
 /test_response_protocol.exe
 /test_search_executor.exe
+/tests/bin/
 __pycache__/
 *.pyc
 /local_assets/

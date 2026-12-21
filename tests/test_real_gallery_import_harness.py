@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 
-EXECUTABLE = Path(__file__).resolve().parents[1] / "check_real_gallery_import.exe"
+EXECUTABLE = Path(__file__).resolve().parents[1] / "tests" / "bin" / "check_real_gallery_import.exe"
 
 
 class RealGalleryImportHarnessTests(unittest.TestCase):

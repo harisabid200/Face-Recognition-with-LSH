@@ -119,7 +119,7 @@ class GalleryExportTests(unittest.TestCase):
 
     def test_cpp_importer_exact_round_trip(self):
         """DATA-08: test-only one-shot harness reads Python-produced CSV."""
-        executable = Path(__file__).resolve().parents[1] / "test_gallery_export_roundtrip.exe"
+        executable = Path(__file__).resolve().parents[1] / "tests" / "bin" / "test_gallery_export_roundtrip.exe"
         self.assertTrue(executable.is_file(), "build with mingw32-make build-gallery-export-roundtrip")
         result = subprocess.run(
             [str(executable)],
