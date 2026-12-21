@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-093 give the persistent C++ worker gallery/index startup, SEARCH parsing/execution and live framing; D-094/D-095 add standalone Python response decoding and request encoding. Python process ownership remains a later task. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-093 give the persistent C++ worker gallery/index startup, SEARCH parsing/execution and live framing; D-094/D-095 add Python response decoding and request encoding; D-096 adds Python startup/QUIT ownership. Python SEARCH lifecycle remains a later task. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-21 — Stage 5 Task 9: Python worker startup and QUIT ownership
+
+- **Stage/status: IN PROGRESS; Task 9 PASS on synthetic artifact and fake-failure fixtures.** D-096's client strictly reads the frozen artifact bundle, rehashes the gallery before spawn, passes explicit K/L/seed and optional tau with the verified digest, then awaits READY from a live worker. It continuously drains stderr, bounds control lines, applies 300s/60s configurable monotonic deadlines and reaps failed/stalled children. The read-only review prompted metadata clearing, process-exit and thread-start cleanup checks. SEARCH is not yet a client method.
+- **Tests:** `python -m unittest tests.test_worker_client -v` passed PYSTART-01..06 **6/6**, failed **0**, skipped **0**. Real C++ startup and fake bad READY/EOF/stderr-flood/deadline/BYE/exit cases were exercised using a synthetic published bundle. `python -m unittest discover -s tests -p 'test_*.py' -q` passed **76/82**, failed **0**, skipped **6** opt-in real-asset cases.
+- **Acceptance:** Python startup/READY and normal QUIT parts of AC-5-01/04/05 now have direct evidence. AC-5-02/03 and failed-query restart remain open until Python SEARCH lifecycle work. The user requested a separate root-folder test artifact cleanup after this bounded task.
 
 ### 2026-12-20 — Stage 5 Task 8: pure Python SEARCH request encoder
 

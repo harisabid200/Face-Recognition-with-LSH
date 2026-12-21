@@ -183,6 +183,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 8 outcome:** D-095 adds a pure-Python 132-field SEARCH encoder that validates ID/mode/r/128-D vector and returns bounded ASCII/LF bytes. PYREQ-01..05 pass, including a one-shot encoded request through the live C++ worker and D-094 decoder. Persistent Python process ownership, deadlines and restart remain later Stage 5 tasks.
 
+**Task 9 outcome:** D-096 adds Python worker startup/QUIT ownership with strict D-082 artifact/digest preflight, explicit CLI arguments, optional tau/key, background bounded READY/BYE reads, continuous stderr draining, monotonic configurable deadlines and reaped failure cleanup. PYSTART-01..06 pass on real C++ and fake worker fixtures. SEARCH lifecycle, request serialization under a lock, full response assembly and later-request restart remain separate Stage 5 work.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.

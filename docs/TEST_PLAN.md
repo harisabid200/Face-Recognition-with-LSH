@@ -314,6 +314,12 @@ Stage 3 Task 5 collector cases:
 | PYREQ-03 | Wrong dimension/type/nonfinite/zero or unrepresentable norm vector | No invalid query bytes are published. |
 | PYREQ-04 | Representative binary64 values and long valid decimal fields | `.17g` round-trips all values; encoded physical line remains within 4,096 bytes. |
 | PYREQ-05 | One-shot Python-encoded request to live C++ worker | Worker accepts SEARCH; D-094 decoder validates the complete correlated exact response without a persistent Python client. |
+| PYSTART-01 | Strict synthetic artifact bundle with real worker | Python receives READY only after verified gallery/index startup, retains accepted Face IDs/digest, then sends QUIT and receives BYE; close is idempotent. |
+| PYSTART-02 | Tau startup and argument-list launch | Verified gallery CSV SHA-256 is passed as the optional opaque key with explicit tau; real worker also reaches READY and clean exit. |
+| PYSTART-03 | Tampered artifact or invalid K/L/seed/tau/deadline | No worker process is spawned or marked ready. |
+| PYSTART-04 | Fake worker bad version/count/line/EOF, stderr flood or exit just after READY | Invalid readiness is rejected and reaped; heavy stderr cannot block valid READY/QUIT. |
+| PYSTART-05 | Fake worker delays READY or output-monitor thread cannot start | Configurable short deadline/failure closes and reaps the child without exposing stale metadata. |
+| PYSTART-06 | Fake worker sends bad/missing BYE or stalls after BYE | Close reports controlled failure and terminates/reaps the process within the configured shutdown deadline. |
 | API-01 | `GET /health` with ready/unready worker | Reports Python/worker readiness and accepted gallery count without local paths. |
 | API-02 | Valid JPEG/PNG multipart upload with mode/r defaults and explicit values | Thin route returns the service result; fresh embedding runs once, `LSH`/r=5 defaults apply, and r must be in 1..50 and at most accepted gallery count. |
 | API-03 | Oversize, unsupported media, corrupt/no-face/multi-face image, bad parameter and worker failure fixtures | Stable `{code,message}` body uses approved 400/413/415/422/503/504/500 mapping; no traceback or path disclosure. |
