@@ -137,6 +137,8 @@ Only explicit user-approved choices belong in the accepted-decision table. Recom
 
 | D-103 | 2026-12-22 | Clarify the stale LSH sentence in `docs/PROJECT_CONTEXT.md`: raw C++ LSH has no neighboring-bucket probing or internal exact fallback. D-052's separately marked Python service EXACT request for an empty normal LSH candidate set remains approved; it does not alter raw benchmark results. | The user explicitly approved keeping the already selected D-052 service fallback after the contradiction with the older context sentence was identified and presented. This changes wording only, not architecture or behavior. |
 
+| D-104 | 2026-12-22 | Stage 6 Task 2 adds pure raw-result photo mapping before query orchestration. `map_raw_result(RawResult, GalleryCatalog)` preserves request/mode/K/L/candidate/comparison/timing fields, ranked Face ID order and cosine scores, and every returned group member. It resolves each ID through D-102's verified catalog and constructs `/photos/{face_id}` from the opaque ID only. The immutable mapped value contains relative image references and URLs, never internal absolute paths. A worker error frame or failed catalog resolution yields no mapped success. Confidence status, fallback, embedding, HTTP and Person IDs remain later tasks. | Under D-101, a project-grounded subagent reviewed D-052/D-053, SERVICE-03 and the completed catalog/client APIs. It selected a pure mapper as the smallest next independent task, avoiding the separate query-image and fallback choices. |
+
 ## Earlier proposals — disposition
 
 - Co-bucket pairs and cosine-threshold unions were accepted as D-046/D-047; explicit unlabeled tau is D-048. Identity-aware calibration still needs valid labels and an approved objective/split.

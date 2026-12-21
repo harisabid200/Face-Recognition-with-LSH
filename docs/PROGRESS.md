@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102 adds the first bounded Stage 6 service prerequisite: safe artifact-backed gallery photo resolution. D-103 resolves the stale fallback wording without changing the approved D-052 service policy. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102/D-104 add verified gallery photo resolution and pure raw-result photo mapping. D-103 resolved the stale fallback wording without changing the approved D-052 service policy. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 6 Task 2: raw search result photo mapping
+
+- **Stage/status: IN PROGRESS; Task 2 PASS on synthetic fixtures.** D-104 maps a validated `RawResult` through the D-102 catalog to immutable ranked candidates and complete predicted-group photo references. It preserves cosine scores and C++ diagnostics, builds URLs only from opaque Face IDs, and excludes internal file paths and Person IDs. Typed worker errors and catalog failures produce no mapped success.
+- **Tests:** Test-first `python -m unittest tests.test_service_mapping -q` failed as expected before `python/service_mapping.py` existed. `python -m unittest tests.test_service_mapping tests.test_gallery_catalog tests.test_response_protocol -q` passed **17/17**, failed **0**, skipped **0** (MAP-01..05, CAT-01..06, PYRESP-01..06).
+- **Acceptance:** AC-6-03/SERVICE-03 now has a photo catalog plus raw-result mapping path. Runtime query inference, worker orchestration, `UNVERIFIED` status, service fallback, errors and Stage 6 gate remain open.
 
 ### 2026-12-22 — Stage 6 fallback contract clarification
 

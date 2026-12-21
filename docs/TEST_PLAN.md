@@ -394,6 +394,11 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 | CAT-04 | Photo symlink or resolved path escapes configured root | Per-request resolution reports PHOTO_OUTSIDE_ROOT; use a deterministic resolve fixture if Windows symlink creation is unavailable. |
 | CAT-05 | Missing image root or tampered artifact bundle | Catalog construction fails with typed INVALID_CATALOG before lookup. |
 | CAT-06 | Unsafe audit image reference | Strict artifact validation blocks catalog construction. |
+| MAP-01 | Valid ranked raw result with tied scores and a predicted group | Preserve request/mode/config/counters/timing, ranked order/scores and group order; return relative references and opaque-ID photo URLs without internal paths. |
+| MAP-02 | Group has more members than ranked result count | Include every returned group member; r limits ranked candidates only. |
+| MAP-03 | Exact result without group and empty raw LSH result | Preserve mode-specific metadata and valid empty photo tuples without inventing fallback. |
+| MAP-04 | Typed worker ERROR or unknown ranked Face ID | Publish no mapped success; worker error is not treated as a result and unknown IDs fail catalog lookup. |
+| MAP-05 | Missing or escaping group photo | Whole mapping fails with the catalog's typed error; no partial group is returned. |
 | SERVICE-01 | Service receives valid query image | Calls approved embedding pipeline exactly once then C++ client |
 | SERVICE-02 | Query embedding passed to C++ | Exactly 128 finite values; no Person ID field |
 | SERVICE-03 | C++ returns ranked/group Face IDs | Service resolves IDs to gallery photo references accurately |

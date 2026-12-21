@@ -209,6 +209,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 1 outcome:** D-102 adds a verified artifact-backed `GalleryCatalog` that resolves accepted gallery Face IDs to current, contained local files and relative image references. CAT-01..06 use synthetic fixtures for accepted order, rejected/unknown IDs, missing files, symlink escape, invalid roots and tampered/unsafe audits. Query embedding, result assembly, confidence and fallback remain separate Stage 6 tasks.
 
+**Task 2 outcome:** D-104 adds pure `RawResult` to photo-reference mapping. MAP-01..05 verify ranked order and scores, complete groups larger than ranked results, exact/empty results, worker error rejection and transactional failure on unknown/missing/escaping photos. No path, Person ID, inference, confidence or fallback enters the mapped value.
+
 - Provide service operations to freshly embed each normal query image, call C++, and map returned Face IDs/group IDs to local image references. Establish the approved rejection criterion using validation data before applying it at the approved layer; rejection keeps ranked closest gallery candidates and marks them unconfirmed.
 - Keep service independently testable without FastAPI.
 - No LSH/cosine/heap/exact logic in Python.

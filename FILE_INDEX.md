@@ -111,6 +111,8 @@
 
 - `python/gallery_catalog.py` — verified accepted-gallery Face ID to relative image reference and contained local file resolver.
 - `tests/test_gallery_catalog.py` — synthetic CAT-01..06 catalog, safety and artifact-integrity fixtures.
+- `python/service_mapping.py` — pure validated raw C++ result to ranked/group photo-reference mapping.
+- `tests/test_service_mapping.py` — synthetic MAP-01..05 order, full group, empty/error and path-leak fixtures.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.
