@@ -69,6 +69,19 @@ class WorkerSearchClientTests(unittest.TestCase):
 
         return factory, launched
 
+    def fake_sequence(self, codes):
+        launched = []
+        arguments_seen = []
+
+        def factory(arguments, **kwargs):
+            process = subprocess.Popen([sys.executable, "-u", "-c",
+                                        codes[len(launched)], arguments[2]], **kwargs)
+            launched.append(process)
+            arguments_seen.append(arguments)
+            return process
+
+        return factory, launched, arguments_seen
+
     def test_pysearch01_sequential_lsh_exact_same_process(self):
         client = self.client().start()
         pid = client.pid
@@ -154,20 +167,21 @@ class WorkerSearchClientTests(unittest.TestCase):
                 self.assertIsNotNone(launched[0].poll())
 
     def test_pysearch07_exited_worker_is_discarded_before_search(self):
-        code = ("import sys,time\n"
-                "print('READY,1,2', flush=True)\n"
+        code = ("import sys,time\nprint('READY,1,2',flush=True)\n"
                 "time.sleep(10)\n")
-        factory, launched = self.fake(code)
+        replacement = ("import sys\nprint('READY,1,2',flush=True)\n"
+                       "sys.stdin.buffer.readline()\n"
+                       "print('RESULT,1,LSH,4,2,0,0,5,0,0')\n"
+                       "print('END,1',flush=True)\n"
+                       "sys.stdin.buffer.readline()\nprint('BYE,1',flush=True)\n")
+        factory, launched, _ = self.fake_sequence((code, replacement))
         client = self.client(_popen_factory=factory).start()
         launched[0].kill()
         launched[0].wait(timeout=2)
-        with self.assertRaises(WorkerClientError) as caught:
-            client.search(mode="LSH", r=1, embedding=UNIT)
-        self.assertEqual(caught.exception.code, "NOT_READY")
         self.assertFalse(client.ready)
-        self.assertIsNone(client.pid)
-        self.assertEqual(client.gallery_face_ids, ())
-        self.assertIsNone(client.gallery_digest)
+        self.assertEqual(client.search(mode="LSH", r=1, embedding=UNIT).request_id, 1)
+        self.assertEqual(len(launched), 2)
+        client.close()
 
     def test_pysearch08_concurrent_readiness_and_close(self):
         client = self.client().start()
@@ -214,6 +228,132 @@ class WorkerSearchClientTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, "PROTOCOL_ERROR")
         self.assertFalse(client.ready)
         self.assertIsNotNone(launched[0].poll())
+
+    def test_pyrestart01_failed_query_then_next_restarts_same_configuration(self):
+        bad = ("import sys\nprint('READY,1,2',flush=True)\n"
+               "sys.stdin.buffer.readline()\n"
+               "print('RESULT,1,LSH,4,2,0,0,5,1,0',flush=True)\n")
+        good = ("import sys\nprint('READY,1,2',flush=True)\n"
+                "request=sys.stdin.buffer.readline().decode('ascii').split(',')\n"
+                "print('RESULT,'+request[1]+',LSH,4,2,0,0,5,0,0')\n"
+                "print('END,'+request[1],flush=True)\n"
+                "sys.stdin.buffer.readline()\nprint('BYE,1',flush=True)\n")
+        factory, launched, arguments = self.fake_sequence((bad, good))
+        client = self.client(tau="0.5", _popen_factory=factory).start()
+        original_digest = client.gallery_digest
+        with self.assertRaises(WorkerClientError) as caught:
+            client.search(mode="LSH", r=1, embedding=UNIT)
+        self.assertEqual(caught.exception.code, "PROTOCOL_ERROR")
+        self.assertFalse(client.ready)
+        result = client.search(mode="LSH", r=1, embedding=UNIT)
+        self.assertEqual(result.request_id, 1)
+        self.assertEqual(len(launched), 2)
+        self.assertEqual(arguments[0], arguments[1])
+        self.assertEqual(client.gallery_digest, original_digest)
+        client.close()
+
+    def test_pyrestart02_timeout_then_replacement_and_close_cancels_recovery(self):
+        stalled = ("import sys,time\nprint('READY,1,2',flush=True)\n"
+                   "sys.stdin.buffer.readline()\ntime.sleep(10)\n")
+        good = ("import sys\nprint('READY,1,2',flush=True)\n"
+                "sys.stdin.buffer.readline()\n"
+                "print('RESULT,1,LSH,4,2,0,0,5,0,0')\n"
+                "print('END,1',flush=True)\n"
+                "sys.stdin.buffer.readline()\nprint('BYE,1',flush=True)\n")
+        factory, launched, _ = self.fake_sequence((stalled, good))
+        client = self.client(search_timeout=0.1, _popen_factory=factory).start()
+        with self.assertRaises(WorkerClientError) as caught:
+            client.search(mode="LSH", r=1, embedding=UNIT)
+        self.assertEqual(caught.exception.code, "TIMEOUT")
+        self.assertEqual(client.search(mode="LSH", r=1, embedding=UNIT).request_id, 1)
+        client.close()
+        with self.assertRaises(WorkerClientError) as caught:
+            client.search(mode="LSH", r=1, embedding=UNIT)
+        self.assertEqual(caught.exception.code, "NOT_READY")
+        self.assertEqual(len(launched), 2)
+
+    def test_pyrestart03_bad_replacement_ready_then_later_attempt(self):
+        crashed = ("import sys\nprint('READY,1,2',flush=True)\n"
+                   "sys.stdin.buffer.readline()\n")
+        bad_ready = "print('READY,2,2',flush=True)\n"
+        good = ("import sys\nprint('READY,1,2',flush=True)\n"
+                "sys.stdin.buffer.readline()\n"
+                "print('RESULT,1,LSH,4,2,0,0,5,0,0')\n"
+                "print('END,1',flush=True)\n"
+                "sys.stdin.buffer.readline()\nprint('BYE,1',flush=True)\n")
+        factory, launched, _ = self.fake_sequence((crashed, bad_ready, good))
+        client = self.client(_popen_factory=factory).start()
+        with self.assertRaises(WorkerClientError):
+            client.search(mode="LSH", r=1, embedding=UNIT)
+        with self.assertRaises(WorkerClientError) as caught:
+            client.search(mode="LSH", r=1, embedding=UNIT)
+        self.assertEqual(caught.exception.code, "PROTOCOL_ERROR")
+        self.assertFalse(client.ready)
+        self.assertEqual(client.search(mode="LSH", r=1, embedding=UNIT).request_id, 1)
+        self.assertEqual(len(launched), 3)
+        client.close()
+
+    def test_pyrestart04_bundle_change_blocks_restart_before_spawn(self):
+        stalled = ("import sys,time\nprint('READY,1,2',flush=True)\n"
+                   "sys.stdin.buffer.readline()\ntime.sleep(10)\n")
+        factory, launched, _ = self.fake_sequence((stalled,))
+        client = self.client(search_timeout=0.1, _popen_factory=factory).start()
+        with self.assertRaises(WorkerClientError):
+            client.search(mode="LSH", r=1, embedding=UNIT)
+        gallery = self.target / "gallery.csv"
+        gallery.write_bytes(gallery.read_bytes() + b"x")
+        with self.assertRaises(WorkerClientError) as caught:
+            client.search(mode="LSH", r=1, embedding=UNIT)
+        self.assertEqual(caught.exception.code, "ARTIFACT_INVALID")
+        self.assertEqual(len(launched), 1)
+        self.assertFalse(client.ready)
+        self.cleanup_bundle()
+        self.ids = self.publish(3)
+        with self.assertRaises(WorkerClientError) as caught:
+            client.search(mode="LSH", r=1, embedding=UNIT)
+        self.assertEqual(caught.exception.code, "ARTIFACT_INVALID")
+        self.assertEqual(len(launched), 1)
+
+    def test_pyrestart05_concurrent_later_callers_share_one_replacement(self):
+        crashed = ("import sys\nprint('READY,1,2',flush=True)\n"
+                   "sys.stdin.buffer.readline()\n")
+        good = ("import sys\nprint('READY,1,2',flush=True)\n"
+                "for _ in range(2):\n"
+                " request=sys.stdin.buffer.readline().decode('ascii').split(',')\n"
+                " print('RESULT,'+request[1]+',LSH,4,2,0,0,5,0,0')\n"
+                " print('END,'+request[1],flush=True)\n"
+                "sys.stdin.buffer.readline()\nprint('BYE,1',flush=True)\n")
+        factory, launched, _ = self.fake_sequence((crashed, good))
+        client = self.client(_popen_factory=factory).start()
+        with self.assertRaises(WorkerClientError):
+            client.search(mode="LSH", r=1, embedding=UNIT)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [pool.submit(client.search, mode="LSH", r=1,
+                                   embedding=UNIT) for _ in range(2)]
+            results = [future.result(timeout=5) for future in futures]
+        self.assertEqual({result.request_id for result in results}, {1, 2})
+        self.assertEqual(len(launched), 2)
+        client.close()
+
+    def test_pyrestart06_never_started_and_failed_startup(self):
+        bad = "print('READY,2,2',flush=True)\n"
+        good = ("import sys\nprint('READY,1,2',flush=True)\n"
+                "sys.stdin.buffer.readline()\n"
+                "print('RESULT,1,LSH,4,2,0,0,5,0,0')\n"
+                "print('END,1',flush=True)\n"
+                "sys.stdin.buffer.readline()\nprint('BYE,1',flush=True)\n")
+        factory, launched, _ = self.fake_sequence((bad, good))
+        client = self.client(_popen_factory=factory)
+        with self.assertRaises(WorkerClientError) as caught:
+            client.search(mode="LSH", r=1, embedding=UNIT)
+        self.assertEqual(caught.exception.code, "NOT_READY")
+        self.assertEqual(len(launched), 0)
+        with self.assertRaises(WorkerClientError) as caught:
+            client.start()
+        self.assertEqual(caught.exception.code, "PROTOCOL_ERROR")
+        self.assertEqual(client.search(mode="LSH", r=1, embedding=UNIT).request_id, 1)
+        self.assertEqual(len(launched), 2)
+        client.close()
 
     def test_pysearch06_large_counted_group_uses_one_stdout_reader(self):
         self.cleanup_bundle()

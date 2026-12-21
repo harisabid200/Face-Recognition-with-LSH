@@ -101,6 +101,9 @@ class WorkerClient:
         self._process = None
         self._gallery_face_ids = ()
         self._gallery_digest = None
+        self._pinned_gallery_face_ids = None
+        self._pinned_gallery_digest = None
+        self._restart_pending = False
         self._next_request_id = 1
         self._lock = threading.RLock()
         self._stdout_queue = None
@@ -183,7 +186,12 @@ class WorkerClient:
 
     def start(self):
         with self._lock:
-            return self._start_locked()
+            try:
+                return self._start_locked()
+            except WorkerClientError:
+                if not self.ready:
+                    self._restart_pending = True
+                raise
 
     def _start_locked(self):
         if self.ready:
@@ -201,6 +209,10 @@ class WorkerClient:
             raise WorkerClientError("ARTIFACT_INVALID", "cannot verify frozen gallery bundle") from error
 
         ids = parsed["gallery"][0]
+        if (self._pinned_gallery_digest is not None and
+                (digest != self._pinned_gallery_digest or
+                 ids != self._pinned_gallery_face_ids)):
+            raise WorkerClientError("ARTIFACT_INVALID", "frozen gallery changed before restart")
         arguments = [str(self.worker_executable), "--gallery", str(gallery_path),
                      "--k", str(self.k), "--l", str(self.l), "--seed", str(self.seed)]
         if self.tau is not None:
@@ -230,6 +242,9 @@ class WorkerClient:
                 raise WorkerClientError("STARTUP_FAILED", "worker exited after READY")
             self._gallery_face_ids = ids
             self._gallery_digest = digest
+            self._pinned_gallery_face_ids = ids
+            self._pinned_gallery_digest = digest
+            self._restart_pending = False
         except WorkerClientError:
             self._discard()
             raise
@@ -240,7 +255,12 @@ class WorkerClient:
 
     def close(self):
         with self._lock:
-            return self._close_locked()
+            try:
+                return self._close_locked()
+            finally:
+                self._restart_pending = False
+                self._pinned_gallery_face_ids = None
+                self._pinned_gallery_digest = None
 
     def _close_locked(self):
         if self._process is None:
@@ -269,7 +289,11 @@ class WorkerClient:
             if not self.ready:
                 if self._process is not None:
                     self._discard()
-                raise WorkerClientError("NOT_READY", "worker is not ready")
+                    self._restart_pending = True
+                if self._restart_pending:
+                    self._start_locked()
+                else:
+                    raise WorkerClientError("NOT_READY", "worker is not ready")
             if self._next_request_id > _MAX_U64:
                 raise WorkerClientError("INVALID_STATE", "worker request IDs are exhausted")
             request_id = self._next_request_id
@@ -313,6 +337,7 @@ class WorkerClient:
                 )
             except (OSError, ProtocolDecodeError, WorkerClientError, ValueError) as error:
                 self._discard()
+                self._restart_pending = True
                 if isinstance(error, WorkerClientError):
                     raise
                 if isinstance(error, ProtocolDecodeError):

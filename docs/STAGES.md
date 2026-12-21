@@ -189,6 +189,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 10 outcome:** D-098 adds locked, sequential Python SEARCH calls through the same persistent worker, with session request IDs, D-095 encoding, a single bounded stdout pump, one deadline across the complete counted response, and D-094 validation. PYSEARCH-01..09 cover real LSH/EXACT/tau searches, concurrent callers/readiness, correlated errors, worker exit, timeout/EOF/truncated/mismatched frames, a 1,000-member synthetic group and unsolicited output detected on the next request. No automatic later-request restart or service confidence is claimed; those remain later tasks.
 
+**Task 11 outcome:** D-099 adds later-request recovery after a failed query, failed startup or worker exit between requests. A replacement must pass the same frozen gallery digest/Face ID and READY checks before a new query is sent; the failed query is never retried. PYRESTART-01..06 cover query failure, timeout, bad replacement READY, changed bundle, concurrent later callers, never-started state and explicit close. The label-independent Stage 5 integration path is ready for its acceptance review; Stage 6 remains a separate user gate.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.

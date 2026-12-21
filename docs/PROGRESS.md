@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-093 give the persistent C++ worker gallery/index startup, SEARCH parsing/execution and live framing; D-094/D-095 add Python response decoding and request encoding; D-096/D-098 add Python worker startup and raw sequential SEARCH ownership. Later-request restart and the final failure matrix remain. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-093 give the persistent C++ worker gallery/index startup, SEARCH parsing/execution and live framing; D-094/D-095 add Python response decoding and request encoding; D-096/D-099 add Python startup, raw sequential SEARCH and later-request recovery. The final Stage 5 acceptance review remains. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-21 — Stage 5 Task 11: failed-worker later-request recovery
+
+- **Stage/status: IN PROGRESS; Task 11 PASS on focused synthetic and real-worker fixtures.** D-099 adds a pending-restart state under the existing client lock. A failed query stays failed; the next call verifies the original frozen gallery, starts one replacement and waits for READY before sending the new query with request ID 1. A bad replacement returns its startup error and leaves a later retry possible. Explicit close cancels recovery.
+- **Tests:** Test-first PYRESTART-01..04 failed before implementation as expected. `python -m unittest tests.test_worker_client_search tests.test_worker_client tests.test_response_protocol tests.test_search_request_protocol -q` passed **32/32**, failed **0**, skipped **0**, including PYRESTART-01..06 and updated PYSEARCH-07. The full Stage 5 gate review remains separate.
+- **Acceptance:** Direct IPC-05/09/10 restart fixtures pass; AC-5-05 now has focused recovery evidence. Stage 6 and identity-dependent validation remain outside this task.
 
 ### 2026-12-21 — Stage 5 Task 10: persistent Python raw SEARCH calls
 

@@ -327,9 +327,15 @@ Stage 3 Task 5 collector cases:
 | PYSEARCH-04 | Fake worker emits a correlated typed ERROR | The request completes as typed error without a partial result or unnecessary worker discard. |
 | PYSEARCH-05 | Fake worker sends overdeclared rows, EOF, truncated counted body, mismatched request ID or stalls after SEARCH | Current query fails without retry; process and metadata are discarded. Later-request restart is a separate Stage 5 task. |
 | PYSEARCH-06 | Fake worker emits a complete 1,000-member group | One bounded stdout reader delivers all PHOTO rows without r-based truncation or a thread per row. |
-| PYSEARCH-07 | Worker exits after READY but before SEARCH | Search reports NOT_READY, clears metadata and reaps the exited process without sending a request. |
+| PYSEARCH-07 | Worker exits after READY but before SEARCH | The later search starts one replacement, receives READY and succeeds with session request ID 1; the dead worker is reaped. |
 | PYSEARCH-08 | Read readiness/PID concurrently with clean shutdown | State readers observe a consistent lifecycle and do not raise an attribute race. |
 | PYSEARCH-09 | Fake worker emits a valid frame then an unsolicited row | The next transaction rejects the stale row, discards the worker and returns no second result. |
+| PYRESTART-01 | A counted query truncates, then the next query uses a healthy replacement | First query fails without retry; replacement uses identical gallery/config arguments and a fresh request ID 1. |
+| PYRESTART-02 | Query times out, then a later query succeeds and client closes | Timed-out query is not resent; replacement succeeds; explicit close disables later automatic startup. |
+| PYRESTART-03 | Replacement sends invalid READY, then a third process is healthy | Bad replacement fails before any SEARCH; a later invocation may start a fresh worker and succeed. |
+| PYRESTART-04 | Original frozen gallery is corrupted or replaced by a different valid bundle | Restart fails ARTIFACT_INVALID before spawning any replacement; changed IDs/digest are never silently adopted. |
+| PYRESTART-05 | Two later callers race after one failed query | One replacement serves both serialized searches with request IDs 1 and 2. |
+| PYRESTART-06 | Never-started client, then failed startup and later recovery | Never-started SEARCH is NOT_READY with no spawn; failed startup is reported; a later SEARCH may start a healthy worker. |
 | API-01 | `GET /health` with ready/unready worker | Reports Python/worker readiness and accepted gallery count without local paths. |
 | API-02 | Valid JPEG/PNG multipart upload with mode/r defaults and explicit values | Thin route returns the service result; fresh embedding runs once, `LSH`/r=5 defaults apply, and r must be in 1..50 and at most accepted gallery count. |
 | API-03 | Oversize, unsupported media, corrupt/no-face/multi-face image, bad parameter and worker failure fixtures | Stable `{code,message}` body uses approved 400/413/415/422/503/504/500 mapping; no traceback or path disclosure. |

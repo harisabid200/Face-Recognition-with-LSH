@@ -102,7 +102,7 @@
 - `cpp/worker_main.cpp` — persistent local C++ worker with READY/QUIT, bounded SEARCH pipe framing and optional predicted components.
 - `cpp/search_request.hpp/.cpp`, `cpp/search_executor.hpp/.cpp`, `cpp/response_protocol.hpp/.cpp` — raw request parsing, C++ search/group composition and counted response encoding.
 - `python/search_request_protocol.py`, `python/response_protocol.py` — pure Python SEARCH encoder and counted response decoder.
-- `python/worker_client.py` — verified artifact preflight and Python startup/QUIT plus sequential raw SEARCH ownership; later-request recovery remains Stage 5 work.
+- `python/worker_client.py` — verified artifact preflight and Python startup/QUIT, sequential raw SEARCH and later-request worker recovery.
 - `tests/test_worker_startup.py`, `tests/test_worker_tau.py`, `tests/test_worker_search.py`, `tests/test_worker_client.py` — worker startup, live SEARCH and lifecycle failure fixtures.
 - `tests/test_search_request_protocol.py`, `tests/test_response_protocol.py` — Python pipe codec fixtures, including one-shot live worker round trip.
 - `tests/bin/` — ignored local output directory for 37 generated test/smoke/importer executables; `sfr_worker.exe` is the separate runtime worker at root.
