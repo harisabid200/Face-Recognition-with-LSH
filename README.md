@@ -4,7 +4,7 @@ This repository contains the project specifications, four custom C++ DSA structu
 
 ## Current entry point
 
-Stages 0, 1, 2 and 3 are complete. Stage 4's label-independent image/embedding path is complete, while its identity criteria remain blocked without verified Person IDs. The user approved Stage 5 under D-085; the C++ worker now handles persistent SEARCH, and Python has strict request/response codecs plus verified worker startup/QUIT. Python SEARCH lifecycle and recovery are next. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before each bounded task. Stage 6 still needs a separate gate.
+Stages 0, 1, 2 and 3 are complete. Stage 4's label-independent image/embedding path is complete, while its identity criteria remain blocked without verified Person IDs. The user approved Stage 5 under D-085; the C++ worker now handles persistent SEARCH, and Python has strict request/response codecs, startup/QUIT and sequential raw SEARCH. Later-request worker recovery is next. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before each bounded task. Stage 6 still needs a separate gate.
 
 Project GitHub remote: `https://github.com/harisabid200/Face-Recognition-with-LSH`, branch `main`. Completed work is committed with a relevant message and pushed after review, as required by root `AGENTS.md`. Dataset images, identity labels, embeddings and model weights remain outside commits unless separately approved.
 

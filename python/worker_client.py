@@ -1,4 +1,4 @@
-"""Stage 5 worker startup, READY validation and clean QUIT ownership."""
+"""Stage 5 persistent worker startup and sequential raw SEARCH ownership."""
 
 import hashlib
 import math
@@ -11,6 +11,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from .embedding_artifacts import ArtifactError, read_artifacts
+from .response_protocol import ProtocolDecodeError, decode_response
+from .search_request_protocol import ProtocolEncodeError, encode_search_request
 
 
 _MAX_U64 = (1 << 64) - 1
@@ -50,11 +52,20 @@ def _control_line(raw: bytes, kind: str, count: int | None = None) -> bool:
     return content == expected.encode("ascii")
 
 
-def _read_one_line(stream, output):
-    try:
-        output.put(stream.readline(4097))
-    except (OSError, ValueError) as error:
-        output.put(error)
+def _pump_stdout(stream, output, stop):
+    while not stop.is_set():
+        try:
+            value = stream.readline(4097)
+        except (OSError, ValueError) as error:
+            value = error
+        while not stop.is_set():
+            try:
+                output.put(value, timeout=0.1)
+                break
+            except queue.Full:
+                pass
+        if not value or isinstance(value, BaseException):
+            return
 
 
 def _drain_stderr(stream):
@@ -66,7 +77,7 @@ def _drain_stderr(stream):
 
 
 class WorkerClient:
-    """Own one ready worker; SEARCH is added in the next bounded task."""
+    """Own one worker and serialize complete raw SEARCH transactions."""
 
     def __init__(self, *, run_dir, worker_executable, k: int, l: int,
                  seed: int, tau: str | None = None,
@@ -90,14 +101,23 @@ class WorkerClient:
         self._process = None
         self._gallery_face_ids = ()
         self._gallery_digest = None
+        self._next_request_id = 1
+        self._lock = threading.RLock()
+        self._stdout_queue = None
+        self._stdout_stop = None
+        self._stdout_thread = None
 
     @property
     def ready(self) -> bool:
-        return self._process is not None and self._process.poll() is None
+        with self._lock:
+            process = self._process
+            return process is not None and process.poll() is None
 
     @property
     def pid(self) -> int | None:
-        return self._process.pid if self.ready else None
+        with self._lock:
+            process = self._process
+            return process.pid if process is not None and process.poll() is None else None
 
     @property
     def gallery_face_ids(self) -> tuple[str, ...]:
@@ -108,21 +128,19 @@ class WorkerClient:
         return self._gallery_digest
 
     def _await_line(self, deadline: float) -> bytes:
-        pending = queue.Queue(maxsize=1)
-        thread = threading.Thread(target=_read_one_line,
-                                  args=(self._process.stdout, pending), daemon=True)
-        thread.start()
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise WorkerClientError("TIMEOUT", "worker response deadline expired")
         try:
-            value = pending.get(timeout=remaining)
+            value = self._stdout_queue.get(timeout=remaining)
         except queue.Empty as error:
             raise WorkerClientError("TIMEOUT", "worker response deadline expired") from error
         if isinstance(value, BaseException):
             raise WorkerClientError("PROTOCOL_ERROR", "cannot read worker stdout") from value
         if not value:
             raise WorkerClientError("PROTOCOL_ERROR", "worker stdout ended")
+        if len(value) > 4096 or not value.endswith(b"\n"):
+            raise WorkerClientError("PROTOCOL_ERROR", "worker stdout line is incomplete or overlong")
         return value
 
     def _discard(self):
@@ -130,6 +148,9 @@ class WorkerClient:
         self._process = None
         self._gallery_face_ids = ()
         self._gallery_digest = None
+        self._next_request_id = 1
+        if self._stdout_stop is not None:
+            self._stdout_stop.set()
         if process is None:
             return
         if process.poll() is None:
@@ -154,8 +175,17 @@ class WorkerClient:
                     stream.close()
                 except OSError:
                     pass
+        if self._stdout_thread is not None:
+            self._stdout_thread.join(timeout=0.2)
+        self._stdout_queue = None
+        self._stdout_stop = None
+        self._stdout_thread = None
 
     def start(self):
+        with self._lock:
+            return self._start_locked()
+
+    def _start_locked(self):
         if self.ready:
             raise WorkerClientError("INVALID_STATE", "worker is already ready")
         self._discard()
@@ -185,6 +215,14 @@ class WorkerClient:
         deadline = time.monotonic() + self.startup_timeout
         try:
             threading.Thread(target=_drain_stderr, args=(process.stderr,), daemon=True).start()
+            self._stdout_queue = queue.Queue(maxsize=64)
+            self._stdout_stop = threading.Event()
+            self._stdout_thread = threading.Thread(
+                target=_pump_stdout,
+                args=(process.stdout, self._stdout_queue, self._stdout_stop),
+                daemon=True,
+            )
+            self._stdout_thread.start()
             line = self._await_line(deadline)
             if not _control_line(line, "READY", len(ids)):
                 raise WorkerClientError("PROTOCOL_ERROR", "worker READY is invalid")
@@ -201,6 +239,10 @@ class WorkerClient:
         return self
 
     def close(self):
+        with self._lock:
+            return self._close_locked()
+
+    def _close_locked(self):
         if self._process is None:
             return
         if self._process.poll() is not None:
@@ -220,3 +262,59 @@ class WorkerClient:
             raise WorkerClientError("SHUTDOWN_FAILED", "worker shutdown failed") from error
         finally:
             self._discard()
+
+    def search(self, *, mode: str, r: int, embedding):
+        """Run one raw LSH or EXACT request without confidence or fallback logic."""
+        with self._lock:
+            if not self.ready:
+                if self._process is not None:
+                    self._discard()
+                raise WorkerClientError("NOT_READY", "worker is not ready")
+            if self._next_request_id > _MAX_U64:
+                raise WorkerClientError("INVALID_STATE", "worker request IDs are exhausted")
+            request_id = self._next_request_id
+            try:
+                request = encode_search_request(
+                    request_id=request_id, mode=mode, r=r,
+                    gallery_count=len(self._gallery_face_ids), embedding=embedding)
+            except ProtocolEncodeError as error:
+                raise WorkerClientError("INVALID_QUERY", str(error)) from error
+            deadline = time.monotonic() + self.search_timeout
+            self._next_request_id += 1
+            try:
+                self._process.stdin.write(request)
+                self._process.stdin.flush()
+                first = self._await_line(deadline)
+                if first.startswith(b"ERROR,"):
+                    frame = first
+                elif first.startswith(b"RESULT,"):
+                    content = first[:-1]
+                    if content.endswith(b"\r"):
+                        content = content[:-1]
+                    fields = content.split(b",")
+                    if (len(fields) != 10 or not fields[8].isdigit() or
+                            not fields[9].isdigit()):
+                        raise WorkerClientError("PROTOCOL_ERROR", "invalid counted response header")
+                    ranked_count = int(fields[8])
+                    group_count = int(fields[9])
+                    if ranked_count > r or group_count > len(self._gallery_face_ids):
+                        raise WorkerClientError("PROTOCOL_ERROR", "response row count exceeds limits")
+                    lines = [first]
+                    for _ in range(ranked_count + group_count + 1):
+                        lines.append(self._await_line(deadline))
+                    frame = b"".join(lines)
+                else:
+                    raise WorkerClientError("PROTOCOL_ERROR", "unexpected worker response")
+                return decode_response(
+                    frame, request_id=request_id, mode=mode, r=r,
+                    k=self.k, l=self.l,
+                    gallery_face_ids=self._gallery_face_ids,
+                    tau_supplied=self.tau is not None,
+                )
+            except (OSError, ProtocolDecodeError, WorkerClientError, ValueError) as error:
+                self._discard()
+                if isinstance(error, WorkerClientError):
+                    raise
+                if isinstance(error, ProtocolDecodeError):
+                    raise WorkerClientError("PROTOCOL_ERROR", "invalid worker response") from error
+                raise WorkerClientError("SEARCH_FAILED", "worker search transaction failed") from error

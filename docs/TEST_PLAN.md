@@ -321,6 +321,15 @@ Stage 3 Task 5 collector cases:
 | PYSTART-05 | Fake worker delays READY or output-monitor thread cannot start | Configurable short deadline/failure closes and reaps the child without exposing stale metadata. |
 | PYSTART-06 | Fake worker sends bad/missing BYE or stalls after BYE | Close reports controlled failure and terminates/reaps the process within the configured shutdown deadline. |
 | LAYOUT-01 | Build and run tests after moving generated executables | Root retains only `sfr_worker.exe`; 37 ignored test/smoke/importer EXEs live under `tests/bin/`; a fresh directory rule builds; Python and C++ target regressions pass without stale root binary paths. |
+| PYSEARCH-01 | Two sequential real-worker LSH/EXACT requests | One PID/index serves IDs 1 and 2 with complete correlated raw results, actual K/L and correct candidate counts. |
+| PYSEARCH-02 | Explicit-tau real worker and locally invalid r | A local invalid request sends no bytes or consumes no ID; valid next request returns full predicted group in gallery order. |
+| PYSEARCH-03 | Two concurrent Python callers use the same ready client | Process lock serializes requests; IDs are unique and one PID remains live. |
+| PYSEARCH-04 | Fake worker emits a correlated typed ERROR | The request completes as typed error without a partial result or unnecessary worker discard. |
+| PYSEARCH-05 | Fake worker sends overdeclared rows, EOF, truncated counted body, mismatched request ID or stalls after SEARCH | Current query fails without retry; process and metadata are discarded. Later-request restart is a separate Stage 5 task. |
+| PYSEARCH-06 | Fake worker emits a complete 1,000-member group | One bounded stdout reader delivers all PHOTO rows without r-based truncation or a thread per row. |
+| PYSEARCH-07 | Worker exits after READY but before SEARCH | Search reports NOT_READY, clears metadata and reaps the exited process without sending a request. |
+| PYSEARCH-08 | Read readiness/PID concurrently with clean shutdown | State readers observe a consistent lifecycle and do not raise an attribute race. |
+| PYSEARCH-09 | Fake worker emits a valid frame then an unsolicited row | The next transaction rejects the stale row, discards the worker and returns no second result. |
 | API-01 | `GET /health` with ready/unready worker | Reports Python/worker readiness and accepted gallery count without local paths. |
 | API-02 | Valid JPEG/PNG multipart upload with mode/r defaults and explicit values | Thin route returns the service result; fresh embedding runs once, `LSH`/r=5 defaults apply, and r must be in 1..50 and at most accepted gallery count. |
 | API-03 | Oversize, unsupported media, corrupt/no-face/multi-face image, bad parameter and worker failure fixtures | Stable `{code,message}` body uses approved 400/413/415/422/503/504/500 mapping; no traceback or path disclosure. |

@@ -187,6 +187,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Maintenance H1 outcome:** D-097 moved 37 ignored generated test/smoke/importer executables from the project root to `tests/bin/`, updated Makefile and five active Python harness paths, and retained only the runtime `sfr_worker.exe` at root. Fresh directory creation, the full available Python suite and all existing C++ test targets passed. Stage 5 SEARCH lifecycle remains the next development task.
 
+**Task 10 outcome:** D-098 adds locked, sequential Python SEARCH calls through the same persistent worker, with session request IDs, D-095 encoding, a single bounded stdout pump, one deadline across the complete counted response, and D-094 validation. PYSEARCH-01..09 cover real LSH/EXACT/tau searches, concurrent callers/readiness, correlated errors, worker exit, timeout/EOF/truncated/mismatched frames, a 1,000-member synthetic group and unsolicited output detected on the next request. No automatic later-request restart or service confidence is claimed; those remain later tasks.
+
 - C++ imports offline gallery export and builds/loads the index once.
 - Python starts and holds one persistent C++ process.
 - Implement approved stdin/stdout framing; stderr diagnostics; ready handshake; sequential query request/response; failure detection.

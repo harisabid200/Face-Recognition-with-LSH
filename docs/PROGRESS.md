@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-093 give the persistent C++ worker gallery/index startup, SEARCH parsing/execution and live framing; D-094/D-095 add Python response decoding and request encoding; D-096 adds Python startup/QUIT ownership. Python SEARCH lifecycle remains a later task. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 IN PROGRESS on the user-approved label-independent path.** D-085 authorizes bounded Stage 5 tasks with project-grounded agent review. D-086..D-093 give the persistent C++ worker gallery/index startup, SEARCH parsing/execution and live framing; D-094/D-095 add Python response decoding and request encoding; D-096/D-098 add Python worker startup and raw sequential SEARCH ownership. Later-request restart and the final failure matrix remain. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-21 — Stage 5 Task 10: persistent Python raw SEARCH calls
+
+- **Stage/status: IN PROGRESS; Task 10 PASS on focused synthetic and real-worker fixtures.** D-098 added one lock across process operations, increasing per-session request IDs, complete counted response reads and D-094 validation. One bounded stdout reader replaces per-line threads, preserving full PHOTO groups. Local invalid requests do not consume IDs; a correlated typed worker error is returned. Timeout/EOF/malformed output fails the current query, discards the worker and does not retry it.
+- **Tests:** `python -m unittest tests.test_worker_client_search tests.test_worker_client tests.test_response_protocol tests.test_search_request_protocol -q` passed **26/26**, failed **0**, skipped **0**, including PYSEARCH-01..09. Real synthetic-bundle LSH/EXACT/tau searches and fake failure/1,000-member group cases were exercised. Read-only review found a readiness race and exited-worker cleanup gap; both were fixed before commit.
+- **Acceptance:** AC-5-02/03/06 now have Python-to-C++ live synthetic evidence. AC-5-05's later-request restart and broader failure matrix remain open. No image upload, service confidence or label-dependent result is claimed.
 
 ### 2026-12-21 — Requested root test-binary cleanup
 
