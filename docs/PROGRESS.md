@@ -4,6 +4,11 @@
 
 **Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 IN PROGRESS under D-110.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-111 sets up the local API runtime; `/health` and `/search` now work in a live loopback server over the saved C++ worker. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
 
+### 2026-12-22 — Stage 7 Task 6: predicted group through the API
+
+- **Stage/status: IN PROGRESS; Task 6 PASS for the unlabeled path.** A deterministic synthetic fixture with two accepted identical gallery vectors and explicit tau=1.0 exercises multipart FastAPI → service byte staging/fresh embedder → persistent C++ LSH/Union-Find → API JSON. With r=1, the ranked list contains one face while `candidate_group_unverified` contains both component Face IDs and `/photos/{face_id}` URLs in gallery order. `identified_group` remains null; no Person ID or same-person quality is claimed.
+- **Exact test:** `.venv\Scripts\python.exe -m unittest tests.test_api_group_live -q` passed **1/1**, failed **0**, skipped **0**. The photo failure-status decision still blocks completion of `API-07` and the Stage 7 gate.
+
 ### 2026-12-22 — Stage 7 API response contract review
 
 - **Stage/status: IN PROGRESS; response-contract task PASS.** Added synthetic API-08 cases for the approved future `CONFIDENT` identified photo group (three members with r=1) and `REJECTED` exact-fallback response with unconfirmed closest candidates. These verify only route serialization; no current confidence decision, label, threshold or actual known/unknown result is claimed. The service response type now represents the approved optional identified group.

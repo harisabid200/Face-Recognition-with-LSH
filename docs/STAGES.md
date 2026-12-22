@@ -243,6 +243,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 5 outcome:** An opt-in `tests/test_api_real.py` exercises a live loopback Uvicorn server against the frozen accepted gallery, official dlib models, one accepted validation image and persistent C++ worker. It verifies the bound socket, `/health`, `/docs`, a real multipart `/search` response and live worker reuse. E2E-01 passes for the unlabeled `UNVERIFIED` path; photo route and identity-dependent confident/rejected claims remain separate.
 
+**Task 6 outcome:** `tests/test_api_group_live.py` runs a deterministic synthetic multipart query through FastAPI, the service and a real C++ worker with explicit tau=1.0. The returned `candidate_group_unverified` contains both accepted gallery Face IDs and photo URLs even when r=1; `identified_group` remains absent. E2E-02 passes for predicted/unverified component transport, not same-person truth.
+
 - Add approved health/search routes over the Python application service.
 - Enable interactive Swagger docs at `/docs`.
 - Bind local server to `127.0.0.1`; no cloud or external exposure.
