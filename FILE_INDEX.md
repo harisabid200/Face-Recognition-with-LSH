@@ -122,6 +122,12 @@
 - `tests/test_service_response.py` — SVCRESP-01..05 unlabeled message, group, mode and no-leak fixtures.
 - `tests/test_service_unverified_search.py` — NORMAL-01..07 normal service search, exact fallback, empty-gallery and failure fixtures.
 
+## Stage 7 implementation and checks
+
+- `requirements-api.txt` — pinned approved local API runtime packages.
+- `python/api.py` — local FastAPI app factory and health route; later Stage 7 tasks add search and photo routes.
+- `tests/asgi_probe.py`, `tests/test_api_health.py` — standard-library ASGI probe and synthetic API-01 readiness/OpenAPI cases.
+
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.
 - `cpp/AGENTS.md` — standalone C++ engine and IPC responsibilities.

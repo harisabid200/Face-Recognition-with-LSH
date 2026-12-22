@@ -235,6 +235,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 1 outcome:** D-111 pins the minimal Python 3.13 API runtime dependencies in `requirements-api.txt`. An initial FastAPI 0.168.4 install exposed an OpenTelemetry API/SDK conflict; the user approved FastAPI 0.140.2 and removal of only the newly installed conflicting API copy. The final FastAPI/Uvicorn/multipart import, OpenAPI and real multipart request smoke, `pip check` and existing Python suite pass. No API source route has been implemented yet.
 
+**Task 2 outcome:** The FastAPI app factory now exposes `GET /health` and generated `/docs`/OpenAPI. It delegates readiness to `SearchService.health()` and reports only Python readiness, worker/catalog agreement and accepted gallery count. API-01's three synthetic cases pass; search, photo and launch tasks follow separately.
+
 - Add approved health/search routes over the Python application service.
 - Enable interactive Swagger docs at `/docs`.
 - Bind local server to `127.0.0.1`; no cloud or external exposure.

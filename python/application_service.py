@@ -30,6 +30,15 @@ class SearchService:
         if worker.ready and worker.gallery_face_ids != catalog.face_ids:
             raise SearchServiceError("GALLERY_MISMATCH", "worker gallery differs from photo catalog")
 
+    def health(self) -> dict:
+        """Return the small public readiness snapshot without exposing local paths."""
+        return {
+            "python_ready": True,
+            "worker_ready": bool(self._worker.ready and
+                                 self._worker.gallery_face_ids == self._catalog.face_ids),
+            "accepted_gallery_count": len(self._catalog.face_ids),
+        }
+
     def _validate_search_options(self, mode: str, r: int, *, allow_empty_gallery=False):
         if mode not in ("LSH", "EXACT") or type(r) is not int or r < 1 or r > 50:
             raise SearchServiceError("INVALID_QUERY", "invalid prepared image search parameters")
