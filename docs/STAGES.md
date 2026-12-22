@@ -219,6 +219,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 6 outcome:** D-108 adds the public label-independent byte-search method. A nonempty gallery uses one fresh query embedding; only a normal LSH result with zero candidates triggers a separately marked EXACT request on that same vector and worker. A truly empty gallery returns `UNVERIFIED`/`EMPTY_GALLERY` without inference or IPC. NORMAL-01..07 cover direct LSH/EXACT, fallback, typed failures, empty-gallery validation and the unchanged raw benchmark path. Numeric `CONFIDENT`/`REJECTED` calibration remains blocked without verified identity labels; the Stage 6 gate review follows.
 
+**Gate status:** The approved label-independent Stage 6 path **PASS** on focused service tests and the full Python suite (127 passed, 6 opt-in real-asset tests skipped); SVCPATH-06 exercises a synthetic gallery through the live C++ worker. AC-6-01..04 pass. AC-6-05 passes for explicit `UNVERIFIED`/unconfirmed closest candidates and no identified group, while its numeric identity-confidence portion remains **BLOCKED** without verified in-gallery/out-of-gallery labels. No Stage 7 work is authorized by this review; user approval of its gate is required.
+
 - Provide service operations to freshly embed each normal query image, call C++, and map returned Face IDs/group IDs to local image references. Establish the approved rejection criterion using validation data before applying it at the approved layer; rejection keeps ranked closest gallery candidates and marks them unconfirmed.
 - Keep service independently testable without FastAPI.
 - No LSH/cosine/heap/exact logic in Python.

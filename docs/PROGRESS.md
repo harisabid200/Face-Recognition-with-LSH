@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS, awaiting user gate approval.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 6 label-independent acceptance review
+
+- **Stage/status: PASS for the approved label-independent path; user gate approval pending.** Task 6 was committed and pushed as `8c0b98cf2d11bf947079cb217f77b3d3541fdefe`; remote `main` matched the local SHA and the worktree was clean. No Stage 7 work started.
+- **Tests:** `python -m unittest discover -s tests -p 'test_*.py' -q` passed **127/133**, failed **0**, skipped **6** opt-in real-asset tests. The Task 6 focused command passed **25/25**, failed **0**, skipped **0**. SVCPATH-06 uses a real persistent C++ test worker with synthetic gallery records; NORMAL-01..07 use a fake worker/embedder to isolate fallback and no-search behavior. Real image upload through the public service and Swagger remains a later end-to-end check.
+- **Criteria:** AC-6-01 PASS (fresh embedding → worker → mapping); AC-6-02 PASS (service contains no C++ search/cluster algorithm); AC-6-03 PASS (catalog and mapper validate Face IDs/photo references); AC-6-04 PASS (service tests without HTTP); AC-6-05 PASS for the unlabeled `UNVERIFIED` path, exact approved message, unconfirmed closest candidates and no identified group. AC-6-05 numeric `CONFIDENT`/`REJECTED` validation remains **BLOCKED** because verified in/out-gallery Person IDs and a calibrated threshold are absent. User approval is required before Stage 7.
 
 ### 2026-12-22 — Stage 6 Task 6: normal unlabeled search and exact fallback
 
