@@ -104,6 +104,13 @@ class GalleryCatalogTests(unittest.TestCase):
             GalleryCatalog(self.bundle, self.image_root)
         self.assertEqual(caught.exception.code, "INVALID_CATALOG")
 
+    def test_cat07_resolution_io_error_is_not_reported_as_missing_file(self):
+        catalog = GalleryCatalog(self.bundle, self.image_root)
+        with mock.patch.object(Path, "resolve", side_effect=OSError("hidden local path")):
+            with self.assertRaises(GalleryCatalogError) as caught:
+                catalog.resolve(self.manifest.gallery[0].face_id)
+        self.assertEqual(caught.exception.code, "PHOTO_RESOLVE_FAILED")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -39,6 +39,10 @@ class SearchService:
             "accepted_gallery_count": len(self._catalog.face_ids),
         }
 
+    def photo(self, face_id: str):
+        """Resolve a gallery photo through the verified catalog at request time."""
+        return self._catalog.resolve(face_id)
+
     def _validate_search_options(self, mode: str, r: int, *, allow_empty_gallery=False):
         if mode not in ("LSH", "EXACT") or type(r) is not int or r < 1 or r > 50:
             raise SearchServiceError("INVALID_QUERY", "invalid prepared image search parameters")

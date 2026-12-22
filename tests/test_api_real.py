@@ -85,6 +85,13 @@ class RealAPITests(unittest.TestCase):
             self.assertEqual(result["requested_mode"], "LSH")
             self.assertIsNone(result["identified_group"])
             self.assertEqual(len(result["ranked_candidates"]), 5)
+            candidate = result["ranked_candidates"][0]
+            with urllib.request.urlopen(base + candidate["photo_url"], timeout=20) as response:
+                photo_bytes = response.read()
+                self.assertEqual(response.status, 200)
+                self.assertEqual(response.headers["content-type"], "image/jpeg")
+            self.assertEqual(photo_bytes,
+                             catalog.resolve(candidate["face_id"]).file_path.read_bytes())
             with urllib.request.urlopen(request, timeout=120) as response:
                 repeated = json.load(response)
                 self.assertEqual(response.status, 200)

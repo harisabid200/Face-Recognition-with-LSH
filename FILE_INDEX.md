@@ -112,7 +112,7 @@
 ## Stage 6 implementation and checks
 
 - `python/gallery_catalog.py` — verified accepted-gallery Face ID to relative image reference and contained local file resolver.
-- `tests/test_gallery_catalog.py` — synthetic CAT-01..06 catalog, safety and artifact-integrity fixtures.
+- `tests/test_gallery_catalog.py` — synthetic CAT-01..07 catalog, safety and artifact-integrity fixtures.
 - `python/service_mapping.py` — pure validated raw C++ result to ranked/group photo-reference mapping.
 - `tests/test_service_mapping.py` — synthetic MAP-01..05 order, full group, empty/error and path-leak fixtures.
 - `python/application_service.py` — trusted-path and byte-input fresh embedding, raw worker search and normal unlabeled exact-fallback orchestration.
@@ -125,11 +125,12 @@
 ## Stage 7 implementation and checks
 
 - `requirements-api.txt` — pinned approved local API runtime packages.
-- `python/api.py` — local FastAPI app factory, health and multipart search routes; later Stage 7 tasks add photo serving.
+- `python/api.py` — local FastAPI app factory with health, multipart search and contained gallery-photo routes.
 - `tests/asgi_probe.py`, `tests/test_api_health.py`, `tests/test_api_search.py` — standard-library ASGI probe and synthetic API-01..03/08 readiness, upload, error and group cases.
 - `python/run_api.py`, `tests/test_run_api.py` — explicit local loopback launcher and API-04/06 startup tests.
 - `tests/test_api_real.py` — opt-in real Uvicorn/Swagger/upload integration check over frozen local assets.
 - `tests/test_api_group_live.py` — deterministic synthetic multipart API-to-C++ predicted group transport test.
+- `tests/test_api_photos.py` — API-07 photo serving, 404/500 and path-disclosure fixtures.
 - `docs/RUN_LOCAL_API.md` — current local Swagger startup and upload procedure.
 
 ## Scoped instructions

@@ -32,16 +32,20 @@ def request(app, method: str, target: str, *, body: bytes = b"",
     async def run():
         delivered = False
         messages = []
+        response_complete = asyncio.Event()
 
         async def receive():
             nonlocal delivered
             if not delivered:
                 delivered = True
                 return {"type": "http.request", "body": body, "more_body": False}
+            await response_complete.wait()
             return {"type": "http.disconnect"}
 
         async def send(message):
             messages.append(message)
+            if message["type"] == "http.response.body" and not message.get("more_body", False):
+                response_complete.set()
 
         await app(scope, receive, send)
         starts = [item for item in messages if item["type"] == "http.response.start"]

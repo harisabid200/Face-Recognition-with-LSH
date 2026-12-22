@@ -57,7 +57,7 @@ class GalleryCatalog:
         try:
             file_path = (self._image_root / relative).resolve()
         except (OSError, RuntimeError) as error:
-            raise GalleryCatalogError("PHOTO_UNAVAILABLE", "gallery photo cannot be resolved") from error
+            raise GalleryCatalogError("PHOTO_RESOLVE_FAILED", "gallery photo cannot be resolved") from error
         if not file_path.is_relative_to(self._image_root):
             raise GalleryCatalogError("PHOTO_OUTSIDE_ROOT", "gallery photo escapes configured root")
         if not file_path.is_file():

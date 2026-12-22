@@ -5,7 +5,7 @@ from typing import Literal
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.exceptions import RequestValidationError, ResponseValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -142,5 +142,18 @@ def create_app(service: SearchService) -> FastAPI:
             return _error(500, "INTERNAL_ERROR", "search request failed")
         finally:
             await image.close()
+
+    @app.get("/photos/{face_id}",
+             responses={404: {"model": ErrorResponse}, 500: {"model": ErrorResponse}})
+    def photo(face_id: str):
+        try:
+            resolved = service.photo(face_id)
+        except GalleryCatalogError as error:
+            if error.code in ("UNKNOWN_FACE_ID", "PHOTO_UNAVAILABLE"):
+                return _error(404, error.code, "gallery photo was not found")
+            return _error(500, error.code, "gallery photo could not be served")
+        except Exception:
+            return _error(500, "INTERNAL_ERROR", "gallery photo could not be served")
+        return FileResponse(resolved.file_path)
 
     return app

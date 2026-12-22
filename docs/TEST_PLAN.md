@@ -394,6 +394,7 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 | CAT-04 | Photo symlink or resolved path escapes configured root | Per-request resolution reports PHOTO_OUTSIDE_ROOT; use a deterministic resolve fixture if Windows symlink creation is unavailable. |
 | CAT-05 | Missing image root or tampered artifact bundle | Catalog construction fails with typed INVALID_CATALOG before lookup. |
 | CAT-06 | Unsafe audit image reference | Strict artifact validation blocks catalog construction. |
+| CAT-07 | Path resolution raises an OS error | Catalog returns PHOTO_RESOLVE_FAILED, distinct from an absent file's PHOTO_UNAVAILABLE. |
 | MAP-01 | Valid ranked raw result with tied scores and a predicted group | Preserve request/mode/config/counters/timing, ranked order/scores and group order; return relative references and opaque-ID photo URLs without internal paths. |
 | MAP-02 | Group has more members than ranked result count | Include every returned group member; r limits ranked candidates only. |
 | MAP-03 | Exact result without group and empty raw LSH result | Preserve mode-specific metadata and valid empty photo tuples without inventing fallback. |
@@ -439,7 +440,7 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 |---|---|---|
 | API-05 | `/docs` loads | Swagger UI exposes approved endpoints and schemas |
 | API-06 | Server bind address | Listening only on `127.0.0.1`, not `0.0.0.0` |
-| API-07 | `/photos/{face_id}` with known ID, unknown ID, missing image and path escaping gallery root | Only a manifest-backed Face ID resolving inside the configured gallery root serves a photo; other cases return controlled errors without path disclosure. |
+| API-07 | `/photos/{face_id}` with known ID, unknown ID, missing image, path-resolution failure and path escaping gallery root | Only a manifest-backed Face ID resolving inside the configured gallery root serves a photo; D-112 maps unknown/absent to path-free 404 and unsafe/escaping/resolution failure to path-free 500. OpenAPI documents both errors. |
 | API-08 | Search response with ranked candidates, a large predicted component and worker diagnostics | Status/message, requested/actual mode, fallback flag, Face ID/score/photo URLs, grouping availability and diagnostics are typed; all component members are returned without truncation, while `r` limits ranked candidates only. |
 | E2E-01 | Upload known test image via Swagger | Full FastAPI -> service -> Python embedding -> C++ -> service response path succeeds |
 | E2E-02 | API response includes target group | Photo IDs/references correspond to selected Union-Find component |

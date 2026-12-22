@@ -26,6 +26,12 @@ reports readiness and the accepted gallery count. Stop the server with Ctrl+C;
 the Python launcher closes the persistent C++ worker. The server binds to
 `127.0.0.1` only.
 
+Each ranked candidate includes a `/photos/{face_id}` URL. Open it relative to
+`http://127.0.0.1:8000` to view that gallery image individually. Swagger shows
+the search response as JSON; it does not display a thumbnail grid. An unknown
+or currently missing photo returns HTTP 404; an unsafe local photo reference
+returns HTTP 500 with a path-free JSON error.
+
 The repeatable opt-in live smoke test uses the same saved assets and one
 accepted validation photo:
 
