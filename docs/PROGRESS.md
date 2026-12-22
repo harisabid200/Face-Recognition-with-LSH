@@ -4,6 +4,11 @@
 
 **Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 planning approved under D-109.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
 
+### 2026-12-22 — CelebA photo-count clarification and quality path
+
+- The user asked whether CelebA has about 15 photos per person and how to improve mixed-person nearest results. The [official CelebA page](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) reports 202,599 images across 10,177 identities, an arithmetic average of about 19.9 images per identity for the full release; it does not promise a fixed count per identity. The frozen accepted gallery has 7,750 photos from an image-selected slice, and the extracted directory lacks identity annotations, so the actual per-person counts in this gallery are unknown.
+- **Recommendation only:** obtain a valid official image-to-identity mapping, audit its coverage against the current frozen split, and keep the D-037 benchmark unchanged. If multi-photo identity groups are the objective, propose a separately versioned identity-aware gallery/validation/test split with multiple gallery photos per eligible identity and held-out known/unknown query truth. Calibrate query rejection and D-048 group tau on validation only under separately approved objectives, then assess on held-out test. No label, threshold, new split, model or source-code change was made.
+
 ### 2026-12-22 — User-reported manual search interpretation check
 
 - The user ran the manual guide with `070249.jpg` and observed that the first two returned photos appeared to show the queried person while the remaining three appeared to show others. The approved `UNVERIFIED` message sounded like a definitive no-match to the user. This observation is not a verified Person ID annotation or person-accuracy measurement.
