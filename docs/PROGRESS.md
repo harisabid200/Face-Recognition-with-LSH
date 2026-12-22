@@ -4,6 +4,12 @@
 
 **Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 IN PROGRESS under D-110.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-111 sets up the local API runtime; `/health`, `/search` and `/photos/{face_id}` now work in a live loopback server over the saved C++ worker. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
 
+### 2026-12-23 — Stage 7 API-03 gate fixture completion
+
+- **Stage/status: IN PROGRESS; API-03 fixture completion PASS.** Added API-level typed-error cases for corrupt image (`IMAGE_READ_ERROR`), multiple faces (`MULTIPLE_FACES`), invalid embedding and model failure. They verify the stable status/code/message mapping and absence of private path text. These deterministic fake-service fixtures exercise the API boundary; the Stage 4 pipeline tests cover actual image processing separately.
+- **Exact tests:** `.venv\Scripts\python.exe -m unittest tests.test_api_search -q` passed **8/8**, failed **0**, skipped **0**. `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q` passed **145/152**, failed **0**, skipped **7** opt-in tests.
+- **Gate blocker under review:** FastAPI's default `/docs` references remote Swagger UI assets and favicon. The API itself binds to loopback, but whether local-only also prohibits those browser requests requires the user's answer before an offline claim or new static-asset download. No Swagger asset was downloaded in this task.
+
 ### 2026-12-23 — Stage 7 Task 7: contained photo serving
 
 - **Stage/status: IN PROGRESS; Task 7 PASS.** The user resumed the goal and delegated the stalled photo-error choice to a review agent. Its D-112 decision maps unknown/absent images to HTTP 404 and unsafe/escaping/path-resolution failures to HTTP 500 with path-free `{code,message}`. The catalog now distinguishes an OS path-resolution failure from an absent file. The thin photo route uses the verified catalog and documents 404/500 in OpenAPI; no HTML gallery was added.

@@ -97,7 +97,11 @@ class APISearchTests(unittest.TestCase):
         cases = [
             (SearchServiceError("INVALID_QUERY", "hidden C:\\private"), 400),
             (SearchServiceError("TEMP_UNAVAILABLE", "hidden C:\\private"), 500),
+            (FaceEmbeddingError("IMAGE_READ_ERROR", "hidden C:\\private"), 422),
             (FaceEmbeddingError("NO_FACE", "hidden C:\\private"), 422),
+            (FaceEmbeddingError("MULTIPLE_FACES", "hidden C:\\private"), 422),
+            (FaceEmbeddingError("INVALID_EMBEDDING", "hidden C:\\private"), 422),
+            (FaceEmbeddingError("MODEL_ERROR", "hidden C:\\private"), 503),
             (WorkerClientError("NOT_READY", "hidden C:\\private"), 503),
             (WorkerClientError("TIMEOUT", "hidden C:\\private"), 504),
             (WorkerClientError("PROTOCOL_ERROR", "hidden C:\\private"), 500),
