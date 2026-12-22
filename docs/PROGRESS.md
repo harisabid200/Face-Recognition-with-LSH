@@ -4,6 +4,12 @@
 
 **Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 planning approved under D-109.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
 
+### 2026-12-22 — User-reported manual search interpretation check
+
+- The user ran the manual guide with `070249.jpg` and observed that the first two returned photos appeared to show the queried person while the remaining three appeared to show others. The approved `UNVERIFIED` message sounded like a definitive no-match to the user. This observation is not a verified Person ID annotation or person-accuracy measurement.
+- A one-off `.venv\Scripts\python.exe -` diagnostic read the frozen gallery audit, embedded `070249.jpg` freshly once and queried the same live worker with `K=4`, `L=1`, `seed=1`, `r=10` in LSH and EXACT modes. The audit confirms `070249.jpg` is an accepted gallery image; both modes ranked that exact image first at cosine 1.0 and returned the same top five Face ID/image references. LSH examined 4,815 candidates; exact examined all 7,750. The process exited **0** and closed the worker. This diagnoses a gallery self-match and nearest-neighbor list, not a same-person classifier; it is not the mandatory K/L benchmark.
+- No source code, threshold, Person ID or approved message changed. The separate `UNVERIFIED` wording question is recorded in `OPEN_QUESTIONS.md`; D-052's exact text remains in force pending user approval of any revision. Stage 7 dependency setup remains unapproved and unstarted.
+
 ### 2026-12-22 — Stage 7 entry and first-task preflight
 
 - **Stage/status: IN PROGRESS for planning; implementation not started.** D-109 records the user's explicit approval to enter Stage 7 after its Stage 6 gate. The next bounded task must receive its own approval before any package installation or source code.
