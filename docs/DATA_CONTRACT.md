@@ -71,6 +71,8 @@ Framework validation and malformed multipart failures also use `{code,message}`;
 
 At the search route, `UNKNOWN_FACE_ID` from result-to-photo mapping indicates a worker/catalog integrity failure and returns path-free HTTP 500; it is not a user-supplied photo ID. The approved response schema also permits a complete `identified_group` from a future validated `CONFIDENT` service result, while the current unlabeled service only produces `UNVERIFIED`. Synthetic route tests verify the future `CONFIDENT` and `REJECTED` shapes without asserting those decisions are currently available.
 
+FastAPI response-model validation failures are internal HTTP 500 `INTERNAL_ERROR` responses with a generic `{code,message}` body; validation details remain server-side.
+
 ## 4. Experiment record
 
 Every raw observation must be traceable to:

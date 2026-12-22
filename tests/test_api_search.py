@@ -170,6 +170,18 @@ class APISearchTests(unittest.TestCase):
         self.assertFalse(body["ranked_candidates"][0]["confirmed"])
         self.assertIsNone(body["identified_group"])
 
+    def test_api03_invalid_service_response_has_stable_internal_error(self):
+        self.service.result = ServiceSearchResponse(
+            "UNVERIFIED", UNVERIFIED_MESSAGE, "LSH", "LSH", "LSH", False,
+            (), False, "NO_HIT", None, None,
+            "hidden C:\\private", None,
+        )
+        response = upload(self.app)
+        self.assertEqual(response.status, 500)
+        self.assertEqual(response.json(),
+                         {"code": "INTERNAL_ERROR", "message": "search request failed"})
+        self.assertNotIn("C:\\private", response.body.decode())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,7 @@ from dataclasses import asdict
 from typing import Literal
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
-from fastapi.exceptions import RequestValidationError
+from fastapi.exceptions import RequestValidationError, ResponseValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -97,6 +97,10 @@ def create_app(service: SearchService) -> FastAPI:
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_request: Request, _validation_error: RequestValidationError):
         return _error(400, "INVALID_QUERY", "invalid request")
+
+    @app.exception_handler(ResponseValidationError)
+    async def invalid_response(_request: Request, _validation_error: ResponseValidationError):
+        return _error(500, "INTERNAL_ERROR", "search request failed")
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(_request: Request, error: StarletteHTTPException):

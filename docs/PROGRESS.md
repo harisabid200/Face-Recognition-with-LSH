@@ -10,6 +10,11 @@
 - **Error correction:** A typed `UNKNOWN_FACE_ID` raised while mapping a search result means worker/catalog integrity failure, not a bad user query. The search route now returns path-free HTTP 500 for that code. `.venv\Scripts\python.exe -m unittest tests.test_api_search -q` was red on the original HTTP 400 mapping (1 failed), then `.venv\Scripts\python.exe -m unittest tests.test_api_search tests.test_api_health tests.test_run_api -q` passed **13/13**, failed **0**, skipped **0**.
 - **Remaining Stage 7 blocker:** The distinct `/photos/{face_id}` error status mapping is still awaiting the user's answer. Its positive path has a passing local test; its proposed negative tests remain uncommitted and intentionally red pending that decision. The user's `docs/RUN_LOCAL_SEARCH.md` edit remains untouched.
 
+### 2026-12-22 — Stage 7 response-validation error correction
+
+- **Stage/status: IN PROGRESS; maintenance PASS.** A synthetic malformed service result showed FastAPI response-model validation escaping the route's existing typed-error handler. The API now returns path-free HTTP 500 `{code: INTERNAL_ERROR, message: search request failed}` for `ResponseValidationError`, preventing validation details or local paths from appearing in the HTTP body.
+- **Test-first evidence:** `.venv\Scripts\python.exe -m unittest tests.test_api_search.APISearchTests.test_api03_invalid_service_response_has_stable_internal_error -q` failed before the handler (1 error); after the fix, `.venv\Scripts\python.exe -m unittest tests.test_api_search tests.test_api_health tests.test_run_api -q` passed **14/14**, failed **0**, skipped **0**. Photo failure statuses remain unapproved.
+
 ### 2026-12-22 — Stage 7 search error-shape correction
 
 - **Stage/status: IN PROGRESS; maintenance PASS.** A new API-03 test exposed that a malformed multipart body returned FastAPI/Starlette's default `detail` JSON instead of the approved `{code,message}` shape. The app now maps framework HTTP exceptions to path-free typed JSON, including invalid multipart, unknown route and wrong method, without changing the service or search logic.
