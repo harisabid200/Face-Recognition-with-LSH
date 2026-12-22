@@ -63,6 +63,8 @@ Python resolves Face IDs to local image references; C++ should not receive HTTP/
 
 **D-053 local API contract:** `GET /health`, `POST /search` multipart JPEG/PNG image with mode `LSH` (default) or `EXACT` and r default 5 in 1..50 bounded by accepted gallery count, and `GET /photos/{face_id}` for manifest-checked local images. For a truly empty gallery, the service returns an explicit no-candidates result before issuing a worker request, since no positive `r` can satisfy the gallery-count bound. `POST /search` rejects more than 10 MiB or unsupported media before embedding. JSON includes status, message, requested/actual retrieval mode, fallback flag, ranked Face ID/cosine/local photo URL entries, grouping availability, complete identified or unverified candidate group, and diagnostics for candidates/comparisons/`algorithm_ns`. Errors use `{code,message}` with status 400/413/415/422/503/504/500 as defined in `docs/STAGE1_CLOSURE_PROPOSAL.md`. No absolute dataset path, traceback or arbitrary path input is exposed. Bind to loopback; startup configuration requires explicit gallery path/K/L/seed and optional tau, with no unmeasured K/L default.
 
+**Stage 7 dependency setup (D-111):** `requirements-api.txt` pins FastAPI 0.140.2, python-multipart 0.0.37 and minimal Uvicorn 0.58.0 for the existing Python 3.13 environment. An initial FastAPI 0.168.4 install introduced an OpenTelemetry version conflict; the user approved the compatible FastAPI pin and removal of only the new conflicting API copy. The final multipart/OpenAPI smoke and `pip check` pass. This package setup does not alter D-053 route, response, error or local-only contracts.
+
 ## 4. Experiment record
 
 Every raw observation must be traceable to:

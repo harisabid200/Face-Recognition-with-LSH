@@ -231,7 +231,9 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Goal:** Provide the selected minimal browser interaction.
 
-**Entry status:** User approved the Stage 6 label-independent gate and Stage 7 planning as D-109. Root `AGENTS.md` requires a separate explicit approval before each bounded Stage 7 implementation or dependency-install task. No Stage 7 source or package installation has begun.
+**Entry and task method:** D-109 approved the Stage 6 gate and Stage 7 planning. D-110 subsequently authorized the complete Stage 7 sequence one bounded, tested, documented, committed and pushed task at a time without pausing for routine approvals. New dependencies, scope or architecture still require explicit approval. Stage 8 retains a separate gate.
+
+**Task 1 outcome:** D-111 pins the minimal Python 3.13 API runtime dependencies in `requirements-api.txt`. An initial FastAPI 0.168.4 install exposed an OpenTelemetry API/SDK conflict; the user approved FastAPI 0.140.2 and removal of only the newly installed conflicting API copy. The final FastAPI/Uvicorn/multipart import, OpenAPI and real multipart request smoke, `pip check` and existing Python suite pass. No API source route has been implemented yet.
 
 - Add approved health/search routes over the Python application service.
 - Enable interactive Swagger docs at `/docs`.

@@ -5,6 +5,7 @@
 - `docs/AGENTS.md` — documentation-specific update rules.
 - `CODEX_HANDOFF.md` — Stage 0 first-task instruction and complete approved architecture.
 - `README.md` — handoff usage and decisions.
+- `requirements-api.txt` — pinned minimal local FastAPI, multipart-upload and ASGI-server packages for Stage 7.
 
 ## Project context/specification (`docs/`)
 - `docs/PROJECT_CONTEXT.md` — original problem statement, dataset provenance, confirmed/open design.

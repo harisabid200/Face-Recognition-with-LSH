@@ -2,7 +2,14 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 planning approved under D-109.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 IN PROGRESS under D-110.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-111 sets up the local API runtime; no route exists yet. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 7 Task 1: pinned local API runtime
+
+- **Stage/status: IN PROGRESS; Task 1 PASS.** D-110 records the user's full Stage 7 bounded-sequence authorization and speed-with-quality goal. D-111 pins FastAPI 0.140.2, python-multipart 0.0.37 and minimal Uvicorn 0.58.0 in `requirements-api.txt`, installed in the existing Python 3.13 `.venv`. No route or server process was added.
+- **Compatibility correction:** The initially proposed FastAPI 0.168.4 installed but pulled OpenTelemetry API 1.46.2 into `.venv`, conflicting with the environment-visible OpenTelemetry SDK/semantic-conventions 1.36.0. `pip check` initially failed with two exact-version conflicts. The user explicitly approved FastAPI 0.140.2 and removal of only the newly installed OpenTelemetry API copy. After correction, `pip check` reports **No broken requirements found**. The pre-existing system OpenTelemetry packages were not modified.
+- **Tests:** `.venv\Scripts\python.exe -m pip check` **PASS**; a one-shot `.venv\Scripts\python.exe -` FastAPI `UploadFile` app generated its OpenAPI path and served a three-byte multipart POST with HTTP **200** and expected JSON **1/1**; `.venv\Scripts\python.exe -m uvicorn --version` **PASS** on CPython 3.13/Windows; `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q` passed **127/133**, failed **0**, skipped **6** opt-in real-asset tests. A Starlette `TestClient` deprecation warning for the environment-visible `httpx` appears but did not affect the probe; future route tests can use a local HTTP client without adding another package.
+- **Acceptance:** API runtime prerequisites ready. AC-7-01..07 remain for bounded route/locality/error/Swagger tasks. The user's uncommitted `docs/RUN_LOCAL_SEARCH.md` query-path edit was not staged or changed.
 
 ### 2026-12-22 — CelebA photo-count clarification and quality path
 
