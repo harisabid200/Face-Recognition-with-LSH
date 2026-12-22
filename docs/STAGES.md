@@ -239,6 +239,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 3 outcome:** `POST /search` now accepts the D-053 multipart JPEG/PNG, mode and r fields; it reads at most 10 MiB plus one byte before service inference and delegates to `search_unverified_image_bytes`. Swagger exposes the typed success/error schemas. API-02/03/08 synthetic tests cover defaults, explicit values, bad input, typed failures, exact D-052 wording and a complete 61-photo unverified group with r=1. Photo serving and loopback launch remain separate tasks.
 
+**Task 4 outcome:** `python.run_api` now requires the frozen run directory, gallery image root, worker, both model paths, query temp directory, K/L/seed and port. It accepts optional tau and D-040 timeout overrides, starts the one persistent worker, binds Uvicorn only to `127.0.0.1`, and closes the worker on normal exit or server failure. API-04/06 mocked startup tests pass. `docs/RUN_LOCAL_API.md` records a repeatable local command; live loopback verification remains in the final integration task.
+
 - Add approved health/search routes over the Python application service.
 - Enable interactive Swagger docs at `/docs`.
 - Bind local server to `127.0.0.1`; no cloud or external exposure.

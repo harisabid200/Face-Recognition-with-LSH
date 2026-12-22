@@ -6,7 +6,7 @@ This repository contains the project specifications, four custom C++ DSA structu
 
 Stages 0, 1, 2, 3 and 5 passed their applicable gates. Stage 4's label-independent image/embedding path is complete, while its identity criteria remain blocked without verified Person IDs. The C++ worker handles persistent SEARCH, and Python has strict request/response codecs, startup/QUIT, sequential raw SEARCH and later-request recovery. Stage 6's label-independent service path passed its gate review; D-110 authorizes the bounded Stage 7 sequence and D-111 completes its API dependency setup. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before each bounded task.
 
-To search one local JPEG/PNG now, use [the manual search guide](docs/RUN_LOCAL_SEARCH.md). The Swagger upload interface is planned for Stage 7 and has not been implemented.
+To search one local JPEG/PNG from the command line, use [the manual search guide](docs/RUN_LOCAL_SEARCH.md). To run the current local Swagger upload interface, use [the API guide](docs/RUN_LOCAL_API.md). The photo route and final live interface checks remain Stage 7 work.
 
 Project GitHub remote: `https://github.com/harisabid200/Face-Recognition-with-LSH`, branch `main`. Completed work is committed with a relevant message and pushed after review, as required by root `AGENTS.md`. Dataset images, identity labels, embeddings and model weights remain outside commits unless separately approved.
 

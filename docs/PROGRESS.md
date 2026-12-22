@@ -2,7 +2,12 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 IN PROGRESS under D-110.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-111 sets up the local API runtime; `/health` and `/search` now expose readiness and uploads. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 IN PROGRESS under D-110.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-111 sets up the local API runtime; `/health` and `/search` now expose readiness and uploads, with an explicit loopback launcher. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 7 Task 4: explicit local startup
+
+- **Stage/status: IN PROGRESS; Task 4 PASS.** Added `python.run_api` CLI requiring frozen run directory, photo root, worker, landmark/recognition models, query temp directory, K/L/seed and port. Tau and D-040 startup/search timeouts are optional. It builds the existing catalog, embedder and worker once, runs Uvicorn with fixed `127.0.0.1`, no reload and one worker, and closes the C++ process on exit. `docs/RUN_LOCAL_API.md` gives the current local asset paths and an explicit demo K/L/seed, not a selected default.
+- **Test-first evidence:** `.venv\Scripts\python.exe -m unittest tests.test_run_api -q` initially failed because the module did not exist. After implementation it passed **3/3**, failed **0**, skipped **0**: required options/no K/L default, loopback binding, forwarded tau/timeouts and close after startup failure. `.venv\Scripts\python.exe -m python.run_api --help` exited **0**. Live bind/upload is a later integration check.
 
 ### 2026-12-22 — Stage 7 Task 3: multipart search route
 
