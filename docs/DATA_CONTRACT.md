@@ -69,6 +69,8 @@ Python resolves Face IDs to local image references; C++ should not receive HTTP/
 
 Framework validation and malformed multipart failures also use `{code,message}`; their 400 status has `INVALID_QUERY`. Ordinary unmatched routes/methods retain HTTP 404/405 with path-free `NOT_FOUND`/`METHOD_NOT_ALLOWED` bodies rather than FastAPI's default `detail` shape.
 
+At the search route, `UNKNOWN_FACE_ID` from result-to-photo mapping indicates a worker/catalog integrity failure and returns path-free HTTP 500; it is not a user-supplied photo ID. The approved response schema also permits a complete `identified_group` from a future validated `CONFIDENT` service result, while the current unlabeled service only produces `UNVERIFIED`. Synthetic route tests verify the future `CONFIDENT` and `REJECTED` shapes without asserting those decisions are currently available.
+
 ## 4. Experiment record
 
 Every raw observation must be traceable to:

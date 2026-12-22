@@ -52,7 +52,7 @@ class ServiceSearchResponse:
     grouping_available: bool
     grouping_reason: str
     candidate_group_unverified: tuple[ServiceGroupPhoto, ...] | None
-    identified_group: None
+    identified_group: tuple[ServiceGroupPhoto, ...] | None
     diagnostics: ServiceDiagnostics
     no_candidates_reason: str | None = None
 

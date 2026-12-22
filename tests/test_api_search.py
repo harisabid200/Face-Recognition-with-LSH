@@ -5,6 +5,7 @@ import unittest
 from python.api import create_app
 from python.application_service import SearchServiceError
 from python.face_embedding import FaceEmbeddingError
+from python.gallery_catalog import GalleryCatalogError
 from python.service_response import (ServiceCandidate, ServiceDiagnostics,
                                      ServiceGroupPhoto, ServiceSearchResponse,
                                      UNVERIFIED_MESSAGE, empty_gallery_response)
@@ -100,6 +101,7 @@ class APISearchTests(unittest.TestCase):
             (WorkerClientError("NOT_READY", "hidden C:\\private"), 503),
             (WorkerClientError("TIMEOUT", "hidden C:\\private"), 504),
             (WorkerClientError("PROTOCOL_ERROR", "hidden C:\\private"), 500),
+            (GalleryCatalogError("UNKNOWN_FACE_ID", "hidden C:\\private"), 500),
         ]
         for error, status in cases:
             with self.subTest(code=error.code):
@@ -130,6 +132,43 @@ class APISearchTests(unittest.TestCase):
         self.assertFalse(body["ranked_candidates"][0]["confirmed"])
         self.assertEqual(body["diagnostics"]["algorithm_ns"], 1200)
         self.assertEqual(body["message"], UNVERIFIED_MESSAGE)
+
+    def test_api08_approved_future_confident_group_shape_is_serializable(self):
+        ids = tuple(f"{index:064x}" for index in range(3))
+        self.service.result = ServiceSearchResponse(
+            "CONFIDENT", "Synthetic validated fixture", "LSH", "LSH", "LSH", False,
+            (ServiceCandidate(ids[0], 0.92, "/photos/" + ids[0], True),),
+            True, "AVAILABLE", None,
+            tuple(ServiceGroupPhoto(face_id, "/photos/" + face_id)
+                  for face_id in ids),
+            ServiceDiagnostics(7, 4, 2, 3, 3, 900), None,
+        )
+        response = upload(self.app, r=b"1")
+        self.assertEqual(response.status, 200)
+        body = response.json()
+        self.assertEqual(body["status"], "CONFIDENT")
+        self.assertEqual(len(body["ranked_candidates"]), 1)
+        self.assertEqual(len(body["identified_group"]), 3)
+        self.assertEqual(body["identified_group"][-1]["photo_url"], "/photos/" + ids[-1])
+        self.assertIsNone(body["candidate_group_unverified"])
+        self.assertNotIn("probability", body)
+
+    def test_api08_approved_rejected_shape_keeps_unconfirmed_candidates(self):
+        face_id = "b" * 64
+        self.service.result = ServiceSearchResponse(
+            "REJECTED", UNVERIFIED_MESSAGE, "LSH", "EXACT", "EXACT_FALLBACK", True,
+            (ServiceCandidate(face_id, 0.44, "/photos/" + face_id, False),),
+            False, "NO_HIT", None, None,
+            ServiceDiagnostics(8, 0, 0, 1, 1, 1100), None,
+        )
+        response = upload(self.app)
+        self.assertEqual(response.status, 200)
+        body = response.json()
+        self.assertEqual(body["message"], UNVERIFIED_MESSAGE)
+        self.assertEqual(body["retrieval_mode"], "EXACT_FALLBACK")
+        self.assertTrue(body["fallback_used"])
+        self.assertFalse(body["ranked_candidates"][0]["confirmed"])
+        self.assertIsNone(body["identified_group"])
 
 
 if __name__ == "__main__":

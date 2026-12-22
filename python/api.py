@@ -77,7 +77,7 @@ def _typed_error(error: Exception) -> JSONResponse:
         return _error(413, code, "query image exceeds 10 MiB")
     if code == "UNSUPPORTED_MEDIA":
         return _error(415, code, "query image must be JPEG or PNG")
-    if code in ("INVALID_QUERY", "UNKNOWN_FACE_ID"):
+    if code == "INVALID_QUERY":
         return _error(400, code, "invalid request")
     if code in ("IMAGE_READ_ERROR", "NO_FACE", "MULTIPLE_FACES",
                 "INVALID_EMBEDDING", "BAD_VECTOR"):

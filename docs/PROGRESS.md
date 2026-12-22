@@ -4,6 +4,12 @@
 
 **Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 IN PROGRESS under D-110.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-111 sets up the local API runtime; `/health` and `/search` now work in a live loopback server over the saved C++ worker. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
 
+### 2026-12-22 — Stage 7 API response contract review
+
+- **Stage/status: IN PROGRESS; response-contract task PASS.** Added synthetic API-08 cases for the approved future `CONFIDENT` identified photo group (three members with r=1) and `REJECTED` exact-fallback response with unconfirmed closest candidates. These verify only route serialization; no current confidence decision, label, threshold or actual known/unknown result is claimed. The service response type now represents the approved optional identified group.
+- **Error correction:** A typed `UNKNOWN_FACE_ID` raised while mapping a search result means worker/catalog integrity failure, not a bad user query. The search route now returns path-free HTTP 500 for that code. `.venv\Scripts\python.exe -m unittest tests.test_api_search -q` was red on the original HTTP 400 mapping (1 failed), then `.venv\Scripts\python.exe -m unittest tests.test_api_search tests.test_api_health tests.test_run_api -q` passed **13/13**, failed **0**, skipped **0**.
+- **Remaining Stage 7 blocker:** The distinct `/photos/{face_id}` error status mapping is still awaiting the user's answer. Its positive path has a passing local test; its proposed negative tests remain uncommitted and intentionally red pending that decision. The user's `docs/RUN_LOCAL_SEARCH.md` edit remains untouched.
+
 ### 2026-12-22 — Stage 7 search error-shape correction
 
 - **Stage/status: IN PROGRESS; maintenance PASS.** A new API-03 test exposed that a malformed multipart body returned FastAPI/Starlette's default `detail` JSON instead of the approved `{code,message}` shape. The app now maps framework HTTP exceptions to path-free typed JSON, including invalid multipart, unknown route and wrong method, without changing the service or search logic.
