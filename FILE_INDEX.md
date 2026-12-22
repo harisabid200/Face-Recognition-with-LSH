@@ -113,6 +113,8 @@
 - `tests/test_gallery_catalog.py` — synthetic CAT-01..06 catalog, safety and artifact-integrity fixtures.
 - `python/service_mapping.py` — pure validated raw C++ result to ranked/group photo-reference mapping.
 - `tests/test_service_mapping.py` — synthetic MAP-01..05 order, full group, empty/error and path-leak fixtures.
+- `python/application_service.py` — internal trusted-path fresh embedding, one raw worker call and result mapping for nonempty galleries.
+- `tests/test_application_service_path.py` — SVCPATH-01..07 synthetic orchestration and live C++ worker fixtures.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

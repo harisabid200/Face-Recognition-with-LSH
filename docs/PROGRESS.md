@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102/D-104 add verified gallery photo resolution and pure raw-result photo mapping. D-103 resolved the stale fallback wording without changing the approved D-052 service policy. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102/D-104/D-105 add verified photo lookup, raw-result mapping and internal trusted-path embedding/worker orchestration. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 6 Task 3: trusted-path service orchestration
+
+- **Stage/status: IN PROGRESS; Task 3 PASS on synthetic and live-worker fixtures.** D-105 adds an internal service method for a trusted local image path and nonempty gallery. It validates mode/r, freshly embeds one image, validates 128 finite coordinates, sends only vector/mode/r to the existing worker, checks catalog/worker Face ID order and maps the complete raw result. No Python search algorithm, Person ID, public upload, confidence status or fallback was added.
+- **Tests:** Test-first `python -m unittest tests.test_application_service_path -q` failed as expected before `python/application_service.py` existed. `python -m unittest tests.test_application_service_path tests.test_service_mapping tests.test_worker_client_search -q` passed **27/27**, failed **0**, skipped **0** (SVCPATH-01..07, MAP-01..05 and worker search regressions). SVCPATH-06 used a synthetic artifact bundle and the real C++ worker; its embedder was synthetic, so this is no claim of real image-upload inference.
+- **Acceptance:** AC-6-01/02/03/04 and SERVICE-01..06 have partial trusted-path evidence. Public upload bytes, empty-gallery result, D-052 `UNVERIFIED`/fallback, confidence calibration and Stage 6 gate remain open. A project-grounded subagent reviewed the core task; its follow-up failed because workspace agent credits were exhausted, so no further unsettled Stage 6 technical choice will be silently selected.
 
 ### 2026-12-22 — Stage 6 Task 2: raw search result photo mapping
 

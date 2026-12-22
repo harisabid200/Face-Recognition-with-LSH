@@ -399,6 +399,13 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 | MAP-03 | Exact result without group and empty raw LSH result | Preserve mode-specific metadata and valid empty photo tuples without inventing fallback. |
 | MAP-04 | Typed worker ERROR or unknown ranked Face ID | Publish no mapped success; worker error is not treated as a result and unknown IDs fail catalog lookup. |
 | MAP-05 | Missing or escaping group photo | Whole mapping fails with the catalog's typed error; no partial group is returned. |
+| SVCPATH-01 | Trusted image path with synthetic embedder/worker/catalog | Freshly embed once, send only mode/r/128-D vector to one worker search, then map ranked and complete group photos. |
+| SVCPATH-02 | Invalid mode, r or internal path type | Fail before embedding or IPC; service r is 1..50 and at most accepted gallery count. |
+| SVCPATH-03 | Two trusted paths on the same service | Infer freshly for each path and reuse one worker object with distinct query vectors. |
+| SVCPATH-04 | Typed image-pipeline failure or correlated worker ERROR | Propagate controlled typed failure and publish no mapped success. |
+| SVCPATH-05 | Worker gallery Face ID order differs before or after a search | Fail GALLERY_MISMATCH rather than mapping against another gallery. |
+| SVCPATH-06 | Synthetic artifact catalog plus live C++ worker | One prepared vector traverses the actual persistent worker and returns ranked/group photo references. |
+| SVCPATH-07 | Inject invalid 128-D vector or worker timeout | Reject invalid descriptor before IPC; preserve typed timeout without a partial result. |
 | SERVICE-01 | Service receives valid query image | Calls approved embedding pipeline exactly once then C++ client |
 | SERVICE-02 | Query embedding passed to C++ | Exactly 128 finite values; no Person ID field |
 | SERVICE-03 | C++ returns ranked/group Face IDs | Service resolves IDs to gallery photo references accurately |
