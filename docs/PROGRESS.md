@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS, awaiting user gate approval.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 planning approved under D-109.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 7 entry and first-task preflight
+
+- **Stage/status: IN PROGRESS for planning; implementation not started.** D-109 records the user's explicit approval to enter Stage 7 after its Stage 6 gate. The next bounded task must receive its own approval before any package installation or source code.
+- **Read-only environment check:** `.venv\Scripts\python.exe -m pip show fastapi starlette uvicorn python-multipart httpx` exited **0** but reported FastAPI, Starlette, Uvicorn and python-multipart absent from the project environment. It found `httpx 0.27.2` through the interpreter's system-site packages. The existing dlib models, 7,750-record gallery and C++ worker remain available. No package was installed or updated.
+- **Planning blocker:** D-053 approves the FastAPI framework and `python-multipart` parser in principle, but the exact compatible upload-parser version and installation need separate Stage 7 task approval. A local ASGI server is also needed to expose `/docs`; the first task proposal will specify exact packages and smoke checks. Identity-calibrated confidence remains blocked without verified labels.
 
 ### 2026-12-22 — Manual local image-search instructions and real smoke check
 

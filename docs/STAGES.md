@@ -231,6 +231,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Goal:** Provide the selected minimal browser interaction.
 
+**Entry status:** User approved the Stage 6 label-independent gate and Stage 7 planning as D-109. Root `AGENTS.md` requires a separate explicit approval before each bounded Stage 7 implementation or dependency-install task. No Stage 7 source or package installation has begun.
+
 - Add approved health/search routes over the Python application service.
 - Enable interactive Swagger docs at `/docs`.
 - Bind local server to `127.0.0.1`; no cloud or external exposure.
