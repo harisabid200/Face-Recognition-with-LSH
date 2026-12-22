@@ -215,6 +215,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 4 outcome:** D-106 adds an internal JPEG/PNG byte adapter with 10 MiB preflight, explicit local temp-root configuration, unique closed-before-inference files and unconditional cleanup. UPLOAD-01..06 cover boundary, invalid-input, staging/error and concurrent-path behavior. Public `UNVERIFIED`/empty-gallery/fallback response policy remains later Stage 6 work.
 
+**Task 5 outcome:** D-107 adds pure unlabeled service response projection with the approved message, unconfirmed ranked candidates, complete separately marked predicted group, availability reason and C++ diagnostics. SVCRESP-01..05 test status/message, group, no-hit/missing-tau, direct/fallback mode metadata, invalid combinations and absence of paths/Person IDs/probabilities. Runtime exact fallback and empty-gallery orchestration remain next; identity-calibrated confidence remains blocked without labels.
+
 - Provide service operations to freshly embed each normal query image, call C++, and map returned Face IDs/group IDs to local image references. Establish the approved rejection criterion using validation data before applying it at the approved layer; rejection keeps ranked closest gallery candidates and marks them unconfirmed.
 - Keep service independently testable without FastAPI.
 - No LSH/cosine/heap/exact logic in Python.

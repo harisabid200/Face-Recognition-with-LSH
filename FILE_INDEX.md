@@ -116,6 +116,8 @@
 - `python/application_service.py` — internal trusted-path fresh embedding, one raw worker call and result mapping for nonempty galleries.
 - `tests/test_application_service_path.py` — SVCPATH-01..07 synthetic orchestration and live C++ worker fixtures.
 - `tests/test_application_service_bytes.py` — UPLOAD-01..06 bounded JPEG/PNG byte staging and cleanup fixtures.
+- `python/service_response.py` — pure D-052 unlabeled result projection, grouping reason and diagnostics.
+- `tests/test_service_response.py` — SVCRESP-01..05 unlabeled message, group, mode and no-leak fixtures.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

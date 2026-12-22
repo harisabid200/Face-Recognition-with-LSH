@@ -412,6 +412,11 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 | UPLOAD-04 | Missing temp directory or staging I/O failure | TEMP_UNAVAILABLE is raised; no temp artifact survives. |
 | UPLOAD-05 | Embedder or worker fails after staging | Original typed failure propagates and the unique temp file is removed. |
 | UPLOAD-06 | Two concurrent byte searches | Distinct temp paths are used, contents never cross, and both files are removed. |
+| SVCRESP-01 | Mapped ranked result without identity labels | Exact D-052 message, UNVERIFIED, all candidates confirmed=false, preserved scores/diagnostics, no Person ID/path/probability fields. |
+| SVCRESP-02 | Predicted group larger than ranked list | Every member is under candidate_group_unverified; grouping reason is PREDICTED_UNVERIFIED and identified_group is absent. |
+| SVCRESP-03 | Ranked result without tau versus no hit | MISSING_TAU and NO_HIT reasons are distinct; no identified or invented group appears. |
+| SVCRESP-04 | Direct EXACT and explicitly marked EXACT_FALLBACK projection | Requested/actual/retrieval modes and fallback flag agree with validated raw mode and diagnostics. |
+| SVCRESP-05 | Mismatched requested/retrieval/raw modes | Pure projection rejects inconsistent combinations before a public result exists. |
 | SERVICE-01 | Service receives valid query image | Calls approved embedding pipeline exactly once then C++ client |
 | SERVICE-02 | Query embedding passed to C++ | Exactly 128 finite values; no Person ID field |
 | SERVICE-03 | C++ returns ranked/group Face IDs | Service resolves IDs to gallery photo references accurately |

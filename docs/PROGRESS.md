@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102/D-104/D-105/D-106 add verified photo lookup, raw-result mapping, trusted-path embedding/worker orchestration and a bounded byte-upload adapter. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102/D-104..D-107 add verified photo lookup, raw-result mapping, trusted-path and byte-input orchestration, and pure unlabeled response projection. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 6 Task 5: unlabeled service response projection
+
+- **Stage/status: IN PROGRESS; Task 5 PASS on synthetic fixtures.** D-107 projects mapped raw results to `UNVERIFIED` with the exact D-052 message, all ranked candidates unconfirmed, a complete separately marked predicted group when available, no identified group, and explicit retrieval/grouping metadata plus C++ diagnostics. It has no model, worker or HTTP call and exposes no internal path, Person ID or probability.
+- **Tests:** Test-first `python -m unittest tests.test_service_response -q` failed as expected before `python/service_response.py` existed. `python -m unittest tests.test_service_response tests.test_service_mapping -q` passed **10/10**, failed **0**, skipped **0** (SVCRESP-01..05 and MAP-01..05).
+- **Acceptance:** SERVICE-07's label-independent `UNVERIFIED` projection has focused evidence. AC-6-05's calibrated `CONFIDENT`/`REJECTED` criterion remains BLOCKED without verified in/out-gallery identity labels. Runtime fallback, empty-gallery output, full service error handling and the Stage 6 gate remain open.
 
 ### 2026-12-22 — Stage 6 Task 4: bounded byte upload staging
 
