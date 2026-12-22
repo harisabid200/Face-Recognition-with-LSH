@@ -67,6 +67,8 @@ Python resolves Face IDs to local image references; C++ should not receive HTTP/
 
 **Stage 7 search route:** `POST /search` has Swagger multipart fields `image` (required), `mode` (LSH default, EXACT alternate) and `r` (5 default, 1..50). The route checks MIME and reads at most 10 MiB plus one byte, then calls `SearchService.search_unverified_image_bytes` exactly once. Typed service/worker/image failures map to D-053 `{code,message}` HTTP families with generic, path-free messages. Successful JSON uses the service's status, message, mode/fallback, ranked candidates, complete group and diagnostics fields. The `UNVERIFIED` wording is still D-052's exact text while its proposed revision remains unapproved.
 
+Framework validation and malformed multipart failures also use `{code,message}`; their 400 status has `INVALID_QUERY`. Ordinary unmatched routes/methods retain HTTP 404/405 with path-free `NOT_FOUND`/`METHOD_NOT_ALLOWED` bodies rather than FastAPI's default `detail` shape.
+
 ## 4. Experiment record
 
 Every raw observation must be traceable to:

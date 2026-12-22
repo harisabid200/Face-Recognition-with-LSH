@@ -81,6 +81,17 @@ class APISearchTests(unittest.TestCase):
                 self.assertEqual(set(response.json()), {"code", "message"})
         self.assertEqual(self.service.calls, [])
 
+    def test_api03_missing_image_and_malformed_multipart_have_stable_error(self):
+        missing = request(self.app, "POST", "/search", body=b"",
+                          headers=((b"content-type", b"multipart/form-data; boundary=x"),))
+        self.assertEqual(missing.status, 400)
+        self.assertEqual(set(missing.json()), {"code", "message"})
+        malformed = request(self.app, "POST", "/search", body=b"not multipart",
+                            headers=((b"content-type", b"multipart/form-data; boundary=x"),))
+        self.assertEqual(malformed.status, 400)
+        self.assertEqual(set(malformed.json()), {"code", "message"})
+        self.assertEqual(self.service.calls, [])
+
     def test_api03_maps_typed_service_image_and_worker_failures(self):
         cases = [
             (SearchServiceError("INVALID_QUERY", "hidden C:\\private"), 400),

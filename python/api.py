@@ -7,6 +7,7 @@ from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .application_service import SearchService, SearchServiceError
 from .face_embedding import FaceEmbeddingError
@@ -96,6 +97,16 @@ def create_app(service: SearchService) -> FastAPI:
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_request: Request, _validation_error: RequestValidationError):
         return _error(400, "INVALID_QUERY", "invalid request")
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(_request: Request, error: StarletteHTTPException):
+        if error.status_code == 400:
+            return _error(400, "INVALID_QUERY", "invalid request")
+        if error.status_code == 404:
+            return _error(404, "NOT_FOUND", "route not found")
+        if error.status_code == 405:
+            return _error(405, "METHOD_NOT_ALLOWED", "method not allowed")
+        return _error(error.status_code, "HTTP_ERROR", "request failed")
 
     @app.get("/health", response_model=HealthResponse)
     def health() -> dict:

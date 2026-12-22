@@ -4,6 +4,11 @@
 
 **Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 IN PROGRESS under D-110.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-111 sets up the local API runtime; `/health` and `/search` now work in a live loopback server over the saved C++ worker. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
 
+### 2026-12-22 — Stage 7 search error-shape correction
+
+- **Stage/status: IN PROGRESS; maintenance PASS.** A new API-03 test exposed that a malformed multipart body returned FastAPI/Starlette's default `detail` JSON instead of the approved `{code,message}` shape. The app now maps framework HTTP exceptions to path-free typed JSON, including invalid multipart, unknown route and wrong method, without changing the service or search logic.
+- **Test-first evidence:** `.venv\Scripts\python.exe -m unittest tests.test_api_search.APISearchTests.test_api03_missing_image_and_malformed_multipart_have_stable_error -q` first failed **1/1** on the malformed body shape. After the handler fix, `.venv\Scripts\python.exe -m unittest tests.test_api_search tests.test_api_health -q` passed **8/8**, failed **0**, skipped **0**.
+
 ### 2026-12-22 — Stage 7 Task 5: live loopback upload
 
 - **Stage/status: IN PROGRESS; Task 5 PASS for the unlabeled path.** Added opt-in `tests/test_api_real.py` to reproduce a real Uvicorn `/health`, `/docs` and multipart `/search` run. It loads the frozen 7,750-photo accepted gallery, official dlib models and one accepted validation photo, starts one persistent worker at explicit K=4/L=1/seed=1, checks the bound socket is `127.0.0.1`, repeats the upload with the same worker PID and ranked results, then closes worker/server. The first ad hoc smoke and the committed test each passed. This is functional integration, not person accuracy or a K/L performance measurement.
