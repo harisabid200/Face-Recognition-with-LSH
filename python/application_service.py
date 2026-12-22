@@ -1,5 +1,7 @@
 """Stage 6 internal query orchestration over the approved Python/C++ boundary."""
 
+import os
+import tempfile
 from pathlib import Path
 
 from .embedding_validation import EmbeddingValidationError, validate_embedding
@@ -18,19 +20,24 @@ class SearchServiceError(RuntimeError):
 class SearchService:
     """Coordinate a trusted image path, fresh embedding and one raw search."""
 
-    def __init__(self, embedder, worker, catalog):
+    def __init__(self, embedder, worker, catalog, *, query_temp_dir: Path | None = None):
         self._embedder = embedder
         self._worker = worker
         self._catalog = catalog
+        self._query_temp_dir = query_temp_dir
         if worker.ready and worker.gallery_face_ids != catalog.face_ids:
             raise SearchServiceError("GALLERY_MISMATCH", "worker gallery differs from photo catalog")
 
-    def search_prepared_path(self, image_path: Path, *, mode: str, r: int) -> MappedRawResult:
-        """Search one trusted local image path; upload/status policy comes later."""
-        if (not isinstance(image_path, Path) or mode not in ("LSH", "EXACT") or
-                type(r) is not int or r < 1 or r > 50 or
+    def _validate_search_options(self, mode: str, r: int):
+        if (mode not in ("LSH", "EXACT") or type(r) is not int or r < 1 or r > 50 or
                 r > len(self._catalog.face_ids)):
             raise SearchServiceError("INVALID_QUERY", "invalid prepared image search parameters")
+
+    def search_prepared_path(self, image_path: Path, *, mode: str, r: int) -> MappedRawResult:
+        """Search one trusted local image path; upload/status policy comes later."""
+        if not isinstance(image_path, Path):
+            raise SearchServiceError("INVALID_QUERY", "prepared image path must be a Path")
+        self._validate_search_options(mode, r)
         if self._worker.ready and self._worker.gallery_face_ids != self._catalog.face_ids:
             raise SearchServiceError("GALLERY_MISMATCH", "worker gallery differs from photo catalog")
 
@@ -48,3 +55,53 @@ class SearchService:
         if self._worker.gallery_face_ids != self._catalog.face_ids:
             raise SearchServiceError("GALLERY_MISMATCH", "worker gallery differs from photo catalog")
         return map_raw_result(raw, self._catalog)
+
+    def search_image_bytes(self, data: bytes, *, media_type: str,
+                           mode: str, r: int) -> MappedRawResult:
+        """Stage a bounded image for the existing path-based dlib pipeline."""
+        if type(data) is not bytes:
+            raise SearchServiceError("INVALID_QUERY", "query image must be bytes")
+        if len(data) > 10 * 1024 * 1024:
+            raise SearchServiceError("UPLOAD_TOO_LARGE", "query image exceeds 10 MiB")
+        if media_type not in ("image/jpeg", "image/png"):
+            raise SearchServiceError("UNSUPPORTED_MEDIA", "query image media type is unsupported")
+        if not data:
+            raise FaceEmbeddingError("IMAGE_READ_ERROR", "query image is empty")
+        self._validate_search_options(mode, r)
+
+        if not isinstance(self._query_temp_dir, Path):
+            raise SearchServiceError("TEMP_UNAVAILABLE", "query temp directory is not configured")
+        try:
+            temp_root = self._query_temp_dir.resolve(strict=True)
+        except (OSError, RuntimeError) as error:
+            raise SearchServiceError("TEMP_UNAVAILABLE", "query temp directory is unavailable") from error
+        if not temp_root.is_dir():
+            raise SearchServiceError("TEMP_UNAVAILABLE", "query temp root is not a directory")
+
+        suffix = ".jpg" if media_type == "image/jpeg" else ".png"
+        descriptor = None
+        image_path = None
+        try:
+            descriptor, name = tempfile.mkstemp(prefix="sfr_query_", suffix=suffix,
+                                                dir=temp_root)
+            image_path = Path(name)
+            with os.fdopen(descriptor, "wb") as stream:
+                descriptor = None
+                stream.write(data)
+            return self.search_prepared_path(image_path, mode=mode, r=r)
+        except OSError as error:
+            raise SearchServiceError("TEMP_UNAVAILABLE", "query image staging failed") from error
+        finally:
+            cleanup_error = None
+            if descriptor is not None:
+                try:
+                    os.close(descriptor)
+                except OSError as error:
+                    cleanup_error = error
+            if image_path is not None:
+                try:
+                    image_path.unlink(missing_ok=True)
+                except OSError as error:
+                    cleanup_error = error
+            if cleanup_error is not None:
+                raise SearchServiceError("TEMP_UNAVAILABLE", "query temp cleanup failed") from cleanup_error

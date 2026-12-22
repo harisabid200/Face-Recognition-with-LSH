@@ -406,6 +406,12 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 | SVCPATH-05 | Worker gallery Face ID order differs before or after a search | Fail GALLERY_MISMATCH rather than mapping against another gallery. |
 | SVCPATH-06 | Synthetic artifact catalog plus live C++ worker | One prepared vector traverses the actual persistent worker and returns ranked/group photo references. |
 | SVCPATH-07 | Inject invalid 128-D vector or worker timeout | Reject invalid descriptor before IPC; preserve typed timeout without a partial result. |
+| UPLOAD-01 | JPEG and PNG bytes through service adapter | Exact bytes reach path embedder under unique `.jpg`/`.png` names; temp files are gone afterward and only vector/mode/r reach worker. |
+| UPLOAD-02 | Exactly 10 MiB versus 10 MiB plus one byte | First is accepted; second fails UPLOAD_TOO_LARGE before temp creation or inference. |
+| UPLOAD-03 | Nonbytes, unsupported media, empty image or invalid search options | Typed failures occur before staging/inference/worker request. |
+| UPLOAD-04 | Missing temp directory or staging I/O failure | TEMP_UNAVAILABLE is raised; no temp artifact survives. |
+| UPLOAD-05 | Embedder or worker fails after staging | Original typed failure propagates and the unique temp file is removed. |
+| UPLOAD-06 | Two concurrent byte searches | Distinct temp paths are used, contents never cross, and both files are removed. |
 | SERVICE-01 | Service receives valid query image | Calls approved embedding pipeline exactly once then C++ client |
 | SERVICE-02 | Query embedding passed to C++ | Exactly 128 finite values; no Person ID field |
 | SERVICE-03 | C++ returns ranked/group Face IDs | Service resolves IDs to gallery photo references accurately |

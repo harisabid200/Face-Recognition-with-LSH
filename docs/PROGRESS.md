@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102/D-104/D-105 add verified photo lookup, raw-result mapping and internal trusted-path embedding/worker orchestration. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102/D-104/D-105/D-106 add verified photo lookup, raw-result mapping, trusted-path embedding/worker orchestration and a bounded byte-upload adapter. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 6 Task 4: bounded byte upload staging
+
+- **Stage/status: IN PROGRESS; Task 4 PASS on synthetic fixtures.** D-106 adds exact JPEG/PNG MIME and <=10 MiB byte preflight, an explicit existing local temp root, unique `.jpg`/`.png` staging files closed before the path embedder, and cleanup after success or any pipeline/worker/staging failure. Concurrent calls use different paths. No client filename, temp path or Person ID reaches the worker or mapped output.
+- **Tests:** Test-first `python -m unittest tests.test_application_service_bytes -q` failed as expected before the adapter existed. `python -m unittest tests.test_application_service_bytes tests.test_application_service_path tests.test_service_mapping -q` passed **18/18**, failed **0**, skipped **0** (UPLOAD-01..06, SVCPATH-01..07, MAP-01..05). Tests use synthetic bytes and a fake embedder/worker; real content decode and full response policy remain later.
+- **Acceptance:** AC-6-01/02/04 and SERVICE-01/02/06 have additional byte-input evidence. Public `UNVERIFIED`, empty-gallery result, D-052 exact fallback, full error mapping and the Stage 6 gate remain open.
 
 ### 2026-12-22 — Stage 6 Task 3: trusted-path service orchestration
 
