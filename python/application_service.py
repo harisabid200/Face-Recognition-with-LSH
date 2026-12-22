@@ -8,6 +8,8 @@ from .embedding_validation import EmbeddingValidationError, validate_embedding
 from .face_embedding import FaceEmbeddingError
 from .response_protocol import RawResult, WorkerErrorFrame
 from .service_mapping import MappedRawResult, map_raw_result
+from .service_response import (ServiceSearchResponse, empty_gallery_response,
+                               project_unverified)
 from .worker_client import WorkerClientError
 
 
@@ -28,37 +30,14 @@ class SearchService:
         if worker.ready and worker.gallery_face_ids != catalog.face_ids:
             raise SearchServiceError("GALLERY_MISMATCH", "worker gallery differs from photo catalog")
 
-    def _validate_search_options(self, mode: str, r: int):
-        if (mode not in ("LSH", "EXACT") or type(r) is not int or r < 1 or r > 50 or
-                r > len(self._catalog.face_ids)):
+    def _validate_search_options(self, mode: str, r: int, *, allow_empty_gallery=False):
+        if mode not in ("LSH", "EXACT") or type(r) is not int or r < 1 or r > 50:
             raise SearchServiceError("INVALID_QUERY", "invalid prepared image search parameters")
+        if r > len(self._catalog.face_ids) and not (allow_empty_gallery and
+                                                   not self._catalog.face_ids):
+            raise SearchServiceError("INVALID_QUERY", "result count exceeds gallery count")
 
-    def search_prepared_path(self, image_path: Path, *, mode: str, r: int) -> MappedRawResult:
-        """Search one trusted local image path; upload/status policy comes later."""
-        if not isinstance(image_path, Path):
-            raise SearchServiceError("INVALID_QUERY", "prepared image path must be a Path")
-        self._validate_search_options(mode, r)
-        if self._worker.ready and self._worker.gallery_face_ids != self._catalog.face_ids:
-            raise SearchServiceError("GALLERY_MISMATCH", "worker gallery differs from photo catalog")
-
-        vector = self._embedder.embed_image(image_path)
-        try:
-            vector = validate_embedding(vector)
-        except (EmbeddingValidationError, TypeError) as error:
-            raise FaceEmbeddingError("INVALID_EMBEDDING", "face descriptor is not 128 finite values") from error
-
-        raw = self._worker.search(mode=mode, r=r, embedding=vector)
-        if isinstance(raw, WorkerErrorFrame):
-            raise WorkerClientError(raw.code, "worker rejected the search request")
-        if not isinstance(raw, RawResult):
-            raise SearchServiceError("INVALID_WORKER_RESULT", "worker returned no valid raw result")
-        if self._worker.gallery_face_ids != self._catalog.face_ids:
-            raise SearchServiceError("GALLERY_MISMATCH", "worker gallery differs from photo catalog")
-        return map_raw_result(raw, self._catalog)
-
-    def search_image_bytes(self, data: bytes, *, media_type: str,
-                           mode: str, r: int) -> MappedRawResult:
-        """Stage a bounded image for the existing path-based dlib pipeline."""
+    def _validate_image_bytes(self, data: bytes, media_type: str):
         if type(data) is not bytes:
             raise SearchServiceError("INVALID_QUERY", "query image must be bytes")
         if len(data) > 10 * 1024 * 1024:
@@ -67,7 +46,66 @@ class SearchService:
             raise SearchServiceError("UNSUPPORTED_MEDIA", "query image media type is unsupported")
         if not data:
             raise FaceEmbeddingError("IMAGE_READ_ERROR", "query image is empty")
+
+    def _embed_prepared_path(self, image_path: Path):
+        vector = self._embedder.embed_image(image_path)
+        try:
+            return validate_embedding(vector)
+        except (EmbeddingValidationError, TypeError) as error:
+            raise FaceEmbeddingError("INVALID_EMBEDDING", "face descriptor is not 128 finite values") from error
+
+    def _search_raw_vector(self, vector, *, mode: str, r: int) -> RawResult:
+        if self._worker.ready and self._worker.gallery_face_ids != self._catalog.face_ids:
+            raise SearchServiceError("GALLERY_MISMATCH", "worker gallery differs from photo catalog")
+        raw = self._worker.search(mode=mode, r=r, embedding=vector)
+        if isinstance(raw, WorkerErrorFrame):
+            raise WorkerClientError(raw.code, "worker rejected the search request")
+        if not isinstance(raw, RawResult):
+            raise SearchServiceError("INVALID_WORKER_RESULT", "worker returned no valid raw result")
+        if self._worker.gallery_face_ids != self._catalog.face_ids:
+            raise SearchServiceError("GALLERY_MISMATCH", "worker gallery differs from photo catalog")
+        return raw
+
+    def search_prepared_path(self, image_path: Path, *, mode: str, r: int) -> MappedRawResult:
+        """Search one trusted local image path; upload/status policy comes later."""
+        if not isinstance(image_path, Path):
+            raise SearchServiceError("INVALID_QUERY", "prepared image path must be a Path")
         self._validate_search_options(mode, r)
+        if self._worker.ready and self._worker.gallery_face_ids != self._catalog.face_ids:
+            raise SearchServiceError("GALLERY_MISMATCH", "worker gallery differs from photo catalog")
+        vector = self._embed_prepared_path(image_path)
+        return map_raw_result(self._search_raw_vector(vector, mode=mode, r=r),
+                              self._catalog)
+
+    def search_image_bytes(self, data: bytes, *, media_type: str,
+                           mode: str, r: int) -> MappedRawResult:
+        """Stage a bounded image for the existing path-based dlib pipeline."""
+        self._validate_image_bytes(data, media_type)
+        self._validate_search_options(mode, r)
+        vector = self._embed_bytes_once(data, media_type)
+        return map_raw_result(self._search_raw_vector(vector, mode=mode, r=r),
+                              self._catalog)
+
+    def search_unverified_image_bytes(self, data: bytes, *, media_type: str,
+                                      mode: str = "LSH", r: int = 5) -> ServiceSearchResponse:
+        """Normal unlabeled search with one-vector exact fallback on empty LSH."""
+        self._validate_image_bytes(data, media_type)
+        self._validate_search_options(mode, r, allow_empty_gallery=True)
+        if not self._catalog.face_ids:
+            return empty_gallery_response(mode)
+
+        vector = self._embed_bytes_once(data, media_type)
+        raw = self._search_raw_vector(vector, mode=mode, r=r)
+        if mode == "LSH" and raw.candidate_count == 0:
+            exact = self._search_raw_vector(vector, mode="EXACT", r=r)
+            mapped = map_raw_result(exact, self._catalog)
+            return project_unverified(mapped, requested_mode="LSH",
+                                      retrieval_mode="EXACT_FALLBACK")
+        mapped = map_raw_result(raw, self._catalog)
+        return project_unverified(mapped, requested_mode=mode, retrieval_mode=mode)
+
+    def _embed_bytes_once(self, data: bytes, media_type: str):
+        """Stage bytes only until fresh path-based inference completes."""
 
         if not isinstance(self._query_temp_dir, Path):
             raise SearchServiceError("TEMP_UNAVAILABLE", "query temp directory is not configured")
@@ -88,7 +126,7 @@ class SearchService:
             with os.fdopen(descriptor, "wb") as stream:
                 descriptor = None
                 stream.write(data)
-            return self.search_prepared_path(image_path, mode=mode, r=r)
+            return self._embed_prepared_path(image_path)
         except OSError as error:
             raise SearchServiceError("TEMP_UNAVAILABLE", "query image staging failed") from error
         finally:

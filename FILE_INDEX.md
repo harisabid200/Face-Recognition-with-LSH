@@ -113,11 +113,12 @@
 - `tests/test_gallery_catalog.py` — synthetic CAT-01..06 catalog, safety and artifact-integrity fixtures.
 - `python/service_mapping.py` — pure validated raw C++ result to ranked/group photo-reference mapping.
 - `tests/test_service_mapping.py` — synthetic MAP-01..05 order, full group, empty/error and path-leak fixtures.
-- `python/application_service.py` — internal trusted-path fresh embedding, one raw worker call and result mapping for nonempty galleries.
+- `python/application_service.py` — trusted-path and byte-input fresh embedding, raw worker search and normal unlabeled exact-fallback orchestration.
 - `tests/test_application_service_path.py` — SVCPATH-01..07 synthetic orchestration and live C++ worker fixtures.
 - `tests/test_application_service_bytes.py` — UPLOAD-01..06 bounded JPEG/PNG byte staging and cleanup fixtures.
-- `python/service_response.py` — pure D-052 unlabeled result projection, grouping reason and diagnostics.
+- `python/service_response.py` — D-052 unlabeled result projection and explicit empty-gallery response.
 - `tests/test_service_response.py` — SVCRESP-01..05 unlabeled message, group, mode and no-leak fixtures.
+- `tests/test_service_unverified_search.py` — NORMAL-01..07 normal service search, exact fallback, empty-gallery and failure fixtures.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

@@ -217,6 +217,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 5 outcome:** D-107 adds pure unlabeled service response projection with the approved message, unconfirmed ranked candidates, complete separately marked predicted group, availability reason and C++ diagnostics. SVCRESP-01..05 test status/message, group, no-hit/missing-tau, direct/fallback mode metadata, invalid combinations and absence of paths/Person IDs/probabilities. Runtime exact fallback and empty-gallery orchestration remain next; identity-calibrated confidence remains blocked without labels.
 
+**Task 6 outcome:** D-108 adds the public label-independent byte-search method. A nonempty gallery uses one fresh query embedding; only a normal LSH result with zero candidates triggers a separately marked EXACT request on that same vector and worker. A truly empty gallery returns `UNVERIFIED`/`EMPTY_GALLERY` without inference or IPC. NORMAL-01..07 cover direct LSH/EXACT, fallback, typed failures, empty-gallery validation and the unchanged raw benchmark path. Numeric `CONFIDENT`/`REJECTED` calibration remains blocked without verified identity labels; the Stage 6 gate review follows.
+
 - Provide service operations to freshly embed each normal query image, call C++, and map returned Face IDs/group IDs to local image references. Establish the approved rejection criterion using validation data before applying it at the approved layer; rejection keeps ranked closest gallery candidates and marks them unconfirmed.
 - Keep service independently testable without FastAPI.
 - No LSH/cosine/heap/exact logic in Python.

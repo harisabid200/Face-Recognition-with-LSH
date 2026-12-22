@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102/D-104..D-107 add verified photo lookup, raw-result mapping, trusted-path and byte-input orchestration, and pure unlabeled response projection. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 IN PROGRESS under D-101.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 6 Task 6: normal unlabeled search and exact fallback
+
+- **Stage/status: IN PROGRESS; Task 6 PASS on synthetic fixtures.** D-108 composes the approved byte adapter, one fresh 128-D embedding, raw C++ search, result mapping and `UNVERIFIED` projection. Only zero-candidate normal LSH sends a separate EXACT request on the same vector; direct EXACT and positive-candidate LSH do not. An empty accepted gallery returns an explicit no-search response before staging or IPC, after upload/option validation. Failed fallback returns no partial success. The raw byte-search method keeps its no-fallback behavior for benchmark observations.
+- **Tests:** Test-first `python -m unittest tests.test_service_unverified_search -q` failed as expected before the public method existed. `python -m unittest tests.test_service_unverified_search tests.test_application_service_bytes tests.test_application_service_path tests.test_service_response -q` passed **25/25**, failed **0**, skipped **0** (NORMAL-01..07 plus byte/path/response regressions). NORMAL fixtures use a fake embedder and worker; SVCPATH-06 uses a real C++ worker with synthetic gallery data. Real image-upload inference through this public method and Swagger are not claimed here.
+- **Acceptance:** AC-6-01..04 have focused service evidence. AC-6-05's unlabeled `UNVERIFIED` message, unconfirmed candidates and unverified group pass; its calibrated `CONFIDENT`/`REJECTED` criterion remains **BLOCKED** without verified in/out-gallery identity labels. Stage 6 gate review remains before any Stage 7 work.
 
 ### 2026-12-22 — Stage 6 Task 5: unlabeled service response projection
 

@@ -417,6 +417,13 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 | SVCRESP-03 | Ranked result without tau versus no hit | MISSING_TAU and NO_HIT reasons are distinct; no identified or invented group appears. |
 | SVCRESP-04 | Direct EXACT and explicitly marked EXACT_FALLBACK projection | Requested/actual/retrieval modes and fallback flag agree with validated raw mode and diagnostics. |
 | SVCRESP-05 | Mismatched requested/retrieval/raw modes | Pure projection rejects inconsistent combinations before a public result exists. |
+| NORMAL-01 | Normal LSH hit on a nonempty gallery | One fresh embedding and one LSH worker request; unconfirmed ranked candidates and no fallback. |
+| NORMAL-02 | Normal LSH has zero raw candidates | Reuse the same vector and worker for one separate EXACT request; mark EXACT_FALLBACK and leave the raw LSH observation unchanged. |
+| NORMAL-03 | Direct EXACT or positive-candidate low-score LSH | One requested search only; score alone does not trigger fallback. |
+| NORMAL-04 | Exact fallback returns a typed error or times out | Fail the whole operation; publish no partial LSH or fallback success. |
+| NORMAL-05 | Truly empty accepted gallery with valid upload/options | Return UNVERIFIED/EMPTY_GALLERY with no inference, IPC or invented timing. |
+| NORMAL-06 | Invalid upload/options on empty gallery | Validate input before no-search response; no staging, inference or IPC. |
+| NORMAL-07 | Raw byte-search path for benchmark use | Preserve a zero-candidate raw LSH result without service fallback. |
 | SERVICE-01 | Service receives valid query image | Calls approved embedding pipeline exactly once then C++ client |
 | SERVICE-02 | Query embedding passed to C++ | Exactly 128 finite values; no Person ID field |
 | SERVICE-03 | C++ returns ranked/group Face IDs | Service resolves IDs to gallery photo references accurately |

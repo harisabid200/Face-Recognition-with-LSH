@@ -32,12 +32,12 @@ class ServiceGroupPhoto:
 
 @dataclass(frozen=True)
 class ServiceDiagnostics:
-    request_id: int
-    k: int
-    l: int
+    request_id: int | None
+    k: int | None
+    l: int | None
     candidate_count: int
     comparison_count: int
-    algorithm_ns: int
+    algorithm_ns: int | None
 
 
 @dataclass(frozen=True)
@@ -45,7 +45,7 @@ class ServiceSearchResponse:
     status: str
     message: str
     requested_mode: str
-    actual_mode: str
+    actual_mode: str | None
     retrieval_mode: str
     fallback_used: bool
     ranked_candidates: tuple[ServiceCandidate, ...]
@@ -54,6 +54,18 @@ class ServiceSearchResponse:
     candidate_group_unverified: tuple[ServiceGroupPhoto, ...] | None
     identified_group: None
     diagnostics: ServiceDiagnostics
+    no_candidates_reason: str | None = None
+
+
+def empty_gallery_response(requested_mode: str) -> ServiceSearchResponse:
+    """Report no accepted photos without inventing a worker observation."""
+    if requested_mode not in ("LSH", "EXACT"):
+        raise ServiceResponseError("invalid requested mode")
+    return ServiceSearchResponse(
+        "UNVERIFIED", UNVERIFIED_MESSAGE, requested_mode, None,
+        "NO_SEARCH", False, (), False, "EMPTY_GALLERY", None, None,
+        ServiceDiagnostics(None, None, None, 0, 0, None), "EMPTY_GALLERY",
+    )
 
 
 def project_unverified(mapped: MappedRawResult, *, requested_mode: str,
