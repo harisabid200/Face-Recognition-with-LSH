@@ -44,14 +44,13 @@ class APIHealthTests(unittest.TestCase):
         worker.ready = True
         self.assertEqual(request(app, "GET", "/health").json()["worker_ready"], False)
 
-    def test_api01_health_schema_is_visible_without_search_routes(self):
+    def test_api01_health_schema_is_visible(self):
         worker = FakeWorker(ready=False, face_ids=())
         service = SearchService(None, worker, FakeCatalog(()))
         app = create_app(service)
         schema = request(app, "GET", "/openapi.json")
         self.assertEqual(schema.status, 200)
         self.assertIn("/health", schema.json()["paths"])
-        self.assertNotIn("/search", schema.json()["paths"])
         self.assertEqual(request(app, "GET", "/docs").status, 200)
 
 

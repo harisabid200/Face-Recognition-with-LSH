@@ -125,8 +125,8 @@
 ## Stage 7 implementation and checks
 
 - `requirements-api.txt` — pinned approved local API runtime packages.
-- `python/api.py` — local FastAPI app factory and health route; later Stage 7 tasks add search and photo routes.
-- `tests/asgi_probe.py`, `tests/test_api_health.py` — standard-library ASGI probe and synthetic API-01 readiness/OpenAPI cases.
+- `python/api.py` — local FastAPI app factory, health and multipart search routes; later Stage 7 tasks add photo serving.
+- `tests/asgi_probe.py`, `tests/test_api_health.py`, `tests/test_api_search.py` — standard-library ASGI probe and synthetic API-01..03/08 readiness, upload, error and group cases.
 
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.

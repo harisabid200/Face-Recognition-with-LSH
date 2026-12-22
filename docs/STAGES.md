@@ -237,6 +237,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 2 outcome:** The FastAPI app factory now exposes `GET /health` and generated `/docs`/OpenAPI. It delegates readiness to `SearchService.health()` and reports only Python readiness, worker/catalog agreement and accepted gallery count. API-01's three synthetic cases pass; search, photo and launch tasks follow separately.
 
+**Task 3 outcome:** `POST /search` now accepts the D-053 multipart JPEG/PNG, mode and r fields; it reads at most 10 MiB plus one byte before service inference and delegates to `search_unverified_image_bytes`. Swagger exposes the typed success/error schemas. API-02/03/08 synthetic tests cover defaults, explicit values, bad input, typed failures, exact D-052 wording and a complete 61-photo unverified group with r=1. Photo serving and loopback launch remain separate tasks.
+
 - Add approved health/search routes over the Python application service.
 - Enable interactive Swagger docs at `/docs`.
 - Bind local server to `127.0.0.1`; no cloud or external exposure.

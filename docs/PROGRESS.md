@@ -2,7 +2,12 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 IN PROGRESS under D-110.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-111 sets up the local API runtime; `/health` now exposes readiness without paths. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 IN PROGRESS under D-110.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-111 sets up the local API runtime; `/health` and `/search` now expose readiness and uploads. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+
+### 2026-12-22 — Stage 7 Task 3: multipart search route
+
+- **Stage/status: IN PROGRESS; Task 3 PASS.** Added the D-053 `POST /search` form with JPEG/PNG image, mode `LSH`/`EXACT` and r defaults/limits. The route performs bounded upload preflight, calls only the existing service for embedding/search, and serializes its complete result. Swagger OpenAPI includes typed success and stable `{code,message}` error shapes. Known typed failures return the approved status families without exception text or filesystem paths. The current unlabeled service still returns only `UNVERIFIED`; no confidence threshold was introduced.
+- **Test-first evidence:** `.venv\Scripts\python.exe -m unittest tests.test_api_search -q` initially failed because `/search` was absent. After implementation, `.venv\Scripts\python.exe -m unittest tests.test_api_search tests.test_api_health -q` passed **7/7**; `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q` passed **134/140**, failed **0**, skipped **6** opt-in real-asset tests. Cases include a 61-photo predicted group with r=1, size/media/parameter failures and worker/image failure mapping. `.venv\Scripts\python.exe -m pip check` and `git diff --check` passed.
 
 ### 2026-12-22 — Stage 7 Task 2: health and app factory
 

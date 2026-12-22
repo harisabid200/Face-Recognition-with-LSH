@@ -65,6 +65,8 @@ Python resolves Face IDs to local image references; C++ should not receive HTTP/
 
 **Stage 7 dependency setup (D-111):** `requirements-api.txt` pins FastAPI 0.140.2, python-multipart 0.0.37 and minimal Uvicorn 0.58.0 for the existing Python 3.13 environment. An initial FastAPI 0.168.4 install introduced an OpenTelemetry version conflict; the user approved the compatible FastAPI pin and removal of only the new conflicting API copy. The final multipart/OpenAPI smoke and `pip check` pass. This package setup does not alter D-053 route, response, error or local-only contracts.
 
+**Stage 7 search route:** `POST /search` has Swagger multipart fields `image` (required), `mode` (LSH default, EXACT alternate) and `r` (5 default, 1..50). The route checks MIME and reads at most 10 MiB plus one byte, then calls `SearchService.search_unverified_image_bytes` exactly once. Typed service/worker/image failures map to D-053 `{code,message}` HTTP families with generic, path-free messages. Successful JSON uses the service's status, message, mode/fallback, ranked candidates, complete group and diagnostics fields. The `UNVERIFIED` wording is still D-052's exact text while its proposed revision remains unapproved.
+
 ## 4. Experiment record
 
 Every raw observation must be traceable to:
