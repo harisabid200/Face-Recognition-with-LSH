@@ -128,6 +128,7 @@
 - `python/api.py` — local FastAPI app factory, health and multipart search routes; later Stage 7 tasks add photo serving.
 - `tests/asgi_probe.py`, `tests/test_api_health.py`, `tests/test_api_search.py` — standard-library ASGI probe and synthetic API-01..03/08 readiness, upload, error and group cases.
 - `python/run_api.py`, `tests/test_run_api.py` — explicit local loopback launcher and API-04/06 startup tests.
+- `tests/test_api_real.py` — opt-in real Uvicorn/Swagger/upload integration check over frozen local assets.
 - `docs/RUN_LOCAL_API.md` — current local Swagger startup and upload procedure.
 
 ## Scoped instructions

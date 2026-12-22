@@ -241,6 +241,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 4 outcome:** `python.run_api` now requires the frozen run directory, gallery image root, worker, both model paths, query temp directory, K/L/seed and port. It accepts optional tau and D-040 timeout overrides, starts the one persistent worker, binds Uvicorn only to `127.0.0.1`, and closes the worker on normal exit or server failure. API-04/06 mocked startup tests pass. `docs/RUN_LOCAL_API.md` records a repeatable local command; live loopback verification remains in the final integration task.
 
+**Task 5 outcome:** An opt-in `tests/test_api_real.py` exercises a live loopback Uvicorn server against the frozen accepted gallery, official dlib models, one accepted validation image and persistent C++ worker. It verifies the bound socket, `/health`, `/docs`, a real multipart `/search` response and live worker reuse. E2E-01 passes for the unlabeled `UNVERIFIED` path; photo route and identity-dependent confident/rejected claims remain separate.
+
 - Add approved health/search routes over the Python application service.
 - Enable interactive Swagger docs at `/docs`.
 - Bind local server to `127.0.0.1`; no cloud or external exposure.

@@ -26,6 +26,15 @@ reports readiness and the accepted gallery count. Stop the server with Ctrl+C;
 the Python launcher closes the persistent C++ worker. The server binds to
 `127.0.0.1` only.
 
+The repeatable opt-in live smoke test uses the same saved assets and one
+accepted validation photo:
+
+```powershell
+$env:RUN_API_REAL_TESTS = '1'
+$env:CELEBA_DATASET_ROOT = 'C:\Users\DELL\Downloads\archive'
+.\.venv\Scripts\python.exe -m unittest tests.test_api_real -q
+```
+
 Without verified identity annotations, search results remain `UNVERIFIED` and
 ranked photo candidates are unconfirmed. Cosine scores are similarities, not
 identity probabilities. A numeric confidence threshold and confirmed person
