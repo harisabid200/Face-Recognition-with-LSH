@@ -20,6 +20,7 @@
 - `docs/CLUSTERING_PLAN.md` — selected Union-Find, approved raw grouping rules and remaining validation/display choices.
 - `docs/EVALUATION_PLAN.md` — mandatory K/L speed/recall experiment.
 - `docs/RESULTS_FORMAT.md` — raw observations, summary tables, plots and cluster report.
+- `docs/RUN_LOCAL_SEARCH.md` — tested PowerShell instructions for one manual local image search before Stage 7.
 
 ## Control / quality
 - `docs/DECISIONS.md` — append-only confirmed choices.

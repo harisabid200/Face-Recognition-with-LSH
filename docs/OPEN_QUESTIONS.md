@@ -12,6 +12,8 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Current gate (2026-12-22):** Stage 3 PASS under D-059; Stage 4's label-independent path completed D-084/PY-14, while AC-4-04's Person ID portion and AC-4-09 remain BLOCKED without valid labels. Stage 5 passed under D-100. Stage 6's approved label-independent path passed its gate review after D-102/D-104..D-108; the user has not yet approved entry to Stage 7. D-103 resolved fallback wording. Numeric confidence/identity accuracy remains blocked without verified in/out-gallery labels and a calibrated criterion. A real uploaded image through Swagger remains a later Stage 7/9 test.
 
+**Manual run status:** A real accepted validation JPEG passed the current Stage 6 byte-service path and C++ worker in one local smoke check; `docs/RUN_LOCAL_SEARCH.md` records how to repeat it. Swagger upload, measured K/L selection, verified Person ID confidence and group-quality claims remain pending their own gates/data.
+
 **Stage 6 agent review availability:** The D-101 project-grounded agent reviewed Task 3's trusted-path boundary; one follow-up failed with a workspace out-of-credits message. A later narrow agent review succeeded and selected D-106's byte-staging policy. Further unsettled technical choices still require the D-101 review method; the temporary failure did not change confirmed contracts.
 
 **Stage 6 fallback wording conflict (resolved as D-103):** The user approved clarifying that raw C++ LSH and benchmark observations have no internal fallback, while D-052's separately marked Python service EXACT request remains approved for an empty normal LSH application result.

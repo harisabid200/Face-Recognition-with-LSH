@@ -4,6 +4,12 @@
 
 **Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS, awaiting user gate approval.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-103 resolved stale fallback wording without changing D-052. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
 
+### 2026-12-22 — Manual local image-search instructions and real smoke check
+
+- The user asked how to run the built core search before Stage 7. `docs/RUN_LOCAL_SEARCH.md` gives a PowerShell invocation using the existing frozen gallery, approved dlib models, persistent C++ worker and Stage 6 service. K=4/L=1/seed=1 is an explicit demonstration setting from the approved grid, not a measured runtime default.
+- **Real smoke:** From the repository root, `.venv\Scripts\python.exe -` ran the guide's service composition using accepted validation image `C:\Users\DELL\Downloads\archive\img_align_celeba\img_align_celeba\162792.jpg`, `mode=LSH`, `r=5`. It exited **0**, returned `UNVERIFIED`/`LSH`, and resolved **5** ranked candidates to existing gallery photo paths. The query was freshly embedded; `WorkerClient` started and closed the real C++ worker. The service staged and removed a temporary query file; no source, model, dataset or persisted artifact file was modified by this check. This is one functional example, not person-accuracy, group-quality or K/L performance evidence.
+- **Limit:** The command prints paths for manual opening. Swagger upload and hosted `/photos/{face_id}` URLs remain Stage 7; the user has not approved that gate. With no verified identity labels or explicit tau, this demonstration neither confirms identity nor returns a predicted group.
+
 ### 2026-12-22 — Stage 6 label-independent acceptance review
 
 - **Stage/status: PASS for the approved label-independent path; user gate approval pending.** Task 6 was committed and pushed as `8c0b98cf2d11bf947079cb217f77b3d3541fdefe`; remote `main` matched the local SHA and the worktree was clean. No Stage 7 work started.
