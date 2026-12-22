@@ -26,6 +26,12 @@ reports readiness and the accepted gallery count. Stop the server with Ctrl+C;
 the Python launcher closes the persistent C++ worker. The server binds to
 `127.0.0.1` only.
 
+In Swagger, expand `POST /search`, select **Try it out**, choose the query file,
+then select **Execute**. Inspect the HTTP status and JSON response. A successful
+upload returns HTTP 200 even when `status` is `UNVERIFIED`; this status means
+identity has not been validated. A photo URL returns HTTP 404 only when that
+individual gallery photo is unknown or unavailable.
+
 Each ranked candidate includes a `/photos/{face_id}` URL. Open it relative to
 `http://127.0.0.1:8000` to view that gallery image individually. Swagger shows
 the search response as JSON; it does not display a thumbnail grid. An unknown

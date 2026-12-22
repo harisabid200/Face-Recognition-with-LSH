@@ -10,6 +10,11 @@
 - **Exact tests:** `.venv\Scripts\python.exe -m unittest tests.test_api_search -q` passed **8/8**, failed **0**, skipped **0**. `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q` passed **145/152**, failed **0**, skipped **7** opt-in tests.
 - **Gate blocker under review:** FastAPI's default `/docs` references remote Swagger UI assets and favicon. The API itself binds to loopback, but whether local-only also prohibits those browser requests requires the user's answer before an offline claim or new static-asset download. No Swagger asset was downloaded in this task.
 
+### 2026-12-23 — Stage 7 browser interaction check
+
+- **Stage/status: IN PROGRESS; browser upload procedure PASS while online.** A one-off headless Chrome/Playwright smoke used an ignored local script, `tests/bin/stage7_browser_smoke.py`, with the frozen accepted gallery, official models and one accepted validation JPEG. Exact command: `.venv\Scripts\python.exe tests\bin\stage7_browser_smoke.py`. It opened `/docs`, used **Try it out** and the browser file picker, clicked **Execute**, received HTTP **200** with `UNVERIFIED` and **5** ranked candidates, then opened the first `/photos/{face_id}` URL as HTTP **200** JPEG. The server socket was `127.0.0.1`. The browser probe ran with elevated local process permissions because the sandbox denied Chrome child-process creation. This one-off script is ignored and is not a committed project dependency or reproducible CI test; the manual browser steps are recorded in `docs/RUN_LOCAL_API.md`.
+- **Limit:** The current default `/docs` page fetches remote Swagger assets, so this check proves browser interaction while online only. The user's local-only interpretation and any static-asset download remain pending.
+
 ### 2026-12-23 — Stage 7 Task 7: contained photo serving
 
 - **Stage/status: IN PROGRESS; Task 7 PASS.** The user resumed the goal and delegated the stalled photo-error choice to a review agent. Its D-112 decision maps unknown/absent images to HTTP 404 and unsafe/escaping/path-resolution failures to HTTP 500 with path-free `{code,message}`. The catalog now distinguishes an OS path-resolution failure from an absent file. The thin photo route uses the verified catalog and documents 404/500 in OpenAPI; no HTML gallery was added.
