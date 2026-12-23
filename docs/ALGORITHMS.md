@@ -60,6 +60,8 @@ For each query, calculate cosine similarity against every gallery embedding, the
 
 **Stage 8 Task 7 index timing (D-043):** `LshIndex::build_internal` starts a C++ steady-clock interval immediately before generating hyperplanes and ends it after all tables and gallery signatures are inserted into a ready replacement index. Gallery import and pre-build validation are excluded. A successful build publishes `build_nanoseconds` with the ready index; a failed rebuild leaves the previous index and measurement unchanged.
 
+**Stage 8 Task 10 query scratch (D-044):** Successful searches publish `scratch_capacity_bytes` after their algorithm timer stops. LSH sums reusable collector stamps and simultaneous candidate, score and heap buffer capacities; exact sums score and heap buffer capacities. Each term uses checked capacity × element size arithmetic. Ranked output and opaque/transient allocations are excluded, and no persistent worker protocol field was added.
+
 ## 5. K/L experiment
 
 For every D-042 pair K={4,8,12,16} × L={1,2,4,8,16} and each seed in {1,2,3} (60 indexed runs):

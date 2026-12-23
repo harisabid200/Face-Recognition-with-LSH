@@ -122,6 +122,7 @@ public:
     }
 
     std::size_t size() const noexcept { return heap_size_; }
+    std::size_t entry_capacity() const noexcept { return entries_.capacity(); }
 
     void clear() noexcept
     {

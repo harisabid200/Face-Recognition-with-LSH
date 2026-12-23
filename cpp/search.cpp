@@ -3,6 +3,7 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <utility>
 
 #include "cosine.hpp"
@@ -57,6 +58,19 @@ static bool elapsed_nanoseconds(
         return false;
     }
     *output = static_cast<std::uint64_t>(elapsed.count());
+    return true;
+}
+
+static bool add_scratch_bytes(std::size_t capacity, std::size_t width,
+                              std::size_t* total) noexcept
+{
+    const std::size_t maximum = std::numeric_limits<std::size_t>::max();
+    if (total == nullptr || width == 0 ||
+        capacity > (maximum - *total) / width)
+    {
+        return false;
+    }
+    *total += capacity * width;
     return true;
 }
 
@@ -143,6 +157,17 @@ bool search_lsh(const DynamicArray<GalleryRecord>& gallery,
         {
             return fail_search(error, SearchError::NUMERIC_FAILURE);
         }
+        if (!add_scratch_bytes(collector.stamp_capacity(), sizeof(std::size_t),
+                               &replacement.scratch_capacity_bytes) ||
+            !add_scratch_bytes(candidates.capacity(), sizeof(std::size_t),
+                               &replacement.scratch_capacity_bytes) ||
+            !add_scratch_bytes(scored.capacity(), sizeof(ScoreEntry),
+                               &replacement.scratch_capacity_bytes) ||
+            !add_scratch_bytes(heap.entry_capacity(), sizeof(ScoreEntry),
+                               &replacement.scratch_capacity_bytes))
+        {
+            return fail_search(error, SearchError::COUNTER_OVERFLOW);
+        }
         replacement.bucket_entries_visited =
             candidate_stats.bucket_entries_visited;
         replacement.candidate_count = candidates.size();
@@ -226,6 +251,13 @@ bool search_exact(const DynamicArray<GalleryRecord>& gallery,
         if (!elapsed_nanoseconds(start, stop, &replacement.algorithm_ns))
         {
             return fail_search(error, SearchError::NUMERIC_FAILURE);
+        }
+        if (!add_scratch_bytes(scored.capacity(), sizeof(ScoreEntry),
+                               &replacement.scratch_capacity_bytes) ||
+            !add_scratch_bytes(heap.entry_capacity(), sizeof(ScoreEntry),
+                               &replacement.scratch_capacity_bytes))
+        {
+            return fail_search(error, SearchError::COUNTER_OVERFLOW);
         }
         replacement.bucket_entries_visited = 0;
         replacement.candidate_count = gallery.size();

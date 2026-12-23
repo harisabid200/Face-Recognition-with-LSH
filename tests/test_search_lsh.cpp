@@ -188,15 +188,34 @@ static bool rank02()
     return true;
 }
 
+static bool eval26_lsh_scratch()
+{
+    DynamicArray<GalleryRecord> gallery;
+    LshIndex index;
+    CHECK(fixture(gallery, index));
+    CandidateCollector collector;
+    CHECK(collector.initialize(3, nullptr));
+    SearchResult result;
+    CHECK(search_lsh(gallery, index, collector, gallery.get(0)->embedding,
+                     128, 3, result, nullptr));
+    const std::size_t expected =
+        collector.stamp_capacity() * sizeof(std::size_t) +
+        4 * sizeof(std::size_t) + 8 * sizeof(ScoreEntry);
+    CHECK(result.candidate_count == 3);
+    CHECK(result.scratch_capacity_bytes == expected);
+    return true;
+}
+
 int main()
 {
     typedef bool (*Test)();
     const Test cases[] = {query01, query02, query06, query07, query08, rank01,
-                          rank02};
+                          rank02, eval26_lsh_scratch};
     const char* names[] = {"QUERY-01", "QUERY-02", "QUERY-06",
-                           "QUERY-07", "QUERY-08", "RANK-01", "RANK-02"};
+                           "QUERY-07", "QUERY-08", "RANK-01", "RANK-02",
+                           "EVAL-26 LSH scratch"};
     int passed = 0;
-    for (std::size_t i = 0; i < 7; ++i)
+    for (std::size_t i = 0; i < 8; ++i)
     {
         if (cases[i]())
         {
@@ -208,6 +227,6 @@ int main()
             std::cout << "FAIL " << names[i] << '\n';
         }
     }
-    std::cout << passed << "/7 passed\n";
-    return passed == 7 ? 0 : 1;
+    std::cout << passed << "/8 passed\n";
+    return passed == 8 ? 0 : 1;
 }

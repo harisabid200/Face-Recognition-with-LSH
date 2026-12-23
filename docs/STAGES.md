@@ -283,6 +283,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 9 outcome:** `accounted_gallery_storage()` now reports the accepted gallery's custom record-array capacity, separating inline embedding slots from remaining record metadata, plus the logical Face ID character count. Opaque `std::string` heap allocations remain excluded. Empty, reserved, populated and cleared synthetic fixtures pass; query scratch and dataset capture remain pending.
 
+**Task 10 outcome:** Successful raw LSH and exact C++ searches now retain `scratch_capacity_bytes` separately from index/gallery storage. LSH counts reusable collector stamps plus candidate, score and heap buffers; exact counts score and heap buffers. These buffers remain live together through ranking, so their final capacities are the largest simultaneous stable capacities for that search. Transient reallocations, allocator overhead and returned ranked output are excluded. Synthetic tests pass; the worker protocol remains unchanged and dataset capture is pending.
+
 - Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
 - Run every approved K/L combination and seed/repeat.
 - Capture label-independent neighbour recall, query latency, speedup, candidate/comparison counts, build time and memory where measurable. Person accuracy and rejection/false-identification assessment require verified in-gallery/out-of-gallery truth; keep those tasks blocked without it.

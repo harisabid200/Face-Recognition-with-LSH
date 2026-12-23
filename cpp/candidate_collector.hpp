@@ -36,6 +36,7 @@ public:
                  std::size_t dimension, DynamicArray<std::size_t>& output,
                  CandidateStats& stats, CandidateError* error);
     std::size_t gallery_count() const noexcept;
+    std::size_t stamp_capacity() const noexcept;
 
 #ifdef SFR_CAND_TEST_ACCESS
     void test_set_epoch(std::size_t epoch) noexcept;

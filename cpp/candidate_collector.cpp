@@ -161,6 +161,11 @@ std::size_t CandidateCollector::gallery_count() const noexcept
     return gallery_count_;
 }
 
+std::size_t CandidateCollector::stamp_capacity() const noexcept
+{
+    return stamps_.capacity();
+}
+
 #ifdef SFR_CAND_TEST_ACCESS
 void CandidateCollector::test_set_epoch(std::size_t epoch) noexcept
 {

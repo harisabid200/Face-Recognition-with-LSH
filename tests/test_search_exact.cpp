@@ -50,6 +50,18 @@ static bool query03()
     return true;
 }
 
+static bool eval26_exact_scratch()
+{
+    DynamicArray<GalleryRecord> gallery;
+    CHECK(fixture(gallery));
+    SearchResult result;
+    CHECK(search_exact(gallery, gallery.get(0)->embedding,
+                       128, 3, result, nullptr));
+    CHECK(result.scratch_capacity_bytes == 8 * sizeof(ScoreEntry));
+    CHECK(result.ranked.size() == 3);
+    return true;
+}
+
 static bool query04()
 {
     DynamicArray<GalleryRecord> gallery;
@@ -158,10 +170,12 @@ static bool exact01()
 int main()
 {
     typedef bool (*Test)();
-    const Test cases[] = {query03, query04, query05, exact01};
-    const char* names[] = {"QUERY-03", "QUERY-04", "QUERY-05", "EXACT-01"};
+    const Test cases[] = {query03, query04, query05, exact01,
+                          eval26_exact_scratch};
+    const char* names[] = {"QUERY-03", "QUERY-04", "QUERY-05", "EXACT-01",
+                           "EVAL-26 EXACT scratch"};
     int passed = 0;
-    for (std::size_t i = 0; i < 4; ++i)
+    for (std::size_t i = 0; i < 5; ++i)
     {
         if (cases[i]())
         {
@@ -173,6 +187,6 @@ int main()
             std::cout << "FAIL " << names[i] << '\n';
         }
     }
-    std::cout << passed << "/4 passed\n";
-    return passed == 4 ? 0 : 1;
+    std::cout << passed << "/5 passed\n";
+    return passed == 5 ? 0 : 1;
 }
