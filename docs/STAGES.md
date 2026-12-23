@@ -269,6 +269,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 2 outcome:** `evaluation/benchmark_grid.json` fixes D-042's K/L/seed/r values and D-044's split order in one configuration file. `evaluation/benchmark_plan.py` strictly validates that file and returns two exact-baseline steps followed by 60 distinct index steps in ascending K, L, seed order, each serving validation then final test before release. Synthetic tests pass; this is a schedule only, with no index build, query, timing, metric or Stage 8 acceptance claim yet.
 
+**Task 3 outcome:** `evaluation/neighbour_metrics.py` computes D-042 Candidate Recall@5, Final Neighbour Recall@5 and Top-1 neighbour overlap from complete Face ID evidence. It rejects incomplete candidate census, duplicate/unknown Face IDs and impossible result counts. Hand-checkable synthetic EVAL-02 tests pass; no dataset metric has been calculated.
+
 - Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
 - Run every approved K/L combination and seed/repeat.
 - Capture label-independent neighbour recall, query latency, speedup, candidate/comparison counts, build time and memory where measurable. Person accuracy and rejection/false-identification assessment require verified in-gallery/out-of-gallery truth; keep those tasks blocked without it.

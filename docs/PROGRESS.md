@@ -2,7 +2,14 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–2 PASS under D-116/D-117.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–3 PASS under D-116/D-117.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
+
+### 2026-12-23 — Stage 8 Task 3: label-independent neighbour metric formulas
+
+- **Stage/status: IN PROGRESS; Task 3 PASS.** Added `evaluation/neighbour_metrics.py` to compute D-042 Candidate Recall@5, Final Neighbour Recall@5 and Top-1 Face ID overlap only from complete raw Face ID evidence. It requires a nonempty frozen gallery set, a full exact Top-5 and a candidate census matching the worker's reported count. It rejects duplicate/unknown IDs, a partial LSH Top-5 and a top result outside the candidate set. No Person ID enters the calculation.
+- **Tests:** `.venv\Scripts\python.exe -m unittest tests.test_neighbour_metrics -v` passed **4/4**, failed **0**, skipped **0** on synthetic hand-checkable fixtures, including an intentionally artificial ordering to prove the two recall formulas are computed separately. The initial import test failed as expected before the module existed. `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q` passed **156/163**, failed **0**, skipped **7** opt-in tests. No real dataset recall value or benchmark timing is claimed.
+- **Acceptance:** EVAL-02 formula fixture PASS; EVAL-21 raw-run recomputation remains pending the actual full candidate census and benchmark runner. The zero-gallery denominator remains undefined and is rejected rather than assigned a fabricated recall; the frozen gallery is nonempty.
+- **Decisions received during this task:** D-118 approves a separate untimed LSH candidate census for later dataset runs, leaving all timed `r=5` passes unchanged. D-119 defers numeric tau and marks dataset-backed predicted grouping blocked; synthetic Union-Find tests remain available. Neither decision supplies identity labels or benchmark measurements.
 
 ### 2026-12-23 — Stage 8 Task 2: deterministic benchmark planner
 
@@ -285,7 +292,7 @@
 | 5 — Python/C++ integration | PASS | D-100 records the IPC gate; live persistent SEARCH, Python client and real gallery integration passed. |
 | 6 — Python application service | PASS for label-independent path | Service embedding/search/photo mapping and `UNVERIFIED` results passed; validated confidence remains blocked without labels. |
 | 7 — local FastAPI/Swagger and visual photo UI | PASS for label-independent path | D-111..D-114, live loopback upload/photo, offline Swagger and visual-page browser checks passed; AC-7-05/07 identity outcomes remain blocked without labels. See `docs/STAGE7_GATE.md`. |
-| 8 — K/L evaluation and group assessment | IN PROGRESS; Tasks 1–2 PASS | D-116/EVAL-29 preflight and D-117 deterministic grid planner passed. No grid benchmark or identity claims. D-117 permits routine tasks in sequence; identity evaluation remains blocked without labels. |
+| 8 — K/L evaluation and group assessment | IN PROGRESS; Tasks 1–3 PASS | D-116/EVAL-29 preflight, D-117 deterministic grid planner and EVAL-02 metric fixtures passed. No grid benchmark or identity claims. D-117 permits routine tasks in sequence; identity evaluation remains blocked without labels. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Stage 8 evaluation and its gate have not passed. |
 
 ## Session log
