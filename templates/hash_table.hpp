@@ -89,6 +89,7 @@ public:
 
     std::size_t bit_count() const noexcept { return bit_count_; }
     std::size_t byte_count() const noexcept { return bytes_.size(); }
+    std::size_t byte_capacity() const noexcept { return bytes_.capacity(); }
     const std::uint8_t* byte_at(std::size_t index) const noexcept
     {
         return bytes_.get(index);
@@ -113,6 +114,15 @@ public:
 private:
     std::size_t bit_count_;
     DynamicArray<std::uint8_t> bytes_;
+};
+
+struct HashTableStorage
+{
+    std::size_t slot_bytes;
+    std::size_t node_bytes;
+    std::size_t key_bytes;
+    std::size_t bucket_bytes;
+    std::size_t total_bytes;
 };
 
 class HashTable
@@ -244,6 +254,61 @@ public:
 
     std::size_t key_count() const noexcept { return key_count_; }
     std::size_t slot_count() const noexcept { return slot_count_; }
+
+    // Counts owned object and buffer capacities, excluding allocator overhead.
+    // A failed calculation leaves the caller's output unchanged.
+    bool accounted_storage(HashTableStorage* output) const noexcept
+    {
+        if (output == nullptr ||
+            slot_count_ > std::numeric_limits<std::size_t>::max() / sizeof(Node*))
+        {
+            return false;
+        }
+        HashTableStorage replacement = {};
+        replacement.slot_bytes = slot_count_ * sizeof(Node*);
+        for (std::size_t i = 0; i < slot_count_; ++i)
+        {
+            const Node* node = slots_[i];
+            while (node != nullptr)
+            {
+                const std::size_t maximum =
+                    std::numeric_limits<std::size_t>::max();
+                if (replacement.node_bytes > maximum - sizeof(Node) ||
+                    node->key.byte_capacity() >
+                        (maximum - replacement.key_bytes) / sizeof(std::uint8_t) ||
+                    node->bucket.capacity() >
+                        (maximum - replacement.bucket_bytes) / sizeof(std::size_t))
+                {
+                    return false;
+                }
+                replacement.node_bytes += sizeof(Node);
+                replacement.key_bytes +=
+                    node->key.byte_capacity() * sizeof(std::uint8_t);
+                replacement.bucket_bytes +=
+                    node->bucket.capacity() * sizeof(std::size_t);
+                node = node->next;
+            }
+        }
+        const std::size_t maximum = std::numeric_limits<std::size_t>::max();
+        if (replacement.node_bytes > maximum - replacement.slot_bytes)
+        {
+            return false;
+        }
+        replacement.total_bytes =
+            replacement.slot_bytes + replacement.node_bytes;
+        if (replacement.key_bytes > maximum - replacement.total_bytes)
+        {
+            return false;
+        }
+        replacement.total_bytes += replacement.key_bytes;
+        if (replacement.bucket_bytes > maximum - replacement.total_bytes)
+        {
+            return false;
+        }
+        replacement.total_bytes += replacement.bucket_bytes;
+        *output = replacement;
+        return true;
+    }
 
     void clear() noexcept
     {

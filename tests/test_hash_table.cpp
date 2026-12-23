@@ -215,18 +215,52 @@ static bool lsh08() {
     return true;
 }
 
+static bool eval26_hash_storage() {
+    HashTable table;
+    HashTableStorage bytes = {};
+    CHECK(!table.accounted_storage(nullptr));
+    CHECK(table.accounted_storage(&bytes));
+    CHECK(bytes.slot_bytes == 8 * sizeof(void*));
+    CHECK(bytes.node_bytes == 0 && bytes.key_bytes == 0);
+    CHECK(bytes.bucket_bytes == 0 && bytes.total_bytes == bytes.slot_bytes);
+
+    const std::uint8_t first_byte = 1;
+    const std::uint8_t second_byte = 2;
+    SignatureKey first;
+    SignatureKey second;
+    CHECK(first.assign(8, &first_byte, 1));
+    CHECK(second.assign(8, &second_byte, 1));
+    CHECK(table.insert(first, 0) && table.insert(first, 1));
+    CHECK(table.insert(second, 2));
+    CHECK(table.accounted_storage(&bytes));
+    CHECK(bytes.slot_bytes == 8 * sizeof(void*));
+    CHECK(bytes.node_bytes > 0 && bytes.key_bytes == 2);
+    CHECK(bytes.bucket_bytes == 3 * sizeof(std::size_t));
+    CHECK(bytes.total_bytes == bytes.slot_bytes + bytes.node_bytes +
+                               bytes.key_bytes + bytes.bucket_bytes);
+    table.clear();
+    CHECK(table.accounted_storage(&bytes));
+    CHECK(bytes.total_bytes == 8 * sizeof(void*));
+    HashTable moved(static_cast<HashTable&&>(table));
+    CHECK(table.accounted_storage(&bytes) && bytes.total_bytes == 0);
+    CHECK(moved.accounted_storage(&bytes));
+    CHECK(bytes.total_bytes == 8 * sizeof(void*));
+    return true;
+}
+
 int main() {
     struct Case { const char* id; bool (*run)(); };
     const Case cases[] = {{"HASH-01", hash01}, {"HASH-02", hash02},
                           {"HASH-03", hash03}, {"HASH-04", hash04},
                           {"HASH-05", hash05}, {"HASH-06", hash06},
-                          {"LSH-08", lsh08}};
+                          {"LSH-08", lsh08},
+                          {"EVAL-26 hash storage", eval26_hash_storage}};
     int passed = 0;
     for (std::size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
         const bool ok = cases[i].run();
         std::cout << (ok ? "PASS " : "FAIL ") << cases[i].id << '\n';
         if (ok) ++passed;
     }
-    std::cout << passed << "/7 passed\n";
-    return passed == 7 ? 0 : 1;
+    std::cout << passed << "/8 passed\n";
+    return passed == 8 ? 0 : 1;
 }

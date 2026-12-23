@@ -17,6 +17,19 @@ static bool fail_index(LshIndexError* error, LshIndexError reason)
     return false;
 }
 
+static bool add_storage_bytes(std::size_t count, std::size_t width,
+                              std::size_t* accumulator) noexcept
+{
+    const std::size_t maximum = std::numeric_limits<std::size_t>::max();
+    if (accumulator == nullptr || width == 0 ||
+        count > (maximum - *accumulator) / width)
+    {
+        return false;
+    }
+    *accumulator += count * width;
+    return true;
+}
+
 static bool valid_normal(const Hyperplane& plane)
 {
     bool nonzero = false;
@@ -338,4 +351,49 @@ std::size_t LshIndex::gallery_count() const noexcept
 std::uint64_t LshIndex::build_nanoseconds() const noexcept
 {
     return build_nanoseconds_;
+}
+
+bool LshIndex::accounted_storage(LshIndexStorage* output) const noexcept
+{
+    if (!ready_ || output == nullptr || tables_ == nullptr)
+    {
+        return false;
+    }
+    LshIndexStorage replacement = {};
+    if (!add_storage_bytes(normals_.capacity(), sizeof(Hyperplane),
+                           &replacement.hyperplane_bytes) ||
+        !add_storage_bytes(l_, sizeof(HashTable),
+                           &replacement.table_object_bytes))
+    {
+        return false;
+    }
+    for (std::size_t i = 0; i < l_; ++i)
+    {
+        HashTableStorage table = {};
+        if (!tables_[i].accounted_storage(&table) ||
+            !add_storage_bytes(table.slot_bytes, 1, &replacement.slot_bytes) ||
+            !add_storage_bytes(table.node_bytes, 1, &replacement.node_bytes) ||
+            !add_storage_bytes(table.key_bytes, 1, &replacement.key_bytes) ||
+            !add_storage_bytes(table.bucket_bytes, 1, &replacement.bucket_bytes))
+        {
+            return false;
+        }
+    }
+    if (!add_storage_bytes(replacement.hyperplane_bytes, 1,
+                           &replacement.total_bytes) ||
+        !add_storage_bytes(replacement.table_object_bytes, 1,
+                           &replacement.total_bytes) ||
+        !add_storage_bytes(replacement.slot_bytes, 1,
+                           &replacement.total_bytes) ||
+        !add_storage_bytes(replacement.node_bytes, 1,
+                           &replacement.total_bytes) ||
+        !add_storage_bytes(replacement.key_bytes, 1,
+                           &replacement.total_bytes) ||
+        !add_storage_bytes(replacement.bucket_bytes, 1,
+                           &replacement.total_bytes))
+    {
+        return false;
+    }
+    *output = replacement;
+    return true;
 }

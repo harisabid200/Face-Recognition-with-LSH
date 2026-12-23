@@ -21,6 +21,17 @@ enum class LshIndexError
     RESOURCE_FAILURE
 };
 
+struct LshIndexStorage
+{
+    std::size_t hyperplane_bytes;
+    std::size_t table_object_bytes;
+    std::size_t slot_bytes;
+    std::size_t node_bytes;
+    std::size_t key_bytes;
+    std::size_t bucket_bytes;
+    std::size_t total_bytes;
+};
+
 // The caller keeps the accepted gallery unchanged and in the same order.
 class LshIndex
 {
@@ -50,6 +61,7 @@ public:
     std::uint64_t seed() const noexcept;
     std::size_t gallery_count() const noexcept;
     std::uint64_t build_nanoseconds() const noexcept;
+    bool accounted_storage(LshIndexStorage* output) const noexcept;
 
 #ifdef SFR_LSH_TEST_ACCESS
     bool test_build_with_normals(const DynamicArray<GalleryRecord>& gallery,

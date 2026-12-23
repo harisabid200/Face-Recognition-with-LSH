@@ -279,6 +279,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 7 outcome:** A ready C++ `LshIndex` now retains its own D-043 `build_nanoseconds` measurement from just before hyperplane generation through the ready replacement index. Gallery validation/import and failed builds are outside a published measurement. Tests cover successful builds, failed-rebuild preservation and move ownership. Benchmark orchestration and D-044 storage accounting remain separate tasks; no dataset build-time result is claimed.
 
+**Task 8 outcome:** The custom `HashTable` and ready `LshIndex` now expose checked D-044 accounted storage components: hyperplane capacity, table objects, slot arrays, nodes, packed key buffers and bucket index buffers. Small fixtures check exact capacity bytes and summed totals; gallery and peak query scratch remain separate pending measurements. No dataset storage result is claimed.
+
 - Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
 - Run every approved K/L combination and seed/repeat.
 - Capture label-independent neighbour recall, query latency, speedup, candidate/comparison counts, build time and memory where measurable. Person accuracy and rejection/false-identification assessment require verified in-gallery/out-of-gallery truth; keep those tasks blocked without it.

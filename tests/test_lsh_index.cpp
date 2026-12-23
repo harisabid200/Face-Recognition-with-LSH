@@ -259,16 +259,43 @@ static bool eval12_build_time()
     return true;
 }
 
+static bool eval26_index_storage()
+{
+    DynamicArray<GalleryRecord> gallery;
+    DynamicArray<Hyperplane> normals;
+    CHECK(fixed_fixture(gallery, normals));
+    LshIndex index;
+    LshIndexStorage bytes = {};
+    CHECK(!index.accounted_storage(&bytes));
+    CHECK(index.test_build_with_normals(gallery, 1, 2, 17, normals, nullptr));
+    CHECK(index.accounted_storage(&bytes));
+    CHECK(bytes.hyperplane_bytes == 2 * sizeof(Hyperplane));
+    CHECK(bytes.table_object_bytes == 2 * sizeof(HashTable));
+    CHECK(bytes.slot_bytes == 16 * sizeof(void*));
+    CHECK(bytes.node_bytes > 0 && bytes.key_bytes == 4);
+    CHECK(bytes.bucket_bytes == 6 * sizeof(std::size_t));
+    CHECK(bytes.total_bytes == bytes.hyperplane_bytes + bytes.table_object_bytes +
+                               bytes.slot_bytes + bytes.node_bytes +
+                               bytes.key_bytes + bytes.bucket_bytes);
+    const LshIndexStorage previous = bytes;
+    CHECK(!index.build(gallery, 0, 2, 18, nullptr));
+    CHECK(index.accounted_storage(&bytes));
+    CHECK(bytes.total_bytes == previous.total_bytes);
+    CHECK(!index.accounted_storage(nullptr));
+    return true;
+}
+
 int main()
 {
     typedef bool (*Test)();
     const Test cases[] = {lsh06, lsh07, lsh10, cand01, cand04,
-                          index01, index02, index03, eval12_build_time};
+                          index01, index02, index03, eval12_build_time,
+                          eval26_index_storage};
     const char* names[] = {"LSH-06", "LSH-07", "LSH-10 index", "CAND-01",
                            "CAND-04", "INDEX-01", "INDEX-02", "INDEX-03",
-                           "EVAL-12 build time"};
+                           "EVAL-12 build time", "EVAL-26 index storage"};
     int passed = 0;
-    for (std::size_t i = 0; i < 9; ++i)
+    for (std::size_t i = 0; i < 10; ++i)
     {
         if (cases[i]())
         {
@@ -280,6 +307,6 @@ int main()
             std::cout << "FAIL " << names[i] << '\n';
         }
     }
-    std::cout << passed << "/9 passed\n";
-    return passed == 9 ? 0 : 1;
+    std::cout << passed << "/10 passed\n";
+    return passed == 10 ? 0 : 1;
 }
