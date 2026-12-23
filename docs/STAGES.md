@@ -265,6 +265,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Goal:** Produce the mandatory evidence, not merely a demo.
 
+**Entry and task method:** D-115 records the user's approval to enter Stage 8 planning after the Stage 7 label-independent gate. Root `AGENTS.md` requires a separate proposal and explicit approval for each bounded Stage 8 implementation task. The first proposed task is the D-045/EVAL-29 optimized-build/full-gallery/K=16,L=16 toolchain preflight; no Stage 8 implementation has begun.
+
 - Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
 - Run every approved K/L combination and seed/repeat.
 - Capture label-independent neighbour recall, query latency, speedup, candidate/comparison counts, build time and memory where measurable. Person accuracy and rejection/false-identification assessment require verified in-gallery/out-of-gallery truth; keep those tasks blocked without it.

@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. Stage 8 requires a separate user gate approval.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS for planning only under D-115.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. No Stage 8 implementation task is approved yet.
+
+### 2026-12-23 — Stage 8 entry and first-task proposal
+
+- **Stage/status: IN PROGRESS for planning only; implementation not started.** D-115 records the user's Stage 8 entry approval. Read-only preflight confirmed the existing MinGW.org GCC 6.3.0 target is `mingw32`; the frozen local bundle contains a 21,379,944-byte gallery CSV with 7,750 accepted of 8,000 selected gallery images, plus 967 accepted validation and 971 accepted final-test query vectors. No benchmark, optimized build, index memory test, Person ID evaluation or dependency change has been run.
+- **Proposed first bounded task:** D-045/EVAL-29 optimized C++14 `-O2 -DNDEBUG` correctness and full accepted gallery/K=16,L=16 index-load preflight, without tau or performance claims. Stop if the approved 32-bit target cannot load the largest index; a toolchain change would need separate approval. The task-specific proposal and tests are being presented to the user before implementation.
+- **Read-only commands:** `g++ --version`, `g++ -dumpmachine`, `mingw32-make --version`, `Get-Item` on the frozen gallery/query files, and a Python audit JSON count inspection. These were inventory checks, **0 implementation tests** run. The user's unrelated `docs/RUN_LOCAL_SEARCH.md` edit remains untouched.
 
 ### 2026-12-23 — Stage 7 follow-on Task 9: direct photo viewing
 
@@ -266,8 +272,8 @@
 | 5 — Python/C++ integration | PASS | D-100 records the IPC gate; live persistent SEARCH, Python client and real gallery integration passed. |
 | 6 — Python application service | PASS for label-independent path | Service embedding/search/photo mapping and `UNVERIFIED` results passed; validated confidence remains blocked without labels. |
 | 7 — local FastAPI/Swagger and visual photo UI | PASS for label-independent path | D-111..D-114, live loopback upload/photo, offline Swagger and visual-page browser checks passed; AC-7-05/07 identity outcomes remain blocked without labels. See `docs/STAGE7_GATE.md`. |
-| 8 — K/L evaluation and group assessment | BLOCKED pending user gate | Label-independent grid, metrics, timing, accounted storage, validation Pareto, optimized-build preflight and predicted grouping contracts are approved; actual runs need explicit Stage 8 entry approval. Identity evaluation remains blocked without labels. |
-| 9 — end-to-end regression/final delivery | BLOCKED | Stage 8 evaluation and its user gate have not begun. |
+| 8 — K/L evaluation and group assessment | IN PROGRESS for planning only | D-115 approves entry; the first D-045/EVAL-29 preflight awaits task-specific approval. No benchmark runs or identity claims. Identity evaluation remains blocked without labels. |
+| 9 — end-to-end regression/final delivery | BLOCKED | Stage 8 evaluation and its gate have not passed. |
 
 ## Session log
 
