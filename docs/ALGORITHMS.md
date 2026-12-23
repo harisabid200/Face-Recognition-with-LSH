@@ -56,6 +56,8 @@ For each query, calculate cosine similarity against every gallery embedding, the
 
 **Stage 3 Task 8 implementation (D-066):** `search_exact` validates the query even for an empty gallery, scores all n gallery records once with D-064 cosine, heapifies all n with the same custom Max Heap used by raw LSH, then pops at most r. It publishes n candidates/comparisons, zero bucket visits, K=L=0 and unused internal seed=0 only after full success. A fixed fixture shows the best exact neighbour absent from raw LSH candidates; no fallback is added to the raw result.
 
+**Stage 8 Task 6 timing boundary (D-043):** The search functions publish `algorithm_ns` only after successful C++ work. LSH starts its steady-clock interval after ready/configuration checks and immediately before candidate collection; it stops after signature/bucket/deduplication, cosine scoring and Max Heap selection. Exact starts after the initial query-norm prevalidation and immediately before gallery cosine scoring; it stops after Max Heap selection. Internal validation that is part of lookup/scoring remains in that algorithm work. The executor performs photo-group resolution and response serialization after the interval and copies the search time into the protocol result. Image/model, IPC and formatting time are outside it.
+
 ## 5. K/L experiment
 
 For every D-042 pair K={4,8,12,16} × L={1,2,4,8,16} and each seed in {1,2,3} (60 indexed runs):

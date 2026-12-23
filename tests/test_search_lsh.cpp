@@ -44,12 +44,14 @@ static bool query01()
     CandidateError candidate_error = CandidateError::NONE;
     CHECK(collector.initialize(3, &candidate_error));
     SearchResult result;
+    result.algorithm_ns = std::numeric_limits<std::uint64_t>::max();
     SearchError error = SearchError::NONE;
     CHECK(search_lsh(gallery, index, collector, gallery.get(0)->embedding,
                      128, 3, result, &error));
     CHECK(result.bucket_entries_visited == 5);
     CHECK(result.candidate_count == 3 && result.comparison_count == 3);
     CHECK(result.k == 1 && result.l == 2 && result.seed == 17);
+    CHECK(result.algorithm_ns != std::numeric_limits<std::uint64_t>::max());
     CHECK(result.ranked.size() == 3);
     return true;
 }
@@ -110,10 +112,12 @@ static bool query07()
     CHECK(collector.initialize(3, &candidate_error));
     SearchResult result;
     result.candidate_count = 77;
+    result.algorithm_ns = 123;
     SearchError error = SearchError::NONE;
     CHECK(!search_lsh(gallery, index, collector, gallery.get(0)->embedding,
                       127, 2, result, &error));
     CHECK(error == SearchError::INVALID_QUERY && result.candidate_count == 77);
+    CHECK(result.algorithm_ns == 123);
     return true;
 }
 

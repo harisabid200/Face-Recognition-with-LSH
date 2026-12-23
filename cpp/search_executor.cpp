@@ -1,7 +1,5 @@
 #include "search_executor.hpp"
 
-#include <chrono>
-#include <cstdint>
 #include <string>
 
 static bool emit_failure(const SearchRequest& request,
@@ -44,8 +42,6 @@ bool execute_search_request(const SearchRequest& request,
 
     SearchResult search;
     SearchError search_error = SearchError::NONE;
-    const std::chrono::steady_clock::time_point start =
-        std::chrono::steady_clock::now();
     bool found = false;
     if (request.mode == RequestMode::LSH)
     {
@@ -59,9 +55,6 @@ bool execute_search_request(const SearchRequest& request,
                              FACE_EMBEDDING_DIMENSION, request.r,
                              search, &search_error);
     }
-    const std::chrono::steady_clock::time_point stop =
-        std::chrono::steady_clock::now();
-
     if (request.mode != RequestMode::LSH &&
         request.mode != RequestMode::EXACT)
     {
@@ -79,16 +72,6 @@ bool execute_search_request(const SearchRequest& request,
                             ExecuteStatus::SEARCH_FAILED, output, status);
     }
 
-    const std::chrono::nanoseconds elapsed =
-        std::chrono::duration_cast<std::chrono::nanoseconds>(stop - start);
-    if (elapsed.count() < 0)
-    {
-        return emit_failure(request, ProtocolErrorCode::SEARCH_FAILED,
-                            ExecuteStatus::SEARCH_FAILED, output, status);
-    }
-    const std::uint64_t algorithm_ns =
-        static_cast<std::uint64_t>(elapsed.count());
-
     RawGroupResult group;
     ResolveGroupError group_error = ResolveGroupError::NONE;
     if (!resolve_raw_group(search, gallery, index, components, manifest_key,
@@ -98,7 +81,7 @@ bool execute_search_request(const SearchRequest& request,
                             ExecuteStatus::SEARCH_FAILED, output, status);
     }
     ResponseEncodeError response_error = ResponseEncodeError::NONE;
-    if (!encode_result(request, search, group, gallery, algorithm_ns,
+    if (!encode_result(request, search, group, gallery, search.algorithm_ns,
                        output, &response_error))
     {
         return emit_failure(request, ProtocolErrorCode::SEARCH_FAILED,

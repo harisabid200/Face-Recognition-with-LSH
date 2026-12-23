@@ -1,6 +1,8 @@
 #include "search.hpp"
 
+#include <chrono>
 #include <cstddef>
+#include <cstdint>
 #include <utility>
 
 #include "cosine.hpp"
@@ -43,6 +45,21 @@ static SearchError map_candidate_error(CandidateError error)
     return SearchError::INVALID_CONFIGURATION;
 }
 
+static bool elapsed_nanoseconds(
+    const std::chrono::steady_clock::time_point& start,
+    const std::chrono::steady_clock::time_point& stop,
+    std::uint64_t* output)
+{
+    const std::chrono::nanoseconds elapsed =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(stop - start);
+    if (output == nullptr || elapsed.count() < 0)
+    {
+        return false;
+    }
+    *output = static_cast<std::uint64_t>(elapsed.count());
+    return true;
+}
+
 bool search_lsh(const DynamicArray<GalleryRecord>& gallery,
                 const LshIndex& index, CandidateCollector& collector,
                 const double* query, std::size_t dimension, std::size_t r,
@@ -62,6 +79,8 @@ bool search_lsh(const DynamicArray<GalleryRecord>& gallery,
         return fail_search(error, SearchError::INVALID_CONFIGURATION);
     }
 
+    const std::chrono::steady_clock::time_point start =
+        std::chrono::steady_clock::now();
     try
     {
         DynamicArray<std::size_t> candidates;
@@ -118,6 +137,12 @@ bool search_lsh(const DynamicArray<GalleryRecord>& gallery,
                 return fail_search(error, SearchError::RESOURCE_FAILURE);
             }
         }
+        const std::chrono::steady_clock::time_point stop =
+            std::chrono::steady_clock::now();
+        if (!elapsed_nanoseconds(start, stop, &replacement.algorithm_ns))
+        {
+            return fail_search(error, SearchError::NUMERIC_FAILURE);
+        }
         replacement.bucket_entries_visited =
             candidate_stats.bucket_entries_visited;
         replacement.candidate_count = candidates.size();
@@ -152,6 +177,8 @@ bool search_exact(const DynamicArray<GalleryRecord>& gallery,
                 : SearchError::NUMERIC_FAILURE);
     }
 
+    const std::chrono::steady_clock::time_point start =
+        std::chrono::steady_clock::now();
     try
     {
         DynamicArray<ScoreEntry> scored;
@@ -193,6 +220,12 @@ bool search_exact(const DynamicArray<GalleryRecord>& gallery,
             {
                 return fail_search(error, SearchError::RESOURCE_FAILURE);
             }
+        }
+        const std::chrono::steady_clock::time_point stop =
+            std::chrono::steady_clock::now();
+        if (!elapsed_nanoseconds(start, stop, &replacement.algorithm_ns))
+        {
+            return fail_search(error, SearchError::NUMERIC_FAILURE);
         }
         replacement.bucket_entries_visited = 0;
         replacement.candidate_count = gallery.size();

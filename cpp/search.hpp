@@ -13,6 +13,7 @@ struct SearchResult
     std::size_t bucket_entries_visited = 0;
     std::size_t candidate_count = 0;
     std::size_t comparison_count = 0;
+    std::uint64_t algorithm_ns = 0;
     std::size_t k = 0;
     std::size_t l = 0;
     std::uint64_t seed = 0;

@@ -32,6 +32,7 @@ static bool query03()
     DynamicArray<GalleryRecord> gallery;
     CHECK(fixture(gallery));
     SearchResult result;
+    result.algorithm_ns = std::numeric_limits<std::uint64_t>::max();
     SearchError error = SearchError::NONE;
     CHECK(search_exact(gallery, gallery.get(0)->embedding, 128, 9,
                        result, &error));
@@ -42,6 +43,7 @@ static bool query03()
     CHECK(result.candidate_count == 3 && result.comparison_count == 3);
     CHECK(result.bucket_entries_visited == 0 && result.k == 0);
     CHECK(result.l == 0 && result.seed == 0);
+    CHECK(result.algorithm_ns != std::numeric_limits<std::uint64_t>::max());
     CHECK(search_exact(gallery, gallery.get(0)->embedding, 128, 0,
                        result, &error));
     CHECK(result.ranked.size() == 0 && result.comparison_count == 3);
@@ -138,8 +140,10 @@ static bool exact01()
     CHECK(search_exact(gallery, query, 128, 5, result, &error));
     CHECK(result.ranked.size() == 0 && result.comparison_count == 0);
     result.comparison_count = 77;
+    result.algorithm_ns = 123;
     CHECK(!search_exact(gallery, query, 127, 5, result, &error));
     CHECK(error == SearchError::INVALID_QUERY && result.comparison_count == 77);
+    CHECK(result.algorithm_ns == 123);
     query[0] = std::numeric_limits<double>::quiet_NaN();
     CHECK(!search_exact(gallery, query, 128, 5, result, &error));
     CHECK(error == SearchError::INVALID_QUERY && result.comparison_count == 77);

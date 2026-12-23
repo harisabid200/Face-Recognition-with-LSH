@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–5 PASS under D-116/D-117/D-118.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–6 PASS under D-116/D-117/D-118.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
+
+### 2026-12-23 — Stage 8 Task 6: C++ algorithm timing boundary
+
+- **Stage/status: IN PROGRESS; Task 6 PASS for code/test boundary.** Moved steady-clock timing from the executor's whole-search call into `search_lsh` and `search_exact`. LSH starts after ready/config checks before candidate collection and ends after heap pops; exact starts after query prevalidation before gallery scoring and ends after heap pops. `SearchResult.algorithm_ns` is published only on success; failed calls preserve prior result. The executor resolves groups and serializes protocol lines after timing. Internal validation inside bucket lookup/cosine scoring remains part of those operations.
+- **Tests:** `mingw32-make -B test-search-lsh test-search-exact test-search-executor test-engine-integration` passed **20/20** named checks, failed **0**, skipped **0**, after one corrected test setup assertion. Optimized `mingw32-make -B 'CXXFLAGS=-std=c++14 -Wall -Wextra -pedantic -O2 -DNDEBUG'` across all 20 smoke/test targets passed **138/138** named checks, failed **0**, skipped **0**, plus toolchain smoke. Rebuilt the separate optimized worker with `mingw32-make -B 'CXXFLAGS=-std=c++14 -Wall -Wextra -pedantic -O2 -DNDEBUG' 'WORKER_EXE=tests/bin/sfr_worker_eval_preflight.exe' build-worker`; one frozen validation vector returned five ranked LSH and EXACT results with nonnegative `algorithm_ns`, then clean `QUIT`. `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q` passed **164/171**, failed **0**, skipped **7** opt-in tests.
+- **Acceptance:** EVAL-07 measurement boundary implemented and checked by direct search/executor tests and one real worker smoke. Dataset timing samples, warm-up/repeat schedule, index build time and D-044 storage remain pending. No numeric latency or speedup is claimed.
 
 ### 2026-12-23 — Stage 8 Task 5: raw C++ timing aggregation
 
@@ -304,7 +310,7 @@
 | 5 — Python/C++ integration | PASS | D-100 records the IPC gate; live persistent SEARCH, Python client and real gallery integration passed. |
 | 6 — Python application service | PASS for label-independent path | Service embedding/search/photo mapping and `UNVERIFIED` results passed; validated confidence remains blocked without labels. |
 | 7 — local FastAPI/Swagger and visual photo UI | PASS for label-independent path | D-111..D-114, live loopback upload/photo, offline Swagger and visual-page browser checks passed; AC-7-05/07 identity outcomes remain blocked without labels. See `docs/STAGE7_GATE.md`. |
-| 8 — K/L evaluation and group assessment | IN PROGRESS; Tasks 1–5 PASS | D-116/EVAL-29 preflight, D-117 plan, EVAL-02 metrics, D-118 census and EVAL-10/25 timing arithmetic pass. No grid benchmark or identity claims. D-119 defers tau; identity evaluation remains blocked without labels. |
+| 8 — K/L evaluation and group assessment | IN PROGRESS; Tasks 1–6 PASS | Preflight, plan, metrics, census, timing arithmetic and EVAL-07 C++ clock boundary pass. No grid benchmark or identity claims. D-119 defers tau; identity evaluation remains blocked without labels. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Stage 8 evaluation and its gate have not passed. |
 
 ## Session log
