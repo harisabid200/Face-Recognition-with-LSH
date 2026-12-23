@@ -18,7 +18,9 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Stage 8 later technical issues:** D-118's untimed full-candidate census is now implemented and passed one full-gallery saved-vector check; the 60-run cost recording remains pending. `algorithm_ns` still needs a timing-boundary fixture, and index build time/accounted storage lack a published measurement path. D-119 defers numeric tau; dataset-backed predicted-group assessment is blocked, while synthetic Union-Find structure tests can proceed. Verified identity-group quality remains blocked until valid Person IDs exist. Do not substitute Top-5 overlap for Candidate Recall@5 or invent missing measurements.
 
-**Stage 8 metric formula status:** Task 3's EVAL-02 synthetic Face ID formulas pass, with strict checks for complete candidate evidence. This is independent of the pending census method decision and does not claim a dataset recall or EVAL-21 run result.
+**Stage 8 metric formula status:** Task 3's EVAL-02 synthetic Face ID formulas pass, with strict checks for complete candidate evidence. D-118's census adapter now passes a one-query check, but no dataset recall or EVAL-21 full-run result is claimed.
+
+**Stage 8 timing arithmetic status:** Task 5's EVAL-10/EVAL-25 synthetic three-repeat median, nearest-rank p95 and speedup fixtures pass. D-043's actual C++ measurement boundary and D-044's raw dataset observations remain pending; no measured latency or speedup is reported.
 
 **Stage 7 local Swagger asset decision resolved as D-113:** The user approved official `swagger-ui-dist` 5.36.0 JavaScript/CSS and license files hosted by the loopback API. Registry integrity and extracted hashes are recorded in `docs/STAGE7_SWAGGER_ASSETS.md`. The old remote JS/CSS/favicon references have been removed; the headless browser upload passed with external page requests blocked. No new runtime package was installed.
 

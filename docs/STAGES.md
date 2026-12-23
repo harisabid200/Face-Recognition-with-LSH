@@ -273,6 +273,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 4 outcome:** `evaluation/candidate_census.py` performs D-118's one extra untimed raw LSH request at `r=reported_candidate_count`, verifies the full unique Face ID set and stable Top-5 against the raw `r=5` result, and retains census `algorithm_ns` separately. Synthetic failure tests and one full-gallery/K=16,L=16 saved-vector check pass. This does not run the 60-setting benchmark or produce recall claims.
 
+**Task 5 outcome:** `evaluation/timing_aggregation.py` derives the D-043/D-044 three-repeat per-query medians, split median, nearest-rank p95 and exact/LSH median speedup from raw C++ nanoseconds, returning unavailable speedup for a zero LSH denominator. Hand-calculated EVAL-10/EVAL-25 fixtures pass; no dataset latency is claimed.
+
 - Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
 - Run every approved K/L combination and seed/repeat.
 - Capture label-independent neighbour recall, query latency, speedup, candidate/comparison counts, build time and memory where measurable. Person accuracy and rejection/false-identification assessment require verified in-gallery/out-of-gallery truth; keep those tasks blocked without it.
