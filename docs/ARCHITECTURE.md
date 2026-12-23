@@ -75,6 +75,7 @@ D-053 approves Swagger JSON with local photo URLs and `GET /photos/{face_id}`; n
 - FastAPI is a thin local interaction layer over the Python application service.
 - D-053 fixes `GET /health`, `POST /search`, `GET /photos/{face_id}`, the Swagger upload/result schema and typed status/error mapping in `docs/DATA_CONTRACT.md`.
 - Swagger UI at `/docs` is the first user-facing way to upload an image and inspect JSON results.
+- D-113 serves pinned Swagger JavaScript/CSS and the favicon locally; the browser does not need a remote asset host to load `/docs`.
 - Bind to `127.0.0.1` only. No cloud, remote exposure, authentication, database or React.
 - FastAPI must not import/implement C++ DSA algorithms; it calls application-service functions only.
 

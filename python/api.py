@@ -1,13 +1,17 @@
 """Local FastAPI routes over the existing application service."""
 
 from dataclasses import asdict
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.exceptions import RequestValidationError, ResponseValidationError
+from fastapi.openapi.docs import (get_swagger_ui_html,
+                                  get_swagger_ui_oauth2_redirect_html)
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.staticfiles import StaticFiles
 
 from .application_service import SearchService, SearchServiceError
 from .face_embedding import FaceEmbeddingError
@@ -92,7 +96,26 @@ def _typed_error(error: Exception) -> JSONResponse:
 
 def create_app(service: SearchService) -> FastAPI:
     """Construct the local API around an already configured service."""
-    app = FastAPI(title="Scalable Face Recognition Using Smart Hashing")
+    app = FastAPI(title="Scalable Face Recognition Using Smart Hashing",
+                  docs_url=None, redoc_url=None)
+    asset_dir = Path(__file__).resolve().parent / "static" / "swagger_ui"
+    app.mount("/docs-assets", StaticFiles(directory=asset_dir), name="docs-assets")
+
+    @app.get("/docs", include_in_schema=False)
+    def swagger_docs():
+        return get_swagger_ui_html(
+            openapi_url=app.openapi_url,
+            title=app.title + " - Swagger UI",
+            oauth2_redirect_url=app.swagger_ui_oauth2_redirect_url,
+            swagger_js_url="/docs-assets/swagger-ui-bundle.js",
+            swagger_css_url="/docs-assets/swagger-ui.css",
+            swagger_favicon_url="data:,",
+            swagger_ui_parameters={"validatorUrl": None},
+        )
+
+    @app.get(app.swagger_ui_oauth2_redirect_url, include_in_schema=False)
+    def swagger_oauth_redirect():
+        return get_swagger_ui_oauth2_redirect_html()
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_request: Request, _validation_error: RequestValidationError):

@@ -247,6 +247,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 7 outcome:** Under the user's explicit review-agent delegation, D-112 fixes the photo-error mapping. `GET /photos/{face_id}` delegates to the service/catalog, serves only a resolved known gallery file, and returns stable path-free 404/500 errors for unknown, absent, unsafe or unresolved photos. API-07 and CAT-07 synthetic tests pass; the real loopback test opens a returned candidate's photo URL and verifies the exact catalog image bytes. The complete default Python suite and opt-in live API test pass. The Stage 7 gate review follows separately.
 
+**Task 8 outcome:** D-113 pins the official Swagger UI 5.36.0 JS/CSS and license notices with verified release integrity and file hashes. `/docs` now serves only local `/docs-assets` JS/CSS and a `data:` favicon; CDN-backed default docs/ReDoc are disabled. API-05 synthetic checks, the default suite, the opt-in real API test and a one-off Chrome file-picker/Execute/photo smoke with external requests blocked pass. The Stage 7 gate review follows separately; identity-dependent claims remain blocked without valid labels.
+
 - Add approved health/search routes over the Python application service.
 - Enable interactive Swagger docs at `/docs`.
 - Bind local server to `127.0.0.1`; no cloud or external exposure.

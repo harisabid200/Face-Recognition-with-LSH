@@ -438,7 +438,7 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 
 | ID | Test | Expected |
 |---|---|---|
-| API-05 | `/docs` loads | Swagger UI exposes approved endpoints and schemas |
+| API-05 | `/docs` HTML, local JS/CSS and real browser upload with external page requests blocked | Swagger UI exposes approved endpoints and schemas, uses only pinned loopback assets with a `data:` favicon, and can upload/inspect a response without remote asset requests. ReDoc's CDN route is disabled. |
 | API-06 | Server bind address | Listening only on `127.0.0.1`, not `0.0.0.0` |
 | API-07 | `/photos/{face_id}` with known ID, unknown ID, missing image, path-resolution failure and path escaping gallery root | Only a manifest-backed Face ID resolving inside the configured gallery root serves a photo; D-112 maps unknown/absent to path-free 404 and unsafe/escaping/resolution failure to path-free 500. OpenAPI documents both errors. |
 | API-08 | Search response with ranked candidates, a large predicted component and worker diagnostics | Status/message, requested/actual mode, fallback flag, Face ID/score/photo URLs, grouping availability and diagnostics are typed; all component members are returned without truncation, while `r` limits ranked candidates only. |

@@ -1,0 +1,2 @@
+# Preserve the exact hash-verified upstream Swagger UI asset bytes on checkout.
+python/static/swagger_ui/* -text -diff

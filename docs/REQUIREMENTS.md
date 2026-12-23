@@ -42,7 +42,7 @@ Status: `CONFIRMED`, `OPEN` or `PROPOSED`. Confirmed user decisions are recorded
 - **NFR-08 Scope control:** No unapproved features/dependencies/algorithms.
 - **NFR-09 Maintainability:** Markdown progress, decisions, open questions, requirements, tests and experiment provenance stay current.
 - **NFR-10 Runtime robustness:** Persistent process has framed protocol, validation, stderr diagnostics, failure detection and no indefinite hangs, subject to approved timeout/restart behavior.
-- **NFR-11 Locality/privacy:** API binds to loopback; no external service upload or remote exposure.
+- **NFR-11 Locality/privacy:** API binds to loopback; no external service upload or remote exposure. D-113 serves pinned Swagger UI assets locally, so `/docs` does not need remote browser asset requests.
 - **NFR-12 Result traceability:** Every returned face/photo reference maps to a known gallery record; every benchmark row is traceable to its config and query.
 - **NFR-13 Open-set validation:** Record the known/unknown validation split, threshold-selection method, false-identification outcomes and final-test separation. If verified identity labels are unavailable, report that limitation and obtain a decision before label-dependent validation; do not invent identities.
 - **NFR-14 Label boundary:** Every task states whether verified Person ID is needed. Explicitly approved label-independent tasks may proceed at their existing stage gate; missing labels never justify fabricated identity metrics or a verified-person claim.

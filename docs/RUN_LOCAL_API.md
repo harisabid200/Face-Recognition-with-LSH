@@ -26,6 +26,11 @@ reports readiness and the accepted gallery count. Stop the server with Ctrl+C;
 the Python launcher closes the persistent C++ worker. The server binds to
 `127.0.0.1` only.
 
+D-113 serves Swagger UI JavaScript and CSS from this repository at
+`/docs-assets`; `/docs` can load without external network access. The pinned
+asset source, integrity and license files are recorded in
+`docs/STAGE7_SWAGGER_ASSETS.md`.
+
 In Swagger, expand `POST /search`, select **Try it out**, choose the query file,
 then select **Execute**. Inspect the HTTP status and JSON response. A successful
 upload returns HTTP 200 even when `status` is `UNVERIFIED`; this status means

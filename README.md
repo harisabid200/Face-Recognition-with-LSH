@@ -8,6 +8,8 @@ Stages 0, 1, 2, 3 and 5 passed their applicable gates. Stage 4's label-independe
 
 To search one local JPEG/PNG from the command line, use [the manual search guide](docs/RUN_LOCAL_SEARCH.md). To upload through local Swagger and open returned gallery photo URLs, use [the API guide](docs/RUN_LOCAL_API.md). Swagger displays JSON results; a thumbnail gallery is outside the approved scope.
 
+Swagger's pinned JavaScript/CSS now load from the loopback API, so `/docs` needs no external browser asset host. See [the asset provenance](docs/STAGE7_SWAGGER_ASSETS.md).
+
 Project GitHub remote: `https://github.com/harisabid200/Face-Recognition-with-LSH`, branch `main`. Completed work is committed with a relevant message and pushed after review, as required by root `AGENTS.md`. Dataset images, identity labels, embeddings and model weights remain outside commits unless separately approved.
 
 ## Confirmed decisions

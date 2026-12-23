@@ -124,6 +124,10 @@
 
 ## Stage 7 implementation and checks
 
+- `docs/STAGE7_SWAGGER_ASSETS.md` — D-113 official Swagger UI 5.36.0 provenance, integrity, hashes and local browser check.
+- `python/static/swagger_ui/` — pinned Swagger JS/CSS and required license notices served locally by `/docs`.
+- `.gitattributes` — preserves the exact verified Swagger asset bytes across checkouts.
+- `tests/test_api_docs.py` — API-05 local-only Swagger HTML and static-asset tests.
 - `requirements-api.txt` — pinned approved local API runtime packages.
 - `python/api.py` — local FastAPI app factory with health, multipart search and contained gallery-photo routes.
 - `tests/asgi_probe.py`, `tests/test_api_health.py`, `tests/test_api_search.py` — standard-library ASGI probe and synthetic API-01..03/08 readiness, upload, error and group cases.
