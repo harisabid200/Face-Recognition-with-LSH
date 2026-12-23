@@ -293,6 +293,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 14 outcome:** Python `WorkerClient` now accepts an optional new `evaluation_output` path for D-120 benchmark sessions, passes it as one explicit worker argument, and refuses an existing or invalid path before spawn. The ordinary application client remains unchanged when the option is absent. A live synthetic client SEARCH produces a strictly joined sidecar; the full Python regression passes. The benchmark runner and raw record writer remain pending.
 
+**Task 15 outcome:** Under D-122, `evaluation/benchmark_records.py` strictly validates/writes canonical raw observation and untimed census CSVs plus manifests, while `evaluation/benchmark_runner.py` executes the approved 62-step plan through an injected client, allocates fresh sidecars, applies warm-up/three-repeat/census rules, reuses exact baselines, joins sidecars and aborts without retry on failure. Synthetic 62-step, failure/tamper and raw-recomputation tests pass; no dataset benchmark has been run.
+
 - Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
 - Run every approved K/L combination and seed/repeat.
 - Capture label-independent neighbour recall, query latency, speedup, candidate/comparison counts, build time and memory where measurable. Person accuracy and rejection/false-identification assessment require verified in-gallery/out-of-gallery truth; keep those tasks blocked without it.

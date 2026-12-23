@@ -32,18 +32,29 @@
 - Captions/report must link to run ID, dataset split, seed and environment.
 - Include D-045's three-seed validation frontier (mean Final Neighbour Recall@5 versus median C++ query time across seeds), all settings and seed variation. Final-test data assess outcomes only and never select a setting.
 
-## Proposed folder layout (not final until approved)
+## Approved folder layout (D-122)
 
 ```text
 results/
-├── manifests/
-├── raw/
-├── summaries/
-├── charts/
-├── clusters/
-└── reports/
+├── manifests/<run_id>.json
+└── raw/<run_id>/
+    ├── observations.csv
+    ├── census.csv
+    └── sidecars/<order>-<step>.measure
 ```
 
-## Potential raw fields
+Task 15 creates only the manifest and raw files. Summary tables, charts, clusters and reports are later tasks. A run refuses existing manifest/raw paths and never overwrites a sidecar.
 
-`run_id, query_id, split, mode, K, L, distribution, seed, repeat, recall_candidate_at_5, recall_final_at_5, top1_neighbor_overlap, top1_person_correct_if_verified, algorithm_ns, candidate_count, cosine_comparisons, index_build_ns, accounted_index_bytes, gallery_storage_bytes, peak_query_scratch_bytes, env_id` plus component-level accounted index bytes, enough result Face IDs and separate verified labels to recompute metrics. Include only fields measured and validated; record actual accepted gallery/query counts, failures, warm-ups, three timed passes and execution order in the manifest. `accounted_index_bytes` excludes allocator overhead, opaque standard-library allocations and OS/process memory.
+## Raw record schema (D-122)
+
+`observations.csv` uses canonical ASCII/LF rows with columns:
+
+`run_id, request_id, query_id, split, mode, k, l, distribution, seed, repeat, result_face_ids, recall_candidate_at_5, recall_final_at_5, top1_neighbor_overlap, top1_person_correct_if_verified, algorithm_ns, candidate_count, cosine_comparisons, index_build_ns, accounted_index_bytes, hyperplane_bytes, table_object_bytes, slot_bytes, node_bytes, key_bytes, bucket_bytes, gallery_storage_bytes, gallery_embedding_slot_bytes, gallery_metadata_slot_bytes, gallery_logical_face_id_chars, peak_query_scratch_bytes, env_id`
+
+Each row is one timed query/configuration/seed/repeat/mode. LSH rows carry metrics and the matching D-120 index/gallery/query components; exact rows report `k=0,l=0,seed=0`, `distribution=not_applicable`, blank LSH-only metrics and blank startup-index columns. `top1_person_correct_if_verified` remains blank while verified labels are unavailable. `result_face_ids` stores ordered Face IDs separated by `;`.
+
+`census.csv` keeps D-118 untimed census work separate with columns:
+
+`run_id, request_id, query_id, split, k, l, distribution, seed, candidate_count, cosine_comparisons, algorithm_ns, peak_query_scratch_bytes, candidate_face_ids`
+
+The manifest records dataset/source identifiers, slice hashes and accepted/selected/rejected counts, model provenance, d=128, hyperplane distribution, K/L grid, seeds, r, splits, warm-up/repeat policy, timing/storage/census definitions, environment metadata, worker SHA-256, ordered steps with status/sidecar hash/startup setting and failures. `identity_labels` is explicitly `unavailable`; no Person IDs are stored or inferred.

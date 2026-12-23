@@ -74,7 +74,7 @@ Candidate Recall@r explains whether true nearest neighbours were retrieved at al
 - D-044 **accounted C++ storage** for each ready index: checked sum of owned capacity bytes for hyperplanes, custom hash-table slots, packed signature keys, bucket index arrays and other index-owned buffers. Record each component and total. Report gallery embedding/ID storage and peak per-query scratch capacity separately. Exclude allocator overhead, opaque standard-library allocations and OS/process memory; never label this measure RSS or peak RAM.
 - Stage 8 Task 8 implements `LshIndex::accounted_storage()` over the ready index and `HashTable::accounted_storage()` over each table. Components are hyperplane array capacity, table-object array, slot-pointer arrays, node objects, packed-key byte capacities and bucket-index capacities. Checked multiplication and addition return failure without publishing a partial total. The capacity measure excludes allocator overhead and `DynamicArray` alignment padding. Gallery storage and peak query scratch still need separate measurement; no dataset storage value has been captured.
 - Stage 8 Task 9 implements separate `accounted_gallery_storage()` for the custom gallery array: record-slot capacity bytes, its inline 128-D embedding portion, remaining in-record metadata and logical Face ID character count. The logical count is **not** an allocation measure. Opaque `std::string` heap allocations remain excluded; gallery slot capacity must not be added to the index total. Peak query scratch remains to be measured, and no dataset gallery-storage value has been captured.
-- Stage 8 Task 10 records `SearchResult.scratch_capacity_bytes` separately for each successful raw search. LSH counts the reusable collector stamp capacity and live candidate, scored-entry and heap-entry capacities; exact counts scored-entry and heap-entry capacities. These grow during a query and remain live through ranking, so the end-of-ranking sum is the maximum simultaneous stable owned capacity for those buffers. Exclude transient reallocation overlap, stack locals, allocator overhead and returned ranked output. This is **accounted query scratch**, not OS peak memory. The existing worker result protocol does not expose this field; dataset capture requires a C++ evaluation path.
+- Stage 8 Task 10 records `SearchResult.scratch_capacity_bytes` separately for each successful raw search. LSH counts the reusable collector stamp capacity and live candidate, scored-entry and heap-entry capacities; exact counts scored-entry and heap-entry capacities. These grow during a query and remain live through ranking, so the end-of-ranking sum is the maximum simultaneous stable owned capacity for those buffers. Exclude transient reallocation overlap, stack locals, allocator overhead and returned ranked output. This is **accounted query scratch**, not OS peak memory. D-120's opt-in measurement sidecar now exposes this field to the Python runner; dataset capture remains pending.
 - Optional table/bucket statistics: number of occupied buckets, average/max bucket size, empty bucket/lookups.
 
 ### End-to-end timing (separate)
@@ -116,15 +116,17 @@ Under D-120, Stage 8 Task 12 adds an opt-in local C++ worker measurement file wi
 
 Stage 8 Task 13 implements that strict join in `evaluation/measurement_file.py`. It rejects an incomplete/modified/noncanonical file, incorrect startup configuration or gallery size, nonreconciling index/gallery components, and any query row whose ID/mode differs from the supplied successful response sequence. Synthetic corruption cases and one optimized 7,750-gallery LSH/EXACT run pass. No 60-grid dataset summary has been produced.
 
-Stage 8 Task 14 lets the existing Python `WorkerClient` opt into that sidecar through a new `evaluation_output` constructor argument. It validates a new path before spawning and sends `--evaluation-output` only for benchmark sessions; without the argument application behavior and stdout framing are unchanged. A live two-record synthetic bundle verifies the returned raw result joins its sidecar row. The 60-index runner still needs to allocate unique sidecar paths and abort rather than retry on any measurement inconsistency.
+Stage 8 Task 14 lets the existing Python `WorkerClient` opt into that sidecar through a new `evaluation_output` constructor argument. It validates a new path before spawning and sends `--evaluation-output` only for benchmark sessions; without the argument application behavior and stdout framing are unchanged. A live two-record synthetic bundle verifies the returned raw result joins its sidecar row.
+
+Stage 8 Task 15 adds `evaluation/benchmark_records.py` and `evaluation/benchmark_runner.py`. The runner follows the approved 62-step plan, uses a fresh worker and unique sidecar per step, warms `min(20,q)` queries once, runs three timed passes per split, collects one untimed D-118 census per accepted LSH query, reuses the exact validation/test baselines, strictly joins each sidecar and aborts rather than retries on failure. It writes D-122 raw observations/census CSVs and a manifest with status, ordered steps, failures and hashes. Synthetic tests cover the full 62-step orchestration, fail-fast no-retry, tamper rejection and raw-record recomputation; the dataset sweep itself remains pending.
 
 For final timing claims, preflight the approved MinGW target with the full accepted gallery and largest approved K/L index. If it cannot load them, stop and seek approval before changing toolchains. Use the tested C++14 engine built with `-O2 -DNDEBUG`; run correctness tests against that build, and record compiler/version, target architecture, build flags, commit, CPU/RAM/OS and actual accepted counts. Do not report an untested/debug build as final timing evidence.
 
 ## 8. Reproducibility and outputs
 
-The results directory should include, subject to final naming approval:
+The results directory should include, using the D-122 raw layout and existing manifest/summary contracts:
 
-- raw per-query/per-configuration observations (CSV or approved structured format);
+- raw per-query/per-configuration observations and separate census records;
 - aggregate summary table;
 - parameter and seed manifest;
 - dataset split manifest (IDs, not necessarily copies of source images);
@@ -132,7 +134,7 @@ The results directory should include, subject to final naming approval:
 - generated chart images;
 - a Markdown report describing setup, formulas, measured values, limitations and conclusions.
 
-The exact filenames/formats are open; see `RESULTS_FORMAT.md`.
+The raw filenames/formats are fixed by D-122; summary/chart/report names remain later task details. See `RESULTS_FORMAT.md`.
 
 ## 9. Valid conclusions
 

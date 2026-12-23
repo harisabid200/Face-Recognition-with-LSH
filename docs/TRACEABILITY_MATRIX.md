@@ -16,8 +16,8 @@ Every requirement must map to at least one test or review acceptance item. A mis
 | FR-11 Cosine + Max Heap ranking | COS-01..07, HEAP-01..07, QUERY-01..08, RANK-01..03 |
 | FR-12 Exact baseline | QUERY-03..06, EXACT-01..02, EVAL-01..17 |
 | FR-13/14 Union-Find group output | UF-01..UF-12, CLUST-01..21, COMP-01, GROUP-01..08, RESOLVE-01..02, ENGINE-01, API-08..09, E2E-02/06 |
-| FR-15/16 K/L sweep | EVAL-01..17, EVAL-21..29, DOC-06..DOC-08 |
-| FR-17 Metrics | EVAL-02..03, EVAL-07..16, EVAL-25..26, AC-8-03..07 |
+| FR-15/16 K/L sweep | EVAL-01..17, EVAL-21..36, DOC-06..DOC-08 |
+| FR-17 Metrics | EVAL-02..03, EVAL-07..16, EVAL-25..26, EVAL-33..36, AC-8-03..07 |
 | FR-18 Results display | EVAL-13..17, DOC-09..10, AC-8-05..07 |
 | FR-19 Persistent IPC | IPC-01..06 |
 | FR-20 Python service | SERVICE-01..SERVICE-08 |
@@ -32,7 +32,7 @@ Every requirement must map to at least one test or review acceptance item. A mis
 | NFR | Coverage |
 |---|---|
 | NFR-01 Explainability | DOC-01..DOC-05; viva walkthrough; algorithm/design review |
-| NFR-02 Reproducibility | EVAL-04..17, EVAL-23..29; DATA-08..10; run-manifest review |
+| NFR-02 Reproducibility | EVAL-04..17, EVAL-23..36; DATA-08..10; run-manifest review |
 | NFR-03 Fair comparison | EVAL-01, EVAL-07..10 |
 | NFR-04 Data integrity | DATA-01..08, REC-01..05, IMP-01..09, IPC-02, SERVICE-02 |
 | NFR-05 No leakage | DATA-09..10, PY-08, EVAL-03, UF-09 |
