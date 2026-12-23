@@ -220,9 +220,10 @@ class WorkerSearchClientTests(unittest.TestCase):
         first = client.search(mode="LSH", r=1, embedding=UNIT)
         self.assertIsInstance(first, RawResult)
         deadline = time.monotonic() + 2
-        while client._stdout_queue.empty() and time.monotonic() < deadline:
+        while (client._stdout_queue.empty() and not client._stdout_buffer and
+               time.monotonic() < deadline):
             time.sleep(0.005)
-        self.assertFalse(client._stdout_queue.empty())
+        self.assertTrue(not client._stdout_queue.empty() or client._stdout_buffer)
         with self.assertRaises(WorkerClientError) as caught:
             client.search(mode="LSH", r=1, embedding=UNIT)
         self.assertEqual(caught.exception.code, "PROTOCOL_ERROR")

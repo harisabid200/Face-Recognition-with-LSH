@@ -55,7 +55,7 @@ def _control_line(raw: bytes, kind: str, count: int | None = None) -> bool:
 def _pump_stdout(stream, output, stop):
     while not stop.is_set():
         try:
-            value = stream.readline(4097)
+            value = stream.read(65536)
         except (OSError, ValueError) as error:
             value = error
         while not stop.is_set():
@@ -126,6 +126,8 @@ class WorkerClient:
         self._stdout_queue = None
         self._stdout_stop = None
         self._stdout_thread = None
+        self._stdout_buffer = bytearray()
+        self._stdout_position = 0
 
     @property
     def ready(self) -> bool:
@@ -148,20 +150,33 @@ class WorkerClient:
         return self._gallery_digest
 
     def _await_line(self, deadline: float) -> bytes:
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            raise WorkerClientError("TIMEOUT", "worker response deadline expired")
-        try:
-            value = self._stdout_queue.get(timeout=remaining)
-        except queue.Empty as error:
-            raise WorkerClientError("TIMEOUT", "worker response deadline expired") from error
-        if isinstance(value, BaseException):
-            raise WorkerClientError("PROTOCOL_ERROR", "cannot read worker stdout") from value
-        if not value:
-            raise WorkerClientError("PROTOCOL_ERROR", "worker stdout ended")
-        if len(value) > 4096 or not value.endswith(b"\n"):
-            raise WorkerClientError("PROTOCOL_ERROR", "worker stdout line is incomplete or overlong")
-        return value
+        while True:
+            newline = self._stdout_buffer.find(b"\n", self._stdout_position)
+            if newline >= 0:
+                if newline - self._stdout_position + 1 > 4096:
+                    raise WorkerClientError(
+                        "PROTOCOL_ERROR", "worker stdout line is incomplete or overlong")
+                line = bytes(self._stdout_buffer[self._stdout_position:newline + 1])
+                self._stdout_position = newline + 1
+                if self._stdout_position > 65536:
+                    del self._stdout_buffer[:self._stdout_position]
+                    self._stdout_position = 0
+                return line
+            if len(self._stdout_buffer) - self._stdout_position > 4096:
+                raise WorkerClientError(
+                    "PROTOCOL_ERROR", "worker stdout line is incomplete or overlong")
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise WorkerClientError("TIMEOUT", "worker response deadline expired")
+            try:
+                value = self._stdout_queue.get(timeout=remaining)
+            except queue.Empty as error:
+                raise WorkerClientError("TIMEOUT", "worker response deadline expired") from error
+            if isinstance(value, BaseException):
+                raise WorkerClientError("PROTOCOL_ERROR", "cannot read worker stdout") from value
+            if not value:
+                raise WorkerClientError("PROTOCOL_ERROR", "worker stdout ended")
+            self._stdout_buffer.extend(value)
 
     def _discard(self):
         process = self._process
@@ -200,6 +215,8 @@ class WorkerClient:
         self._stdout_queue = None
         self._stdout_stop = None
         self._stdout_thread = None
+        self._stdout_buffer = bytearray()
+        self._stdout_position = 0
 
     def start(self):
         with self._lock:
