@@ -5,6 +5,7 @@
 #include <string>
 
 #include "../cpp/gallery_record.hpp"
+#include "../cpp/gallery_storage.hpp"
 #include "../templates/dynamic_array.hpp"
 
 #define CHECK(condition) do { if (!(condition)) return false; } while (false)
@@ -112,13 +113,44 @@ static bool rec05()
     return true;
 }
 
+static bool eval26_gallery_storage()
+{
+    DynamicArray<GalleryRecord> gallery;
+    GalleryStorage bytes = {};
+    CHECK(!accounted_gallery_storage(gallery, nullptr));
+    CHECK(accounted_gallery_storage(gallery, &bytes));
+    CHECK(bytes.record_count == 0 && bytes.record_capacity == 0);
+    CHECK(bytes.record_slot_bytes == 0 && bytes.logical_face_id_chars == 0);
+
+    CHECK(gallery.reserve(4));
+    GalleryRecord first;
+    first.face_id = fixture_face_id;
+    CHECK(gallery.push_back(first));
+    CHECK(gallery.push_back(first));
+    CHECK(accounted_gallery_storage(gallery, &bytes));
+    CHECK(bytes.record_count == 2 && bytes.record_capacity == 4);
+    CHECK(bytes.record_slot_bytes == 4 * sizeof(GalleryRecord));
+    CHECK(bytes.embedding_slot_bytes == 4 * 128 * sizeof(double));
+    CHECK(bytes.metadata_slot_bytes ==
+          4 * (sizeof(GalleryRecord) - 128 * sizeof(double)));
+    CHECK(bytes.logical_face_id_chars == 128);
+    gallery.clear();
+    CHECK(accounted_gallery_storage(gallery, &bytes));
+    CHECK(bytes.record_count == 0 && bytes.record_capacity == 4);
+    CHECK(bytes.record_slot_bytes == 4 * sizeof(GalleryRecord));
+    CHECK(bytes.logical_face_id_chars == 0);
+    return true;
+}
+
 int main()
 {
     typedef bool (*Test)();
-    const Test cases[] = {rec01, rec02, rec03, rec04, rec05};
-    const char* names[] = {"REC-01", "REC-02", "REC-03", "REC-04", "REC-05"};
+    const Test cases[] = {rec01, rec02, rec03, rec04, rec05,
+                          eval26_gallery_storage};
+    const char* names[] = {"REC-01", "REC-02", "REC-03", "REC-04", "REC-05",
+                           "EVAL-26 gallery storage"};
     int passed = 0;
-    for (std::size_t i = 0; i < 5; ++i)
+    for (std::size_t i = 0; i < 6; ++i)
     {
         if (cases[i]())
         {
@@ -130,6 +162,6 @@ int main()
             std::cout << "FAIL " << names[i] << '\n';
         }
     }
-    std::cout << passed << "/5 passed\n";
-    return passed == 5 ? 0 : 1;
+    std::cout << passed << "/6 passed\n";
+    return passed == 6 ? 0 : 1;
 }

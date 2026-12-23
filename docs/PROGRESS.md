@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–8 PASS under D-116/D-117/D-118.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–9 PASS under D-116/D-117/D-118.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
+
+### 2026-12-23 — Stage 8 Task 9: separate gallery capacity accounting
+
+- **Stage/status: IN PROGRESS; Task 9 PASS for the gallery accounting primitive.** `cpp/gallery_storage.hpp` measures accepted-gallery custom array record-slot capacity, splitting inline embedding slots from remaining in-record metadata. It reports logical Face ID characters as a count, not an allocation total. Opaque `std::string` heap allocations, allocator/alignment overhead and process memory remain excluded. No dataset gallery-storage value has been captured.
+- **Tests:** `mingw32-make -B test-gallery-record` passed **6/6** named checks, failed **0**, skipped **0**. `mingw32-make -B 'CXXFLAGS=-std=c++14 -Wall -Wextra -pedantic -O2 -DNDEBUG' test-gallery-record` also passed **6/6**, failed **0**, skipped **0**. EVAL-26 covers empty, reserved, populated and cleared synthetic galleries with hand-calculated capacities. No production C++ source or Python code changed, so broader regressions were not rerun for this bounded task.
+- **Acceptance:** Gallery custom-array capacity accounting is implemented and tested separately from index cost. Peak per-query scratch and dataset capture remain pending, so D-044/AC-8-04 are not yet complete.
 
 ### 2026-12-23 — Stage 8 Task 8: accounted C++ index storage
 

@@ -217,7 +217,7 @@ $(UF_TEST_EXE): tests/test_union_find.cpp templates/union_find.hpp templates/dyn
 $(UF_DEFAULT_EXE): tests/test_union_find_default.cpp templates/union_find.hpp templates/dynamic_array.hpp
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-$(RECORD_TEST_EXE): tests/test_gallery_record.cpp cpp/gallery_record.hpp templates/dynamic_array.hpp
+$(RECORD_TEST_EXE): tests/test_gallery_record.cpp cpp/gallery_record.hpp cpp/gallery_storage.hpp templates/dynamic_array.hpp
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 $(IMPORT_TEST_EXE): tests/test_gallery_import.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp

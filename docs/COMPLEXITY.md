@@ -14,6 +14,8 @@ Let:
 
 One `GalleryRecord` stores 128 binary64 values and an opaque Face ID string. Record-level validation scans 64 ID characters and 128 coordinates, so it is O(128) time and O(1) additional storage; it performs no CSV parsing or duplicate-ID check. A custom Dynamic Array of n records owns O(n * 128) embedding storage plus Face ID string storage and array capacity overhead. These are design bounds, not measured memory values.
 
+Stage 8's `accounted_gallery_storage()` measures the custom array's record-slot capacity in O(n) time due to its separate logical Face ID character count. Its embedding-slot and remaining in-record metadata components sum to slot bytes; opaque string heap allocations and allocator/alignment overhead are excluded. The logical character count is not added to the byte total. Query scratch and index storage are separate.
+
 The D-060 importer parses 128 decimal fields and validates one 64-hex ID per row. With a suitably distributed custom Hash Table, duplicate lookup is expected O(32) per row and the total import is expected O(n * 128) plus file I/O. A degenerate collision chain can make duplicate lookup O(n * 32) per row and O(n² * 32) overall. Temporary storage includes the n-record custom gallery and a 256-bit-key Hash Table with n bucket indices; the largest input line and stream/string allocations add further storage. This is an offline cost, excluded from D-043 query and index-build timing.
 
 ## Index construction
