@@ -118,7 +118,9 @@ static bool lsh09()
             bool nonzero = false;
             for (std::size_t component = 0; component < 128; ++component)
             {
-                const double expected = reference_distribution(reference_engine);
+                // Compare the stored binary64 normal with a stored binary64 draw.
+                // On 32-bit x87, an optimized temporary can retain extra precision.
+                volatile double expected = reference_distribution(reference_engine);
                 const double actual = generated.get(index)->component[component];
                 CHECK(actual == expected);
                 CHECK(actual == repeated.get(index)->component[component]);

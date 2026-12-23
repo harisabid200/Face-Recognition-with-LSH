@@ -54,7 +54,9 @@ bool validate_cosine_vector(const double* vector, std::size_t dimension,
     }
 
     bool nonzero = false;
-    double squared_norm = 0.0;
+    // A 32-bit x87 build may retain wider intermediates under optimization.
+    // Store each arithmetic result as binary64 before checking it.
+    volatile double squared_norm = 0.0;
     for (std::size_t i = 0; i < FACE_EMBEDDING_DIMENSION; ++i)
     {
         const double coordinate = vector[i];
@@ -66,7 +68,7 @@ bool validate_cosine_vector(const double* vector, std::size_t dimension,
         {
             nonzero = true;
         }
-        const double square = coordinate * coordinate;
+        volatile double square = coordinate * coordinate;
         if (!std::isfinite(square))
         {
             return fail_cosine(error, CosineError::NUMERIC_FAILURE);
@@ -85,7 +87,7 @@ bool validate_cosine_vector(const double* vector, std::size_t dimension,
     {
         return fail_cosine(error, CosineError::NUMERIC_FAILURE);
     }
-    const double computed_norm = std::sqrt(squared_norm);
+    volatile double computed_norm = std::sqrt(squared_norm);
     if (!std::isfinite(computed_norm) || computed_norm == 0.0)
     {
         return fail_cosine(error, CosineError::NUMERIC_FAILURE);
@@ -114,10 +116,10 @@ bool cosine_similarity(const double* first, const double* second,
         return false;
     }
 
-    double dot = 0.0;
+    volatile double dot = 0.0;
     for (std::size_t i = 0; i < FACE_EMBEDDING_DIMENSION; ++i)
     {
-        const double product = first[i] * second[i];
+        volatile double product = first[i] * second[i];
         if (!std::isfinite(product))
         {
             return fail_cosine(error, CosineError::NUMERIC_FAILURE);
@@ -128,12 +130,13 @@ bool cosine_similarity(const double* first, const double* second,
             return fail_cosine(error, CosineError::NUMERIC_FAILURE);
         }
     }
-    const double denominator = first_norm * second_norm;
+    volatile double denominator = first_norm * second_norm;
     if (!std::isfinite(denominator) || denominator == 0.0)
     {
         return fail_cosine(error, CosineError::NUMERIC_FAILURE);
     }
-    return checked_cosine_score(dot / denominator, score, error);
+    volatile double quotient = dot / denominator;
+    return checked_cosine_score(quotient, score, error);
 }
 
 #ifdef SFR_COS_TEST_ACCESS

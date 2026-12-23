@@ -2,7 +2,14 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS for planning only under D-115.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. No Stage 8 implementation task is approved yet.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Task 1 EVAL-29 PASS under D-116.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. The next bounded Stage 8 task needs specific approval.
+
+### 2026-12-23 — Stage 8 Task 1: optimized worker and largest-index preflight
+
+- **Stage/status: IN PROGRESS; Task 1 PASS.** D-116 approved D-045/EVAL-29 and independent agent review. `docs/STAGE8_PREFLIGHT.md` records the exact environment, hashes, commands, failures found and final results. The optimized C++14 `-O2 -DNDEBUG` worker loaded the full **7,750** accepted gallery vectors at **K=16, L=16, seed=1, no tau**, returned `READY`, answered one saved validation-vector LSH and EXACT raw query, and exited cleanly after `QUIT`. The 32-bit MinGW target passed this capacity preflight; no new toolchain or dependency was added.
+- **Correctness fixes from tests:** initial optimized `COS-06` failed because x87 extended intermediates bypassed D-064 binary64 underflow checking. `cpp/cosine.cpp` now stores norm/dot arithmetic at binary64 boundaries. Initial optimized `LSH-09` compared a stored normal with a widened x87 reference temporary; `tests/test_lsh_signature.cpp` now stores the reference draw as binary64. The independent review agent confirmed both fixes against existing contracts. No algorithm rule or K/L result was changed.
+- **Verification:** optimized C++ suite: **138/138** named checks, **0** fail, **0** skip, plus one toolchain smoke pass; normal `test-cosine test-lsh-signature`: **15/15**, **0** fail/skip; Python `unittest discover`: **149/156** passed, **0** failed, **7** opt-in skipped; real full-gallery `WorkerClient` startup/LSH/EXACT/QUIT: **1/1** pass. The one-query candidate counts are diagnostics only, not benchmark findings. The user's unrelated `docs/RUN_LOCAL_SEARCH.md` edit remains untouched.
+- **Remaining:** AC-8-01..10 and the 60 indexed runs, raw timing/recall/storage artifacts, tables/charts and grouping assessment remain separate tasks. Verified Person IDs are absent, so person accuracy, validated known/unknown rejection and ground-truth group evaluation remain blocked.
 
 ### 2026-12-23 — Stage 8 entry and first-task proposal
 
@@ -272,7 +279,7 @@
 | 5 — Python/C++ integration | PASS | D-100 records the IPC gate; live persistent SEARCH, Python client and real gallery integration passed. |
 | 6 — Python application service | PASS for label-independent path | Service embedding/search/photo mapping and `UNVERIFIED` results passed; validated confidence remains blocked without labels. |
 | 7 — local FastAPI/Swagger and visual photo UI | PASS for label-independent path | D-111..D-114, live loopback upload/photo, offline Swagger and visual-page browser checks passed; AC-7-05/07 identity outcomes remain blocked without labels. See `docs/STAGE7_GATE.md`. |
-| 8 — K/L evaluation and group assessment | IN PROGRESS for planning only | D-115 approves entry; the first D-045/EVAL-29 preflight awaits task-specific approval. No benchmark runs or identity claims. Identity evaluation remains blocked without labels. |
+| 8 — K/L evaluation and group assessment | IN PROGRESS; Task 1 PASS | D-115 approved entry; D-116/EVAL-29 optimized full-gallery/K16/L16 preflight passed. No grid benchmark or identity claims. Later tasks require approval; identity evaluation remains blocked without labels. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Stage 8 evaluation and its gate have not passed. |
 
 ## Session log

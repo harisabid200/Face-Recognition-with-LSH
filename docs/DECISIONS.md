@@ -161,6 +161,8 @@ Only explicit user-approved choices belong in the accepted-decision table. Recom
 
 | D-115 | 2026-12-23 | Approve entry into Stage 8 evaluation and grouping-assessment planning after the Stage 7 label-independent gate. Keep Stage 8 task-specific approval under root `AGENTS.md`: this stage-entry approval does not authorize a full benchmark, toolchain change, new dependency, identity metric or Stage 9. Identify and propose the smallest independently testable Stage 8 task before implementation. | The user explicitly said, “for now do the next stage, i approve it.” Stage 7's amended gate is in `docs/STAGE7_GATE.md`; the existing method distinguishes a stage-entry gate from approval of a bounded Stage 8 implementation task. |
 
+| D-116 | 2026-12-23 | Approve Stage 8 Task 1, the D-045/EVAL-29 optimized C++14 worker/full-gallery/K=16,L=16 preflight as proposed, using an independent review agent. Keep the work bounded to build, correctness tests, one saved validation-vector LSH/EXACT startup check, and documentation; retain separate approval for later Stage 8 tasks. | After receiving the exact task proposal, the user explicitly said, “start the work, use the agentic approach.” The review agent checked the test scope and the optimized numeric defects against D-041/D-064 without changing confirmed rules. |
+
 ## Earlier proposals — disposition
 
 - Co-bucket pairs and cosine-threshold unions were accepted as D-046/D-047; explicit unlabeled tau is D-048. Identity-aware calibration still needs valid labels and an approved objective/split.
