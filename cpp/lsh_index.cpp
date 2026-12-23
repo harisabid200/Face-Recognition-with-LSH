@@ -1,6 +1,7 @@
 #include "lsh_index.hpp"
 #include "cosine.hpp"
 
+#include <chrono>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -57,7 +58,7 @@ static LshIndexError signature_error(LshSignatureError error, bool gallery_input
 
 LshIndex::LshIndex() noexcept
     : normals_(), tables_(nullptr), k_(0), l_(0), seed_(0),
-      gallery_count_(0), ready_(false)
+      gallery_count_(0), build_nanoseconds_(0), ready_(false)
 {
 }
 
@@ -69,13 +70,15 @@ LshIndex::~LshIndex() noexcept
 LshIndex::LshIndex(LshIndex&& other) noexcept
     : normals_(std::move(other.normals_)), tables_(other.tables_),
       k_(other.k_), l_(other.l_), seed_(other.seed_),
-      gallery_count_(other.gallery_count_), ready_(other.ready_)
+      gallery_count_(other.gallery_count_),
+      build_nanoseconds_(other.build_nanoseconds_), ready_(other.ready_)
 {
     other.tables_ = nullptr;
     other.k_ = 0;
     other.l_ = 0;
     other.seed_ = 0;
     other.gallery_count_ = 0;
+    other.build_nanoseconds_ = 0;
     other.ready_ = false;
 }
 
@@ -90,12 +93,14 @@ LshIndex& LshIndex::operator=(LshIndex&& other) noexcept
         l_ = other.l_;
         seed_ = other.seed_;
         gallery_count_ = other.gallery_count_;
+        build_nanoseconds_ = other.build_nanoseconds_;
         ready_ = other.ready_;
         other.tables_ = nullptr;
         other.k_ = 0;
         other.l_ = 0;
         other.seed_ = 0;
         other.gallery_count_ = 0;
+        other.build_nanoseconds_ = 0;
         other.ready_ = false;
     }
     return *this;
@@ -110,6 +115,7 @@ void LshIndex::release() noexcept
     l_ = 0;
     seed_ = 0;
     gallery_count_ = 0;
+    build_nanoseconds_ = 0;
     ready_ = false;
 }
 
@@ -190,6 +196,8 @@ bool LshIndex::build_internal(const DynamicArray<GalleryRecord>& gallery,
     try
     {
         LshIndex replacement;
+        const std::chrono::steady_clock::time_point start =
+            std::chrono::steady_clock::now();
         if (supplied_normals != nullptr)
         {
             if (supplied_normals->size() != k * l)
@@ -241,6 +249,16 @@ bool LshIndex::build_internal(const DynamicArray<GalleryRecord>& gallery,
             }
         }
         replacement.ready_ = true;
+        const std::chrono::steady_clock::time_point stop =
+            std::chrono::steady_clock::now();
+        const std::chrono::nanoseconds elapsed =
+            std::chrono::duration_cast<std::chrono::nanoseconds>(stop - start);
+        if (elapsed.count() < 0)
+        {
+            return fail_index(error, LshIndexError::NUMERIC_FAILURE);
+        }
+        replacement.build_nanoseconds_ =
+            static_cast<std::uint64_t>(elapsed.count());
         *this = std::move(replacement);
         return true;
     }
@@ -315,4 +333,9 @@ std::uint64_t LshIndex::seed() const noexcept
 std::size_t LshIndex::gallery_count() const noexcept
 {
     return gallery_count_;
+}
+
+std::uint64_t LshIndex::build_nanoseconds() const noexcept
+{
+    return build_nanoseconds_;
 }

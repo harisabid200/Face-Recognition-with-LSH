@@ -58,6 +58,8 @@ For each query, calculate cosine similarity against every gallery embedding, the
 
 **Stage 8 Task 6 timing boundary (D-043):** The search functions publish `algorithm_ns` only after successful C++ work. LSH starts its steady-clock interval after ready/configuration checks and immediately before candidate collection; it stops after signature/bucket/deduplication, cosine scoring and Max Heap selection. Exact starts after the initial query-norm prevalidation and immediately before gallery cosine scoring; it stops after Max Heap selection. Internal validation that is part of lookup/scoring remains in that algorithm work. The executor performs photo-group resolution and response serialization after the interval and copies the search time into the protocol result. Image/model, IPC and formatting time are outside it.
 
+**Stage 8 Task 7 index timing (D-043):** `LshIndex::build_internal` starts a C++ steady-clock interval immediately before generating hyperplanes and ends it after all tables and gallery signatures are inserted into a ready replacement index. Gallery import and pre-build validation are excluded. A successful build publishes `build_nanoseconds` with the ready index; a failed rebuild leaves the previous index and measurement unchanged.
+
 ## 5. K/L experiment
 
 For every D-042 pair K={4,8,12,16} × L={1,2,4,8,16} and each seed in {1,2,3} (60 indexed runs):

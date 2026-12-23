@@ -49,6 +49,7 @@ public:
     std::size_t l() const noexcept;
     std::uint64_t seed() const noexcept;
     std::size_t gallery_count() const noexcept;
+    std::uint64_t build_nanoseconds() const noexcept;
 
 #ifdef SFR_LSH_TEST_ACCESS
     bool test_build_with_normals(const DynamicArray<GalleryRecord>& gallery,
@@ -68,6 +69,7 @@ private:
     std::size_t l_;
     std::uint64_t seed_;
     std::size_t gallery_count_;
+    std::uint64_t build_nanoseconds_;
     bool ready_;
 
     bool build_internal(const DynamicArray<GalleryRecord>& gallery,

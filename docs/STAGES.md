@@ -277,6 +277,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 6 outcome:** C++ `SearchResult.algorithm_ns` now measures inside `search_lsh` from candidate collection through Max Heap pops and inside `search_exact` from after query prevalidation through Max Heap pops. Executor group resolution and response serialization occur after the measured interval. Focused and full optimized C++ tests plus one full-gallery LSH/EXACT worker smoke pass. No benchmark latency claim is made yet.
 
+**Task 7 outcome:** A ready C++ `LshIndex` now retains its own D-043 `build_nanoseconds` measurement from just before hyperplane generation through the ready replacement index. Gallery validation/import and failed builds are outside a published measurement. Tests cover successful builds, failed-rebuild preservation and move ownership. Benchmark orchestration and D-044 storage accounting remain separate tasks; no dataset build-time result is claimed.
+
 - Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
 - Run every approved K/L combination and seed/repeat.
 - Capture label-independent neighbour recall, query latency, speedup, candidate/comparison counts, build time and memory where measurable. Person accuracy and rejection/false-identification assessment require verified in-gallery/out-of-gallery truth; keep those tasks blocked without it.

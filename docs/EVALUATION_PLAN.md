@@ -70,6 +70,7 @@ Candidate Recall@r explains whether true nearest neighbours were retrieved at al
 ### Index cost
 
 - LSH index build time per `(K,L)` configuration.
+- Stage 8 Task 7 records C++ `LshIndex::build_nanoseconds()` on each successful ready index. Its clock starts immediately before hyperplane generation and stops after the replacement index becomes ready; gallery import and pre-build validation are excluded. A failed rebuild leaves the previous ready index and its time intact. The benchmark runner must capture this per K/L/seed index; no dataset times have been measured yet.
 - D-044 **accounted C++ storage** for each ready index: checked sum of owned capacity bytes for hyperplanes, custom hash-table slots, packed signature keys, bucket index arrays and other index-owned buffers. Record each component and total. Report gallery embedding/ID storage and peak per-query scratch capacity separately. Exclude allocator overhead, opaque standard-library allocations and OS/process memory; never label this measure RSS or peak RAM.
 - Optional table/bucket statistics: number of occupied buckets, average/max bucket size, empty bucket/lookups.
 

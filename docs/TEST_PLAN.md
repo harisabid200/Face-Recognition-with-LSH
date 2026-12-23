@@ -242,7 +242,7 @@ Stage 3 Task 5 collector cases:
 | EVAL-09 | LSH comparison counter | Equals number of unique candidates actually cosine-scored |
 | EVAL-10 | D-044 speedup calculation | Exact split median / LSH split/seed median matches the raw-time aggregate; zero LSH median yields unavailable speedup with raw observations retained. |
 | EVAL-11 | Candidate count aggregation | Matches raw observation records |
-| EVAL-12 | Index build time/storage | D-043 build time starts at hyperplane generation and ends at ready index, excluding gallery import; D-044 accounted C++ storage components/units and exclusions trace to each ready index. |
+| EVAL-12 | Index build time/storage | D-043 build time starts at hyperplane generation and ends at ready index, excluding gallery import; the measured time survives a failed rebuild and moves with its ready index. D-044 accounted C++ storage components/units and exclusions trace to each ready index. |
 | EVAL-13 | Raw result schema | Required config/provenance/metric fields present |
 | EVAL-14 | Summary table | Values recompute from raw records |
 | EVAL-15 | Charts | Axes, units, K/L labels and metric definitions present |

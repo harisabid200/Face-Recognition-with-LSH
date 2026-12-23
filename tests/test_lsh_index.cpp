@@ -229,15 +229,46 @@ static bool index03()
     return true;
 }
 
+static bool eval12_build_time()
+{
+    DynamicArray<GalleryRecord> gallery;
+    CHECK(add_face(gallery, face_a, 1.0, 0.0));
+    LshIndex index;
+    CHECK(index.build_nanoseconds() == 0);
+    LshIndexError error = LshIndexError::NONE;
+    CHECK(index.build(gallery, 1, 1, 17, &error));
+    const std::uint64_t first_build_ns = index.build_nanoseconds();
+    CHECK(index.ready() && error == LshIndexError::NONE);
+
+    DynamicArray<Hyperplane> invalid_normals;
+    CHECK(invalid_normals.push_back(Hyperplane()));
+    CHECK(!index.test_build_with_normals(gallery, 1, 1, 18,
+                                         invalid_normals, &error));
+    CHECK(error == LshIndexError::INVALID_NORMAL);
+    CHECK(index.seed() == 17 && index.build_nanoseconds() == first_build_ns);
+
+    LshIndex moved(std::move(index));
+    CHECK(!index.ready() && index.build_nanoseconds() == 0);
+    CHECK(moved.ready() && moved.build_nanoseconds() == first_build_ns);
+    LshIndex assigned;
+    assigned = std::move(moved);
+    CHECK(!moved.ready() && moved.build_nanoseconds() == 0);
+    CHECK(assigned.ready() && assigned.build_nanoseconds() == first_build_ns);
+    CHECK(assigned.build(gallery, 2, 2, 19, &error));
+    CHECK(assigned.ready() && assigned.seed() == 19);
+    return true;
+}
+
 int main()
 {
     typedef bool (*Test)();
     const Test cases[] = {lsh06, lsh07, lsh10, cand01, cand04,
-                          index01, index02, index03};
+                          index01, index02, index03, eval12_build_time};
     const char* names[] = {"LSH-06", "LSH-07", "LSH-10 index", "CAND-01",
-                           "CAND-04", "INDEX-01", "INDEX-02", "INDEX-03"};
+                           "CAND-04", "INDEX-01", "INDEX-02", "INDEX-03",
+                           "EVAL-12 build time"};
     int passed = 0;
-    for (std::size_t i = 0; i < 8; ++i)
+    for (std::size_t i = 0; i < 9; ++i)
     {
         if (cases[i]())
         {
@@ -249,6 +280,6 @@ int main()
             std::cout << "FAIL " << names[i] << '\n';
         }
     }
-    std::cout << passed << "/8 passed\n";
-    return passed == 8 ? 0 : 1;
+    std::cout << passed << "/9 passed\n";
+    return passed == 9 ? 0 : 1;
 }
