@@ -8,8 +8,9 @@ from pathlib import Path
 import re
 
 from .benchmark_plan import ExactBaseline, IndexRun, load_plan
-from .benchmark_records import (CensusObservation, RawObservation, RecordError,
-                                encode_census, encode_observations,
+from .benchmark_records import (CensusAppender, CensusObservation,
+                                ObservationAppender, RawObservation,
+                                RecordError, encode_census, encode_observations,
                                 sha256_file, write_manifest)
 from .candidate_census import collect_candidate_census
 from .measurement_file import read_measurements
@@ -190,13 +191,12 @@ def _step_entry(order, step, startup, splits, warmups, expected, sidecar,
 
 def _execute_exact(step, order, factory, sidecar, output_root, artifact_dir,
                    worker_executable, gallery_ids, split_vectors, exact_tops,
-                   environment, run_id, context):
+                   environment, run_id, context, observations):
     split = step.split
     ids, vectors = split_vectors[split]
     startup = _EXACT_STARTUP
     requests = context["requests"]
     warmups = context["warmups"]
-    rows = context["rows"]
     client = _try("startup", factory, run_dir=artifact_dir,
                   worker_executable=worker_executable,
                   k=startup[0], l=startup[1], seed=startup[2], tau=None,
@@ -228,7 +228,7 @@ def _execute_exact(step, order, factory, sidecar, output_root, artifact_dir,
         exact_top = tuple(match.face_id for match in timed[query_id][0].ranked)
         exact_tops[split][query_id] = exact_top
         for repeat, result in enumerate(timed[query_id], 1):
-            rows.append(_try("write", RawObservation,
+            row = _try("write", RawObservation,
                 run_id=run_id, request_id=result.request_id, query_id=query_id,
                 split=split, mode="EXACT", k=0, l=0, distribution="not_applicable",
                 seed=0, repeat=repeat, result_face_ids=exact_top,
@@ -244,7 +244,8 @@ def _execute_exact(step, order, factory, sidecar, output_root, artifact_dir,
                 gallery_logical_face_id_chars=None,
                 peak_query_scratch_bytes=_query_scratch(scratch, result.request_id),
                 env_id=environment["env_id"],
-            ))
+            )
+            _try("write", observations.append, row)
     entry = _step_entry(order, step, startup, [split], warmups, requests,
                         sidecar, output_root)
     return entry
@@ -252,12 +253,10 @@ def _execute_exact(step, order, factory, sidecar, output_root, artifact_dir,
 
 def _execute_index(step, order, factory, sidecar, output_root, artifact_dir,
                    worker_executable, gallery_ids, split_vectors, exact_tops,
-                   environment, run_id, context):
+                   environment, run_id, context, observations, census_output):
     startup = (step.k, step.l, step.seed)
     requests = context["requests"]
     warmups = context["warmups"]
-    rows = context["rows"]
-    census_rows = context["census"]
     client = _try("startup", factory, run_dir=artifact_dir,
                   worker_executable=worker_executable,
                   k=startup[0], l=startup[1], seed=startup[2], tau=None,
@@ -318,7 +317,7 @@ def _execute_index(step, order, factory, sidecar, output_root, artifact_dir,
         for query_id in ids:
             metric = metrics[query_id]
             for repeat, result in enumerate(timed[query_id], 1):
-                rows.append(_try("write", RawObservation,
+                row = _try("write", RawObservation,
                     run_id=run_id, request_id=result.request_id,
                     query_id=query_id, split=split, mode="LSH",
                     k=step.k, l=step.l, distribution="gaussian_n0_i128",
@@ -342,9 +341,10 @@ def _execute_index(step, order, factory, sidecar, output_root, artifact_dir,
                     gallery_logical_face_id_chars=index.gallery_logical_face_id_chars,
                     peak_query_scratch_bytes=_query_scratch(scratch, result.request_id),
                     env_id=environment["env_id"],
-                ))
+                )
+                _try("write", observations.append, row)
             census_value = census[query_id]
-            census_rows.append(_try("write", CensusObservation,
+            census_row = _try("write", CensusObservation,
                 run_id=run_id, request_id=census_value.request_id,
                 query_id=query_id, split=split, k=step.k, l=step.l,
                 distribution="gaussian_n0_i128", seed=step.seed,
@@ -353,7 +353,8 @@ def _execute_index(step, order, factory, sidecar, output_root, artifact_dir,
                 algorithm_ns=census_value.algorithm_ns,
                 peak_query_scratch_bytes=_query_scratch(scratch, census_value.request_id),
                 candidate_face_ids=census_value.face_ids,
-            ))
+            )
+            _try("write", census_output.append, census_row)
     entry = _step_entry(order, step, startup, step.splits, warmups, requests,
                         sidecar, output_root)
     entry["index_measurement"] = {
@@ -371,24 +372,6 @@ def _execute_index(step, order, factory, sidecar, output_root, artifact_dir,
         "gallery_logical_face_id_chars": index.gallery_logical_face_id_chars,
     }
     return entry
-
-
-def _write_outputs(observations_path, census_path, observations, census):
-    def rows_bytes(data, encoder):
-        if not data:
-            return b""
-        return encoder(data).split(b"\n", 1)[1]
-    try:
-        observation_data = rows_bytes(observations, encode_observations)
-        census_data = rows_bytes(census, encode_census)
-        if observation_data:
-            with observations_path.open("ab") as handle:
-                handle.write(observation_data)
-        if census_data:
-            with census_path.open("ab") as handle:
-                handle.write(census_data)
-    except (OSError, RecordError) as error:
-        raise _StageFailure("write", error) from error
 
 
 def _output_file(path, output_root):
@@ -507,6 +490,11 @@ def run_benchmark(*, run_id, artifact_dir, worker_executable, output_root,
     census_path = raw_run / "census.csv"
     observations_path.write_bytes(encode_observations(()))
     census_path.write_bytes(encode_census(()))
+    try:
+        observations = ObservationAppender(observations_path)
+        census_output = CensusAppender(census_path)
+    except RecordError as error:
+        raise BenchmarkRunnerError("cannot open benchmark raw outputs") from error
 
     manifest = _base_manifest(run_id, audit, checked_environment,
                               worker_executable, plan)
@@ -515,64 +503,68 @@ def run_benchmark(*, run_id, artifact_dir, worker_executable, output_root,
     exact_tops = {split: {} for split in _SPLITS}
     steps = []
 
-    for order, step in enumerate(plan):
-        sidecar = sidecar_dir / (_step_name(order, step) + ".measure")
-        startup = (_EXACT_STARTUP if isinstance(step, ExactBaseline)
-                   else (step.k, step.l, step.seed))
-        context = {"requests": _Requests(), "warmups": {},
-                   "rows": [], "census": []}
-        try:
-            if isinstance(step, ExactBaseline):
-                entry = _execute_exact(
-                    step, order, factory, sidecar, output_root, artifact_dir,
-                    worker_executable, gallery_ids, split_vectors, exact_tops,
-                    checked_environment, run_id, context)
-            else:
-                entry = _execute_index(
-                    step, order, factory, sidecar, output_root, artifact_dir,
-                    worker_executable, gallery_ids, split_vectors, exact_tops,
-                    checked_environment, run_id, context)
-            _write_outputs(observations_path, census_path,
-                           context["rows"], context["census"])
-            steps.append(entry)
-        except Exception as caught:
-            failure = (caught if isinstance(caught, _StageFailure)
-                       else _StageFailure("step", caught))
-            if failure.stage != "write":
-                try:
-                    _write_outputs(observations_path, census_path,
-                                   context["rows"], context["census"])
-                except _StageFailure:
-                    pass
-            failures = [_failure_record(order, step, failure.stage, failure.error)]
-            failed_entry = _step_entry(
-                order, step, startup,
-                [step.split] if isinstance(step, ExactBaseline) else step.splits,
-                context["warmups"], context["requests"], sidecar, output_root,
-                status="failed")
-            steps.append(failed_entry)
-            manifest["steps"] = steps
-            manifest["failures"] = failures
-            manifest["status"] = "failed"
-            manifest["outputs"] = {
-                "observations": _output_file(observations_path, output_root),
-                "census": _output_file(census_path, output_root),
-            }
-            try:
-                write_manifest(manifest_path, manifest)
-            except RecordError as error:
-                raise BenchmarkRunnerError(
-                    "benchmark failed and manifest could not be written") from error
-            raise BenchmarkRunFailure(
-                "benchmark run failed", manifest_path, order, failures[0]) from failure.error
-
-    manifest["steps"] = steps
-    manifest["outputs"] = {
-        "observations": _output_file(observations_path, output_root),
-        "census": _output_file(census_path, output_root),
-    }
     try:
-        write_manifest(manifest_path, manifest)
-    except RecordError as error:
-        raise BenchmarkRunnerError("cannot write completed benchmark manifest") from error
-    return manifest_path
+        for order, step in enumerate(plan):
+            sidecar = sidecar_dir / (_step_name(order, step) + ".measure")
+            startup = (_EXACT_STARTUP if isinstance(step, ExactBaseline)
+                       else (step.k, step.l, step.seed))
+            observation_offset = observations.offset
+            census_offset = census_output.offset
+            context = {"requests": _Requests(), "warmups": {}}
+            try:
+                if isinstance(step, ExactBaseline):
+                    entry = _execute_exact(
+                        step, order, factory, sidecar, output_root, artifact_dir,
+                        worker_executable, gallery_ids, split_vectors, exact_tops,
+                        checked_environment, run_id, context, observations)
+                else:
+                    entry = _execute_index(
+                        step, order, factory, sidecar, output_root, artifact_dir,
+                        worker_executable, gallery_ids, split_vectors, exact_tops,
+                        checked_environment, run_id, context, observations,
+                        census_output)
+                steps.append(entry)
+            except Exception as caught:
+                failure = (caught if isinstance(caught, _StageFailure)
+                           else _StageFailure("step", caught))
+                observations.truncate(observation_offset)
+                census_output.truncate(census_offset)
+                failures = [_failure_record(order, step, failure.stage, failure.error)]
+                failed_entry = _step_entry(
+                    order, step, startup,
+                    [step.split] if isinstance(step, ExactBaseline) else step.splits,
+                    context["warmups"], context["requests"], sidecar, output_root,
+                    status="failed")
+                steps.append(failed_entry)
+                manifest["steps"] = steps
+                manifest["failures"] = failures
+                manifest["status"] = "failed"
+                manifest["outputs"] = {
+                    "observations": _output_file(observations_path, output_root),
+                    "census": _output_file(census_path, output_root),
+                }
+                try:
+                    write_manifest(manifest_path, manifest)
+                except RecordError as error:
+                    raise BenchmarkRunnerError(
+                        "benchmark failed and manifest could not be written") from error
+                raise BenchmarkRunFailure(
+                    "benchmark run failed", manifest_path, order,
+                    failures[0]) from failure.error
+
+        observations.flush()
+        census_output.flush()
+        manifest["steps"] = steps
+        manifest["outputs"] = {
+            "observations": _output_file(observations_path, output_root),
+            "census": _output_file(census_path, output_root),
+        }
+        try:
+            write_manifest(manifest_path, manifest)
+        except RecordError as error:
+            raise BenchmarkRunnerError(
+                "cannot write completed benchmark manifest") from error
+        return manifest_path
+    finally:
+        observations.close()
+        census_output.close()

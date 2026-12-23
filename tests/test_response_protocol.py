@@ -2,6 +2,7 @@
 
 import unittest
 
+import python.response_protocol as response_protocol
 from python.response_protocol import (ProtocolDecodeError, RawResult,
                                       WorkerErrorFrame, decode_response)
 
@@ -108,6 +109,39 @@ class ResponseProtocolTests(unittest.TestCase):
                 decode(bad)
         with self.assertRaises(ProtocolDecodeError):
             decode(good, tau_supplied=False)
+
+    def test_pyresp07_gallery_map_cache_reuses_same_tuple_only(self):
+        cold = decode(valid_frame())
+        cached_tuple, cached_positions = response_protocol._GALLERY_CACHE
+        self.assertIs(cached_tuple, IDS)
+        self.assertEqual(cached_positions, {face_id: position for position, face_id in enumerate(IDS)})
+
+        warm = decode(valid_frame())
+        self.assertEqual(warm, cold)
+        self.assertIs(response_protocol._GALLERY_CACHE[0], IDS)
+        self.assertIs(response_protocol._GALLERY_CACHE[1], cached_positions)
+
+        distinct = tuple(list(IDS))
+        self.assertIsNot(distinct, IDS)
+        rebuilt = decode(valid_frame(), gallery_face_ids=distinct)
+        self.assertEqual(rebuilt, cold)
+        self.assertIs(response_protocol._GALLERY_CACHE[0], distinct)
+        self.assertIsNot(response_protocol._GALLERY_CACHE[1], cached_positions)
+
+    def test_pyresp08_invalid_distinct_gallery_rejected_and_not_cached(self):
+        decode(valid_frame())
+        cached_tuple, cached_positions = response_protocol._GALLERY_CACHE
+        invalid_gallery = ("not-a-face-id",) + IDS[1:]
+        with self.assertRaises(ProtocolDecodeError):
+            decode(valid_frame(), gallery_face_ids=invalid_gallery)
+        self.assertIs(response_protocol._GALLERY_CACHE[0], cached_tuple)
+        self.assertIs(response_protocol._GALLERY_CACHE[1], cached_positions)
+
+        duplicate_gallery = (IDS[0], IDS[0], IDS[2])
+        with self.assertRaises(ProtocolDecodeError):
+            decode(valid_frame(), gallery_face_ids=duplicate_gallery)
+        self.assertIs(response_protocol._GALLERY_CACHE[0], cached_tuple)
+        self.assertIs(response_protocol._GALLERY_CACHE[1], cached_positions)
 
 
 if __name__ == "__main__":

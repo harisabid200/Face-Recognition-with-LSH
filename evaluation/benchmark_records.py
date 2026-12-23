@@ -428,6 +428,116 @@ def decode_census(data: bytes) -> tuple[CensusObservation, ...]:
     return tuple(rows)
 
 
+def _observation_key(row):
+    return (row.run_id, row.query_id, row.split, row.mode,
+            row.k, row.l, row.seed, row.repeat)
+
+
+def _census_key(row):
+    return (row.run_id, row.query_id, row.split, row.k, row.l, row.seed)
+
+
+class _RowAppender:
+    def __init__(self, path, columns, check, fields, key, kind):
+        self._check = check
+        self._fields = fields
+        self._key = key
+        self._kind = kind
+        self._seen = set()
+        self._offset = 0
+        self._handle = None
+        target = Path(path)
+        handle = None
+        try:
+            size = target.stat().st_size if target.exists() else 0
+            handle = target.open("ab")
+            if size == 0:
+                header = (",".join(columns) + "\n").encode("ascii")
+                handle.write(header)
+                size = len(header)
+            self._handle = handle
+            self._offset = size
+        except OSError as error:
+            if handle is not None:
+                try:
+                    handle.close()
+                except OSError:
+                    pass
+            raise RecordError(f"cannot open {kind} CSV") from error
+
+    @property
+    def offset(self):
+        return self._offset
+
+    def append(self, row):
+        if self._handle is None:
+            raise RecordError(f"{self._kind} CSV is closed")
+        self._check(row)
+        key = self._key(row)
+        if key in self._seen:
+            raise RecordError(f"duplicate {self._kind} key")
+        line = (",".join(self._fields(row)) + "\n").encode("ascii")
+        try:
+            self._handle.write(line)
+        except OSError as error:
+            raise RecordError(f"cannot write {self._kind} CSV") from error
+        self._seen.add(key)
+        self._offset += len(line)
+
+    def flush(self):
+        if self._handle is None:
+            return
+        try:
+            self._handle.flush()
+        except OSError as error:
+            raise RecordError(f"cannot flush {self._kind} CSV") from error
+
+    def truncate(self, offset):
+        if type(offset) is not int or offset < 0:
+            raise RecordError(f"invalid {self._kind} CSV offset")
+        if self._handle is None:
+            raise RecordError(f"{self._kind} CSV is closed")
+        try:
+            self._handle.flush()
+            self._handle.truncate(offset)
+        except OSError as error:
+            raise RecordError(f"cannot truncate {self._kind} CSV") from error
+        self._offset = offset
+
+    def close(self):
+        if self._handle is None:
+            return
+        handle = self._handle
+        self._handle = None
+        try:
+            handle.close()
+        except OSError as error:
+            raise RecordError(f"cannot close {self._kind} CSV") from error
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self.close()
+        return False
+
+
+class ObservationAppender(_RowAppender):
+    """Validate and append canonical raw observation rows in binary mode."""
+
+    def __init__(self, path):
+        super().__init__(path, OBSERVATION_COLUMNS, _check_observation,
+                         _observation_fields, _observation_key, "observation")
+
+
+class CensusAppender(_RowAppender):
+    """Validate and append canonical candidate census rows in binary mode."""
+
+    def __init__(self, path):
+        super().__init__(path, CENSUS_COLUMNS, _check_census,
+                         _census_fields, _census_key, "census")
+
+
 def read_observations(path: Path) -> tuple[RawObservation, ...]:
     try:
         return decode_observations(Path(path).read_bytes())
@@ -683,7 +793,14 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
     try:
-        return sha256_bytes(Path(path).read_bytes())
+        with Path(path).open("rb") as handle:
+            while True:
+                chunk = handle.read(1024 * 1024)
+                if not chunk:
+                    break
+                digest.update(chunk)
     except OSError as error:
         raise RecordError("cannot hash local file") from error
+    return digest.hexdigest()

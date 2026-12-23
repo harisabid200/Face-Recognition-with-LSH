@@ -8,8 +8,10 @@ import re
 _MAX_U64 = (1 << 64) - 1
 _HEX_ID = re.compile(r"[0-9a-f]{64}\Z")
 _DECIMAL = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\Z")
+_PRINTABLE_LINE = re.compile(rb"[\x20-\x7e]+\Z")
 _ERROR_CODES = frozenset({"BAD_REQUEST", "BAD_VECTOR", "BAD_MODE",
                           "BAD_RESULT_COUNT", "SEARCH_FAILED"})
+_GALLERY_CACHE = None
 
 
 class ProtocolDecodeError(ValueError):
@@ -76,10 +78,25 @@ def _lines(frame: bytes) -> tuple[str, ...]:
             raise ProtocolDecodeError("response line exceeds 4096 physical bytes")
         if raw.endswith(b"\r"):
             raw = raw[:-1]
-        if not raw or any(byte < 32 or byte > 126 for byte in raw):
+        if not _PRINTABLE_LINE.fullmatch(raw):
             raise ProtocolDecodeError("response line contains invalid ASCII")
         lines.append(raw.decode("ascii"))
     return tuple(lines)
+
+
+def _gallery_map(gallery_face_ids: tuple[str, ...]) -> dict[str, int]:
+    """Return the validated Face ID positions, reusing the last valid tuple."""
+    global _GALLERY_CACHE
+    cached = _GALLERY_CACHE
+    if cached is not None and cached[0] is gallery_face_ids:
+        return cached[1]
+    gallery_positions = {}
+    for position, face_id in enumerate(gallery_face_ids):
+        if not isinstance(face_id, str) or not _HEX_ID.fullmatch(face_id) or face_id in gallery_positions:
+            raise ProtocolDecodeError("invalid frozen gallery Face IDs")
+        gallery_positions[face_id] = position
+    _GALLERY_CACHE = (gallery_face_ids, gallery_positions)
+    return gallery_positions
 
 
 def decode_response(frame: bytes, *, request_id: int, mode: str, r: int,
@@ -92,11 +109,7 @@ def decode_response(frame: bytes, *, request_id: int, mode: str, r: int,
             type(tau_supplied) is not bool or
             not isinstance(gallery_face_ids, tuple) or r > len(gallery_face_ids)):
         raise ProtocolDecodeError("invalid expected request configuration")
-    gallery_positions = {}
-    for position, face_id in enumerate(gallery_face_ids):
-        if not isinstance(face_id, str) or not _HEX_ID.fullmatch(face_id) or face_id in gallery_positions:
-            raise ProtocolDecodeError("invalid frozen gallery Face IDs")
-        gallery_positions[face_id] = position
+    gallery_positions = _gallery_map(gallery_face_ids)
 
     lines = _lines(frame)
     header = lines[0].split(",")

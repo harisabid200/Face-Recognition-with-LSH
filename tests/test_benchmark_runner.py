@@ -1,17 +1,20 @@
 """Synthetic Stage 8 Task 15 raw-record and runner orchestration checks."""
 
+import hashlib
 import shutil
 import unittest
 import uuid
 from dataclasses import replace
 from pathlib import Path
+from unittest.mock import patch
 
-from evaluation.benchmark_records import (CensusObservation, RawObservation,
-                                          RecordError, decode_census,
-                                          decode_observations, encode_census,
-                                          encode_observations, read_census,
-                                          read_manifest, read_observations,
-                                          write_manifest)
+from evaluation.benchmark_records import (CensusAppender, CensusObservation,
+                                          ObservationAppender,
+                                          RawObservation, RecordError,
+                                          decode_census, decode_observations,
+                                          encode_census, encode_observations,
+                                          read_census, read_manifest,
+                                          read_observations, write_manifest)
 from evaluation.benchmark_runner import (BenchmarkRunFailure,
                                          BenchmarkRunnerError, run_benchmark)
 from evaluation.candidate_census import CandidateCensus
@@ -182,6 +185,71 @@ class BenchmarkRecordsTests(unittest.TestCase):
             encode_census((self.census(), self.census()))
         with self.assertRaises(RecordError):
             encode_census((self.census(candidate_face_ids=("b" * 64,)),))
+
+    def test_task16_appenders_match_canonical_encoders(self):
+        observation_rows = (
+            self.observation(),
+            self.observation(request_id=3, query_id="d" * 64, repeat=2),
+            self.observation(
+                request_id=4, query_id="e" * 64, mode="EXACT", k=0, l=0,
+                seed=0, distribution="not_applicable",
+                recall_candidate_at_5=None, recall_final_at_5=None,
+                top1_neighbor_overlap=None, index_build_ns=None,
+                accounted_index_bytes=None, hyperplane_bytes=None,
+                table_object_bytes=None, slot_bytes=None, node_bytes=None,
+                key_bytes=None, bucket_bytes=None,
+                gallery_storage_bytes=None,
+                gallery_embedding_slot_bytes=None,
+                gallery_metadata_slot_bytes=None,
+                gallery_logical_face_id_chars=None),
+        )
+        census_rows = (
+            self.census(),
+            self.census(request_id=3, query_id="d" * 64, k=4, l=2, seed=1),
+        )
+        observations_path = DERIVED / ("synthetic_obs_" + uuid.uuid4().hex + ".csv")
+        census_path = DERIVED / ("synthetic_census_" + uuid.uuid4().hex + ".csv")
+        self.addCleanup(lambda: observations_path.unlink(missing_ok=True))
+        self.addCleanup(lambda: census_path.unlink(missing_ok=True))
+        with ObservationAppender(observations_path) as appender:
+            for row in observation_rows:
+                appender.append(row)
+        with CensusAppender(census_path) as appender:
+            for row in census_rows:
+                appender.append(row)
+        self.assertEqual(observations_path.read_bytes(),
+                         encode_observations(observation_rows))
+        self.assertEqual(census_path.read_bytes(), encode_census(census_rows))
+        self.assertEqual(decode_observations(observations_path.read_bytes()),
+                         observation_rows)
+        self.assertEqual(decode_census(census_path.read_bytes()), census_rows)
+
+    def test_task16_appenders_reject_duplicate_and_invalid_rows(self):
+        observations_path = DERIVED / ("synthetic_dup_obs_" + uuid.uuid4().hex + ".csv")
+        census_path = DERIVED / ("synthetic_dup_census_" + uuid.uuid4().hex + ".csv")
+        self.addCleanup(lambda: observations_path.unlink(missing_ok=True))
+        self.addCleanup(lambda: census_path.unlink(missing_ok=True))
+        observation = self.observation()
+        census = self.census()
+        with ObservationAppender(observations_path) as appender:
+            appender.append(observation)
+            with self.assertRaises(RecordError):
+                appender.append(observation)
+            with self.assertRaises(RecordError):
+                appender.append(self.observation(accounted_index_bytes=22))
+            with self.assertRaises(RecordError):
+                appender.append(self.observation(mode="EXACT"))
+        with CensusAppender(census_path) as appender:
+            appender.append(census)
+            with self.assertRaises(RecordError):
+                appender.append(census)
+            with self.assertRaises(RecordError):
+                appender.append(self.census(candidate_face_ids=("b" * 64,)))
+            with self.assertRaises(RecordError):
+                appender.append(self.census(distribution="not_applicable"))
+        self.assertEqual(observations_path.read_bytes(),
+                         encode_observations((observation,)))
+        self.assertEqual(census_path.read_bytes(), encode_census((census,)))
 
     def manifest_fixture(self):
         return {
@@ -361,6 +429,67 @@ class BenchmarkRunnerTests(unittest.TestCase):
                             for row in observations))
         self.assertTrue(all(len(row.candidate_face_ids) == row.candidate_count
                             for row in census))
+
+    def test_task16_full_run_streaming_matches_canonical_encoding_and_hashes(self):
+        gallery_ids = (self.manifest.gallery[0].face_id,
+                       self.manifest.gallery[2].face_id)
+        manifest_path = self.run_synthetic(FakeFactory(gallery_ids))
+        manifest = read_manifest(manifest_path)
+        observations_path = self.output_root / "raw" / RUN_ID / "observations.csv"
+        census_path = self.output_root / "raw" / RUN_ID / "census.csv"
+        observations = read_observations(observations_path)
+        census = read_census(census_path)
+        self.assertEqual(len(manifest["steps"]), 62)
+        self.assertEqual(len(observations), 6 + 60 * 6)
+        self.assertEqual(len(census), 60 * 2)
+        self.assertEqual(observations_path.read_bytes(),
+                         encode_observations(observations))
+        self.assertEqual(census_path.read_bytes(), encode_census(census))
+        self.assertEqual(manifest["outputs"]["observations"]["sha256"],
+                         hashlib.sha256(observations_path.read_bytes()).hexdigest())
+        self.assertEqual(manifest["outputs"]["census"]["sha256"],
+                         hashlib.sha256(census_path.read_bytes()).hexdigest())
+        self.assertEqual([step["status"] for step in manifest["steps"]],
+                         ["completed"] * 62)
+
+    def test_task16_failed_step_truncates_partial_rows_and_keeps_prior_steps(self):
+        gallery_ids = (self.manifest.gallery[0].face_id,
+                       self.manifest.gallery[2].face_id)
+        original = ObservationAppender.append
+        calls = {"count": 0}
+
+        def failing_append(appender, row):
+            calls["count"] += 1
+            if calls["count"] == 8:
+                raise RuntimeError("injected row append failure")
+            return original(appender, row)
+
+        with patch.object(ObservationAppender, "append", failing_append):
+            with self.assertRaises(BenchmarkRunFailure) as caught:
+                self.run_synthetic(FakeFactory(gallery_ids))
+        manifest = read_manifest(caught.exception.manifest_path)
+        self.assertEqual(manifest["status"], "failed")
+        self.assertEqual(caught.exception.step_order, 2)
+        self.assertEqual(manifest["failures"][0]["stage"], "write")
+        self.assertEqual(manifest["failures"][0]["error_code"], "RuntimeError")
+        self.assertEqual([step["status"] for step in manifest["steps"]],
+                         ["completed", "completed", "failed"])
+        failed = manifest["steps"][-1]
+        self.assertEqual(failed["warmups"], {"validation": 1, "test": 1})
+        self.assertEqual(failed["successful_requests"], 10)
+        observations_path = self.output_root / manifest["outputs"]["observations"]["path"]
+        census_path = self.output_root / manifest["outputs"]["census"]["path"]
+        observations = read_observations(observations_path)
+        self.assertEqual(len(observations), 6)
+        self.assertTrue(all(row.mode == "EXACT" for row in observations))
+        self.assertEqual(read_census(census_path), ())
+        self.assertEqual(observations_path.read_bytes(),
+                         encode_observations(observations))
+        self.assertEqual(census_path.read_bytes(), encode_census(()))
+        self.assertEqual(manifest["outputs"]["observations"]["sha256"],
+                         hashlib.sha256(observations_path.read_bytes()).hexdigest())
+        self.assertEqual(manifest["outputs"]["census"]["sha256"],
+                         hashlib.sha256(census_path.read_bytes()).hexdigest())
 
     def test_eval36_raw_records_recompute_metrics_timing_and_frontier(self):
         manifest_path = self.run_synthetic()
