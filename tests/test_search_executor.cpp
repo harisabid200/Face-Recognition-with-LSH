@@ -111,11 +111,14 @@ static bool exec01()
     CHECK(setup(fixture, false));
     std::string output;
     ExecuteStatus status = ExecuteStatus::FATAL_ERROR;
+    std::size_t scratch_bytes = 0;
     const SearchRequest exact = request(7, RequestMode::EXACT, 3, 1.0);
     CHECK(execute_search_request(exact, fixture.gallery, fixture.index,
                                  fixture.collector, fixture.components,
-                                 "fixture", false, 0.0, output, &status));
+                                 "fixture", false, 0.0, output, &status,
+                                 &scratch_bytes));
     CHECK(status == ExecuteStatus::RESULT);
+    CHECK(scratch_bytes > 0);
     CHECK(output.find("RESULT,7,EXACT,0,0,3,3,") == 0);
     CHECK(valid_timing_header(output));
     CHECK(has(output, std::string("MATCH,") + face_a + ",1"));
@@ -188,11 +191,14 @@ static bool exec04()
     CHECK(setup(fixture, true));
     std::string output = "old";
     ExecuteStatus status = ExecuteStatus::RESULT;
+    std::size_t scratch_bytes = 77;
     const SearchRequest invalid = request(11, RequestMode::EXACT, 1, 0.0);
     CHECK(execute_search_request(invalid, fixture.gallery, fixture.index,
                                  fixture.collector, fixture.components,
-                                 "fixture", true, 1.0, output, &status));
+                                 "fixture", true, 1.0, output, &status,
+                                 &scratch_bytes));
     CHECK(status == ExecuteStatus::BAD_VECTOR);
+    CHECK(scratch_bytes == 77);
     CHECK(output == "ERROR,11,BAD_VECTOR\n");
     const SearchRequest valid = request(12, RequestMode::EXACT, 1, 1.0);
     CHECK(execute_search_request(valid, fixture.gallery, fixture.index,

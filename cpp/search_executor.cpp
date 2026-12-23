@@ -29,7 +29,8 @@ bool execute_search_request(const SearchRequest& request,
                             PredictedComponents& components,
                             const std::string& manifest_key,
                             bool tau_supplied, double tau,
-                            std::string& output, ExecuteStatus* status)
+                            std::string& output, ExecuteStatus* status,
+                            std::size_t* scratch_capacity_bytes)
 {
     if (status != nullptr)
     {
@@ -90,6 +91,10 @@ bool execute_search_request(const SearchRequest& request,
     if (status != nullptr)
     {
         *status = ExecuteStatus::RESULT;
+    }
+    if (scratch_capacity_bytes != nullptr)
+    {
+        *scratch_capacity_bytes = search.scratch_capacity_bytes;
     }
     return true;
 }

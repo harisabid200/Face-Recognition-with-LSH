@@ -1,6 +1,7 @@
 #ifndef SFR_SEARCH_EXECUTOR_HPP
 #define SFR_SEARCH_EXECUTOR_HPP
 
+#include <cstddef>
 #include <string>
 
 #include "response_protocol.hpp"
@@ -25,6 +26,7 @@ bool execute_search_request(const SearchRequest& request,
                             PredictedComponents& components,
                             const std::string& manifest_key,
                             bool tau_supplied, double tau,
-                            std::string& output, ExecuteStatus* status);
+                            std::string& output, ExecuteStatus* status,
+                            std::size_t* scratch_capacity_bytes = nullptr);
 
 #endif

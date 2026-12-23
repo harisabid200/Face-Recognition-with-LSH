@@ -39,15 +39,22 @@ WORKER_GROUP_FAILURE_EXE := $(TEST_BIN_DIR)/test_worker_group_failure.exe
 SEARCH_REQUEST_TEST_EXE := $(TEST_BIN_DIR)/test_search_request.exe
 RESPONSE_TEST_EXE := $(TEST_BIN_DIR)/test_response_protocol.exe
 SEARCH_EXECUTOR_EXE := $(TEST_BIN_DIR)/test_search_executor.exe
+EVAL_OUTPUT_TEST_EXE := $(TEST_BIN_DIR)/test_evaluation_output.exe
 
-TEST_EXES := $(SMOKE_EXE) $(DA_TEST_EXE) $(DA_DEFAULT_EXE) $(HASH_TEST_EXE) $(HASH_DEFAULT_EXE) $(HEAP_TEST_EXE) $(HEAP_DEFAULT_EXE) $(UF_TEST_EXE) $(UF_DEFAULT_EXE) $(RECORD_TEST_EXE) $(IMPORT_TEST_EXE) $(IMPORT_FAILURE_EXE) $(LSH_SIGNATURE_EXE) $(LSH_FAILURE_EXE) $(LSH_INDEX_EXE) $(LSH_INDEX_FAILURE_EXE) $(CANDIDATE_TEST_EXE) $(CANDIDATE_FAILURE_EXE) $(COSINE_TEST_EXE) $(COSINE_INDEX_EXE) $(SEARCH_LSH_EXE) $(SEARCH_LSH_FAILURE_EXE) $(SEARCH_EXACT_EXE) $(SEARCH_EXACT_FAILURE_EXE) $(PAIR_TEST_EXE) $(PAIR_FAILURE_EXE) $(GROUP_TEST_EXE) $(GROUP_FAILURE_EXE) $(RAW_GROUP_EXE) $(RAW_GROUP_FAILURE_EXE) $(ENGINE_INTEGRATION_EXE) $(EXPORT_ROUNDTRIP_EXE) $(REAL_IMPORT_EXE) $(WORKER_GROUP_FAILURE_EXE) $(SEARCH_REQUEST_TEST_EXE) $(RESPONSE_TEST_EXE) $(SEARCH_EXECUTOR_EXE)
+TEST_EXES := $(SMOKE_EXE) $(DA_TEST_EXE) $(DA_DEFAULT_EXE) $(HASH_TEST_EXE) $(HASH_DEFAULT_EXE) $(HEAP_TEST_EXE) $(HEAP_DEFAULT_EXE) $(UF_TEST_EXE) $(UF_DEFAULT_EXE) $(RECORD_TEST_EXE) $(IMPORT_TEST_EXE) $(IMPORT_FAILURE_EXE) $(LSH_SIGNATURE_EXE) $(LSH_FAILURE_EXE) $(LSH_INDEX_EXE) $(LSH_INDEX_FAILURE_EXE) $(CANDIDATE_TEST_EXE) $(CANDIDATE_FAILURE_EXE) $(COSINE_TEST_EXE) $(COSINE_INDEX_EXE) $(SEARCH_LSH_EXE) $(SEARCH_LSH_FAILURE_EXE) $(SEARCH_EXACT_EXE) $(SEARCH_EXACT_FAILURE_EXE) $(PAIR_TEST_EXE) $(PAIR_FAILURE_EXE) $(GROUP_TEST_EXE) $(GROUP_FAILURE_EXE) $(RAW_GROUP_EXE) $(RAW_GROUP_FAILURE_EXE) $(ENGINE_INTEGRATION_EXE) $(EXPORT_ROUNDTRIP_EXE) $(REAL_IMPORT_EXE) $(WORKER_GROUP_FAILURE_EXE) $(SEARCH_REQUEST_TEST_EXE) $(RESPONSE_TEST_EXE) $(SEARCH_EXECUTOR_EXE) $(EVAL_OUTPUT_TEST_EXE)
 
 $(TEST_EXES): | $(TEST_BIN_DIR)
 
 $(TEST_BIN_DIR):
 	if not exist "$(subst /,\,$(TEST_BIN_DIR))" mkdir "$(subst /,\,$(TEST_BIN_DIR))"
 
-.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration test-search-request test-response-protocol test-search-executor build-gallery-export-roundtrip build-real-gallery-import build-worker build-worker-group-failure
+.PHONY: smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-gallery-record test-gallery-import test-lsh-signature test-lsh-index test-candidates test-cosine test-search-lsh test-search-exact test-co-bucket-pairs test-predicted-components test-raw-group test-engine-integration test-search-request test-response-protocol test-search-executor test-evaluation-output build-gallery-export-roundtrip build-real-gallery-import build-worker build-worker-group-failure
+
+test-evaluation-output: $(EVAL_OUTPUT_TEST_EXE)
+	.\$(EVAL_OUTPUT_TEST_EXE)
+
+$(EVAL_OUTPUT_TEST_EXE): tests/test_evaluation_output.cpp cpp/evaluation_output.cpp cpp/evaluation_output.hpp cpp/gallery_storage.hpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp
+	$(CXX) $(CXXFLAGS) tests/test_evaluation_output.cpp cpp/evaluation_output.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp -o $@
 
 test-search-executor: $(SEARCH_EXECUTOR_EXE)
 	.\$(SEARCH_EXECUTOR_EXE)
@@ -69,13 +76,13 @@ $(SEARCH_REQUEST_TEST_EXE): tests/test_search_request.cpp cpp/search_request.cpp
 
 build-worker-group-failure: $(WORKER_GROUP_FAILURE_EXE)
 
-$(WORKER_GROUP_FAILURE_EXE): cpp/worker_main.cpp tests/worker_group_failure_stub.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp
-	$(CXX) $(CXXFLAGS) cpp/worker_main.cpp tests/worker_group_failure_stub.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp -o $@
+$(WORKER_GROUP_FAILURE_EXE): cpp/worker_main.cpp tests/worker_group_failure_stub.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp cpp/evaluation_output.cpp
+	$(CXX) $(CXXFLAGS) cpp/worker_main.cpp tests/worker_group_failure_stub.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp cpp/evaluation_output.cpp -o $@
 
 build-worker: $(WORKER_EXE)
 
-$(WORKER_EXE): cpp/worker_main.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/lsh_index.cpp cpp/lsh_index.hpp cpp/lsh_signature.cpp cpp/lsh_signature.hpp cpp/cosine.cpp cpp/cosine.hpp cpp/co_bucket_pairs.cpp cpp/co_bucket_pairs.hpp cpp/predicted_components.cpp cpp/predicted_components.hpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp templates/union_find.hpp
-	$(CXX) $(CXXFLAGS) cpp/worker_main.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp cpp/co_bucket_pairs.cpp cpp/predicted_components.cpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp -o $@
+$(WORKER_EXE): cpp/worker_main.cpp cpp/gallery_import.cpp cpp/gallery_import.hpp cpp/lsh_index.cpp cpp/lsh_index.hpp cpp/lsh_signature.cpp cpp/lsh_signature.hpp cpp/cosine.cpp cpp/cosine.hpp cpp/co_bucket_pairs.cpp cpp/co_bucket_pairs.hpp cpp/predicted_components.cpp cpp/predicted_components.hpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp cpp/evaluation_output.cpp cpp/evaluation_output.hpp cpp/gallery_storage.hpp cpp/gallery_record.hpp templates/dynamic_array.hpp templates/hash_table.hpp templates/union_find.hpp
+	$(CXX) $(CXXFLAGS) cpp/worker_main.cpp cpp/gallery_import.cpp cpp/lsh_index.cpp cpp/lsh_signature.cpp cpp/cosine.cpp cpp/co_bucket_pairs.cpp cpp/predicted_components.cpp cpp/search_request.cpp cpp/search_executor.cpp cpp/response_protocol.cpp cpp/search.cpp cpp/candidate_collector.cpp cpp/raw_group.cpp cpp/evaluation_output.cpp -o $@
 
 build-real-gallery-import: $(REAL_IMPORT_EXE)
 

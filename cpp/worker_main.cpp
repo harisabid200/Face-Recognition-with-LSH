@@ -11,6 +11,7 @@
 #include <fcntl.h>
 
 #include "gallery_import.hpp"
+#include "evaluation_output.hpp"
 #include "lsh_index.hpp"
 #include "predicted_components.hpp"
 #include "search_executor.hpp"
@@ -27,17 +28,21 @@ struct WorkerOptions
     std::uint64_t seed;
     double tau;
     const char* gallery_key;
+    const char* evaluation_output_path;
     bool has_gallery;
     bool has_k;
     bool has_l;
     bool has_seed;
     bool has_tau;
     bool has_gallery_key;
+    bool has_evaluation_output;
 
     WorkerOptions()
         : gallery_path(nullptr), k(0), l(0), seed(0), tau(0.0),
-          gallery_key(nullptr), has_gallery(false), has_k(false),
-          has_l(false), has_seed(false), has_tau(false), has_gallery_key(false)
+          gallery_key(nullptr), evaluation_output_path(nullptr),
+          has_gallery(false), has_k(false),
+          has_l(false), has_seed(false), has_tau(false),
+          has_gallery_key(false), has_evaluation_output(false)
     {
     }
 };
@@ -187,7 +192,8 @@ static bool parse_tau(const char* token, double* value)
 
 static bool parse_options(int argc, char** argv, WorkerOptions* options)
 {
-    if (options == nullptr || (argc != 9 && argc != 13))
+    if (options == nullptr || (argc != 9 && argc != 11 &&
+                               argc != 13 && argc != 15))
     {
         return false;
     }
@@ -244,6 +250,16 @@ static bool parse_options(int argc, char** argv, WorkerOptions* options)
             }
             options->gallery_key = value;
             options->has_gallery_key = true;
+        }
+        else if (same_text(flag, "--evaluation-output"))
+        {
+            if (options->has_evaluation_output ||
+                value == nullptr || value[0] == '\0')
+            {
+                return false;
+            }
+            options->evaluation_output_path = value;
+            options->has_evaluation_output = true;
         }
         else
         {
@@ -385,6 +401,33 @@ int main(int argc, char** argv)
         return 1;
     }
 
+    std::ofstream evaluation_output;
+    if (options.has_evaluation_output)
+    {
+        std::ifstream existing(options.evaluation_output_path,
+                               std::ios::in | std::ios::binary);
+        if (existing)
+        {
+            std::cerr << "evaluation output already exists\n";
+            return 1;
+        }
+        evaluation_output.open(options.evaluation_output_path,
+                               std::ios::out | std::ios::app | std::ios::binary);
+        std::string index_frame;
+        if (!evaluation_output ||
+            !encode_evaluation_index(index, gallery, index_frame))
+        {
+            std::cerr << "evaluation output initialization failed\n";
+            return 1;
+        }
+        evaluation_output << index_frame << std::flush;
+        if (!evaluation_output)
+        {
+            std::cerr << "evaluation index write failed\n";
+            return 1;
+        }
+    }
+
     std::cout << "READY,1," << gallery.size() << '\n' << std::flush;
     if (!std::cout)
     {
@@ -442,12 +485,31 @@ int main(int argc, char** argv)
         }
         last_request_id = request.request_id;
         std::string frame;
+        ExecuteStatus status = ExecuteStatus::FATAL_ERROR;
+        std::size_t scratch_bytes = 0;
         if (!execute_search_request(request, gallery, index, collector,
                                     components, manifest_key, options.has_tau,
-                                    options.tau, frame, nullptr))
+                                    options.tau, frame, &status,
+                                    &scratch_bytes))
         {
             std::cerr << "worker search framing failed\n";
             return 1;
+        }
+        if (options.has_evaluation_output && status == ExecuteStatus::RESULT)
+        {
+            std::string query_frame;
+            if (!encode_evaluation_query(request.request_id, request.mode,
+                                         scratch_bytes, query_frame))
+            {
+                std::cerr << "evaluation query encoding failed\n";
+                return 1;
+            }
+            evaluation_output << query_frame << std::flush;
+            if (!evaluation_output)
+            {
+                std::cerr << "evaluation query write failed\n";
+                return 1;
+            }
         }
         std::cout << frame << std::flush;
         if (!std::cout)
