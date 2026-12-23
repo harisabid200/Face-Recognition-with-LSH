@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–13 PASS under D-116/D-117/D-118/D-120/D-121.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–14 PASS under D-116/D-117/D-118/D-120/D-121.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
+
+### 2026-12-23 — Stage 8 Task 14: Python opt-in worker measurement path
+
+- **Stage/status: IN PROGRESS; Task 14 PASS for opt-in measurement path.** `WorkerClient` accepts an optional `evaluation_output` path for D-120 benchmark sessions, validates that it is a new path in an existing directory before spawning, and passes one explicit `--evaluation-output` worker argument only when supplied. The normal application client's arguments and stdout framing stay unchanged. A live synthetic client search returns a result whose request ID/mode strictly joins the sidecar.
+- **Tests:** `.venv\Scripts\python.exe -m unittest tests.test_worker_client.WorkerClientTests.test_eval32_optional_measurement_file_joins_client_search tests.test_worker_client.WorkerClientTests.test_eval32_existing_measurement_path_refused_before_spawn tests.test_worker_client.WorkerClientTests.test_pystart03_invalid_artifact_or_configuration_never_spawns -v` passed **3/3**, failed **0**, skipped **0**. `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q` passed **183/191**, failed **0**, skipped **8** opt-in tests. Review fixes also reject embedded-NUL paths and recheck existence/parent-directory validity before spawn.
+- **Acceptance:** EVAL-32 opt-in worker measurement path PASS. The 60-index benchmark runner and raw record writer remain pending.
 
 ### 2026-12-23 — Stage 8 Task 13: strict Python measurement-file join
 

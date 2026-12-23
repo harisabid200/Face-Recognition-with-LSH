@@ -20,7 +20,7 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Stage 8 metric formula status:** Task 3's EVAL-02 synthetic Face ID formulas pass, with strict checks for complete candidate evidence. D-118's census adapter now passes a one-query check, but no dataset recall or EVAL-21 full-run result is claimed.
 
-**Stage 8 frontier formula status:** Task 11's EVAL-28 synthetic validation-only three-seed Pareto calculation passes. The full 60-run dataset inputs, final tables/charts and any approved runtime-default preference remain pending. The user approved D-120's opt-in benchmark measurement file and D-121's K=4/L=1/seed=1 exact-baseline startup; Tasks 12–13 implemented and tested the C++ sidecar and strict Python join, including one optimized full-gallery LSH/EXACT query pair. Full 60-run orchestration remains pending. The normal worker stdout protocol is unchanged.
+**Stage 8 frontier formula status:** Task 11's EVAL-28 synthetic validation-only three-seed Pareto calculation passes. The full 60-run dataset inputs, final tables/charts and any approved runtime-default preference remain pending. The user approved D-120's opt-in benchmark measurement file and D-121's K=4/L=1/seed=1 exact-baseline startup; Tasks 12–14 implemented and tested the C++ sidecar, strict Python join and opt-in client path, including one optimized full-gallery LSH/EXACT query pair. Full 60-run orchestration remains pending. The normal worker stdout protocol is unchanged.
 
 **Stage 8 timing arithmetic status:** Task 5's EVAL-10/EVAL-25 synthetic three-repeat median, nearest-rank p95 and speedup fixtures pass. D-043's actual C++ measurement boundary and D-044's raw dataset observations remain pending; no measured latency or speedup is reported.
 

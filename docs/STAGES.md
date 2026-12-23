@@ -291,6 +291,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 13 outcome:** `evaluation/measurement_file.py` strictly parses D-120's versioned ASCII/LF file and requires exact worker startup K/L/seed/gallery count, reconciled index/gallery capacity totals, and exactly the successful request ID/mode sequence in order. Malformed, missing, extra, duplicate, noncanonical and overflow fields fail. Synthetic and optimized full-gallery one-index sidecar joins pass. The 60-run orchestrator remains pending.
 
+**Task 14 outcome:** Python `WorkerClient` now accepts an optional new `evaluation_output` path for D-120 benchmark sessions, passes it as one explicit worker argument, and refuses an existing or invalid path before spawn. The ordinary application client remains unchanged when the option is absent. A live synthetic client SEARCH produces a strictly joined sidecar; the full Python regression passes. The benchmark runner and raw record writer remain pending.
+
 - Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
 - Run every approved K/L combination and seed/repeat.
 - Capture label-independent neighbour recall, query latency, speedup, candidate/comparison counts, build time and memory where measurable. Person accuracy and rejection/false-identification assessment require verified in-gallery/out-of-gallery truth; keep those tasks blocked without it.

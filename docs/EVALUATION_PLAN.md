@@ -116,6 +116,8 @@ Under D-120, Stage 8 Task 12 adds an opt-in local C++ worker measurement file wi
 
 Stage 8 Task 13 implements that strict join in `evaluation/measurement_file.py`. It rejects an incomplete/modified/noncanonical file, incorrect startup configuration or gallery size, nonreconciling index/gallery components, and any query row whose ID/mode differs from the supplied successful response sequence. Synthetic corruption cases and one optimized 7,750-gallery LSH/EXACT run pass. No 60-grid dataset summary has been produced.
 
+Stage 8 Task 14 lets the existing Python `WorkerClient` opt into that sidecar through a new `evaluation_output` constructor argument. It validates a new path before spawning and sends `--evaluation-output` only for benchmark sessions; without the argument application behavior and stdout framing are unchanged. A live two-record synthetic bundle verifies the returned raw result joins its sidecar row. The 60-index runner still needs to allocate unique sidecar paths and abort rather than retry on any measurement inconsistency.
+
 For final timing claims, preflight the approved MinGW target with the full accepted gallery and largest approved K/L index. If it cannot load them, stop and seek approval before changing toolchains. Use the tested C++14 engine built with `-O2 -DNDEBUG`; run correctness tests against that build, and record compiler/version, target architecture, build flags, commit, CPU/RAM/OS and actual accepted counts. Do not report an untested/debug build as final timing evidence.
 
 ## 8. Reproducibility and outputs

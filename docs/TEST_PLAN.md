@@ -262,6 +262,7 @@ Stage 3 Task 5 collector cases:
 | EVAL-29 | D-045 optimized-build preflight | The approved target loads the full accepted gallery and K=16/L=16 index before final benchmark timing; tested C++14 `-O2 -DNDEBUG` binary and compiler/target/flags/commit/CPU/RAM/OS/counts are recorded, or toolchain change remains blocked pending approval. |
 | EVAL-30 | D-120 opt-in benchmark sidecar | A ready synthetic index serializes exact version-1 INDEX capacity/build fields; successful LSH/EXACT requests serialize request ID/mode/scratch; unready/mismatched/invalid data fails transactionally. The live worker keeps stdout unchanged, refuses an existing sidecar before READY, and writes complete rows for one query only when explicitly enabled. |
 | EVAL-31 | D-120 sidecar readback and join | Python accepts only complete ASCII/LF version-1 INDEX/QUERY rows with canonical uint64 fields, matching startup K/L/seed/gallery count, reconciled capacity components and exactly the successful worker response request IDs/modes in order. Missing, extra, duplicate, corrupted and overflowing rows fail; an optimized full-gallery LSH/EXACT sidecar joins. |
+| EVAL-32 | Python opt-in worker measurement path | With an explicit new local file path, `WorkerClient` passes D-120's CLI argument, runs a live synthetic SEARCH and its response joins the sidecar by ID/mode. Invalid/existing paths fail before spawn; without the option ordinary client arguments, READY/SEARCH and response behavior are unchanged. |
 
 ## K. Python/C++ IPC and API (D-039/D-040 framing and lifecycle approved)
 

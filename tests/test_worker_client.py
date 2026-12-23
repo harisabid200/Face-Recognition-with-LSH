@@ -12,6 +12,7 @@ from unittest import mock
 from python.embedding_artifacts import publish_artifacts
 from python.embedding_batch import EmbeddingBatch
 from python.worker_client import WorkerClient, WorkerClientError
+from evaluation.measurement_file import read_measurements
 from tests.test_embedding_artifacts import DERIVED, MODEL, ROOT, fixture
 
 
@@ -71,6 +72,37 @@ class WorkerClientTests(unittest.TestCase):
         self.assertIsNone(client.gallery_digest)
         client.close()
 
+    def test_eval32_optional_measurement_file_joins_client_search(self):
+        sidecar = DERIVED / ("synthetic_worker_measure_" + uuid.uuid4().hex + ".csv")
+        self.addCleanup(lambda: sidecar.unlink(missing_ok=True))
+        vector = (1.0,) + (0.0,) * 127
+        client = self.client(evaluation_output=sidecar).start()
+        try:
+            result = client.search(mode="EXACT", r=1, embedding=vector)
+        finally:
+            client.close()
+        self.assertEqual(result.request_id, 1)
+        joined = read_measurements(sidecar, k=4, l=2, seed=17,
+                                   gallery_count=2,
+                                   expected_requests=((result.request_id,
+                                                       result.mode),))
+        self.assertGreater(joined.index.index_total_bytes, 0)
+        self.assertGreater(joined.queries[0].scratch_capacity_bytes, 0)
+        with self.assertRaises(WorkerClientError):
+            self.client(evaluation_output=sidecar)
+
+    def test_eval32_existing_measurement_path_refused_before_spawn(self):
+        def forbidden(*args, **kwargs):
+            raise AssertionError("worker must not spawn")
+
+        sidecar = DERIVED / ("synthetic_worker_existing_" + uuid.uuid4().hex + ".csv")
+        self.addCleanup(lambda: sidecar.unlink(missing_ok=True))
+        client = self.client(evaluation_output=sidecar, _popen_factory=forbidden)
+        sidecar.touch()
+        with self.assertRaises(WorkerClientError) as caught:
+            client.start()
+        self.assertEqual(caught.exception.code, "INVALID_CONFIG")
+
     def test_pystart02_tau_key_and_argv_without_shell(self):
         code = ("import sys\n"
                 "print('READY,1,2', flush=True)\n"
@@ -99,6 +131,10 @@ class WorkerClientTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, "ARTIFACT_INVALID")
         for bad in (dict(k=0), dict(seed=-1), dict(tau="1e-2"),
                     dict(tau="1.00000000000000001"),
+                    dict(evaluation_output=7),
+                    dict(evaluation_output=self.target),
+                    dict(evaluation_output=self.target / "missing" / "measure.csv"),
+                    dict(evaluation_output="bad\x00path"),
                     dict(startup_timeout=0), dict(search_timeout=float("nan"))):
             with self.subTest(bad=bad), self.assertRaises(WorkerClientError):
                 self.client(**bad, _popen_factory=forbidden)

@@ -81,6 +81,7 @@ class WorkerClient:
 
     def __init__(self, *, run_dir, worker_executable, k: int, l: int,
                  seed: int, tau: str | None = None,
+                 evaluation_output=None,
                  startup_timeout: float = 300.0,
                  search_timeout: float = 60.0, _popen_factory=None):
         if (type(k) is not int or k <= 0 or type(l) is not int or l <= 0 or
@@ -95,6 +96,22 @@ class WorkerClient:
         self.l = l
         self.seed = seed
         self.tau = _tau_text(tau)
+        if evaluation_output is not None:
+            if not isinstance(evaluation_output, (str, Path)):
+                raise WorkerClientError("INVALID_CONFIG", "invalid evaluation output path")
+            raw_path = str(evaluation_output)
+            if "\x00" in raw_path:
+                raise WorkerClientError("INVALID_CONFIG", "invalid evaluation output path")
+            try:
+                measure_path = Path(raw_path).absolute()
+                unavailable = measure_path.exists() or not measure_path.parent.is_dir()
+            except (OSError, ValueError) as error:
+                raise WorkerClientError("INVALID_CONFIG", "invalid evaluation output path") from error
+            if unavailable:
+                raise WorkerClientError("INVALID_CONFIG", "evaluation output path must be new")
+            self.evaluation_output = measure_path
+        else:
+            self.evaluation_output = None
         self.startup_timeout = float(startup_timeout)
         self.search_timeout = float(search_timeout)
         self._popen_factory = _popen_factory or subprocess.Popen
@@ -217,6 +234,15 @@ class WorkerClient:
                      "--k", str(self.k), "--l", str(self.l), "--seed", str(self.seed)]
         if self.tau is not None:
             arguments += ["--tau", self.tau, "--gallery-key", digest]
+        if self.evaluation_output is not None:
+            try:
+                unavailable = (self.evaluation_output.exists() or
+                               not self.evaluation_output.parent.is_dir())
+            except (OSError, ValueError) as error:
+                raise WorkerClientError("INVALID_CONFIG", "invalid evaluation output path") from error
+            if unavailable:
+                raise WorkerClientError("INVALID_CONFIG", "evaluation output path must be new")
+            arguments += ["--evaluation-output", str(self.evaluation_output)]
         try:
             process = self._popen_factory(arguments, stdin=subprocess.PIPE,
                                           stdout=subprocess.PIPE,
