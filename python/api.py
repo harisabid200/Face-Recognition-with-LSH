@@ -98,8 +98,15 @@ def create_app(service: SearchService) -> FastAPI:
     """Construct the local API around an already configured service."""
     app = FastAPI(title="Scalable Face Recognition Using Smart Hashing",
                   docs_url=None, redoc_url=None)
-    asset_dir = Path(__file__).resolve().parent / "static" / "swagger_ui"
-    app.mount("/docs-assets", StaticFiles(directory=asset_dir), name="docs-assets")
+    static_dir = Path(__file__).resolve().parent / "static"
+    app.mount("/docs-assets", StaticFiles(directory=static_dir / "swagger_ui"),
+              name="docs-assets")
+    app.mount("/ui-assets", StaticFiles(directory=static_dir / "search_ui"),
+              name="ui-assets")
+
+    @app.get("/", include_in_schema=False)
+    def visual_search():
+        return FileResponse(static_dir / "search_ui" / "index.html")
 
     @app.get("/docs", include_in_schema=False)
     def swagger_docs():

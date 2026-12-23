@@ -56,7 +56,7 @@ Identity labels are needed for person-level evaluation, known/unknown identity s
 
 D-052 fixes the service decision owner and empty-LSH-candidate exact fallback for normal application searches, while preserving raw LSH benchmark observations. A raw cosine score must not be presented as a calibrated probability. Validation of confident/unknown outcomes still needs both in-gallery and out-of-gallery verified identities; Person IDs remain evaluation/validation metadata, never search-request input.
 
-D-053 approves Swagger JSON with local photo URLs and `GET /photos/{face_id}`; no HTML thumbnail grid or frontend framework is approved.
+D-053 approves Swagger JSON with local photo URLs and `GET /photos/{face_id}`. D-114 later approves a minimal local photo page that consumes those same endpoints without adding search logic or a frontend framework.
 
 ## 4. Persistent process + pipes (approved)
 
@@ -74,7 +74,7 @@ D-053 approves Swagger JSON with local photo URLs and `GET /photos/{face_id}`; n
 
 - FastAPI is a thin local interaction layer over the Python application service.
 - D-053 fixes `GET /health`, `POST /search`, `GET /photos/{face_id}`, the Swagger upload/result schema and typed status/error mapping in `docs/DATA_CONTRACT.md`.
-- Swagger UI at `/docs` is the first user-facing way to upload an image and inspect JSON results.
+- Swagger UI at `/docs` remains available for upload and JSON inspection. D-114's visual page at `/` submits to the same `/search` API and shows returned `/photos/{face_id}` images directly.
 - D-113 serves pinned Swagger JavaScript/CSS and the favicon locally; the browser does not need a remote asset host to load `/docs`.
 - Bind to `127.0.0.1` only. No cloud, remote exposure, authentication, database or React.
 - FastAPI must not import/implement C++ DSA algorithms; it calls application-service functions only.

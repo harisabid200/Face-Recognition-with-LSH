@@ -39,13 +39,14 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 ## 5. User interaction and local runtime
 
 - **CONFIRMED:** Local FastAPI backend with FastAPI's interactive Swagger documentation at `/docs` as the initial interface.
+- **D-114 APPROVED:** A minimal local visual search page at `/` now displays candidate photos and separately marked group photos through the existing API; Swagger remains available.
 - FastAPI receives an image upload and passes the request to a Python application service.
 - The Python service calls the image/embedding pipeline and a C++ process client.
 - **CONFIRMED:** Persistent C++ executable process with stdin/stdout pipes. C++ is started once, loads the gallery and constructs/loads its index once, then handles sequential search requests. Python sends query vectors; C++ sends structured results/counters.
 - Standard output is reserved for framed protocol messages; diagnostics go to standard error.
 - **CONFIRMED:** Local-only. Bind FastAPI to loopback (`127.0.0.1`); no remote deployment/cloud.
 - Direct bindings (pybind11/ctypes) are not in the current plan.
-- **D-039/D-040 APPROVED:** Versioned counted ASCII stdin/stdout protocol, request IDs, single outstanding request, configurable 300s startup/60s search deadlines and no-retry/later-request restart policy. D-053 approves complete Swagger JSON and manifest-backed local photo URLs; no separate HTML gallery is approved.
+- **D-039/D-040 APPROVED:** Versioned counted ASCII stdin/stdout protocol, request IDs, single outstanding request, configurable 300s startup/60s search deadlines and no-retry/later-request restart policy. D-053 approves complete Swagger JSON and manifest-backed local photo URLs; D-114 later approves the minimal local page displaying those URLs.
 
 ## 6. Embeddings and image handling
 
@@ -111,7 +112,7 @@ Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisi
 - **D-048 unlabeled threshold path:** require explicit finite tau in `[-1,1]` to build predicted, unverified groups; record tau with gallery/K/L/seed. Missing tau leaves search available and grouping unavailable with a reason. Identity-aware calibration needs valid labels, an approved validation split and separate objective/metric approval.
 - **D-049 build lifecycle:** after a static accepted gallery's LSH index is built, build complete components once if tau is supplied; key by gallery manifest/K/L/seed/tau and rebuild from singleton state on any change. No partial component set is published.
 - **D-050 raw query group:** for LSH or exact results, select the complete component of the top-ranked gallery Face ID and return all members once in frozen gallery-index order; never insert the query into Union-Find. No hit or missing tau yields zero members with an application-layer reason; a corrupt component for a valid hit is an error. Unlabeled groups remain predicted/unverified.
-- **D-051..D-053 completion:** requested component-build failure prevents `READY`; unlabeled component-size statistics remain available while pairwise truth metrics are blocked without labels. Python service owns confidence, shows only an unverified candidate group without labels and uses an explicit exact fallback for empty normal LSH results. Local Swagger JSON/photo URLs show complete groups; no HTML grid.
+- **D-051..D-053 completion, D-114 display:** requested component-build failure prevents `READY`; unlabeled component-size statistics remain available while pairwise truth metrics are blocked without labels. Python service owns confidence, shows only an unverified candidate group without labels and uses an explicit exact fallback for empty normal LSH results. Swagger JSON and the minimal local page show complete groups through safe photo URLs; the page does not assign identity.
 - **Open label-dependent semantics:** a verified identity source, identity-aware split, numeric confidence/tau calibration objective and held-out truth assessment.
 - Union-Find is transitive: A-B and B-C can put A and C in the same component even if direct A-C similarity is low. This must be considered and tested.
 - Person IDs are ground truth for evaluating clusters, not cluster-building input.

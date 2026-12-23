@@ -93,6 +93,7 @@ A stage passes only when every applicable criterion has evidence and the user ap
 - **AC-7-05:** a confident API response contains the identified person's group of gallery photo references per approved contract.
 - **AC-7-06:** no React, database, authentication or remote deployment has been added.
 - **AC-7-07:** `/docs` response for an unknown-person query says `No confident match found. We could not confidently identify this person in the gallery. These are the closest available matches, ranked by similarity. They are not confirmed to be the same person.` and displays ranked closest available candidates. Scores are not called probabilities.
+- **AC-7-08 (D-114):** the local `/` page accepts a query image, uses the existing search API and displays returned ranked gallery photos directly. Predicted groups are visibly unverified; identified groups appear only for a `CONFIDENT` service response. The page makes no external asset requests.
 
 ## Stage 8 — evaluation/clustering
 

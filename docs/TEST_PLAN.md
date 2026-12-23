@@ -442,11 +442,13 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 | API-06 | Server bind address | Listening only on `127.0.0.1`, not `0.0.0.0` |
 | API-07 | `/photos/{face_id}` with known ID, unknown ID, missing image, path-resolution failure and path escaping gallery root | Only a manifest-backed Face ID resolving inside the configured gallery root serves a photo; D-112 maps unknown/absent to path-free 404 and unsafe/escaping/resolution failure to path-free 500. OpenAPI documents both errors. |
 | API-08 | Search response with ranked candidates, a large predicted component and worker diagnostics | Status/message, requested/actual mode, fallback flag, Face ID/score/photo URLs, grouping availability and diagnostics are typed; all component members are returned without truncation, while `r` limits ranked candidates only. |
+| API-09 | Local `/` visual page, HTML/CSS/JS assets and real browser search | The page offers file upload and mode/r, calls only the existing `/search`, renders actual returned photo images and any group with the correct unverified/identified label, keeps `/docs` available and makes no external page requests. |
 | E2E-01 | Upload known test image via Swagger | Full FastAPI -> service -> Python embedding -> C++ -> service response path succeeds |
 | E2E-02 | API response includes target group | Photo IDs/references correspond to selected Union-Find component |
 | E2E-03 | Repeat query in same API session | C++ process/index reused and results remain deterministic per seed |
 | E2E-04 | Upload verified out-of-gallery identity via Swagger | Response gives the exact no-confident-match message and ranked closest available candidates, explicitly unconfirmed; no identified group |
 | E2E-05 | Upload verified in-gallery identity via Swagger | When validation-established criterion is met, identified person's gallery photo group is returned |
+| E2E-06 | Upload a real accepted query through the local visual page | Browser shows ranked image cards with a successfully decoded gallery photo; a synthetic predicted group is visibly marked unverified. This tests presentation only, not person identity. |
 
 ## P. Phase 2 documentation/slide checks
 

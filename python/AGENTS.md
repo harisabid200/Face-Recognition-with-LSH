@@ -10,5 +10,5 @@
 - D-052 makes the application service own confidence status and a separately flagged exact fallback for empty normal LSH candidates; without labels return `UNVERIFIED` and never call a predicted candidate group an identified person. D-053 fixes local FastAPI upload/photo/error schemas; D-111 approves the exact Stage 7 FastAPI/Uvicorn/`python-multipart` pins in `requirements-api.txt`.
 - Do not implement LSH, cosine ranking, exact search, Max Heap or Union-Find in Python.
 - FastAPI is a thin local layer over the Python service; expose Swagger UI `/docs`, bind loopback, do not implement search algorithms in routes.
-- Do not add React or an HTML gallery unless explicitly approved. Map returned Face IDs/group IDs to safe local image references.
+- D-114 explicitly approves a minimal local HTML/CSS/JavaScript page that displays existing ranked photo URLs and clearly marks predicted groups unverified. Do not add React, another frontend framework or search algorithms to the page. Map returned Face IDs/group IDs to safe local image references.
 - Ask before installing dependencies or downloading models; update data/progress/test docs.

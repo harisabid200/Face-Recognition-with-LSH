@@ -75,6 +75,8 @@ FastAPI response-model validation failures are internal HTTP 500 `INTERNAL_ERROR
 
 **Stage 7 photo route (D-112):** `GET /photos/{face_id}` calls the service's verified catalog on each request, then serves the resolved image with a local `FileResponse`. Unknown Face IDs and known IDs with no current image return path-free HTTP 404 using `UNKNOWN_FACE_ID` and `PHOTO_UNAVAILABLE`. Unsafe/escaping references and path-resolution failures return path-free HTTP 500 using `INVALID_CATALOG`, `PHOTO_OUTSIDE_ROOT` and `PHOTO_RESOLVE_FAILED`; unexpected route failures use `INTERNAL_ERROR`. These photo-specific statuses clarify D-053 without changing its existing search error families. The route takes only an opaque Face ID and never accepts an arbitrary file path.
 
+**Stage 7 visual page (D-114):** `GET /` serves local HTML/CSS/JavaScript. Its browser form sends the approved multipart `image`, `mode` and `r` fields to the unchanged `POST /search`, then displays only returned manifest-backed `/photos/{face_id}` references. It presents ranked candidates as similarities, a predicted group as unverified, and an identified group only when the service response is `CONFIDENT`. It does not infer Person IDs, assign confidence or change the API schema.
+
 ## 4. Experiment record
 
 Every raw observation must be traceable to:

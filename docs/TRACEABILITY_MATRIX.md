@@ -15,14 +15,14 @@ Every requirement must map to at least one test or review acceptance item. A mis
 | FR-10 Candidate retrieval/dedup | CAND-01..06, COL-01..04 |
 | FR-11 Cosine + Max Heap ranking | COS-01..07, HEAP-01..07, QUERY-01..08, RANK-01..03 |
 | FR-12 Exact baseline | QUERY-03..06, EXACT-01..02, EVAL-01..17 |
-| FR-13/14 Union-Find group output | UF-01..UF-12, CLUST-01..21, COMP-01, GROUP-01..08, RESOLVE-01..02, ENGINE-01 |
+| FR-13/14 Union-Find group output | UF-01..UF-12, CLUST-01..21, COMP-01, GROUP-01..08, RESOLVE-01..02, ENGINE-01, API-08..09, E2E-02/06 |
 | FR-15/16 K/L sweep | EVAL-01..17, EVAL-21..29, DOC-06..DOC-08 |
 | FR-17 Metrics | EVAL-02..03, EVAL-07..16, EVAL-25..26, AC-8-03..07 |
 | FR-18 Results display | EVAL-13..17, DOC-09..10, AC-8-05..07 |
 | FR-19 Persistent IPC | IPC-01..06 |
 | FR-20 Python service | SERVICE-01..SERVICE-08 |
-| FR-21 FastAPI/Swagger | API-01..API-08, E2E-01..03 |
-| FR-22 Local-only | API-06, NFR-11 review |
+| FR-21 FastAPI/Swagger/visual page | API-01..API-09, E2E-01..03/06, AC-7-08 |
+| FR-22 Local-only | API-05..06/09, NFR-11 review |
 | FR-23 Error handling | PY-02..05, COS-04..07, CAND-04..05, CLUST-20, IPC-04..06, API-03..05, API-07 |
 | FR-24 Unknown-person rejection | DSDATA-10, EVAL-18..20, GROUP-06, SERVICE-07..08, E2E-04..05, AC-6-05, AC-7-07, AC-8-10 |
 | FR-25 Fresh runtime embedding / fixed benchmark vectors | SERVICE-06, PY-01, EVAL-01, AC-4-02, AC-4-08..09, AC-8-01 |

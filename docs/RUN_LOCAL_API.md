@@ -1,4 +1,4 @@
-# Run the local Swagger API
+# Run the local face photo UI and Swagger API
 
 From the project root in PowerShell, start the API with explicit frozen gallery,
 model, worker and LSH settings:
@@ -20,18 +20,25 @@ approved grid. They are not a measured runtime recommendation. The optional
 `--tau` creates predicted, unverified photo groups; it has no default. Optional
 `--startup-timeout` and `--search-timeout` use 300 and 60 seconds by default.
 
-Open `http://127.0.0.1:8000/docs` in a browser and use `POST /search` to upload
-one JPEG or PNG. `mode` defaults to `LSH`; `r` defaults to 5. `GET /health`
-reports readiness and the accepted gallery count. Stop the server with Ctrl+C;
-the Python launcher closes the persistent C++ worker. The server binds to
-`127.0.0.1` only.
+Open **`http://127.0.0.1:8000/`** on the same computer to use D-114's visual
+page. Choose a JPEG or PNG, leave mode `LSH` and photo count `5` unless you
+want to change them, then click **Search photos**. The page shows the returned
+gallery images directly. Click a photo to open it full size. Any predicted
+group appears separately with an explicit **unverified** label; the page does
+not turn a similar photo into a confirmed identity.
+
+`GET /health` reports readiness and the accepted gallery count. Stop the
+server with Ctrl+C; the Python launcher closes the persistent C++ worker.
+The server binds to `127.0.0.1` only. If it was already running when the
+visual page was added, stop it and start it again with the command above.
 
 D-113 serves Swagger UI JavaScript and CSS from this repository at
 `/docs-assets`; `/docs` can load without external network access. The pinned
 asset source, integrity and license files are recorded in
 `docs/STAGE7_SWAGGER_ASSETS.md`.
 
-In Swagger, expand `POST /search`, select **Try it out**, choose the query file,
+For API/JSON inspection, open **`http://127.0.0.1:8000/docs`**. In Swagger,
+expand `POST /search`, select **Try it out**, choose the query file,
 then select **Execute**. Inspect the HTTP status and JSON response. A successful
 upload returns HTTP 200 even when `status` is `UNVERIFIED`; this status means
 identity has not been validated. A photo URL returns HTTP 404 only when that

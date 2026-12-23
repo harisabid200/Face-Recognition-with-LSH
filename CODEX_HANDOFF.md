@@ -74,7 +74,7 @@ Produce raw per-query/configuration data, a summary table, recall-vs-time/speedu
 - Official dlib model/source-build availability and actual 128-D output must be verified in Stage 4 before inference claims.
 - D-028/D-029 select initial C++14/`mingw32-make` tooling and a narrow facility allowlist. Final dataset-scale suitability of the 32-bit target must be checked before benchmark claims.
 - A single runtime K/L setting needs a later quality/speed preference based on measured validation results. Identity-aware tau and confidence objectives need valid labels and a separate approved validation protocol.
-- The exact compatible `python-multipart` version/install is a Stage 7 task. D-053 already approves the local Swagger JSON/photo/error contract; no HTML gallery is approved.
+- D-111 approved and installed the compatible Stage 7 `python-multipart` version. D-053 approves the local Swagger JSON/photo/error contract; D-114 later approved a minimal local page displaying returned photos directly. No broader frontend is approved.
 
 ## Development policy
 

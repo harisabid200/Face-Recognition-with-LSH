@@ -249,13 +249,15 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 8 outcome:** D-113 pins the official Swagger UI 5.36.0 JS/CSS and license notices with verified release integrity and file hashes. `/docs` now serves only local `/docs-assets` JS/CSS and a `data:` favicon; CDN-backed default docs/ReDoc are disabled. API-05 synthetic checks, the default suite, the opt-in real API test and a one-off Chrome file-picker/Execute/photo smoke with external requests blocked pass. The Stage 7 gate review follows separately; identity-dependent claims remain blocked without valid labels.
 
-**Gate status:** Stage 7 **PASS for the approved label-independent API path** under `docs/STAGE7_GATE.md`. AC-7-01..04 and AC-7-06 pass. AC-7-05 passes for synthetic response serialization only; real confident identification remains **BLOCKED** without verified labels and a calibrated criterion. AC-7-07 passes for exact `UNVERIFIED` wording and unconfirmed ranked candidates; validated out-of-gallery rejection remains **BLOCKED** for the same reason. The default suite passed 147/154 with 7 opt-in skips; the separately enabled real API test and browser upload with blocked external requests passed. Stage 8 requires explicit user gate approval and has not begun.
+**Gate status:** Stage 7 **PASS for the approved label-independent API and D-114 visual path** under `docs/STAGE7_GATE.md`. AC-7-01..04/06/08 pass. AC-7-05 passes for synthetic response serialization only; real confident identification remains **BLOCKED** without verified labels and a calibrated criterion. AC-7-07 passes for exact `UNVERIFIED` wording and unconfirmed ranked candidates; validated out-of-gallery rejection remains **BLOCKED** for the same reason. The default suite passed 149/156 with 7 opt-in skips; the separately enabled real API test, Swagger browser upload and visual-page browser upload with blocked external requests passed. Stage 8 requires explicit user gate approval and has not begun.
+
+**User-approved follow-on Task 9 (D-114):** After seeing the JSON-only interface, the user explicitly requested direct visual display of matching photos. A minimal local page at `/` now uploads through the unchanged `/search`, renders ranked photo cards from `/photos/{face_id}`, and shows a predicted group only with an unverified heading. `/docs` remains available. API-09 synthetic route/asset tests and E2E-06 real browser upload/image rendering passed with external requests blocked. This amends the Stage 7 label-independent gate with AC-7-08; no Stage 8 work has begun.
 
 - Add approved health/search routes over the Python application service.
 - Enable interactive Swagger docs at `/docs`.
 - Bind local server to `127.0.0.1`; no cloud or external exposure.
 - Validate upload, JSON response, confident group-photo references, rejected-query wording/ranked candidate references and error handling.
-- Do not add React or a visual HTML gallery unless explicitly approved.
+- D-114 approves only the minimal local visual photo page; do not add React or a broader frontend without separate approval.
 
 **Exit:** API tests and manual Swagger upload procedure pass; user approves Stage 8.
 

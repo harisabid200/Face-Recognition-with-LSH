@@ -157,10 +157,12 @@ Only explicit user-approved choices belong in the accepted-decision table. Recom
 
 | D-113 | 2026-12-23 | Make the approved local Swagger `/docs` self-contained by pinning official `swagger-ui-dist` 5.36.0 JavaScript/CSS and license notices, recording release integrity and extracted-file hashes, serving those files from loopback `/docs-assets`, using a local `data:` favicon, and disabling CDN-backed default docs/ReDoc routes. Do not install npm or change the API, search, confidence or UI scope. Verify browser upload while all external page requests are blocked. | The user explicitly answered “yes i approve it” to the proposed exact asset download and local-only Swagger task. FastAPI's default docs HTML referenced external jsDelivr and FastAPI favicon URLs; the approved change removes those runtime browser requests. Provenance is in `docs/STAGE7_SWAGGER_ASSETS.md`. |
 
+| D-114 | 2026-12-23 | Extend Stage 7 with one minimal local visual search page at `GET /`. Serve its HTML/CSS/JavaScript from the existing loopback FastAPI app, use the existing `POST /search` and manifest-backed `GET /photos/{face_id}` without new search logic or packages, and show ranked candidate images directly. Keep Swagger `/docs` available. Display any `candidate_group_unverified` as predicted and unverified; show `identified_group` only when the service supplies a validated `CONFIDENT` result. Preserve the D-052 message/status and label boundary. This approves the narrow photo-viewing page, not React, another framework, remote hosting or a general frontend expansion. | The user explicitly said the JSON-only interface lacked proper viewing and requested actual matching images directly in the UI. The page is the smallest local extension of the already approved photo URLs and API; no model, C++ worker, K/L benchmark or confidence rule changes. |
+
 ## Earlier proposals — disposition
 
 - Co-bucket pairs and cosine-threshold unions were accepted as D-046/D-047; explicit unlabeled tau is D-048. Identity-aware calibration still needs valid labels and an approved objective/split.
-- Swagger JSON and manifest-backed photo references were accepted as D-053; a separate HTML gallery remains outside approved scope.
+- Swagger JSON and manifest-backed photo references were accepted as D-053. D-114 later approved a minimal local visual photo page using those same endpoints; further frontend expansion remains outside scope.
 
 ## Not yet decided
 

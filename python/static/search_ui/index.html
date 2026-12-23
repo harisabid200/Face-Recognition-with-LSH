@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Photo Search</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/ui-assets/search.css">
+  <script src="/ui-assets/search.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Local face photo search</p>
+        <h1>Find similar gallery photos</h1>
+        <p class="intro">Choose one face photo and view the closest gallery images directly.</p>
+      </div>
+      <a class="docs-link" href="/docs">API details</a>
+    </header>
+
+    <section class="panel search-panel" aria-labelledby="search-heading">
+      <div class="section-heading">
+        <div>
+          <p class="step">01 / SEARCH</p>
+          <h2 id="search-heading">Your query photo</h2>
+        </div>
+        <span class="local-badge">Runs on this computer</span>
+      </div>
+      <div class="search-layout">
+        <div class="preview" id="preview-box">
+          <img id="query-preview" alt="Selected query photo preview" hidden>
+          <p id="preview-hint">Your selected photo will appear here</p>
+        </div>
+        <form id="search-form" class="form">
+          <label for="image">Image <span class="required">required</span></label>
+          <input id="image" name="image" type="file" accept="image/jpeg,image/png" required>
+          <p class="hint">JPEG or PNG, up to 10 MiB. Use one clear face.</p>
+          <div class="options">
+            <div>
+              <label for="mode">Search mode</label>
+              <select id="mode" name="mode">
+                <option value="LSH" selected>LSH</option>
+                <option value="EXACT">Exact</option>
+              </select>
+            </div>
+            <div>
+              <label for="r">Photos to show</label>
+              <input id="r" name="r" type="number" min="1" max="50" value="5" required>
+            </div>
+          </div>
+          <button id="search-button" type="submit">Search photos</button>
+          <p class="hint">Scores are cosine similarities, not identity probabilities.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel results-panel" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <div>
+          <p class="step">02 / RESULTS</p>
+          <h2 id="results-heading">Closest gallery photos</h2>
+        </div>
+        <span id="result-count" class="count" hidden></span>
+      </div>
+      <div id="result-status" class="result-status" role="status" aria-live="polite">
+        Select a photo to search the gallery.
+      </div>
+      <p id="result-message" class="result-message" hidden></p>
+      <p id="result-note" class="result-note" hidden></p>
+      <div id="results-grid" class="photo-grid"></div>
+    </section>
+
+    <section id="predicted-group" class="panel group-panel" aria-labelledby="group-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="step">03 / GROUP</p>
+          <h2 id="group-heading">Photo group</h2>
+        </div>
+        <span id="group-count" class="count"></span>
+      </div>
+      <p id="group-note" class="result-note"></p>
+      <div id="group-grid" class="photo-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
