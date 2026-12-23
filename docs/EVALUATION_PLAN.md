@@ -51,6 +51,7 @@ D-037/D-042 provide separate frozen image-disjoint validation and final-test que
 For the label-independent D-042 benchmark, r=5 and the Face ID neighbour metrics below are approved. Identity-truth metrics remain blocked without verified Person IDs:
 
 - **Candidate Recall@5:** `|ExactTop5 ∩ LSHCandidateSet| / min(5,n)`, where `n` is the accepted gallery size. This measures whether LSH retrieved exact-search neighbours before re-ranking.
+- D-118's implemented census obtains `LSHCandidateSet` from one extra raw C++ LSH request per accepted query at `r=reported_candidate_count`, using the same vector/index after the timed `r=5` search. The evaluator verifies count, uniqueness and Top-5 consistency. Retain its `algorithm_ns` separately as census work and exclude it from D-043 timed search samples.
 - **Final Neighbour Recall@5:** `|LSHTop5 ∩ ExactTop5| / min(5,n)`, using the same query, gallery and score/tie policy.
 - **Top-1 neighbour overlap:** 1 if LSH Top-1 Face ID equals exact Top-1 Face ID for that query, otherwise 0. Report the mean over valid queries separately from Person ID accuracy.
 - **Top-1 Person Identification Accuracy:** fraction of held-out queries for which the Person ID of the LSH top-ranked face equals the query's ground-truth Person ID. Compute the same metric for exact search.

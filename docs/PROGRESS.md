@@ -2,7 +2,13 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–3 PASS under D-116/D-117.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–4 PASS under D-116/D-117/D-118.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
+
+### 2026-12-23 — Stage 8 Task 4: complete candidate census adapter
+
+- **Stage/status: IN PROGRESS; Task 4 PASS.** `evaluation/candidate_census.py` implements D-118 using one extra raw LSH request per query with `r` equal to the timed `r=5` response's candidate count, including an `r=0` request for an empty set. It requires the same ready K/L worker, matching count/comparisons, a complete unique census and unchanged ranked Top-5. It returns the census Face IDs, request ID, comparisons and `algorithm_ns` as separate untimed work; it does not alter the D-043 timed result or invoke Python search algorithms.
+- **Tests:** `.venv\Scripts\python.exe -m unittest tests.test_candidate_census -v` passed **4/4**, failed **0**, skipped **0** on synthetic fixtures for full, empty and inconsistent responses. The one-off real full-gallery check used `read_artifacts` and the optimized `tests/bin/sfr_worker_eval_preflight.exe` at K=16,L=16,seed=1,no tau: `READY`, raw LSH `r=5`, census `r=3303` returned **3,303 unique Face IDs** matching the reported candidate count and Top-5, then `QUIT` passed. This is one diagnostic query, not a recall or speed result. `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q` passed **160/167**, failed **0**, skipped **7** opt-in tests.
+- **Acceptance:** the D-118 census path passes for fixtures and one frozen query. EVAL-01/04/21/23/27 and the complete 60-index run remain pending; census overhead must remain outside timed `r=5` samples in the later runner. D-119 still blocks dataset-backed group assessment without explicit tau.
 
 ### 2026-12-23 — Stage 8 Task 3: label-independent neighbour metric formulas
 
@@ -292,7 +298,7 @@
 | 5 — Python/C++ integration | PASS | D-100 records the IPC gate; live persistent SEARCH, Python client and real gallery integration passed. |
 | 6 — Python application service | PASS for label-independent path | Service embedding/search/photo mapping and `UNVERIFIED` results passed; validated confidence remains blocked without labels. |
 | 7 — local FastAPI/Swagger and visual photo UI | PASS for label-independent path | D-111..D-114, live loopback upload/photo, offline Swagger and visual-page browser checks passed; AC-7-05/07 identity outcomes remain blocked without labels. See `docs/STAGE7_GATE.md`. |
-| 8 — K/L evaluation and group assessment | IN PROGRESS; Tasks 1–3 PASS | D-116/EVAL-29 preflight, D-117 deterministic grid planner and EVAL-02 metric fixtures passed. No grid benchmark or identity claims. D-117 permits routine tasks in sequence; identity evaluation remains blocked without labels. |
+| 8 — K/L evaluation and group assessment | IN PROGRESS; Tasks 1–4 PASS | D-116/EVAL-29 preflight, D-117 deterministic plan, EVAL-02 metrics and D-118 candidate census pass. No grid benchmark or identity claims. D-119 defers tau; identity evaluation remains blocked without labels. |
 | 9 — end-to-end regression/final delivery | BLOCKED | Stage 8 evaluation and its gate have not passed. |
 
 ## Session log
