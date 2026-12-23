@@ -265,7 +265,9 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Goal:** Produce the mandatory evidence, not merely a demo.
 
-**Entry and task method:** D-115 records the user's approval to enter Stage 8 after the Stage 7 label-independent gate. Root `AGENTS.md` requires a separate proposal and explicit approval for each bounded Stage 8 implementation task. D-116 approved Task 1, the D-045/EVAL-29 optimized-build/full-gallery/K=16,L=16 preflight, which **passed** as recorded in `docs/STAGE8_PREFLIGHT.md`. Later Stage 8 tasks still require their own approval.
+**Entry and task method:** D-115 records the user's approval to enter Stage 8 after the Stage 7 label-independent gate. D-116 approved Task 1, the D-045/EVAL-29 optimized-build/full-gallery/K=16,L=16 preflight, which **passed** as recorded in `docs/STAGE8_PREFLIGHT.md`. D-117 then authorized the remaining Stage 8 routine tasks sequentially without returning for each approval. Keep each task bounded, tested, documented, committed and pushed; unsettled decisions remain separate and the Stage 8 gate still requires approval before Stage 9.
+
+**Task 2 outcome:** `evaluation/benchmark_grid.json` fixes D-042's K/L/seed/r values and D-044's split order in one configuration file. `evaluation/benchmark_plan.py` strictly validates that file and returns two exact-baseline steps followed by 60 distinct index steps in ascending K, L, seed order, each serving validation then final test before release. Synthetic tests pass; this is a schedule only, with no index build, query, timing, metric or Stage 8 acceptance claim yet.
 
 - Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
 - Run every approved K/L combination and seed/repeat.

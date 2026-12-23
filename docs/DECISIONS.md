@@ -163,6 +163,8 @@ Only explicit user-approved choices belong in the accepted-decision table. Recom
 
 | D-116 | 2026-12-23 | Approve Stage 8 Task 1, the D-045/EVAL-29 optimized C++14 worker/full-gallery/K=16,L=16 preflight as proposed, using an independent review agent. Keep the work bounded to build, correctness tests, one saved validation-vector LSH/EXACT startup check, and documentation; retain separate approval for later Stage 8 tasks. | After receiving the exact task proposal, the user explicitly said, “start the work, use the agentic approach.” The review agent checked the test scope and the optimized numeric defects against D-041/D-064 without changing confirmed rules. |
 
+| D-117 | 2026-12-23 | Authorize all remaining Stage 8 routine evaluation tasks sequentially, one bounded and tested task at a time, without returning for individual task approval. Preserve D-042..D-045, frozen input, raw evidence, documentation, commit/push and the Stage 8 gate before Stage 9. Unsettled technical choices, new dependencies, scope/architecture changes, numeric tau and identity-dependent claims still require their own valid decision or labels. | In direct response to the Stage 8 Task 2 proposal and its task-specific approval question, the user said, “i approve all.” This is interpreted as authorization for Stage 8's remaining routine tasks, not Stage 9 or unapproved decisions. |
+
 ## Earlier proposals — disposition
 
 - Co-bucket pairs and cosine-threshold unions were accepted as D-046/D-047; explicit unlabeled tau is D-048. Identity-aware calibration still needs valid labels and an approved objective/split.

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "decisions": ["D-042", "D-044"],
+  "k_values": [4, 8, 12, 16],
+  "l_values": [1, 2, 4, 8, 16],
+  "seeds": [1, 2, 3],
+  "r": 5,
+  "splits": ["validation", "test"]
+}

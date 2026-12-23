@@ -39,6 +39,7 @@ D-037/D-042 provide separate frozen image-disjoint validation and final-test que
 - Test more than one K and more than one L, and test combinations across the approved grid.
 - **D-042 approved:** K={4,8,12,16} × L={1,2,4,8,16} × seeds {1,2,3}: all 20 pairs for each seed, 60 indexed runs. Do not omit slow, low-recall or failed configurations; report failures explicitly.
 - Store the approved parameter grid in a configuration file or explicit command arguments, not scattered code constants. Freeze the actual accepted gallery/query manifest and record any D-035 image/embedding exclusions before the sweep.
+- Stage 8 Task 2 stores the approved values in `evaluation/benchmark_grid.json`; `evaluation/benchmark_plan.py` validates them against D-042/D-044 and emits the exact-first, then K/L/seed order. This plan is not evidence that the 60 runs have executed.
 - Each configuration must build an index with L independent tables and K hyperplanes per table.
 - Rebuild the LSH index for each distinct configuration and record build time. Do not reuse an index in a way that changes the intended experiment without documenting/approving it.
 - Exact search does not depend on K/L; use it as the common reference for the same query set.
