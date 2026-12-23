@@ -289,6 +289,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 12 outcome:** Under D-120, the existing C++ worker accepts optional `--evaluation-output <new local file>` for benchmark use. It writes an ASCII/LF versioned index/build/gallery capacity row before READY and one request-ID/mode/query-scratch row for each successful SEARCH before its unchanged stdout result. Existing files are refused rather than overwritten; without the option normal worker output is unchanged. Focused serializer, live worker and full regression tests pass. D-121 fixes K=4/L=1/seed=1 startup for exact baselines only. The Python sidecar reader and 60-run orchestration remain pending.
 
+**Task 13 outcome:** `evaluation/measurement_file.py` strictly parses D-120's versioned ASCII/LF file and requires exact worker startup K/L/seed/gallery count, reconciled index/gallery capacity totals, and exactly the successful request ID/mode sequence in order. Malformed, missing, extra, duplicate, noncanonical and overflow fields fail. Synthetic and optimized full-gallery one-index sidecar joins pass. The 60-run orchestrator remains pending.
+
 - Use precomputed held-out query embeddings and identical gallery/query vectors for each LSH configuration and exact baseline.
 - Run every approved K/L combination and seed/repeat.
 - Capture label-independent neighbour recall, query latency, speedup, candidate/comparison counts, build time and memory where measurable. Person accuracy and rejection/false-identification assessment require verified in-gallery/out-of-gallery truth; keep those tasks blocked without it.

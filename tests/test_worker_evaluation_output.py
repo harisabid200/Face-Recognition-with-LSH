@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from python.embedding_artifacts import read_artifacts
+from evaluation.measurement_file import read_measurements
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +83,11 @@ class WorkerEvaluationOutputTests(unittest.TestCase):
             self.assertEqual(rows[2][:3], ["QUERY", "1", "EXACT"])
             self.assertGreater(int(rows[2][3]), 0)
             self.assertEqual(len(rows), 3)
+            joined = read_measurements(sidecar, k=4, l=1, seed=1,
+                                       gallery_count=1,
+                                       expected_requests=((1, "EXACT"),))
+            self.assertEqual(joined.queries[0].scratch_capacity_bytes,
+                             int(rows[2][3]))
 
     def test_existing_measurement_file_is_never_overwritten(self):
         with _paths() as (gallery, sidecar):
@@ -126,6 +132,11 @@ class WorkerEvaluationOutputTests(unittest.TestCase):
             self.assertEqual([row[:3] for row in rows[2:]],
                              [["QUERY", "1", "LSH"],
                               ["QUERY", "2", "EXACT"]])
+            joined = read_measurements(sidecar, k=16, l=16, seed=1,
+                                       gallery_count=7750,
+                                       expected_requests=((1, "LSH"),
+                                                          (2, "EXACT")))
+            self.assertGreater(joined.index.index_total_bytes, 0)
 
 
 if __name__ == "__main__":
