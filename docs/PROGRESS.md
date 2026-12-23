@@ -2,7 +2,12 @@
 
 ## Current status
 
-**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 IN PROGRESS under D-110.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. D-111 sets up the local API runtime; `/health`, `/search` and `/photos/{face_id}` now work in a live loopback server over the saved C++ worker. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed.
+**Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-113.** D-102/D-104..D-108 add verified photo lookup, raw-result mapping, fresh embedding, byte-input orchestration, unlabeled response projection and the approved service-only exact fallback. The local `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. No K/L benchmark, Person ID or identity-based result is claimed. Stage 8 requires a separate user gate approval.
+
+### 2026-12-23 — Stage 7 gate review
+
+- **Stage/status: PASS for the approved label-independent path; identity portions BLOCKED.** `docs/STAGE7_GATE.md` records AC-7-01..07 individually. A real accepted validation JPEG completed Swagger file-picker upload through dlib, the persistent C++ worker, ranked JSON and a photo URL on loopback with external browser requests blocked. AC-7-05's actual confident person group and AC-7-07's validated out-of-gallery rejection cannot be established without valid Person IDs and a calibrated threshold; only their approved response shapes/unverified wording have passing evidence.
+- **Tests:** `.venv\Scripts\python.exe -m unittest tests.test_api_docs tests.test_api_search tests.test_api_photos tests.test_api_health -q` passed **15/15**, failed **0**, skipped **0**. The full default suite passed **147/154**, failed **0**, skipped **7**. The opt-in real API test passed **1/1**. The one-off browser test passed with **0** external request attempts. `pip check` and task commit diff checks passed. Stage 8 has not started; explicit user approval is required.
 
 ### 2026-12-23 — Stage 7 Task 8: fully local Swagger assets
 
@@ -252,11 +257,11 @@
 | 2 — custom C++ DSA structures | PASS | Tasks 1–4 pass DA-01..08, HASH-01..06, LSH-08, HEAP-01..07 and UF-01..12. AC-2-01..06 pass after no-STL, documentation and cross-header review under D-055. |
 | 3 — standalone C++ engine | PASS | D-058/D-060..D-070 Tasks 1..12 and ENGINE-01 pass the Stage 3 gate; AC-3-01..08 PASS on synthetic fixtures. |
 | 4 — Python embedding pipeline | IN PROGRESS | D-084/PY-14 completed and verified the full 10,000-image label-independent path; AC-4-01..03/05..08/10 and the Face ID part of 04 have evidence. AC-4-04's Person ID portion and AC-4-09's identity partitions remain blocked without valid labels. D-085 approved Stage 5's label-independent path. |
-| 5 — Python/C++ integration | IN PROGRESS | D-085 authorizes bounded Stage 5 tasks. D-086/D-087 Tasks 1/2 cover C++ persistent startup, real gallery import/index, optional transactional tau grouping and READY/QUIT; D-089/D-090 Tasks 3/4 add standalone request parsing and counted result encoding. Live SEARCH and Python client remain. |
-| 6 — Python application service | BLOCKED | D-052 service and result-image contracts approved; implementation awaits earlier gates. Identity confidence calibration awaits valid labels. |
-| 7 — local FastAPI/Swagger UI | BLOCKED | D-053 route/schema/error/display contracts approved; implementation and exact compatible `python-multipart` version await Stage 7 approval. |
-| 8 — K/L evaluation and group assessment | BLOCKED | Label-independent grid, metrics, timing, accounted storage, validation Pareto, optimized-build preflight and predicted grouping contracts approved; actual runs await earlier gates. Identity evaluation remains blocked without labels. |
-| 9 — end-to-end regression/final delivery | BLOCKED | Earlier stages not started. |
+| 5 — Python/C++ integration | PASS | D-100 records the IPC gate; live persistent SEARCH, Python client and real gallery integration passed. |
+| 6 — Python application service | PASS for label-independent path | Service embedding/search/photo mapping and `UNVERIFIED` results passed; validated confidence remains blocked without labels. |
+| 7 — local FastAPI/Swagger UI | PASS for label-independent path | D-111..D-113, live loopback upload/photo and offline Swagger browser checks passed; AC-7-05/07 identity outcomes remain blocked without labels. See `docs/STAGE7_GATE.md`. |
+| 8 — K/L evaluation and group assessment | BLOCKED pending user gate | Label-independent grid, metrics, timing, accounted storage, validation Pareto, optimized-build preflight and predicted grouping contracts are approved; actual runs need explicit Stage 8 entry approval. Identity evaluation remains blocked without labels. |
+| 9 — end-to-end regression/final delivery | BLOCKED | Stage 8 evaluation and its user gate have not begun. |
 
 ## Session log
 

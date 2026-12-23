@@ -1,10 +1,10 @@
 # Scalable Face Recognition Using Smart Hashing
 
-This repository contains the project specifications, four custom C++ DSA structures, a standalone C++ gallery/search engine, the approved Python embedding pipeline and a local FastAPI/Swagger interface. The label-independent Stage 4 run persisted 9,688 accepted 128-D vectors. Stage 5 Python/C++ integration and the Stage 6 label-independent service path passed their tests; Stage 7's gate review remains.
+This repository contains the project specifications, four custom C++ DSA structures, a standalone C++ gallery/search engine, the approved Python embedding pipeline and a local FastAPI/Swagger interface. The label-independent Stage 4 run persisted 9,688 accepted 128-D vectors. Stage 5 Python/C++ integration, the Stage 6 label-independent service path and the Stage 7 label-independent API path passed their gates. Stage 8 has not started.
 
 ## Current entry point
 
-Stages 0, 1, 2, 3 and 5 passed their applicable gates. Stage 4's label-independent image/embedding path is complete, while its identity criteria remain blocked without verified Person IDs. The C++ worker handles persistent SEARCH, and Python has strict request/response codecs, startup/QUIT, sequential raw SEARCH and later-request recovery. Stage 6's label-independent service path passed its gate review; D-110 authorizes the bounded Stage 7 sequence and D-111 completes its API dependency setup. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before each bounded task.
+Stages 0, 1, 2, 3 and 5 passed their applicable gates. Stage 4's label-independent image/embedding path is complete, while its identity criteria remain blocked without verified Person IDs. The C++ worker handles persistent SEARCH, and Python has strict request/response codecs, startup/QUIT, sequential raw SEARCH and later-request recovery. Stage 6's label-independent service and Stage 7's label-independent local API passed their gates. Stage 8 awaits user approval. Read root `AGENTS.md`, `docs/STAGES.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TEST_PLAN.md` and `docs/PROGRESS.md` before each bounded task.
 
 To search one local JPEG/PNG from the command line, use [the manual search guide](docs/RUN_LOCAL_SEARCH.md). To upload through local Swagger and open returned gallery photo URLs, use [the API guide](docs/RUN_LOCAL_API.md). Swagger displays JSON results; a thumbnail gallery is outside the approved scope.
 
@@ -62,4 +62,4 @@ project-root/
 
 ## Status
 
-Stage 5 passed its IPC gate, and the Stage 6 label-independent service path passed its tests. Run `mingw32-make build-worker smoke test-engine-integration test-search-executor` for representative C++ checks and `python -m unittest discover -s tests -p 'test_*.py' -q` for the Python suite. Generated test executables go to ignored `tests/bin/`; the runtime `sfr_worker.exe` remains at the root. Evidence and limitations are in `docs/PROGRESS.md`.
+Stage 5 passed its IPC gate; Stage 6's label-independent service and Stage 7's label-independent API path passed their gates. Run `mingw32-make build-worker smoke test-engine-integration test-search-executor` for representative C++ checks and `python -m unittest discover -s tests -p 'test_*.py' -q` for the Python suite. Generated test executables go to ignored `tests/bin/`; the runtime `sfr_worker.exe` remains at the root. Evidence and limitations are in `docs/PROGRESS.md` and `docs/STAGE7_GATE.md`.

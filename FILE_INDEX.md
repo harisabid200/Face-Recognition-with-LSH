@@ -125,6 +125,7 @@
 ## Stage 7 implementation and checks
 
 - `docs/STAGE7_SWAGGER_ASSETS.md` — D-113 official Swagger UI 5.36.0 provenance, integrity, hashes and local browser check.
+- `docs/STAGE7_GATE.md` — Stage 7 AC-7-01..07 evidence, label-dependent limits and Stage 8 gate status.
 - `python/static/swagger_ui/` — pinned Swagger JS/CSS and required license notices served locally by `/docs`.
 - `.gitattributes` — preserves the exact verified Swagger asset bytes across checkouts.
 - `tests/test_api_docs.py` — API-05 local-only Swagger HTML and static-asset tests.

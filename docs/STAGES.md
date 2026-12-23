@@ -249,6 +249,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Task 8 outcome:** D-113 pins the official Swagger UI 5.36.0 JS/CSS and license notices with verified release integrity and file hashes. `/docs` now serves only local `/docs-assets` JS/CSS and a `data:` favicon; CDN-backed default docs/ReDoc are disabled. API-05 synthetic checks, the default suite, the opt-in real API test and a one-off Chrome file-picker/Execute/photo smoke with external requests blocked pass. The Stage 7 gate review follows separately; identity-dependent claims remain blocked without valid labels.
 
+**Gate status:** Stage 7 **PASS for the approved label-independent API path** under `docs/STAGE7_GATE.md`. AC-7-01..04 and AC-7-06 pass. AC-7-05 passes for synthetic response serialization only; real confident identification remains **BLOCKED** without verified labels and a calibrated criterion. AC-7-07 passes for exact `UNVERIFIED` wording and unconfirmed ranked candidates; validated out-of-gallery rejection remains **BLOCKED** for the same reason. The default suite passed 147/154 with 7 opt-in skips; the separately enabled real API test and browser upload with blocked external requests passed. Stage 8 requires explicit user gate approval and has not begun.
+
 - Add approved health/search routes over the Python application service.
 - Enable interactive Swagger docs at `/docs`.
 - Bind local server to `127.0.0.1`; no cloud or external exposure.
