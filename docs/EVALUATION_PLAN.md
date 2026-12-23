@@ -110,6 +110,8 @@ At minimum, generate:
 
 For D-045's validation frontier, aggregate each K/L setting's Final Neighbour Recall@5 as the mean across its three seed-level validation means; aggregate C++ time as the median of its three seed-level validation medians. Maximize recall and minimize time. A setting is dominated if another is at least as good on both axes and strictly better on one. Show all 20 settings, all three seed values, Candidate Recall@5, Top-1 neighbour overlap and accounted storage alongside the frontier. Do not declare a universal best or invent numeric pass targets. Any single runtime default needs a later user-approved quality/speed preference and must be assessed without final-test retuning.
 
+Stage 8 Task 11 implements this frontier calculation in `evaluation/validation_frontier.py`. It requires exactly the approved 60 validation K/L/seed rows, rejects final-test rows and missing/duplicate/invalid values, and returns all 20 settings with retained seed evidence and a frontier flag. This is synthetic formula verification only; no dataset frontier exists yet.
+
 For final timing claims, preflight the approved MinGW target with the full accepted gallery and largest approved K/L index. If it cannot load them, stop and seek approval before changing toolchains. Use the tested C++14 engine built with `-O2 -DNDEBUG`; run correctness tests against that build, and record compiler/version, target architecture, build flags, commit, CPU/RAM/OS and actual accepted counts. Do not report an untested/debug build as final timing evidence.
 
 ## 8. Reproducibility and outputs

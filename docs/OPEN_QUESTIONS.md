@@ -20,6 +20,8 @@ The extracted dataset is at `C:\Users\DELL\Downloads\archive`. It contains 202,5
 
 **Stage 8 metric formula status:** Task 3's EVAL-02 synthetic Face ID formulas pass, with strict checks for complete candidate evidence. D-118's census adapter now passes a one-query check, but no dataset recall or EVAL-21 full-run result is claimed.
 
+**Stage 8 frontier formula status:** Task 11's EVAL-28 synthetic validation-only three-seed Pareto calculation passes. The full 60-run dataset inputs, final tables/charts and any approved runtime-default preference remain pending. The benchmark capture interface and exact-baseline startup setting have been asked of the user; no sidecar or protocol change has been made while that decision is pending.
+
 **Stage 8 timing arithmetic status:** Task 5's EVAL-10/EVAL-25 synthetic three-repeat median, nearest-rank p95 and speedup fixtures pass. D-043's actual C++ measurement boundary and D-044's raw dataset observations remain pending; no measured latency or speedup is reported.
 
 **Stage 7 local Swagger asset decision resolved as D-113:** The user approved official `swagger-ui-dist` 5.36.0 JavaScript/CSS and license files hosted by the loopback API. Registry integrity and extracted hashes are recorded in `docs/STAGE7_SWAGGER_ASSETS.md`. The old remote JS/CSS/favicon references have been removed; the headless browser upload passed with external page requests blocked. No new runtime package was installed.
