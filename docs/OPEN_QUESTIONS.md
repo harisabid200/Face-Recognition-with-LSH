@@ -6,6 +6,8 @@
 
 EVAL-37 reduced tooling passes synthetic evidence/replay tests. A fresh raw-backed dataset run will replace aggregate-only samples; the original 60-index planner/auditor remains historical tooling and is not used to certify the D-123 run.
 
+**Reduced dataset execution resolved:** `STAGE8_GATE.md` records completed raw-backed D-123 execution and independent replay. Runtime default choice remains open; no automatic choice was made. Labels and numeric tau remain blocked as already approved. Stage 9 proceeds under D-124.
+
 ## Git setup (resolved branch choice)
 
 The user supplied `https://github.com/harisabid200/Face-Recognition-with-LSH` and requested initialization plus a push after each completed task. `git ls-remote --symref ... HEAD` returned no refs. The user requested standard practice, so `main` is selected and recorded as D-025. No force-push or data/model asset upload is authorized.

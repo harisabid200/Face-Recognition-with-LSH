@@ -140,6 +140,12 @@
 - `tests/test_api_photos.py` — API-07 photo serving, 404/500 and path-disclosure fixtures.
 - `docs/RUN_LOCAL_API.md` — current local Swagger startup and upload procedure.
 
+## Final reduced evaluation (D-123)
+
+- `evaluation/reduced_benchmark.py`, `tests/test_reduced_benchmark.py` — final six-row evidence runner, raw audit, regeneration and synthetic checks.
+- `docs/STAGE8_GATE.md` — reduced dataset results, acceptance status, raw checksum and reproduction commands.
+- `results/stage8_reduced_verified_v1/` — final manifest, five sidecars, summary JSON/CSV, two SVG charts and interpretation; large `raw.jsonl` is retained locally and excluded from Git.
+
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.
 - `cpp/AGENTS.md` — standalone C++ engine and IPC responsibilities.

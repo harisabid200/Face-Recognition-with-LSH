@@ -97,6 +97,8 @@ A stage passes only when every applicable criterion has evidence and the user ap
 
 ## Stage 8 — evaluation/clustering
 
+**D-123 amendment:** AC-8-01/05/06/07 apply to the final six-row reduced experiment (three paired configurations, seed 1, first 100 accepted queries per split, full gallery, 20 warm-ups, three repeats). Historical full-grid/three-seed execution is superseded. Report limited coverage; do not claim independent K/L effects or seed variation. D-124 authorizes entering Stage 9 after documenting the Stage 8 review, with identity-dependent blocked outcomes retained.
+
 - **AC-8-01:** all user-approved K/L combinations and seeds/repeats run on identical precomputed query embeddings and gallery.
 - **AC-8-02:** LSH and exact are measured under identical C++ timing boundaries.
 - **AC-8-03:** Candidate Recall@r and final exact-neighbour Top-r recall are reported independently of Person ID; person Top-1 accuracy is separately reported only from verified identity truth and otherwise remains blocked.

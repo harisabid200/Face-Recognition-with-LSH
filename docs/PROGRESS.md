@@ -2,6 +2,8 @@
 
 ## Current status
 
+**2026-12-24 Stage 8 closeout:** PASS for D-123's reduced retrieval experiment; identity/tau criteria remain BLOCKED as listed in `STAGE8_GATE.md`. Fresh source `4d8c30e` produced all six rows and 3,160 raw records. Both dataset execution and independent replay exited 0 with raw SHA-256 `abe666e7812bc36aaabc0a15f775fc57c1b03c3232a1a6d1d54ce14e98b6ff3c`. Recall reproduced the prior sample; fresh speedups ranged 1.455–2.836. Small manifest/sidecars/tables/SVG/report are preserved under `results/stage8_reduced_verified_v1`; the 145,997,754-byte raw file remains local and is ignored by Git. D-124 now authorizes Stage 9 regression/delivery. Original status paragraphs below are historical.
+
 ### 2026-12-24 — Reduced evaluation evidence tooling
 
 - Added `evaluation/reduced_benchmark.py` and three focused tests. D-123's three paired settings use 100 frozen queries per split, 20 warm-ups, three timed passes, exact reuse and separate census through the existing C++ worker. Raw JSONL, five hashed sidecars and provenance permit metric/timing regeneration. Artifact hashes, first-100 selection, row order, rankings, repeat consistency and sidecar joins are checked. Two numeric-axis SVG scatter plots include the exact timing reference and validation-only frontier. Identity/tau blockers remain explicit.
