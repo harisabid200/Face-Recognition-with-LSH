@@ -2,6 +2,12 @@
 
 ## Current status
 
+### 2026-12-24 — Public README and simple Windows startup
+
+Replaced the historical handoff-style README with the current overview, fresh-clone setup/acquisition steps, photo UI links, architecture diagram, DSA source links, six measured benchmark rows, test evidence and identity/grouping limitations. Removed obsolete front-page statements that the benchmark had not run; historical stage records remain intact. Added `start.cmd` to launch the existing configured application, or run readiness checks with `--check`, without changing PowerShell execution policy. It locates repo-local Python from any working directory, preserves the caller's directory and forwards failure codes. No automatic installation/download or algorithm/API change.
+
+Verification: `.\start.cmd --check` returned 0 and `ready_to_run: true` against the existing 7,750/967/971 bundle. Additional subprocess checks passed for another working directory, invalid arguments (exit 2), and a simulated fresh clone missing its environment (exit 1 with guidance). README local links: 27 checked, all exist. `.venv\Scripts\python.exe -m unittest tests.test_project_setup -q`: 5 passed, 0 failed/skipped. `git diff --check` passed. This task did not rerun the full historical regression or a browser upload; the Python application/engine were unchanged. Existing user edits in RUN_LOCAL_SEARCH.md and unrelated raw results were preserved. Fresh clones still require approved dependencies and separately obtained assets; live Kaggle acquisition remains untested.
+
 ### 2026-12-24 — Kaggle acquisition and portable launch completion (D-125)
 
 Implemented explicit `python.project download --accept-dataset-terms` through the user's official Kaggle CLI, plus `--archive` for local ZIP import. The helper rejects existing destinations, escaping/absolute/drive/device/link ZIP paths and file overwrites, validates the unchanged frozen CelebA manifest and writes a ZIP/checksum receipt before publishing. Provider failures do not echo possible credentials; staging/archive remain local for recovery. No additional dependency was installed, no source dataset was downloaded and no C++ algorithm changed.

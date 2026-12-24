@@ -4,7 +4,8 @@
 - `AGENTS.md` — global rules, scope boundaries, stage gates, no-assumption policy.
 - `docs/AGENTS.md` — documentation-specific update rules.
 - `CODEX_HANDOFF.md` — Stage 0 first-task instruction and complete approved architecture.
-- `README.md` — handoff usage and decisions.
+- `README.md` — public project overview, quick start, measured results and limitations.
+- `start.cmd` — repo-relative local application launcher; `--check` runs readiness checks.
 - `requirements-api.txt` — pinned minimal local FastAPI, multipart-upload and ASGI-server packages for Stage 7.
 
 ## Project context/specification (`docs/`)

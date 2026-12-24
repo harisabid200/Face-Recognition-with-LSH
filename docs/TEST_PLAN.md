@@ -2,6 +2,13 @@
 
 Tests are written before/alongside implementation. Use small deterministic fixtures for unit tests. Never present toy fixture results as dataset measurements. Any behavior marked OPEN must be specified before a test can assert it.
 
+## Portable Windows startup follow-on
+
+- **START-01:** `start.cmd --check` delegates to `python.project doctor`, returning success only when configured assets are ready; no download/install occurs.
+- **START-02:** Invoke the absolute launcher path from another working directory; repo-relative Python/config are found and pushd/popd preserve the caller's directory.
+- **START-03:** Invalid launcher arguments return 2 with usage; a copied launcher without local Python returns 1 with setup guidance.
+- **START-04:** Check README relative links and benchmark rows against tracked artifacts. Run existing `tests.test_project_setup` for config, launch arguments and bundle reuse. Do not count the full suite as rerun for this documentation/wrapper change.
+
 ## Stage 0 — actual CelebA archive and identity-label audit
 
 | ID | Test | Expected |

@@ -26,6 +26,8 @@ Edit `project.local.json` if you already have assets elsewhere. Relative paths r
 .\.venv\Scripts\python.exe -m python.project run
 ```
 
+After setup, the shorter command is `.\start.cmd`; `.\start.cmd --check` runs the same readiness check as `doctor`. The script locates the repository's `.venv` and config regardless of the terminal's current directory, preserves the current directory, and returns the delegated command's exit code. Missing environment/configuration produces setup instructions; it installs/downloads nothing. The shortcut works from PowerShell or Command Prompt without changing PowerShell execution policy.
+
 Open `http://127.0.0.1:8000/` for photos or `/docs` for Swagger. Ctrl+C shuts down the server/worker. For another config use `python -m python.project --config path/to/config.json run`. Initialization refuses to overwrite an existing local config. The original detailed `python.run_api` CLI remains available.
 
 `doctor` checks dependencies, models, existing saved vectors, photo paths and build tools; it installs nothing. `build` uses the existing MinGW Makefile. `prepare` validates/reuses an existing bundle without gallery inference; if absent it runs the unchanged frozen CelebA embedding pipeline, verifying official model hashes. A new bundle is written only under repo-local `local_assets/derived/<run_id>`; an existing bundle can be configured elsewhere. Preparation needs all 10,000 selected source photos, including images later rejected by preprocessing. Accepted-only/quarantined setups can reuse a complete bundle but cannot regenerate it without restoring access to those selected inputs. New preparation may take over an hour on this project's machine.
