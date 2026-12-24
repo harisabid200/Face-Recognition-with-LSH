@@ -155,6 +155,14 @@
 - `docs/STAGE8_GATE.md` — reduced dataset results, acceptance status, raw checksum and reproduction commands.
 - `results/stage8_reduced_verified_v1/` — final manifest, five sidecars, summary JSON/CSV, two SVG charts and interpretation; large `raw.jsonl` is retained locally and excluded from Git.
 
+## Portable setup (D-125)
+
+- `project.example.json` — versioned relative-path example; `project.local.json` is private and ignored.
+- `python/project_config.py`, `python/project.py` — strict local configuration, setup checks, build/prepare and one-command loopback launcher.
+- `python/kaggle_dataset.py` — explicit authenticated Kaggle acquisition or local-ZIP import, checked extraction and frozen-source validation.
+- `tests/test_project_setup.py`, `tests/test_kaggle_dataset.py` — synthetic portability, no-overwrite, download-failure and archive-boundary tests.
+- `docs/PORTABLE_SETUP.md` — clone prerequisites, Kaggle login/download/import, asset layout, preparation/reuse, launch commands and tested limits.
+
 ## Scoped instructions
 - `templates/AGENTS.md` — custom DSA code rules.
 - `cpp/AGENTS.md` — standalone C++ engine and IPC responsibilities.

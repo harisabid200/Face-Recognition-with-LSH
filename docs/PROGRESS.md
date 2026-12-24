@@ -2,6 +2,18 @@
 
 ## Current status
 
+### 2026-12-24 — Kaggle acquisition and portable launch completion (D-125)
+
+Implemented explicit `python.project download --accept-dataset-terms` through the user's official Kaggle CLI, plus `--archive` for local ZIP import. The helper rejects existing destinations, escaping/absolute/drive/device/link ZIP paths and file overwrites, validates the unchanged frozen CelebA manifest and writes a ZIP/checksum receipt before publishing. Provider failures do not echo possible credentials; staging/archive remain local for recovery. No additional dependency was installed, no source dataset was downloaded and no C++ algorithm changed.
+
+Focused `.venv\Scripts\python.exe -m unittest tests.test_project_setup tests.test_kaggle_dataset -v`: 12 passed, 0 failed/skipped (synthetic local ZIP/mock provider). Initial launcher-only regression passed 222/231, skipped 9, failed 0. Real `python.project doctor` reports ready-to-run using all existing accepted photos and saved bundle; the ignored local config was created with the existing dataset path. A real-asset launcher smoke passed with only `uvicorn.run` mocked: approved models/catalog loaded, persistent worker started and closed, loopback delegation verified. Live Kaggle account/network acquisition remains untested because CLI/login are unavailable; a fresh Windows clone still needs approved packages, compiler/models and one-time asset preparation as documented in PORTABLE_SETUP.md.
+
+Final `.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q`: 238 run, 229 passed, 9 opt-in skipped, 0 failures. Real `python.project prepare` verified/reused the existing bundle without inference; `python.project build` exited 0 with the current worker up-to-date. `git diff --check` and ignore checks passed. Source/version integrity limit: the downloader checks the frozen partition/selection/layout and records the actual ZIP hash; an unavailable original whole-archive hash means original JPEG byte identity is not asserted. Only code/config/docs are committed; local assets, credentials and personal config remain ignored.
+
+### 2026-12-24 — Portable configuration and launcher (D-125)
+
+Added repo-relative `project.example.json`, ignored `project.local.json`, strict config loading and `python.project init/doctor/build/prepare/run`. Existing detailed API CLI remains intact. Preparation accepts a configured model directory and reuses validated saved bundles; runtime remains loopback and no asset installation/download is implicit. `tests.test_project_setup` passed 5/5 synthetic tests covering relative paths outside the repo/CWD, overwrite prevention, invalid/secret config keys, launch arguments and no-inference reuse. Kaggle acquisition is the next bounded portability task; live download is not yet tested. No packages/assets were installed/downloaded.
+
 ### 2026-12-24 — DSA presentation study notes
 
 User requested explanations of all underlying DSA concepts and actual C++ code, with Python covered at responsibility level. Added `DSA_STUDY_NOTES.md` and `DSA_VIVA_QUICK_SHEET.md`: embeddings/cosine, custom array lifetime/growth/copy/move, LSH signs/packing/K/L, chained hash collisions, epoch deduplication, Max Heap, exact search, Union-Find/pair bitmap/grouping, worker protocol, numerical/error policies, complexities, measured metrics, practice answers and viva script. Read actual implementation to verify each explanation; simplified excerpts are labeled. No engine/API behavior, dependencies, dataset or approved decisions changed. Documentation validation covers local links, elementary worked arithmetic and `git diff --check`; no software regression rerun is needed for these notes.

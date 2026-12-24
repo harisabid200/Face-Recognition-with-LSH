@@ -1,5 +1,7 @@
 # Scalable Face Recognition Using Smart Hashing
 
+**Portable setup:** See [PORTABLE_SETUP.md](docs/PORTABLE_SETUP.md). Run `python -m python.project init`, edit ignored `project.local.json` only if your paths differ, then use `doctor`, `build`, `prepare`, and `run`. The example config contains no machine-specific paths. The optional `download --accept-dataset-terms` command obtains the selected dataset through your authenticated Kaggle CLI, or accepts an existing source ZIP with `--archive`. Assets and credentials stay local; no package/model/data download occurs at application startup. The current worker supports Windows/MinGW; other operating systems are not claimed.
+
 For the DSA presentation, start with [the complete implementation study notes](docs/DSA_STUDY_NOTES.md) and [the viva quick sheet](docs/DSA_VIVA_QUICK_SHEET.md). They explain the C++ code and give worked exercises; Python is covered as the supporting image/interface layer.
 
 ## Final delivery status (2026-12-24)

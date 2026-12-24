@@ -1,5 +1,7 @@
 # Local demonstration guide
 
+**Portable alternative (D-125):** Follow [PORTABLE_SETUP.md](PORTABLE_SETUP.md) for a fresh clone. With `project.local.json` configured and `doctor` reporting ready, start using `.\.venv\Scripts\python.exe -m python.project run`. This uses config-relative paths; the older machine-specific command below remains an explicit example for the original project computer.
+
 Run from PowerShell on the project computer. The saved gallery, accepted photos, models, Python environment and compiled worker must be present. Starting the application reuses gallery vectors from `local_assets/derived/celeba_d037_dlib2001_v1`; it generates a fresh embedding only for an uploaded query.
 
 ## Start the photo interface

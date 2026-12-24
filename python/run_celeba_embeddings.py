@@ -30,13 +30,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build the approved local Stage 4 CelebA embedding run")
     parser.add_argument("--dataset-root", required=True, type=Path)
     parser.add_argument("--run-id", required=True)
+    parser.add_argument("--model-dir", type=Path,
+                        default=Path(__file__).resolve().parents[1] / "local_assets" / "models")
     args = parser.parse_args()
 
     import dlib
 
     if dlib.__version__ != "20.0.1":
         raise RuntimeError("dlib version differs from the approved 20.0.1 source build")
-    model_root = Path(__file__).resolve().parents[1] / "local_assets" / "models"
+    model_root = args.model_dir.resolve()
     observed = {name: _sha256_file(model_root / name) for name in _MODEL_HASHES}
     if observed != _MODEL_HASHES:
         raise RuntimeError("official model weight SHA-256 differs from D-079")

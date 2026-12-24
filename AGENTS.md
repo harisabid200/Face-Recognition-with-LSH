@@ -2,6 +2,8 @@
 
 ## Mission
 
+**Follow-on portability authorization (D-125):** The user approved portable configuration/setup/launch and direct acquisition of the existing selected dataset from Kaggle. Use `project.example.json` and ignored `project.local.json`; keep credentials/assets local. Download/import is explicit and validates the frozen source; no dataset substitution, algorithm change, package installation or asset fetch at app startup is implied. The current worker remains Windows/MinGW. Preserve existing detailed CLI and user files.
+
 **Current authorization (D-123/D-124, 2026-12-24):** The user approved completing Stages 8 and 9 sequentially without routine task approvals. Final evaluation coverage is three paired K/L settings `(4,1)`, `(8,4)`, `(16,16)`, seed 1, first 100 accepted frozen validation and test queries (six rows), the full accepted gallery, 20 warm-ups and three timed passes. This supersedes earlier instructions requiring the 60-index final sweep and a separate approval before starting Stage 9. Keep original full-grid fixtures as historical tests. All evidence, dependency, identity-label and scope boundaries still apply; blocked identity criteria must remain explicit.
 
 Build only the DSA course project defined in `docs/PROJECT_CONTEXT.md`, `docs/SCOPE.md`, `docs/REQUIREMENTS.md` and accepted decisions in `docs/DECISIONS.md`:

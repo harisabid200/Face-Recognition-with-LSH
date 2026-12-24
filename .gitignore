@@ -41,4 +41,10 @@ __pycache__/
 *.pyc
 /local_assets/
 /.venv/
+/project.local.json
+**/kaggle.json
+/.kaggle/
+/.env
+/access_token
+/access_token_cache.json
 /results/stage8_reduced_verified_v1/raw.jsonl
