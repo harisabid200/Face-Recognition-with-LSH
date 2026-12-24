@@ -448,6 +448,8 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 
 ## O. FastAPI / Swagger / end-to-end
 
+**EVAL-37 reduced final evidence (D-123):** Verify three paired configurations and exactly 100 accepted queries per split, full gallery, seed 1, 20 warm-ups, three passes, two reused exact baselines and separate census. Recompute six rows from raw JSONL and matched sidecars, reject corruption/schedule drift/overwrites, regenerate summary CSV/JSON and labeled SVGs. Synthetic cases are in `tests/test_reduced_benchmark.py`; real evidence belongs in `docs/STAGE8_GATE.md`.
+
 | ID | Test | Expected |
 |---|---|---|
 | API-05 | `/docs` HTML, local JS/CSS and real browser upload with external page requests blocked | Swagger UI exposes approved endpoints and schemas, uses only pinned loopback assets with a `data:` favicon, and can upload/inspect a response without remote asset requests. ReDoc's CDN route is disabled. |

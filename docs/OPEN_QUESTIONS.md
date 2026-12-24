@@ -4,6 +4,8 @@
 
 **2026-12-24 resolved coverage/authorization:** D-123 approves six final result rows: (4,1), (8,4), (16,16), seed 1, first 100 accepted queries per split, full gallery and unchanged warm-up/three-repeat/raw-evidence rules. The 60-index execution is superseded. D-124 approves remaining Stage 8 and Stage 9 tasks sequentially. No further routine stage-entry approval is needed. Verified identity labels, validated rejection/identification and numeric grouping tau remain unresolved; report these as blocked. A measured runtime default is not implicitly selected.
 
+EVAL-37 reduced tooling passes synthetic evidence/replay tests. A fresh raw-backed dataset run will replace aggregate-only samples; the original 60-index planner/auditor remains historical tooling and is not used to certify the D-123 run.
+
 ## Git setup (resolved branch choice)
 
 The user supplied `https://github.com/harisabid200/Face-Recognition-with-LSH` and requested initialization plus a push after each completed task. `git ls-remote --symref ... HEAD` returned no refs. The user requested standard practice, so `main` is selected and recorded as D-025. No force-push or data/model asset upload is authorized.
