@@ -267,6 +267,10 @@ Stage 3 Task 5 collector cases:
 | EVAL-34 | Synthetic 62-step runner orchestration | A fake client executes exact validation/test once each, then 60 ascending K/L/seed indexes; each index serves validation then test with one fresh sidecar, `min(20,q)` warm-ups, three timed passes and one untimed census per accepted query; sidecar joins and all raw rows/manifest entries are complete. |
 | EVAL-35 | Runner failure/tamper abort and no overwrite | Injected worker/search failure, tampered sidecar and existing manifest/raw target abort without retry, retain completed rows/sidecars, record failed step/failure, and refuse output conflicts. |
 | EVAL-36 | Raw-record deterministic recomputation | Saved synthetic observations/census recompute neighbour metrics, three-repeat medians/p95, speedup and all 60 validation seed rows feeding the 20-setting Pareto frontier without Person IDs. |
+| EVAL-37 | Strict real-run raw artifact audit | Read-only streaming audit verifies manifest status/order/counts/hashes, 62 sidecars, request/scratch joins, census uniqueness/counts, repeated-result consistency and neighbour recomputation; corrupt/missing/extra/order/tamper cases fail. |
+| EVAL-38 | Streaming summary tables | Synthetic D-122 run summary uses streaming `iter_census` without loading census; recomputes 120 seed rows, 40 setting rows, 2 exact rows, 20 validation frontier rows and blocked fields; malformed census variants fail. |
+| EVAL-39 | SVG dataset charts | Six deterministic stdlib SVG charts contain axes/units, all K/L labels, exact baseline reference, seed variation, run/split/environment captions, validation frontier versus assessment-only wording and blocked zero-data panel. |
+| EVAL-40 | Interpretation and blocked grouping report | Generated interpretation matches measured bundle values, reports speedup<1 cases and no universal-best claim; D-119 blocked grouping report contains null component/truth metrics and no inferred labels. |
 
 ## K. Python/C++ IPC and API (D-039/D-040 framing and lifecycle approved)
 
