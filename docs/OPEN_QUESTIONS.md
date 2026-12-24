@@ -1,5 +1,7 @@
 # Open Questions — Resolve at the Relevant Stage
 
+**DSA study support (2026-12-24):** Full implementation-focused learning notes and a viva quick sheet are delivered in `DSA_STUDY_NOTES.md` and `DSA_VIVA_QUICK_SHEET.md`. No new technical decision is needed for this explanatory documentation. Identity/tau and final user acceptance limitations remain unchanged.
+
 **Final delivery status (2026-12-24):** Approved Stage 8 reduced retrieval and Stage 9 delivery work is complete as scoped in the stage gates. Remaining external blockers are verified identity annotations/calibration and explicit dataset grouping tau. Original full-preprocessing regeneration requires selected rejected images in their original paths or an approved restored view from quarantine; final accepted-photo inventory (9,688) and runtime tests pass. No runtime-default preference was implicitly approved. Institutional submission policy and final user acceptance remain with the user. Older open-task descriptions below are historical and do not reopen completed work.
 
 **Rule:** Ask only questions that block the current stage. Do not dump every future question at once. All unresolved choices require explicit confirmation.

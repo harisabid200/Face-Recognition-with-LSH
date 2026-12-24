@@ -1,5 +1,7 @@
 # Scalable Face Recognition Using Smart Hashing
 
+For the DSA presentation, start with [the complete implementation study notes](docs/DSA_STUDY_NOTES.md) and [the viva quick sheet](docs/DSA_VIVA_QUICK_SHEET.md). They explain the C++ code and give worked exercises; Python is covered as the supporting image/interface layer.
+
 ## Final delivery status (2026-12-24)
 
 The user-approved reduced Stage 8 evaluation is complete: full 7,750-photo gallery, three paired K/L settings, seed 1 and 100 frozen queries per validation/test split. Raw evidence, measured tables/charts and limitations are recorded in [STAGE8_GATE.md](docs/STAGE8_GATE.md). Final regression/delivery evidence is in [STAGE9_GATE.md](docs/STAGE9_GATE.md); [FINAL_REPORT.md](docs/FINAL_REPORT.md) explains architecture, algorithms and remaining identity-label blockers. Start the visual photo interface using [DEMO_GUIDE.md](docs/DEMO_GUIDE.md).

@@ -142,6 +142,9 @@
 
 ## Final reduced evaluation (D-123)
 
+- `docs/DSA_STUDY_NOTES.md` — full C++ concept/code walkthrough, brief Python map, complexities, exercises and viva explanations.
+- `docs/DSA_VIVA_QUICK_SHEET.md` — concise revision sheet for the implemented engine and measured reduced experiment.
+
 - `docs/FINAL_REPORT.md`, `docs/DEMO_GUIDE.md` — final architecture/DSA/limitations/AI declaration and local photo demo commands.
 - `docs/WORKED_EXAMPLE.md` — hand-checkable synthetic signatures, candidate deduplication, cosine/heap order and predicted group example.
 - `docs/STAGE9_GATE.md` — final build, regression, real browser/API evidence, acceptance and known blockers.
