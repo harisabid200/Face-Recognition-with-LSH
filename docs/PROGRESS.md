@@ -2,6 +2,8 @@
 
 ## Current status
 
+**2026-12-24 current authorization:** D-123 replaces final full-grid execution with six rows (three paired configurations, seed 1, first 100 accepted queries per split, full gallery, 20 warm-ups, three repeats). D-124 authorizes finishing Stage 8 followed by Stage 9 without routine task approval. A fresh reduced run will preserve raw evidence missing from the previous aggregate-only sample. Earlier entries below are historical. Identity metrics and validated identification remain blocked without labels; dataset grouping remains blocked without explicit tau.
+
 **Stage 0 PASS; Stage 1 PASS; Stage 2 PASS; Stage 3 PASS; Stage 4 IN PROGRESS for identity criteria; Stage 5 PASS under D-100; Stage 6 label-independent path PASS; Stage 7 label-independent path PASS under D-110/D-114; Stage 8 IN PROGRESS, Tasks 1–15 PASS plus Task 16 pre-run hardening and synthetic summary/chart/audit/report modules under D-116/D-117/D-118/D-120/D-121/D-122.** The local `/`, `/health`, `/search`, `/photos/{face_id}` and fully local `/docs` work over the saved C++ worker. D-114's root page displays actual returned photos. The Stage 4 bundle persists 9,688 accepted vectors in ignored local files. The full 60-index dataset sweep was started as `stage8_celeba_60index_9a0498d` and interrupted for time after partial completion; its partial output is preserved locally and is not a Stage 8 result. No final K/L benchmark, Person ID or identity-based result is claimed. D-117 authorizes the remaining routine Stage 8 tasks sequentially; unresolved technical decisions and the Stage 8 gate remain separate.
 
 ### 2026-12-24 — Stage 8 pre-run hardening, partial sweep and demo sample

@@ -265,6 +265,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 **Goal:** Produce the mandatory evidence, not merely a demo.
 
+**Current override (D-123/D-124):** Final coverage is the user-approved six-row experiment: three paired K/L settings, seed 1, first 100 accepted queries per split, full gallery, 20 warm-ups and three repeats with preserved raw evidence. Historical 60-index task descriptions below do not require a new full sweep. The user approved completing Stage 8 then Stage 9 sequentially; review the Stage 8 report before Stage 9 and retain explicit identity/tau blockers.
+
 **Entry and task method:** D-115 records the user's approval to enter Stage 8 after the Stage 7 label-independent gate. D-116 approved Task 1, the D-045/EVAL-29 optimized-build/full-gallery/K=16,L=16 preflight, which **passed** as recorded in `docs/STAGE8_PREFLIGHT.md`. D-117 then authorized the remaining Stage 8 routine tasks sequentially without returning for each approval. Keep each task bounded, tested, documented, committed and pushed; unsettled decisions remain separate and the Stage 8 gate still requires approval before Stage 9.
 
 **Task 2 outcome:** `evaluation/benchmark_grid.json` fixes D-042's K/L/seed/r values and D-044's split order in one configuration file. `evaluation/benchmark_plan.py` strictly validates that file and returns two exact-baseline steps followed by 60 distinct index steps in ascending K, L, seed order, each serving validation then final test before release. Synthetic tests pass; this is a schedule only, with no index build, query, timing, metric or Stage 8 acceptance claim yet.

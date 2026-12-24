@@ -1,5 +1,7 @@
 # Required K/L Trade-off Evaluation Plan
 
+**Current final coverage (D-123, 2026-12-24):** The user replaced final 60-index execution with paired configurations `(4,1),(8,4),(16,16)`, seed 1, first 100 accepted queries per frozen validation/test split, full accepted gallery, r=5, 20 warm-ups and three timed passes: six rows. Retain exact reuse, separate untimed census, raw records, storage and C++ timing boundaries. Older full-grid specifications below remain historical tests, not a remaining execution requirement. Compare only the three measured settings; no seed variation or independent K-versus-L effect can be established. D-124 authorizes Stage 8 closeout followed by Stage 9 with identity blockers reported.
+
 **Status: CORE REQUIREMENT.** The supplied problem statement explicitly requires analysis of speed against recall as the number of tables and bits changes, compared with exact search. Do not omit this stage.
 
 ## 1. Research questions

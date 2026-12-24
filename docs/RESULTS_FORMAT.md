@@ -1,5 +1,7 @@
 # Experiment Result Artifacts and Display
 
+**D-123 current final coverage:** Six rows from three paired configurations `(4,1),(8,4),(16,16)`, seed 1, 100 accepted frozen queries per split, full gallery, 20 warm-ups and three repeats supersede the historical full-grid/three-seed output requirements below. Preserve query-level evidence, census, sidecars, provenance, audited summaries and charts; report limited coverage explicitly. No three-seed frontier is claimed.
+
 **Mandatory:** K/L speed-recall analysis against exact search. Query embeddings are precomputed, as confirmed by the user.
 
 ## Required logical outputs
