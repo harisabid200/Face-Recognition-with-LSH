@@ -284,9 +284,16 @@ def encode_observations(rows) -> bytes:
 
 
 def _parse_uint(token, name):
-    if not token or not token.isascii() or not token.isdecimal() or token != str(int(token)):
+    if (not token or len(token) > 20 or not token.isascii() or
+            not token.isdecimal()):
         raise RecordError(f"noncanonical unsigned field: {name}")
-    return _uint(int(token), name)
+    try:
+        value = int(token)
+    except ValueError as error:
+        raise RecordError(f"noncanonical unsigned field: {name}") from error
+    if token != str(value):
+        raise RecordError(f"noncanonical unsigned field: {name}")
+    return _uint(value, name)
 
 
 def _parse_optional_uint(token, name):
@@ -394,6 +401,29 @@ def encode_census(rows) -> bytes:
     return ("\n".join(lines) + "\n").encode("ascii")
 
 
+def _decode_census_fields(fields):
+    if len(fields) != len(CENSUS_COLUMNS):
+        raise RecordError("census field count differs")
+    value = dict(zip(CENSUS_COLUMNS, fields))
+    count = _parse_uint(value["candidate_count"], "candidate_count")
+    row = CensusObservation(
+        run_id=value["run_id"], request_id=_parse_uint(value["request_id"], "request_id"),
+        query_id=value["query_id"], split=value["split"],
+        k=_parse_uint(value["k"], "k"), l=_parse_uint(value["l"], "l"),
+        distribution=value["distribution"], seed=_parse_uint(value["seed"], "seed"),
+        candidate_count=count,
+        cosine_comparisons=_parse_uint(value["cosine_comparisons"],
+                                       "cosine_comparisons"),
+        algorithm_ns=_parse_uint(value["algorithm_ns"], "algorithm_ns"),
+        peak_query_scratch_bytes=_parse_uint(value["peak_query_scratch_bytes"],
+                                             "peak_query_scratch_bytes"),
+        candidate_face_ids=_parse_face_list(value["candidate_face_ids"],
+                                            "candidate_face_ids", count),
+    )
+    _check_census(row)
+    return row
+
+
 def decode_census(data: bytes) -> tuple[CensusObservation, ...]:
     lines = _lines(data)
     if lines[0] != CENSUS_COLUMNS:
@@ -401,31 +431,48 @@ def decode_census(data: bytes) -> tuple[CensusObservation, ...]:
     rows = []
     seen = set()
     for fields in lines[1:]:
-        if len(fields) != len(CENSUS_COLUMNS):
-            raise RecordError("census field count differs")
-        value = dict(zip(CENSUS_COLUMNS, fields))
-        count = _parse_uint(value["candidate_count"], "candidate_count")
-        row = CensusObservation(
-            run_id=value["run_id"], request_id=_parse_uint(value["request_id"], "request_id"),
-            query_id=value["query_id"], split=value["split"],
-            k=_parse_uint(value["k"], "k"), l=_parse_uint(value["l"], "l"),
-            distribution=value["distribution"], seed=_parse_uint(value["seed"], "seed"),
-            candidate_count=count,
-            cosine_comparisons=_parse_uint(value["cosine_comparisons"],
-                                           "cosine_comparisons"),
-            algorithm_ns=_parse_uint(value["algorithm_ns"], "algorithm_ns"),
-            peak_query_scratch_bytes=_parse_uint(value["peak_query_scratch_bytes"],
-                                                 "peak_query_scratch_bytes"),
-            candidate_face_ids=_parse_face_list(value["candidate_face_ids"],
-                                                "candidate_face_ids", count),
-        )
-        _check_census(row)
+        row = _decode_census_fields(fields)
         key = (row.run_id, row.query_id, row.split, row.k, row.l, row.seed)
         if key in seen:
             raise RecordError("duplicate census key")
         seen.add(key)
         rows.append(row)
     return tuple(rows)
+
+
+def iter_census(path: Path, *, expected_sha256=None):
+    """Yield validated census rows one line at a time without loading the file."""
+    if expected_sha256 is not None and (
+            type(expected_sha256) is not str or not _FACE.fullmatch(expected_sha256)):
+        raise RecordError("invalid expected census SHA-256")
+    seen = set()
+    digest = hashlib.sha256()
+    try:
+        with Path(path).open("rb") as handle:
+            header = handle.readline()
+            digest.update(header)
+            if (not header.endswith(b"\n") or b"\r" in header or
+                    any(byte < 32 or byte > 126 for byte in header[:-1])):
+                raise RecordError("census file must use complete ASCII/LF bytes")
+            if header[:-1].decode("ascii").split(",") != list(CENSUS_COLUMNS):
+                raise RecordError("census header differs")
+            for raw in handle:
+                digest.update(raw)
+                if (not raw.endswith(b"\n") or b"\r" in raw or
+                        not raw or
+                        any(byte < 32 or byte > 126 for byte in raw[:-1])):
+                    raise RecordError("census file must use complete ASCII/LF bytes")
+                fields = raw[:-1].decode("ascii").split(",")
+                row = _decode_census_fields(fields)
+                key = (row.run_id, row.query_id, row.split, row.k, row.l, row.seed)
+                if key in seen:
+                    raise RecordError("duplicate census key")
+                seen.add(key)
+                yield row
+    except OSError as error:
+        raise RecordError("cannot read census CSV") from error
+    if expected_sha256 is not None and digest.hexdigest() != expected_sha256:
+        raise RecordError("census SHA-256 differs from manifest")
 
 
 def _observation_key(row):
