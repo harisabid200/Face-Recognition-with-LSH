@@ -1,5 +1,7 @@
 # Codex High-Level Handoff
 
+**Current delivery handoff (2026-12-24):** D-123 replaces final 60-index execution with three paired K/L settings, seed 1, first 100 accepted queries per split and full accepted gallery, with all raw/timing rules preserved. The audited final run is `results/stage8_reduced_verified_v1`; Stage 8 review is in `docs/STAGE8_GATE.md`. D-124 authorizes Stage 9 completion in sequence. Use `docs/STAGE9_GATE.md`, `docs/FINAL_REPORT.md` and `docs/DEMO_GUIDE.md` for final evidence and demo. Identity-dependent criteria remain blocked without verified labels and explicit tau. Historical handoff instructions below do not reopen completed stages or override D-123/D-124. Preserve the user's unrelated uncommitted `docs/RUN_LOCAL_SEARCH.md` edit.
+
 ## Stage 0 audit instructions (completed and approved)
 
 Stage 0 evidence is in `docs/PROGRESS.md` and `docs/DATASET_VALIDATION.md`. Stages 0, 1, 2 and 3 have passed; Stage 4 is in progress under D-071. The audit instructions below are historical and retained for traceability. Current task rules and remaining blockers are in root `AGENTS.md`, `docs/STAGES.md` and `docs/OPEN_QUESTIONS.md`; Stage 5 requires its separate gate.

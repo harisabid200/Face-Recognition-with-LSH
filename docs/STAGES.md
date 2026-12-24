@@ -310,6 +310,8 @@ No STL container/algorithm may substitute for these structures. Wider standard-l
 
 ## Stage 9 — end-to-end regression and final delivery
 
+**Final outcome (2026-12-24):** `STAGE9_GATE.md` records passed approved retrieval/delivery checks, real Chrome Swagger/visual uploads, runtime persistence, report/demo/complexity/traceability and the preserved historical quarantine-path test failure. Identity/tau-dependent outcomes remain blocked. No further implementation task remains within the approved Stage 8/9 scope; final user acceptance is pending.
+
 **Current entry (D-124):** The D-123 reduced Stage 8 gate is documented in `STAGE8_GATE.md`, with retrieval criteria passed and identity/tau criteria explicitly blocked. The user approved completing Stage 9 in sequence; no routine entry approval is pending. Regression, real upload/browser checks and final documentation are the remaining work.
 
 **Goal:** Validate the local user journey and prepare final course deliverables.

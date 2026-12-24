@@ -142,6 +142,12 @@
 
 ## Final reduced evaluation (D-123)
 
+- `docs/FINAL_REPORT.md`, `docs/DEMO_GUIDE.md` — final architecture/DSA/limitations/AI declaration and local photo demo commands.
+- `docs/WORKED_EXAMPLE.md` — hand-checkable synthetic signatures, candidate deduplication, cosine/heap order and predicted group example.
+- `docs/STAGE9_GATE.md` — final build, regression, real browser/API evidence, acceptance and known blockers.
+- `tests/test_final_assets.py` — opt-in accepted-photo inventory after the approved quarantine.
+- `tests/browser/` — preserved optional local Swagger and visual Chrome smoke checks, with usage notes.
+
 - `evaluation/reduced_benchmark.py`, `tests/test_reduced_benchmark.py` — final six-row evidence runner, raw audit, regeneration and synthetic checks.
 - `docs/STAGE8_GATE.md` — reduced dataset results, acceptance status, raw checksum and reproduction commands.
 - `results/stage8_reduced_verified_v1/` — final manifest, five sidecars, summary JSON/CSV, two SVG charts and interpretation; large `raw.jsonl` is retained locally and excluded from Git.

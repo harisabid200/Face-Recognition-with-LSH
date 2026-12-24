@@ -448,6 +448,8 @@ A relevant failed test blocks the stage. A skipped test is not a pass. Every man
 
 ## O. FastAPI / Swagger / end-to-end
 
+**FINAL-01 accepted-photo integrity:** `tests/test_final_assets.py`, enabled by `RUN_FINAL_ASSET_TESTS=1` and `CELEBA_DATASET_ROOT`, strictly reads saved artifacts and checks all 9,688 accepted image references exist inside the configured root with disjoint Face IDs and exact accepted split counts. It does not require quarantined rejected images or replace the historical original-layout inventory check. Final browser checks are preserved in `tests/browser/`; commands/results/skips and the historical quarantine-path failure are recorded in `STAGE9_GATE.md`.
+
 **EVAL-37 reduced final evidence (D-123):** Verify three paired configurations and exactly 100 accepted queries per split, full gallery, seed 1, 20 warm-ups, three passes, two reused exact baselines and separate census. Recompute six rows from raw JSONL and matched sidecars, reject corruption/schedule drift/overwrites, regenerate summary CSV/JSON and labeled SVGs. Synthetic cases are in `tests/test_reduced_benchmark.py`; real evidence belongs in `docs/STAGE8_GATE.md`.
 
 | ID | Test | Expected |

@@ -1,5 +1,11 @@
 # Scalable Face Recognition Using Smart Hashing
 
+## Final delivery status (2026-12-24)
+
+The user-approved reduced Stage 8 evaluation is complete: full 7,750-photo gallery, three paired K/L settings, seed 1 and 100 frozen queries per validation/test split. Raw evidence, measured tables/charts and limitations are recorded in [STAGE8_GATE.md](docs/STAGE8_GATE.md). Final regression/delivery evidence is in [STAGE9_GATE.md](docs/STAGE9_GATE.md); [FINAL_REPORT.md](docs/FINAL_REPORT.md) explains architecture, algorithms and remaining identity-label blockers. Start the visual photo interface using [DEMO_GUIDE.md](docs/DEMO_GUIDE.md).
+
+Current behavior is unverified neighbour retrieval with closest photo display. Verified person identification, calibrated unknown-person rejection and dataset-backed group quality remain blocked without labels; no dataset grouping threshold was invented. The original full-grid benchmark descriptions below are historical, superseded for final delivery by D-123. Earlier progress text below is retained as project history.
+
 This repository contains the project specifications, four custom C++ DSA structures, a standalone C++ gallery/search engine, the approved Python embedding pipeline and a local FastAPI interface with Swagger plus a visual photo search page. The label-independent Stage 4 run persisted 9,688 accepted 128-D vectors. Stage 5 Python/C++ integration, the Stage 6 label-independent service path and the Stage 7 label-independent API path passed their gates. Stage 8's optimized worker/full-gallery preflight passed; the K/L benchmark has not run.
 
 ## Current entry point

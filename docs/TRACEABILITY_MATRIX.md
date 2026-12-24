@@ -1,5 +1,7 @@
 # Requirements, Non-functional Requirements and Slide Traceability
 
+**Final review (2026-12-24, D-123/D-124):** Final evaluation coverage is the approved six-row reduced experiment, not the historical 60-index plan referenced below. EVAL-37 and `STAGE8_GATE.md` provide measured evidence. `STAGE9_GATE.md` reviews implemented FR/NFR/Phase 2 coverage, real Swagger/visual upload and explicit blockers; `FINAL_REPORT.md`, `WORKED_EXAMPLE.md`, `DEMO_GUIDE.md` provide final report/demo materials. FINAL-01 verifies accepted photographs after quarantine. Identity criteria remain blocked rather than marked passed. Original full-grid synthetic fixtures remain historical tests.
+
 Every requirement must map to at least one test or review acceptance item. A missing test is a documentation defect and blocks final delivery.
 
 ## Functional requirements -> tests

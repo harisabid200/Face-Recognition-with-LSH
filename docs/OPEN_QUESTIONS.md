@@ -1,5 +1,7 @@
 # Open Questions — Resolve at the Relevant Stage
 
+**Final delivery status (2026-12-24):** Approved Stage 8 reduced retrieval and Stage 9 delivery work is complete as scoped in the stage gates. Remaining external blockers are verified identity annotations/calibration and explicit dataset grouping tau. Original full-preprocessing regeneration requires selected rejected images in their original paths or an approved restored view from quarantine; final accepted-photo inventory (9,688) and runtime tests pass. No runtime-default preference was implicitly approved. Institutional submission policy and final user acceptance remain with the user. Older open-task descriptions below are historical and do not reopen completed work.
+
 **Rule:** Ask only questions that block the current stage. Do not dump every future question at once. All unresolved choices require explicit confirmation.
 
 **2026-12-24 resolved coverage/authorization:** D-123 approves six final result rows: (4,1), (8,4), (16,16), seed 1, first 100 accepted queries per split, full gallery and unchanged warm-up/three-repeat/raw-evidence rules. The 60-index execution is superseded. D-124 approves remaining Stage 8 and Stage 9 tasks sequentially. No further routine stage-entry approval is needed. Verified identity labels, validated rejection/identification and numeric grouping tau remain unresolved; report these as blocked. A measured runtime default is not implicitly selected.

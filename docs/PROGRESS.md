@@ -2,6 +2,8 @@
 
 ## Current status
 
+**Final delivery (2026-12-24): Stage 8 and Stage 9 PASS for the approved reduced label-independent scope, with identity/tau criteria BLOCKED.** See `STAGE8_GATE.md` and `STAGE9_GATE.md` for criterion-level limits. Stage 9 forced current C++ builds; 148 named optimized C++ checks plus smoke/four allocation checks passed. Default Python suite: 226 run, 217 passed, 9 opt-in skipped, 0 failures. Separately: real API 1/1, accepted-photo inventory 1/1, Chrome Swagger upload and visual five-photo rendering passed with zero external requests; pip check passed. An initial broader dataset-root-enabled invocation failed one historical original-layout inventory check because rejected photos were quarantined; the failure and reproduction limit are preserved in STAGE9_GATE.md. No test/data was silently repaired. Final report, demo guide, worked example and optional reproducible browser probes are delivered. Final user acceptance remains pending; no later feature work is started.
+
 **2026-12-24 Stage 8 closeout:** PASS for D-123's reduced retrieval experiment; identity/tau criteria remain BLOCKED as listed in `STAGE8_GATE.md`. Fresh source `4d8c30e` produced all six rows and 3,160 raw records. Both dataset execution and independent replay exited 0 with raw SHA-256 `abe666e7812bc36aaabc0a15f775fc57c1b03c3232a1a6d1d54ce14e98b6ff3c`. Recall reproduced the prior sample; fresh speedups ranged 1.455–2.836. Small manifest/sidecars/tables/SVG/report are preserved under `results/stage8_reduced_verified_v1`; the 145,997,754-byte raw file remains local and is ignored by Git. D-124 now authorizes Stage 9 regression/delivery. Original status paragraphs below are historical.
 
 ### 2026-12-24 — Reduced evaluation evidence tooling
