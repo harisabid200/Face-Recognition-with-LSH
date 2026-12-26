@@ -2,6 +2,8 @@
 
 Status: **PASS for the approved label-independent FaceNet activation**. Original-model CPU inference, full frozen-slice preparation, persisted-bundle reuse and real loopback HTTP/API/photo tests passed. Identity confidence/group quality remain outside this pass and blocked without the previously required truth/tau.
 
+**Subsequent retrieval issue (2026-12-26):** Functional activation did not establish adequate LSH retrieval quality. The user's reported query reproduced 0/5 exact-neighbour retention with demo K4/L1, versus 5/5 with K4/L4 on that one case. See [the audit](QUERY_RETRIEVAL_AUDIT.md). A validated quality-oriented runtime configuration and person-photo acceptance criterion remain unresolved; this activation pass must not be described as verified person recognition.
+
 ## Authorized assets and isolation
 
 The user explicitly approved TensorFlow 2.21.0 CPU, the original FaceNet 20170512-110547 download, separate copies of the selected source photos, gallery preparation and real-image tests on 2026-12-26. No alternate model or mirror was used.

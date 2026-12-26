@@ -18,6 +18,8 @@ The application runs locally. Uploaded query images are processed on your machin
 
 **Optional FaceNet extension:** [Native-128 FaceNet setup](docs/FACENET_SETUP.md) describes configuration-selected FaceNet with separate persisted vectors. The original graph and separate 7,750-photo gallery passed real CPU/HTTP search tests. After setup, run `.\start-facenet.cmd`; use one backend at a time on port 8000. [Activation evidence](docs/FACENET_ACTIVATION.md) records the hashes and environment isolation. Dlib remains the working default. No 512-D model or dimension reduction is used.
 
+**Known retrieval issue:** The demo K4/L1 setting missed all five FaceNet exact neighbours for a reported query. [The reproduced audit](docs/QUERY_RETRIEVAL_AUDIT.md) records the failure and table-count probes. Runtime/HTTP test success does not establish matching quality. Use EXACT to inspect full-gallery embedding neighbours while a quality-oriented LSH default awaits validation; person identities remain unverified.
+
 ## Start the application
 
 **Already configured?** Open PowerShell in the repository and run:

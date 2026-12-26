@@ -9,6 +9,7 @@
 - `project.facenet.example.json` — version-2 optional native-128 FaceNet configuration with a separate artifact directory.
 - `docs/FACENET_SETUP.md` — FaceNet setup, pinned provenance, isolated environment and native-128 startup instructions.
 - `docs/FACENET_ACTIVATION.md` — approved original-model acquisition, graph/native-128 evidence, isolated runtime and activation tests.
+- `docs/QUERY_RETRIEVAL_AUDIT.md` — actual reported-query exact/LSH failure reproduction, vector checks, table-count probes and unresolved recognition-quality boundary.
 - `requirements-facenet.txt`, `requirements-facenet-lock.txt` — optional direct dependencies and tested Windows/Python 3.13 environment snapshot.
 - `start-facenet.cmd` — explicit isolated-environment/config launcher; `--check` verifies readiness.
 - `python/embedding_backends.py`, `python/embedding_profile.py`, `python/facenet_embedding.py` — backend construction, versioned model compatibility and optional native-128 adapter.
