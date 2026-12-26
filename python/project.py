@@ -1,7 +1,6 @@
 """Local setup checks and one-command launch; installs/downloads nothing implicitly."""
 
 import argparse
-import hashlib
 from importlib import metadata
 import json
 import os
@@ -11,26 +10,28 @@ import subprocess
 import sys
 
 from .project_config import ROOT, ConfigError, initialize, load_config, kaggle_executable
+from .embedding_backends import FACENET_FILENAME, model_profile
+from .embedding_profile import FACENET_RUNTIME
 
 
-MODEL_HASHES = {
-    "shape_predictor_5_face_landmarks.dat": "c4b1e9804792707d3a405c2c16a80a20269e6675021f64a41d30fffafbc41888",
-    "dlib_face_recognition_resnet_model_v1.dat": "55533b28a95800a551ba546ba62fe69625c7e95a7061c338adffead08719da30",
-}
+def recognition_path(config):
+    filename = (FACENET_FILENAME if config.embedding_backend == "facenet128" else
+                "dlib_face_recognition_resnet_model_v1.dat")
+    return config.model_dir / filename
 
 
-def file_hash(path):
-    digest = hashlib.sha256()
-    with Path(path).open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+def configured_profile(config, *, require_runtime=True):
+    return model_profile(config.embedding_backend,
+                         config.model_dir / "shape_predictor_5_face_landmarks.dat",
+                         recognition_path(config), require_runtime=require_runtime)
 
 
 def check_models(config):
-    return all((config.model_dir / name).is_file() and
-               file_hash(config.model_dir / name) == expected
-               for name, expected in MODEL_HASHES.items())
+    try:
+        configured_profile(config, require_runtime=False)
+        return True
+    except (OSError, ValueError):
+        return False
 
 
 def doctor(config):
@@ -49,14 +50,21 @@ def doctor(config):
             packages[package] = metadata.version(package)
         except metadata.PackageNotFoundError:
             packages[package] = None
+    if config.embedding_backend == "facenet128":
+        try:
+            packages["tensorflow"] = metadata.version("tensorflow")
+        except metadata.PackageNotFoundError:
+            packages["tensorflow"] = None
     checks["python_packages"] = all(packages.values()) and packages["dlib"] == "20.0.1"
+    if config.embedding_backend == "facenet128":
+        checks["python_packages"] = checks["python_packages"] and packages["tensorflow"] == FACENET_RUNTIME
     try:
         audit, parsed = read_artifacts(config.artifact_dir)
         checks["saved_embeddings_verified"] = True
-        checks["saved_model_matches"] = audit["model"] == {
-            "dlib_version": "20.0.1",
-            "landmark_sha256": MODEL_HASHES["shape_predictor_5_face_landmarks.dat"],
-            "recognition_sha256": MODEL_HASHES["dlib_face_recognition_resnet_model_v1.dat"]}
+        try:
+            checks["saved_model_matches"] = audit["model"] == configured_profile(config, require_runtime=False)
+        except (OSError, ValueError):
+            checks["saved_model_matches"] = False
         checks["accepted_photos_present"] = all(
             (config.dataset_root / row["image_ref"]).resolve().is_relative_to(config.dataset_root) and
             (config.dataset_root / row["image_ref"]).is_file()
@@ -70,7 +78,8 @@ def doctor(config):
         counts = {}
     required = ("windows_worker_platform", "worker", "models_verified", "python_packages",
                 "saved_embeddings_verified", "saved_model_matches", "accepted_photos_present")
-    return {"checks": checks, "packages": packages, "accepted_counts": counts,
+    return {"embedding_backend": config.embedding_backend,
+            "checks": checks, "packages": packages, "accepted_counts": counts,
             "ready_to_run": all(checks[name] for name in required),
             "next_steps": "See docs/PORTABLE_SETUP.md for missing prerequisites; doctor never installs anything."}
 
@@ -78,16 +87,20 @@ def doctor(config):
 def prepare(config):
     from .embedding_artifacts import read_artifacts
     if config.artifact_dir.exists():
-        read_artifacts(config.artifact_dir)
+        audit, _ = read_artifacts(config.artifact_dir)
+        if audit["model"] != configured_profile(config, require_runtime=False):
+            raise ConfigError("Saved bundle belongs to a different embedding backend/weights; use a separate run directory.")
         print("Verified existing embedding bundle; no inference repeated.")
         return
     if config.artifact_dir.parent != (ROOT / "local_assets" / "derived").resolve():
         raise ConfigError("New bundles must use local_assets/derived/<run_id>; existing bundles may be elsewhere.")
     if not check_models(config):
-        raise ConfigError("Approved dlib model files are missing or hashes differ; see docs/PORTABLE_SETUP.md.")
+        raise ConfigError("Selected model files/profile are missing or hashes differ; see docs/FACENET_SETUP.md.")
+    configured_profile(config)
     subprocess.run([sys.executable, "-m", "python.run_celeba_embeddings",
                     "--dataset-root", str(config.dataset_root), "--run-id", config.artifact_dir.name,
-                    "--model-dir", str(config.model_dir)], cwd=ROOT, check=True)
+                    "--model-dir", str(config.model_dir),
+                    "--embedding-backend", config.embedding_backend], cwd=ROOT, check=True)
 
 
 def launch(config):
@@ -101,7 +114,8 @@ def launch(config):
     run_api(["--run-dir", str(config.artifact_dir), "--image-root", str(config.dataset_root),
              "--worker", str(config.worker),
              "--landmark-model", str(config.model_dir / "shape_predictor_5_face_landmarks.dat"),
-             "--recognition-model", str(config.model_dir / "dlib_face_recognition_resnet_model_v1.dat"),
+             "--recognition-model", str(recognition_path(config)),
+             "--embedding-backend", config.embedding_backend,
              "--query-temp-dir", str(config.query_temp_dir), "--k", str(config.k), "--l", str(config.l),
              "--seed", str(config.seed), "--port", str(config.port)])
 
@@ -147,7 +161,7 @@ def main(argv=None):
     except ConfigError as error:
         print(str(error), file=sys.stderr)
         return 1
-    except (OSError, ValueError, subprocess.SubprocessError):
+    except (OSError, ValueError, ImportError, subprocess.SubprocessError):
         # No environment values, credentials or downloader output are logged here.
         print("Setup command failed. Check paths/prerequisites with doctor and docs/PORTABLE_SETUP.md.", file=sys.stderr)
         return 1

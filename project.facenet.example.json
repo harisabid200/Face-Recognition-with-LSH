@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "embedding_backend": "facenet128",
+  "dataset_root": "local_assets/datasets/celeba",
+  "artifact_dir": "local_assets/derived/celeba_d037_facenet128_v1",
+  "model_dir": "local_assets/models",
+  "worker": "sfr_worker.exe",
+  "query_temp_dir": "local_assets/query_uploads",
+  "k": 4,
+  "l": 1,
+  "seed": 1,
+  "port": 8000
+}

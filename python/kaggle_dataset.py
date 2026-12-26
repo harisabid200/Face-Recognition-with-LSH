@@ -9,7 +9,7 @@ import tempfile
 import zipfile
 
 from .celeba_manifest import build_celeba_manifest
-from .project import file_hash
+from .embedding_backends import file_hash
 from .project_config import kaggle_executable
 
 

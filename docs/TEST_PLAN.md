@@ -2,6 +2,17 @@
 
 Tests are written before/alongside implementation. Use small deterministic fixtures for unit tests. Never present toy fixture results as dataset measurements. Any behavior marked OPEN must be specified before a test can assert it.
 
+## Native-128 FaceNet follow-on (D-126)
+
+- **FACE-01:** Native graph/output dimension 128; reject 512, zero, NaN/infinity, unreadable/no-face/multiple-face images. Never truncate/project.
+- **FACE-02:** Same deterministic dlib5/chip160/prewhitening for gallery and query; one CPU session reused and closed, including startup/server failures.
+- **FACE-03:** Version-1 configs default to dlib; version-2 selects dlib/facenet128. Unknown values/schema fail.
+- **FACE-04:** Weight/backend/preprocessing/profile mismatch fails before worker startup or saved-bundle reuse. Duplicate profile keys fail.
+- **FACE-05:** FaceNet checkpoints resume/publish as version 2; cross-backend reuse fails. Legacy dlib version-1 formats/tests stay intact.
+- **FACE-06:** Synthetic FaceNet inference → saved vectors → actual C++ worker → API LSH/exact/photo passes with a reused worker and unchanged saved bytes. This is not real-model validation.
+- **FACE-07:** Opt-in `FACENET_LOCAL_CONFIG` real-image upload/search/photo test after approved runtime/model and complete source preparation. Without them this remains BLOCKED/skipped.
+- **FACE-08:** Full Python regression, representative C++ checks, pip check and real dlib image/worker/API/photo regressions pass. No identity/model-quality result is invented.
+
 ## Portable Windows startup follow-on
 
 - **START-01:** `start.cmd --check` delegates to `python.project doctor`, returning success only when configured assets are ready; no download/install occurs.

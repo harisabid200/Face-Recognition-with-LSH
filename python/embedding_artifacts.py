@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .embedding_batch import EmbeddingBatch
 from .embedding_validation import validate_embedding
+from .embedding_profile import checked_profile, profile_version
 from .gallery_export import AcceptedEmbedding, RejectedImage, encode_gallery_csv
 
 
@@ -143,18 +144,16 @@ def read_artifacts(run_dir, manifest=None):
         raise ArtifactError("cannot read valid audit JSON") from error
     if not isinstance(audit, dict) or set(audit) != {"format", "version", "slice", "model", "files", "splits"}:
         raise ArtifactError("invalid audit schema")
-    if audit["format"] != "SFRARTIFACTS" or type(audit["version"]) is not int or audit["version"] != 1:
+    if audit["format"] != "SFRARTIFACTS" or type(audit["version"]) is not int or audit["version"] not in (1, 2):
         raise ArtifactError("unsupported audit version")
     if (not isinstance(audit["files"], dict) or not isinstance(audit["splits"], dict) or
             set(audit["files"]) != set(_FILES.values()) or set(audit["splits"]) != set(_SPLITS)):
         raise ArtifactError("missing audit file or split")
-    if not isinstance(audit["model"], dict) or set(audit["model"]) != {"dlib_version", "landmark_sha256", "recognition_sha256"}:
-        raise ArtifactError("invalid model provenance")
-    if audit["model"]["dlib_version"] != "20.0.1" or any(
-        not isinstance(audit["model"][key], str) or not _HEX.fullmatch(audit["model"][key])
-        for key in ("landmark_sha256", "recognition_sha256")
-    ):
-        raise ArtifactError("invalid model version or hash")
+    try:
+        if audit["version"] != profile_version(audit["model"]):
+            raise ValueError("audit version differs from embedding profile")
+    except ValueError as error:
+        raise ArtifactError("invalid model provenance or audit version") from error
     slice_keys = {"source_csv_sha256", "gallery_sha256", "validation_sha256", "test_sha256", "combined_sha256"}
     if not isinstance(audit["slice"], dict) or set(audit["slice"]) != slice_keys or any(
         not isinstance(value, str) or not _HEX.fullmatch(value) for value in audit["slice"].values()
@@ -229,8 +228,10 @@ def publish_artifacts(manifest, gallery_batch, validation_batch, test_batch, mod
         raise ArtifactError("published run already exists")
     batches = {"gallery": gallery_batch, "validation": validation_batch, "test": test_batch}
     rows = {split: _checked_batch(getattr(manifest, split), batches[split]) for split in _SPLITS}
-    if not isinstance(model, dict) or set(model) != {"dlib_version", "landmark_sha256", "recognition_sha256"}:
-        raise ArtifactError("invalid model provenance")
+    try:
+        model = checked_profile(model)
+    except ValueError as error:
+        raise ArtifactError("invalid model provenance") from error
     gallery = encode_gallery_csv(
         manifest,
         tuple(AcceptedEmbedding(item.face_id, item.values) for item in gallery_batch.accepted),
@@ -240,7 +241,7 @@ def publish_artifacts(manifest, gallery_batch, validation_batch, test_batch, mod
              "validation_queries.csv": _query_csv("validation", validation_batch),
              "test_queries.csv": _query_csv("test", test_batch)}
     audit = {
-        "format": "SFRARTIFACTS", "version": 1,
+        "format": "SFRARTIFACTS", "version": profile_version(model),
         "slice": {key: getattr(manifest, key) for key in
                   ("source_csv_sha256", "gallery_sha256", "validation_sha256", "test_sha256", "combined_sha256")},
         "model": model,

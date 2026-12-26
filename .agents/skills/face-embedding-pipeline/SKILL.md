@@ -7,6 +7,7 @@ description: Build and validate the Python gallery/query image pipeline producin
 - Use only the approved Kaggle CelebA subset. Use a verified identity annotation mapping only for tasks that require Person IDs.
 - If Person IDs are absent, stop identity-aware known/unknown splits, person accuracy, false-identification/rejection validation and ground-truth cluster evaluation. Explicitly approved label-independent embedding work may proceed at the appropriate stage. Never infer or generate Person IDs from filenames, attributes, embeddings, visual similarity or cluster output.
 - Use only approved detector, preprocessing and pretrained model/version.
+- Follow-on D-126 adds a configuration-selected native-128 FaceNet adapter with dlib five-point chip alignment and a separate model/preprocessing profile. Legacy dlib remains the default. Runtime/weights and real-inference validation remain approval-gated as documented in `docs/FACENET_SETUP.md`; a 512-D model must never be truncated/projected to satisfy 128-D. Keep backend bundles separate and check their profiles before reuse/startup.
 - Ensure gallery and query images are disjoint and use the same pipeline/model.
 - Produce exactly 128 finite values per accepted face.
 - Export gallery Face ID + exactly 128 finite embedding values in the approved format. Retain verified Person ID separately as evaluation/validation metadata when available; do not require it in C++ search records.

@@ -1,5 +1,7 @@
 # Data Contract
 
+**Follow-on D-126:** Native-128 FaceNet is optional. Legacy dlib audits/checkpoints remain version 1; FaceNet audits/checkpoints use version 2 with backend, model ID, native dimension, runtime version, preprocessing ID and both weight hashes. Gallery/query CSVs and SEARCH remain the approved 128-D version-1 formats. Python rejects incompatible gallery/checkpoint profiles before reuse/startup; equal dimensions do not establish compatibility. Real FaceNet acquisition/inference remains blocked pending approval/preflight. See FACENET_SETUP.md.
+
 Core logical fields and optional ground-truth metadata are described below; concrete formats must be approved before implementation.
 
 The 128-D embedding/search contract is dataset-independent. Its required search fields are stable Face ID and embedding, regardless of whether verified Person ID annotations exist. D-038 selects a versioned offline CSV with opaque Face IDs; dataset-specific filenames/annotation columns are handled outside the C++ search engine. No concrete alternate-dataset reader/adapter is part of the current scope. A later validated mapping may join Person IDs to Face IDs in evaluation metadata without changing prediction inputs.

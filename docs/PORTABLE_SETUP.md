@@ -1,5 +1,7 @@
 # Portable local setup
 
+For the optional configuration-selected native-128 FaceNet extension, see [FACENET_SETUP.md](FACENET_SETUP.md). Its runtime/models are separate prerequisites, not implicitly installed by these commands. Version-1 configuration and the existing dlib bundle remain supported unchanged.
+
 Run commands from the cloned repository root. The current C++ worker targets Windows/MinGW C++14 because it uses the approved Windows CRT binary stdin setup; Linux/macOS builds are not claimed. Use the tested Python 3.13 x64 environment. Dataset images, models, embeddings, credentials and environments remain local and ignored by Git. Runtime/compiler/model contracts remain those tested in [STAGE9_GATE.md](STAGE9_GATE.md) and [STAGE4_MODEL_PREFLIGHT.md](STAGE4_MODEL_PREFLIGHT.md).
 
 ## Configure and start

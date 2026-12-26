@@ -37,6 +37,9 @@ class RunAPITests(unittest.TestCase):
                      "--recognition-model", str(root / "resnet.dat"),
                      "--query-temp-dir", str(root), "--k", "4", "--l", "2",
                      "--seed", "1", "--port", "8765"]
+        self.addCleanup(mock.patch.stopall)
+        mock.patch.object(run_api, "model_profile", return_value={"fixture": True}).start()
+        mock.patch.object(run_api, "require_gallery_profile").start()
 
     def test_api04_required_configuration_and_no_runtime_kl_default(self):
         parser = run_api.make_parser()
@@ -54,7 +57,7 @@ class RunAPITests(unittest.TestCase):
     def test_api06_server_is_always_loopback_and_worker_closes(self):
         catalog = SimpleNamespace(face_ids=("a" * 64,))
         with (mock.patch.object(run_api, "GalleryCatalog", return_value=catalog),
-              mock.patch.object(run_api, "DlibFaceEmbedder", return_value=object()),
+              mock.patch.object(run_api, "create_embedder", return_value=object()),
               mock.patch.object(run_api, "WorkerClient", FakeWorker),
               mock.patch.object(run_api.uvicorn, "run") as serve):
             run_api.main(self.args + ["--tau", "0.7"])
@@ -74,13 +77,36 @@ class RunAPITests(unittest.TestCase):
     def test_api04_failure_after_worker_start_closes_worker(self):
         catalog = SimpleNamespace(face_ids=("b" * 64,))
         with (mock.patch.object(run_api, "GalleryCatalog", return_value=catalog),
-              mock.patch.object(run_api, "DlibFaceEmbedder", return_value=object()),
+              mock.patch.object(run_api, "create_embedder", return_value=object()),
               mock.patch.object(run_api, "WorkerClient", FakeWorker),
               mock.patch.object(run_api.uvicorn, "run") as serve):
             with self.assertRaises(Exception):
                 run_api.main(self.args)
         self.assertTrue(FakeWorker.instances[0].closed)
         serve.assert_not_called()
+
+    def test_facenet_selection_and_shutdown_close_its_session(self):
+        embedder = mock.Mock()
+        catalog = SimpleNamespace(face_ids=("a" * 64,))
+        with (mock.patch.object(run_api, "GalleryCatalog", return_value=catalog),
+              mock.patch.object(run_api, "create_embedder", return_value=embedder) as factory,
+              mock.patch.object(run_api, "WorkerClient", FakeWorker),
+              mock.patch.object(run_api.uvicorn, "run", side_effect=RuntimeError("synthetic server stop"))):
+            with self.assertRaises(RuntimeError):
+                run_api.main(self.args + ["--embedding-backend", "facenet128"])
+        self.assertEqual(factory.call_args.args[0], "facenet128")
+        embedder.close.assert_called_once()
+        self.assertTrue(FakeWorker.instances[0].closed)
+
+    def test_profile_mismatch_stops_before_worker_or_model_initialization(self):
+        with (mock.patch.object(run_api, "require_gallery_profile", side_effect=ValueError("wrong model")),
+              mock.patch.object(run_api, "WorkerClient") as worker,
+              mock.patch.object(run_api, "create_embedder") as factory,
+              contextlib.redirect_stderr(io.StringIO())):
+            with self.assertRaises(SystemExit):
+                run_api.main(self.args + ["--embedding-backend", "facenet128"])
+        worker.assert_not_called()
+        factory.assert_not_called()
 
 
 if __name__ == "__main__":

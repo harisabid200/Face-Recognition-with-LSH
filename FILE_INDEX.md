@@ -6,6 +6,9 @@
 - `CODEX_HANDOFF.md` — Stage 0 first-task instruction and complete approved architecture.
 - `README.md` — public project overview, quick start, measured results and limitations.
 - `start.cmd` — repo-relative local application launcher; `--check` runs readiness checks.
+- `project.facenet.example.json` — version-2 optional native-128 FaceNet configuration with a separate artifact directory.
+- `docs/FACENET_SETUP.md` — FaceNet setup, provenance, approval/preflight boundaries and remaining real-inference blockers.
+- `python/embedding_backends.py`, `python/embedding_profile.py`, `python/facenet_embedding.py` — backend construction, versioned model compatibility and optional native-128 adapter.
 - `requirements-api.txt` — pinned minimal local FastAPI, multipart-upload and ASGI-server packages for Stage 7.
 
 ## Project context/specification (`docs/`)

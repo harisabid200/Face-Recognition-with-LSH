@@ -35,6 +35,7 @@ class ProjectConfig:
     l: int
     seed: int
     port: int
+    embedding_backend: str = "dlib"
 
 
 def _unique(pairs):
@@ -52,8 +53,15 @@ def load_config(path=None):
         value = json.loads(file.read_text(encoding="utf-8"), object_pairs_hook=_unique)
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         raise ConfigError("Cannot read configuration; run python -m python.project init first.") from error
-    if type(value) is not dict or set(value) != FIELDS or type(value["version"]) is not int or value["version"] != 1:
-        raise ConfigError("configuration must match project.example.json version 1")
+    if type(value) is not dict or type(value.get("version")) is not int:
+        raise ConfigError("invalid project configuration")
+    if value["version"] == 1 and set(value) == FIELDS:
+        backend = "dlib"
+    elif (value["version"] == 2 and set(value) == FIELDS | {"embedding_backend"} and
+          value["embedding_backend"] in ("dlib", "facenet128")):
+        backend = value["embedding_backend"]
+    else:
+        raise ConfigError("configuration must match version 1 dlib or version 2 backend example")
     paths = {}
     for key in PATH_KEYS:
         text = value[key]
@@ -67,7 +75,8 @@ def load_config(path=None):
     if (value["k"] < 1 or value["l"] < 1 or
             not 0 <= value["seed"] < 2**64 or not 1 <= value["port"] <= 65535):
         raise ConfigError("K/L must be positive, seed uint64, and port 1..65535")
-    return ProjectConfig(**paths, **{k: value[k] for k in ("k", "l", "seed", "port")})
+    return ProjectConfig(**paths, embedding_backend=backend,
+                         **{k: value[k] for k in ("k", "l", "seed", "port")})
 
 
 def initialize(path=None):

@@ -7,7 +7,7 @@ import uvicorn
 
 from .api import create_app
 from .application_service import SearchService
-from .face_embedding import DlibFaceEmbedder
+from .embedding_backends import create_embedder, model_profile, require_gallery_profile
 from .gallery_catalog import GalleryCatalog
 from .worker_client import WorkerClient
 
@@ -32,6 +32,7 @@ def make_parser() -> argparse.ArgumentParser:
                         help="compiled persistent C++ worker executable")
     parser.add_argument("--landmark-model", type=Path, required=True)
     parser.add_argument("--recognition-model", type=Path, required=True)
+    parser.add_argument("--embedding-backend", choices=("dlib", "facenet128"), default="dlib")
     parser.add_argument("--query-temp-dir", type=Path, required=True)
     parser.add_argument("--k", type=int, required=True)
     parser.add_argument("--l", type=int, required=True)
@@ -50,19 +51,30 @@ def main(argv=None) -> None:
     if not temp_root.is_dir():
         parser.error("query temp directory must be an existing directory")
 
+    try:
+        expected = model_profile(args.embedding_backend, args.landmark_model, args.recognition_model)
+        require_gallery_profile(args.run_dir, expected)
+    except (OSError, ValueError, ImportError) as error:
+        parser.error("selected embedding profile/gallery is unavailable or incompatible: " + str(error))
+
     worker = WorkerClient(run_dir=args.run_dir, worker_executable=args.worker,
                           k=args.k, l=args.l, seed=args.seed, tau=args.tau,
                           startup_timeout=args.startup_timeout,
                           search_timeout=args.search_timeout)
     catalog = GalleryCatalog(args.run_dir, args.image_root)
-    embedder = DlibFaceEmbedder(args.landmark_model, args.recognition_model)
-    worker.start()
+    embedder = create_embedder(args.embedding_backend, args.landmark_model, args.recognition_model)
     try:
+        worker.start()
         service = SearchService(embedder, worker, catalog, query_temp_dir=temp_root)
         app = create_app(service)
         uvicorn.run(app, host="127.0.0.1", port=args.port, reload=False, workers=1)
     finally:
-        worker.close()
+        try:
+            worker.close()
+        finally:
+            close = getattr(embedder, "close", None)
+            if close is not None:
+                close()
 
 
 if __name__ == "__main__":

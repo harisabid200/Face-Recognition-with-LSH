@@ -9,6 +9,7 @@ from pathlib import Path
 from .embedding_artifacts import ArtifactError, publish_artifacts
 from .embedding_batch import BatchAccepted, BatchRejected, EmbeddingBatch, embed_entries
 from .embedding_validation import EmbeddingValidationError, validate_embedding
+from .embedding_profile import checked_profile, profile_version
 
 
 class EmbeddingRunError(ValueError):
@@ -38,13 +39,10 @@ def _image_hash(root, entry):
 
 
 def _checked_model(model):
-    if (not isinstance(model, dict) or set(model) !=
-            {"dlib_version", "landmark_sha256", "recognition_sha256"} or
-            model["dlib_version"] != "20.0.1" or any(
-                not isinstance(model[key], str) or not _HEX.fullmatch(model[key])
-                for key in ("landmark_sha256", "recognition_sha256"))):
-        raise EmbeddingRunError("invalid model provenance")
-    return dict(model)
+    try:
+        return checked_profile(model)
+    except ValueError as error:
+        raise EmbeddingRunError("invalid model provenance") from error
 
 
 def _chunk_specs(manifest):
@@ -78,7 +76,7 @@ def _read_chunk(path, split, offset, entries, root, hashes, model):
         raise EmbeddingRunError("checkpoint cannot be decoded") from error
     if (not isinstance(data, dict) or set(data) !=
             {"format", "version", "split", "offset", "slice", "model", "records", "records_sha256"} or
-            data["format"] != "SFRCHUNK" or type(data["version"]) is not int or data["version"] != 1 or
+            data["format"] != "SFRCHUNK" or type(data["version"]) is not int or data["version"] != profile_version(model) or
             data["split"] != split or type(data["offset"]) is not int or data["offset"] != offset or
             data["slice"] != hashes or data["model"] != model or
             not isinstance(data["records"], list) or len(data["records"]) != len(entries)):
@@ -127,7 +125,7 @@ def _make_chunk(split, offset, entries, root, embedder, hashes, model):
             "values": list(vector.values) if vector is not None else None,
             "reason": reason.reason if reason is not None else None,
         })
-    data = {"format": "SFRCHUNK", "version": 1, "split": split, "offset": offset,
+    data = {"format": "SFRCHUNK", "version": profile_version(model), "split": split, "offset": offset,
             "slice": hashes, "model": model, "records": records,
             "records_sha256": hashlib.sha256(_canonical_bytes(records)).hexdigest()}
     return batch, _canonical_bytes(data) + b"\n"

@@ -64,6 +64,63 @@ class EmbeddingRunTests(unittest.TestCase):
         return run_embeddings(self.manifest, self.dataset, embedder, model, self.run_id,
                               max_new_chunks=bound)
 
+    def test_facenet_checkpoints_persist_resume_and_reject_dlib_reuse(self):
+        from tests.test_embedding_backends import facenet_profile
+        model = facenet_profile()
+        self.assertIsNone(self.run_job(FakeEmbedder(), model=model, bound=1))
+        with self.assertRaises(EmbeddingRunError):
+            self.run_job(FakeEmbedder(), model=MODEL)
+        second = FakeEmbedder()
+        final = self.run_job(second, model=model)
+        audit, vectors = read_artifacts(final, self.manifest)
+        self.assertEqual(audit["version"], 2)
+        self.assertEqual(audit["model"], model)
+        self.assertEqual(len(vectors["gallery"][1][0]), 128)
+        self.assertEqual(len(second.calls), 4)
+
+    @unittest.skipUnless((ROOT / "sfr_worker.exe").is_file(), "build the local C++ worker for synthetic API integration")
+    def test_synthetic_facenet_pipeline_persists_and_searches_through_real_cpp(self):
+        import numpy as np
+        from unittest.mock import Mock
+        from python.api import create_app
+        from python.application_service import SearchService
+        from python.facenet_embedding import FaceNetFaceEmbedder
+        from python.gallery_catalog import GalleryCatalog
+        from python.worker_client import WorkerClient
+        from tests.asgi_probe import request
+        from tests.test_api_search import upload
+        from tests.test_embedding_backends import facenet_profile
+        from tests.test_face_embedding import FakeDlib
+        from tests.test_facenet_embedding import fake_tensorflow
+
+        graph = self.dataset / "synthetic.pb"
+        graph.write_bytes(b"synthetic graph")
+        dlib = FakeDlib()
+        dlib.get_face_chip = Mock(return_value=np.zeros((160, 160, 3), dtype=np.uint8))
+        tf = fake_tensorflow()
+        embedder = FaceNetFaceEmbedder(graph, graph, dlib_module=dlib, tensorflow_module=tf)
+        self.addCleanup(embedder.close)
+        final = self.run_job(embedder, model=facenet_profile())
+        before = {path.name: path.read_bytes() for path in final.iterdir()}
+        worker = WorkerClient(run_dir=final, worker_executable=ROOT / "sfr_worker.exe", k=4, l=1, seed=1)
+        self.addCleanup(worker.close)
+        worker.start()
+        pid = worker.pid
+        app = create_app(SearchService(embedder, worker, GalleryCatalog(final, self.dataset),
+                                       query_temp_dir=self.dataset))
+        count = tf.session.run.call_count
+        for mode in (b"LSH", b"EXACT"):
+            response = upload(app, image=b"synthetic pixels supplied by FakeDlib", mode=mode, r=b"5")
+            self.assertEqual(response.status, 200, response.body)
+            result = response.json()
+            self.assertEqual(result["status"], "UNVERIFIED")
+            self.assertEqual(len(result["ranked_candidates"]), 5)
+            photo = result["ranked_candidates"][0]["photo_url"]
+            self.assertEqual(request(app, "GET", photo).status, 200)
+            self.assertEqual(worker.pid, pid)
+        self.assertEqual(tf.session.run.call_count, count + 2)
+        self.assertEqual(before, {path.name: path.read_bytes() for path in final.iterdir()})
+
     def test_resume_skips_valid_chunks_and_publishes_complete_bundle(self):
         first = FakeEmbedder()
         self.assertIsNone(self.run_job(first, bound=1))

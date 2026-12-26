@@ -49,10 +49,23 @@ class PortableSetupTests(unittest.TestCase):
     def test_prepare_reuses_verified_bundle_without_inference(self):
         config = load_config(self.config_path)
         config.artifact_dir.mkdir(parents=True)
-        with patch("python.embedding_artifacts.read_artifacts") as read, \
+        model = {"dlib_version": "20.0.1", "landmark_sha256": "a" * 64,
+                 "recognition_sha256": "b" * 64}
+        with patch("python.embedding_artifacts.read_artifacts", return_value=({"model": model}, {})) as read, \
+                patch.object(project, "configured_profile", return_value=model), \
                 patch.object(project.subprocess, "run") as spawn:
             project.prepare(config)
         read.assert_called_once_with(config.artifact_dir)
+        spawn.assert_not_called()
+
+    def test_prepare_rejects_a_different_models_existing_bundle(self):
+        config = load_config(self.config_path)
+        config.artifact_dir.mkdir(parents=True)
+        with patch("python.embedding_artifacts.read_artifacts", return_value=({"model": {}}, {})), \
+                patch.object(project, "configured_profile", return_value={"backend": "facenet128"}), \
+                patch.object(project.subprocess, "run") as spawn:
+            with self.assertRaisesRegex(ConfigError, "different embedding"):
+                project.prepare(config)
         spawn.assert_not_called()
 
     def test_example_contains_no_machine_specific_path(self):
