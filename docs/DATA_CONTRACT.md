@@ -1,6 +1,6 @@
 # Data Contract
 
-**Follow-on D-126:** Native-128 FaceNet is optional. Legacy dlib audits/checkpoints remain version 1; FaceNet audits/checkpoints use version 2 with backend, model ID, native dimension, runtime version, preprocessing ID and both weight hashes. Gallery/query CSVs and SEARCH remain the approved 128-D version-1 formats. Python rejects incompatible gallery/checkpoint profiles before reuse/startup; equal dimensions do not establish compatibility. Real FaceNet acquisition/inference remains blocked pending approval/preflight. See FACENET_SETUP.md.
+**Follow-on D-126:** Native-128 FaceNet is optional. Legacy dlib audits/checkpoints remain version 1; FaceNet audits/checkpoints use version 2 with backend, model ID, native dimension, runtime version, preprocessing ID and both weight hashes. Gallery/query CSVs and SEARCH remain the approved 128-D version-1 formats. Python rejects incompatible gallery/checkpoint profiles before reuse/startup; equal dimensions do not establish compatibility. D-127 acquisition and real CPU preflight passed; full persisted-gallery and real HTTP/API activation passed as recorded in FACENET_ACTIVATION.md. See FACENET_SETUP.md.
 
 Core logical fields and optional ground-truth metadata are described below; concrete formats must be approved before implementation.
 

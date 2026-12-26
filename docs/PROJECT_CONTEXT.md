@@ -1,6 +1,6 @@
 # Project Context
 
-**Follow-on D-126:** The user requested implementing an additional configuration-selected FaceNet backend with native 128-D output, separate persisted gallery and functional end-to-end tests. Dlib stays the working default. This extends the earlier dlib-only recognition choice; it does not change the dataset, C++ engine, local-only interface, identity-label boundaries or historical results. The recommended dlib detector/alignment is reused. New runtime/model acquisition and real FaceNet inference remain approval/preflight blockers; see FACENET_SETUP.md.
+**Follow-on D-126:** The user requested implementing an additional configuration-selected FaceNet backend with native 128-D output, separate persisted gallery and functional end-to-end tests. Dlib stays the working default. This extends the earlier dlib-only recognition choice; it does not change the dataset, C++ engine, local-only interface, identity-label boundaries or historical results. The recommended dlib detector/alignment is reused. D-127 approved the runtime/model and real CPU preflight passed; full activation evidence is maintained separately; see FACENET_SETUP.md.
 
 Status labels: `CONFIRMED`, `OPEN`, `PROPOSED`, `BLOCKED`. Only confirmed decisions and accepted decision-log entries are implementation authority.
 

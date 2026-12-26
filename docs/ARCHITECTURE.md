@@ -1,6 +1,6 @@
 # System Architecture — Approved Decisions and Remaining Contracts
 
-**Follow-on D-126:** Configuration selects legacy dlib or an optional native-128 FaceNet recognizer before startup. Both use the existing dlib detector/five-point landmarks, with separately recorded chip/preprocessing settings. Backend construction and model/gallery validation stay in Python; C++ algorithms and pipes are unchanged. Only the selected recognition runtime is loaded. Existing dlib bundles stay intact; FaceNet bundles are separate. Synthetic integration is tested; actual FaceNet acquisition/inference is not yet approved/validated. See FACENET_SETUP.md.
+**Follow-on D-126:** Configuration selects legacy dlib or an optional native-128 FaceNet recognizer before startup. Both use the existing dlib detector/five-point landmarks, with separately recorded chip/preprocessing settings. Backend construction and model/gallery validation stay in Python; C++ algorithms and pipes are unchanged. Only the selected recognition runtime is loaded. Existing dlib bundles stay intact; FaceNet bundles are separate. D-127 approved the original model/runtime; real CPU preflight passed in an isolated environment. Full persisted-gallery and real HTTP/API activation passed; see FACENET_ACTIVATION.md. See FACENET_SETUP.md.
 
 ## 1. Component boundaries
 

@@ -16,7 +16,7 @@ A local photo search application built for a **Data Structures and Algorithms co
 
 The application runs locally. Uploaded query images are processed on your machine. Gallery vectors are generated once and saved; the worker loads them and builds its in-memory index at startup, then serves successive searches through the same process.
 
-**Optional FaceNet extension:** [Native-128 FaceNet setup](docs/FACENET_SETUP.md) describes configuration-selected FaceNet with separate persisted vectors. The approved original graph passed real CPU inference; full gallery preparation is in progress. [Activation evidence](docs/FACENET_ACTIVATION.md) records the hashes and environment isolation. Dlib remains the working default. No 512-D model or dimension reduction is used.
+**Optional FaceNet extension:** [Native-128 FaceNet setup](docs/FACENET_SETUP.md) describes configuration-selected FaceNet with separate persisted vectors. The original graph and separate 7,750-photo gallery passed real CPU/HTTP search tests. After setup, run `.\start-facenet.cmd`; use one backend at a time on port 8000. [Activation evidence](docs/FACENET_ACTIVATION.md) records the hashes and environment isolation. Dlib remains the working default. No 512-D model or dimension reduction is used.
 
 ## Start the application
 
@@ -114,6 +114,8 @@ The required structures are implemented directly, without substituting STL conta
 
 ## Measured LSH versus exact search
 
+These results use **dlib embeddings**. FaceNet functional activation does not rerun or replace this experiment.
+
 The approved reduced experiment uses the full **7,750-photo accepted gallery**, seed **1**, and **100 frozen validation plus 100 frozen test queries**. Each mode uses 20 warm-ups and three timed passes over precomputed query vectors. These are C++ algorithm timings; they exclude image embedding, IPC and rendering.
 
 | K | L | Split | Final Recall@5 | Top-1 overlap | LSH median | Exact median | Speedup |
@@ -152,7 +154,7 @@ With the approved environment installed:
 mingw32-make smoke test-dynamic-array test-hash-table test-max-heap test-union-find test-engine-integration test-search-executor
 ```
 
-The portable-setup regression recorded **238 Python tests: 229 passed, 9 opt-in skipped, 0 failures**. [The Stage 9 gate](docs/STAGE9_GATE.md) records the optimized C++ checks and real interface tests. Skipped asset-dependent tests are not counted as passes. [The test plan](docs/TEST_PLAN.md) lists individual targets and opt-in requirements.
+On the prepared machine, the final FaceNet activation regression recorded **257 Python tests: 248 passed, 9 unrelated opt-in skipped, 0 failures**, with the real FaceNet HTTP test enabled. The default original-environment run passed 247 with 10 opt-in skips. See [activation evidence](docs/FACENET_ACTIVATION.md). [The Stage 9 gate](docs/STAGE9_GATE.md) records the optimized C++ checks and real interface tests. Skipped asset-dependent tests are not counted as passes. [The test plan](docs/TEST_PLAN.md) lists individual targets and opt-in requirements.
 
 ## Repository guide
 

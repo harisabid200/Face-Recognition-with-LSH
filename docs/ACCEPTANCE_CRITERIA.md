@@ -8,11 +8,11 @@
 | Persist/reuse separate bundles and resumable checkpoints; reject wrong backend/weights/preprocessing | PASS synthetic version-2 persistence/mismatch tests; legacy version 1 preserved |
 | New vectors integrate with actual C++/API/photo path without engine/protocol change | PASS synthetic inference with real C++ worker, LSH/exact API/photo requests and persisted-byte checks |
 | Existing dlib behavior and saved artifacts remain usable | PASS full regression, readiness and real dlib image/API/worker/photo checks |
-| Real FaceNet runtime/model acquisition and CPU inference preflight | BLOCKED pending rule-5 approval, source/hash recording and runtime compatibility checks |
-| Dataset-backed FaceNet saved gallery and real FaceNet API queries | BLOCKED until real preflight and complete frozen source inputs; opt-in test is skipped |
+| Real FaceNet runtime/model acquisition and CPU inference preflight | PASS D-127 original-source download/hashes, isolated runtime and native-128 CPU preflight |
+| Dataset-backed FaceNet saved gallery and real FaceNet API queries | PASS D-127: 7,750/967/971 persisted vectors, no-inference reuse, and real HTTP LSH/exact/photo tests |
 | No invented identity confidence, same-person grouping or quality improvement | PASS: UNVERIFIED policy and existing identity/tau blockers retained |
 
-These are follow-on criteria, not a rewrite of the historical Stage 0–9 evidence. Code integration alone does not complete the blocked real-model criteria.
+These are follow-on criteria, not a rewrite of the historical Stage 0–9 evidence. D-127 completed the real-model criteria above; identity/tau-dependent claims remain blocked as before.
 
 A stage passes only when every applicable criterion has evidence and the user approves the gate. “Code exists” is not acceptance.
 

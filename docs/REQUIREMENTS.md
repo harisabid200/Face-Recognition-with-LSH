@@ -1,6 +1,6 @@
 # Requirements
 
-**Follow-on D-126:** Add the optional native-128 FaceNet recognizer alongside default dlib, selected in configuration before startup. Require separate persisted bundles with strict model/preprocessing provenance; preserve all C++ algorithms, 128-D CSV/IPC and original data splits. Functional/synthetic integration can pass while real FaceNet runtime/weights/inference remain blocked pending separate approval/preflight. No model-comparison experiment or improved identity accuracy is implied. See FACENET_SETUP.md.
+**Follow-on D-126:** Add the optional native-128 FaceNet recognizer alongside default dlib, selected in configuration before startup. Require separate persisted bundles with strict model/preprocessing provenance; preserve all C++ algorithms, 128-D CSV/IPC and original data splits. D-127 approved runtime/model acquisition and real CPU preflight passed; passed full-gallery/HTTP activation is recorded in FACENET_ACTIVATION.md. No model-comparison experiment or improved identity accuracy is implied. See FACENET_SETUP.md.
 
 Status: `CONFIRMED`, `OPEN` or `PROPOSED`. Confirmed user decisions are recorded in `DECISIONS.md`.
 

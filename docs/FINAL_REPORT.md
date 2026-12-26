@@ -1,5 +1,7 @@
 # Scalable Face Recognition Using Smart Hashing
 
+**Follow-on native-128 FaceNet (D-126/D-127, 2026-12-26):** The optional configuration-selected FaceNet recognizer is activated alongside default dlib. It uses the same dlib detector/five-point alignment with its own chip160/prewhitening path, an isolated TensorFlow 2.21.0 CPU environment and separately persisted 7,750/967/971 vectors from the same full frozen source selection. Real local HTTP search/photo tests passed. C++ algorithms and 128-D IPC are unchanged. All benchmark tables in this report remain **dlib** results; no FaceNet quality/speed comparison or calibrated person identification is claimed. See [activation evidence](FACENET_ACTIVATION.md) and [setup](FACENET_SETUP.md).
+
 ## Project result and evidence
 
 The implementation searches a local gallery from an uploaded face photo and displays ranked gallery images. Python extracts a fresh pretrained 128-dimensional dlib descriptor for the query. A persistent C++ worker retrieves and ranks gallery Face IDs using either random-hyperplane LSH or exact search. Four custom C++ structures support the engine: Dynamic Array, Hash Table/buckets, Max Heap and Union-Find.

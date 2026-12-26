@@ -1,8 +1,10 @@
 # Optional native-128 FaceNet backend
 
+On the prepared machine, run `.\start-facenet.cmd` and open **http://127.0.0.1:8000/**. Use `.\start-facenet.cmd --check` for readiness, `.\start.cmd` for dlib, and Ctrl+C to stop. Start only one on the same port. Fresh clones need the environment and local assets below.
+
 ## Delivery status
 
-The configuration, optional adapter, provenance checks, resumable persistence and API/worker integration are implemented. Synthetic inference has passed through the actual C++ worker and API. **D-127 runtime/model acquisition and real CPU inference preflight passed.** The separate full-gallery preparation is currently running; final counts and API acceptance will be recorded after publication. The default dlib path and saved bundle remain available.
+The configuration, optional adapter, provenance checks, resumable persistence and API/worker integration are implemented. Synthetic inference has passed through the actual C++ worker and API. **D-127 activation passed:** real CPU inference, persisted 7,750/967/971 gallery/validation/test vectors, no-inference bundle reuse and real local HTTP image search/photo tests. See [activation evidence](FACENET_ACTIVATION.md). The default dlib path and saved bundle remain available.
 
 The user selected native 128-D vectors, configuration selection before startup, and functional integration rather than a new model-comparison benchmark. This implementation uses the recommended existing dlib detector/five-point alignment; FaceNet replaces the recognition model only. It still requires dlib. This is a separately versioned preprocessing variant, not a claim to reproduce upstream MTCNN-based accuracy.
 
@@ -84,6 +86,6 @@ $env:FACENET_LOCAL_CONFIG = (Resolve-Path project.facenet.local.json).Path
 Remove-Item Env:FACENET_LOCAL_CONFIG
 ```
 
-Synthetic tests cover graph/output dimensions, invalid numbers, image rejection, prewhitening, session reuse/cleanup, config compatibility, model/hash mismatch, resumable persistence and actual C++/API integration. The opt-in test performs fresh real-image LSH/exact queries and photo retrieval through the API, with only the blocking web-server call replaced; it verifies saved bundle bytes remain unchanged. It is a self-query integration check, not a held-out accuracy benchmark or browser test. Default skipping of this test is explicitly a remaining limitation.
+Synthetic tests cover graph/output dimensions, invalid numbers, image rejection, prewhitening, session reuse/cleanup, config compatibility, model/hash mismatch, resumable persistence and actual C++/API integration. The opt-in test runs a real ephemeral loopback HTTP listener through the normal launcher, performs fresh real-image LSH/exact queries and photo retrieval, then verifies saved bundle bytes remain unchanged. It is a self-query integration check, not a held-out accuracy benchmark or browser test. The default suite skips this local-asset test; the separately enabled final run passed as recorded in FACENET_ACTIVATION.md.
 
 Without valid identity labels, both backends continue returning `UNVERIFIED`. No identity threshold, calibrated confidence, verified groups or quality improvement is claimed. Dataset grouping tau remains deferred. Existing dlib benchmark results remain dlib results; a FaceNet comparison experiment is outside this addition.

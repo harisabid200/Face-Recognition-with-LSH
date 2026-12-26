@@ -1,6 +1,6 @@
 # FaceNet activation evidence — D-127
 
-Status: **IN PROGRESS**. Runtime/model preflight passed; full frozen-slice preparation is running. Dataset-backed API acceptance is pending publication of the separate FaceNet bundle.
+Status: **PASS for the approved label-independent FaceNet activation**. Original-model CPU inference, full frozen-slice preparation, persisted-bundle reuse and real loopback HTTP/API/photo tests passed. Identity confidence/group quality remain outside this pass and blocked without the previously required truth/tau.
 
 ## Authorized assets and isolation
 
@@ -33,8 +33,32 @@ Three fresh inferences on one real selected image produced 128 finite coordinate
 - `.venv-facenet\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q`: **257 run, 247 passed, 10 opt-in skipped, 0 failures**, 47.014s.
 - Both environment `python.exe -m pip check` commands: passed.
 - Added regression coverage for unknown legacy input/phase metadata, incompatible declared image sizes, and tampering with both graph and profile.
-- The real FaceNet API test is still skipped until its complete persisted bundle is available. It is not counted as passed above.
+- Final FaceNet suite with `$env:FACENET_LOCAL_CONFIG = (Resolve-Path project.facenet.local.json).Path` and `.venv-facenet\Scripts\python.exe -m unittest discover -s tests -p 'test_*.py' -q`: **257 run, 248 passed, 9 unrelated opt-in skipped, 0 failures**, 77.375s. This enabled the real model/C++ HTTP test.
+- The real FaceNet test starts an ephemeral `127.0.0.1` Uvicorn listener through the normal launcher, fetches `/`, `/docs`, `/health`, uploads a real image in EXACT and LSH modes, receives five UNVERIFIED candidates, downloads returned photo bytes, shuts down and checks all four saved files remain unchanged. The configured blocking server call is replaced by the test's real ephemeral listener. It is not a browser or held-out accuracy test.
+- Original dlib `$env:RUN_API_REAL_TESTS='1'`, `$env:CELEBA_DATASET_ROOT=<existing original root>`, `.venv\Scripts\python.exe -m unittest tests.test_api_real -v`: **1 passed**, 31.157s, real loopback uploads/photo retrieval with persistent-worker checks.
+- `mingw32-make smoke test-engine-integration test-search-executor`: toolchain smoke and 7 named checks passed.
+- `start-facenet.cmd --check` reports ready; missing-environment/invalid-argument/CWD checks passed. The original package snapshot and dlib gallery digest remain unchanged.
 
-## Remaining activation checks
+## Persisted FaceNet result and acceptance
 
-Finish atomic publication of `celeba_d037_facenet128_v1`, report measured per-split outcomes/checksums, verify existing-bundle reuse without inference, run the opt-in real FaceNet upload/worker/photo test, check the new startup shortcut, and document final acceptance. Existing dlib and identity/tau boundaries remain unchanged. No new K/L or model-quality comparison experiment is authorized by this addition.
+The separate `local_assets/derived/celeba_d037_facenet128_v1` bundle was atomically published after all original selected inputs had outcomes:
+
+| Split | Selected | Accepted 128-D vectors | Rejected |
+|---|---|---|---|
+| Gallery | 8,000 | 7,750 | 250 |
+| Validation | 1,000 | 967 | 33 |
+| Test | 1,000 | 971 | 29 |
+| Total | 10,000 | 9,688 | 312 |
+
+The unchanged pipeline reported 876.279s for the embedding-run portion, excluding adapter construction; this is not a C++ algorithm benchmark. Counts match dlib's counts on these inputs; the vectors are independently generated and their CSV digest differs from dlib's. No inference about model accuracy follows from equal acceptance counts.
+
+| Saved file | SHA-256 |
+|---|---|
+| `audit.json` | `179d9948da510fa0d57159d8473e7364e0596b4dc11c7a837bf3f8251c4bbb35` |
+| `gallery.csv` | `2e72a5f5ce135b327f0df61393490054a556e45fd61ec1ce2af3206c654b6a7b` |
+| `validation_queries.csv` | `5f8fdc1f7deb5255cb67786b1257b9444d8c00cc2d5e5853e724465315a760f1` |
+| `test_queries.csv` | `8258428a7402fd3ee247d04a9744b421ff8165308ba6fc3bdb2883a0439f63a5` |
+
+A real `prepare` reuse check blocked any inference subprocess and still completed successfully; all four digests stayed identical. Startup loads these saved vectors and builds the in-memory C++ index once for that worker; it does not regenerate gallery embeddings. Real query images still receive fresh embeddings.
+
+Start FaceNet with `.\start-facenet.cmd`, or dlib with `.\start.cmd`, then open `http://127.0.0.1:8000/`. Run one server on that port at a time and stop it with Ctrl+C. These use separate local configs/environments/bundles. All approved activation checks passed. Existing identity/tau boundaries remain unchanged; no FaceNet quality/K-L comparison was run, and historical measured results remain dlib results.

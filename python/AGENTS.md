@@ -1,6 +1,6 @@
 # Python Agent Instructions
 
-- Follow-on D-126 adds an optional configuration-selected native-128 FaceNet recognizer using the existing dlib detector/five-point alignment. Keep legacy dlib as default and existing bundles unchanged. FaceNet runtime/model downloads still need separate approval; synthetic adapter integration is not evidence of real inference or better accuracy. See docs/FACENET_SETUP.md. Never mix same-length vectors from different models/preprocessing profiles.
+- Follow-on D-126 adds an optional configuration-selected native-128 FaceNet recognizer using the existing dlib detector/five-point alignment. Keep legacy dlib as default and existing bundles unchanged. D-127 approved the named runtime/original model and real CPU preflight passed in isolated `.venv-facenet`; do not treat synthetic tests as real-model or better-accuracy evidence. Additional dependencies/models outside that approval still require separate approval. See docs/FACENET_SETUP.md. Never mix same-length vectors from different models/preprocessing profiles.
 
 - Read root `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/DATA_CONTRACT.md` and `docs/PROJECT_CONTEXT.md`.
 - Python owns gallery/query image processing and pretrained 128-D embedding extraction, then application-service orchestration and local FastAPI.
