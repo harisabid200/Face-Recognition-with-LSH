@@ -13,6 +13,9 @@ MODEL_HASHES = {
     "dlib_face_recognition_resnet_model_v1.dat": "55533b28a95800a551ba546ba62fe69625c7e95a7061c338adffead08719da30",
 }
 FACENET_FILENAME = "20170512-110547.pb"
+# Observed from the user-approved original Google Drive archive on 2026-12-26.
+# This is a reproducibility pin, not an independently published author digest.
+FACENET_GRAPH_SHA256 = "8bdc3aed34e577113a656b8e5d0274346f8967fa7f0f9d6f3fdcd9608a29b9e4"
 
 
 def file_hash(path):
@@ -46,6 +49,8 @@ def model_profile(backend, landmark_path, recognition_path, *, require_runtime=T
         profile = {"dlib_version": "20.0.1", "landmark_sha256": landmark,
                    "recognition_sha256": recognition}
     else:
+        if recognition != FACENET_GRAPH_SHA256:
+            raise ValueError("FaceNet weights differ from the recorded original graph SHA-256")
         # The operator must explicitly supply and review this local provenance file.
         # A matching hash establishes local consistency, not publisher authenticity.
         profile_path = Path(recognition_path).with_suffix(".profile.json")

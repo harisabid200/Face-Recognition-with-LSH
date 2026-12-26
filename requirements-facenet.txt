@@ -1,0 +1,6 @@
+# Optional, isolated native-128 FaceNet environment (Windows x64 / Python 3.13).
+# Install official source-built dlib==20.0.1 separately; see docs/FACENET_SETUP.md.
+-r requirements-api.txt
+tensorflow==2.21.0
+numpy==2.3.2
+Pillow==11.3.0

@@ -19,6 +19,11 @@ def facenet_profile():
 
 
 class BackendTests(unittest.TestCase):
+    def setUp(self):
+        pin = patch.object(backends, "FACENET_GRAPH_SHA256", "b" * 64)
+        pin.start()
+        self.addCleanup(pin.stop)
+
     def test_legacy_and_native128_profiles_remain_distinct(self):
         legacy = {k: facenet_profile()[k] for k in ("dlib_version", "landmark_sha256", "recognition_sha256")}
         self.assertEqual(profile_version(legacy), 1)
@@ -65,3 +70,14 @@ class BackendTests(unittest.TestCase):
                     patch.object(backends, "file_hash", side_effect=["a" * 64, "b" * 64]):
                 with self.assertRaisesRegex(ValueError, "duplicate"):
                     backends.model_profile("facenet128", landmark, model, require_runtime=False)
+
+    def test_changed_graph_and_matching_sidecar_cannot_replace_pinned_model(self):
+        with tempfile.TemporaryDirectory() as directory:
+            model = Path(directory) / "model.pb"
+            model.with_suffix(".profile.json").write_text(json.dumps(
+                {**facenet_profile(), "recognition_sha256": "c" * 64}))
+            with patch.object(backends, "MODEL_HASHES", {"shape_predictor_5_face_landmarks.dat": "a" * 64}), \
+                    patch.object(backends, "file_hash", side_effect=["a" * 64, "c" * 64]):
+                with self.assertRaisesRegex(ValueError, "recorded original graph"):
+                    backends.model_profile("facenet128", Path(directory) / "landmark.dat", model,
+                                           require_runtime=False)

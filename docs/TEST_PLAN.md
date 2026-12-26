@@ -12,6 +12,8 @@ Tests are written before/alongside implementation. Use small deterministic fixtu
 - **FACE-06:** Synthetic FaceNet inference → saved vectors → actual C++ worker → API LSH/exact/photo passes with a reused worker and unchanged saved bytes. This is not real-model validation.
 - **FACE-07:** Opt-in `FACENET_LOCAL_CONFIG` real-image upload/search/photo test after approved runtime/model and complete source preparation. Without them this remains BLOCKED/skipped.
 - **FACE-08:** Full Python regression, representative C++ checks, pip check and real dlib image/worker/API/photo regressions pass. No identity/model-quality result is invented.
+- **FACE-09:** Acquired original graph matches the recorded pin even if a modified sidecar matches another file. Accommodate absent legacy input/phase rank, reject incompatible declared input sizes, and keep native output dimension strict.
+- **FACE-10:** Isolated environment leaves the existing package snapshot unchanged; full source view matches all 10,000 original checkpoint hashes. FaceNet shortcut preserves CWD and returns readiness/argument/missing-environment exit codes. Models, environments and personal config stay ignored.
 
 ## Portable Windows startup follow-on
 

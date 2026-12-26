@@ -2,6 +2,10 @@
 
 ## Current status
 
+### 2026-12-26 ? D-127 approved runtime/model preflight PASS; gallery preparation IN PROGRESS
+
+Downloaded the original approved FaceNet archive, recorded its SHA-256, extracted/pinned the native-128 graph and created the complete separate 10,000-image source view, checking all images against original checkpoint hashes. The constrained TensorFlow dry run found a flatbuffers conflict; an isolated `.venv-facenet` preserves the original 159-entry environment unchanged and reuses its unchanged official-source-built dlib extension. Both pip checks pass. The original graph omitted input/phase shape metadata; corrected the loader to allow those legacy declarations while retaining strict native-128 output checks, with regression tests. Three real CPU inferences passed. Full tests passed in both environments: 257 run / 247 pass / 10 opt-in skips / 0 failures each. Added explicit FaceNet startup/requirements snapshots. The resumable full frozen 8,000/1,000/1,000 preparation is running; no partial bundle or measured final count is claimed. See FACENET_ACTIVATION.md. Live FaceNet API acceptance remains pending the complete saved bundle.
+
 ### 2026-12-26 — D-126 native-128 FaceNet integration: code PASS, live activation BLOCKED
 
 Implemented a configuration-selected optional FaceNet recognizer using the recommended existing dlib detector/five-point alignment, CPU TensorFlow graph loading, chip160/per-image prewhitening and exact native-128 validation. Version-1 configs remain dlib; version 2 selects dlib/facenet128. Added separate profile/version-2 artifact/checkpoint handling, model/hash/preprocessing mismatch guards before startup/reuse, and model-session cleanup. Legacy dlib bundles and the C++ CSV/IPC/engine are unchanged. No new package/model/data download or source-image move was performed. Candidate TensorFlow 2.21.0 and FaceNet 20170512-110547 acquisition remain separately approval-gated; the actual weight source/hash and runtime graph compatibility are not asserted verified.

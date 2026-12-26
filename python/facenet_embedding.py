@@ -7,6 +7,16 @@ from .embedding_validation import validate_embedding
 from .face_embedding import FaceEmbeddingError
 
 
+def _compatible_input_shape(tensor, expected):
+    """Legacy input/phase tensors may omit rank; concrete feeds remain fixed."""
+    try:
+        declared = tensor.shape.as_list()
+    except ValueError:
+        return True
+    return len(declared) == len(expected) and all(
+        actual is None or actual == wanted for actual, wanted in zip(declared, expected))
+
+
 class FaceNetFaceEmbedder:
     """Use dlib five-point alignment and a frozen TensorFlow inference graph."""
 
@@ -27,9 +37,9 @@ class FaceNetFaceEmbedder:
             self._input = graph.get_tensor_by_name("input:0")
             self._output = graph.get_tensor_by_name("embeddings:0")
             self._phase = graph.get_tensor_by_name("phase_train:0")
-            if (self._input.shape.as_list() != [None, 160, 160, 3] or
+            if (not _compatible_input_shape(self._input, [1, 160, 160, 3]) or
                     self._output.shape.as_list() != [None, 128] or
-                    self._phase.shape.as_list() != [] or self._phase.dtype != tf.bool):
+                    not _compatible_input_shape(self._phase, []) or self._phase.dtype != tf.bool):
                 raise ValueError("FaceNet graph must natively accept RGB160 and output 128 values")
             if self._input.dtype != tf.float32 or self._output.dtype != tf.float32:
                 raise ValueError("FaceNet graph has unexpected tensor types")

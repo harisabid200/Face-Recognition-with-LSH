@@ -89,6 +89,17 @@ class FaceNetAdapterTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, "MODEL_ERROR")
         self.tf.compat.v1.Session.assert_not_called()
 
+    def test_legacy_unknown_input_and_phase_rank_preserve_native_output_check(self):
+        self.tf.tensors["input:0"].shape.as_list = Mock(side_effect=ValueError("unknown rank"))
+        self.tf.tensors["phase_train:0"].shape.as_list = Mock(side_effect=ValueError("unknown rank"))
+        self.assertEqual(len(self.embedder().embed_image(Path("legacy.jpg"))), 128)
+
+    def test_known_incompatible_rgb_input_is_rejected(self):
+        self.tf.tensors["input:0"].shape.as_list = lambda: [None, 512, 512, 3]
+        with self.assertRaises(FaceEmbeddingError):
+            self.embedder()
+        self.tf.compat.v1.Session.assert_not_called()
+
     def test_rejects_invalid_output_without_truncation(self):
         instance = self.embedder()
         for output in (np.ones((1, 512)), np.zeros((1, 128)),

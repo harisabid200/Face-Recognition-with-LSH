@@ -2,6 +2,8 @@
 
 ## Mission
 
+**D-127 activation authorization (2026-12-26):** The user explicitly approved TensorFlow 2.21.0 CPU, original FaceNet 20170512-110547 acquisition, separate copies of the original selected photos, FaceNet gallery preparation and real-image tests. Use the isolated `.venv-facenet` to keep the existing dlib environment unchanged. The original graph hash is pinned; do not substitute other weights, alter the 128-D engine/IPC, infer identity truth or change existing package pins. Activation evidence is in docs/FACENET_ACTIVATION.md.
+
 **Follow-on dual-backend authorization (D-126):** The user requested implementation of optional FaceNet while retaining native 128-D vectors, configuration selection before startup, separate persisted galleries and functional end-to-end tests. Default dlib stays available. The implementation uses the recommended existing dlib detector/five-point alignment with an optional FaceNet recognizer; C++ algorithms/protocols stay unchanged. New runtime/model acquisition and real FaceNet activation remain separately approval-gated under rule 5. Synthetic inference does not pass the real-model gate. See docs/FACENET_SETUP.md.
 
 **Follow-on portability authorization (D-125):** The user approved portable configuration/setup/launch and direct acquisition of the existing selected dataset from Kaggle. Use `project.example.json` and ignored `project.local.json`; keep credentials/assets local. Download/import is explicit and validates the frozen source; no dataset substitution, algorithm change, package installation or asset fetch at app startup is implied. The current worker remains Windows/MinGW. Preserve existing detailed CLI and user files.

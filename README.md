@@ -16,7 +16,7 @@ A local photo search application built for a **Data Structures and Algorithms co
 
 The application runs locally. Uploaded query images are processed on your machine. Gallery vectors are generated once and saved; the worker loads them and builds its in-memory index at startup, then serves successive searches through the same process.
 
-**Optional FaceNet extension:** [Native-128 FaceNet setup](docs/FACENET_SETUP.md) describes configuration-selected FaceNet with separate persisted vectors. The adapter and synthetic worker/API tests are implemented; real FaceNet activation is pending runtime/model approval and inference validation. Dlib remains the working default. No 512-D model or dimension reduction is used.
+**Optional FaceNet extension:** [Native-128 FaceNet setup](docs/FACENET_SETUP.md) describes configuration-selected FaceNet with separate persisted vectors. The approved original graph passed real CPU inference; full gallery preparation is in progress. [Activation evidence](docs/FACENET_ACTIVATION.md) records the hashes and environment isolation. Dlib remains the working default. No 512-D model or dimension reduction is used.
 
 ## Start the application
 

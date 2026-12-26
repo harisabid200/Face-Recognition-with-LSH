@@ -41,6 +41,7 @@ __pycache__/
 *.pyc
 /local_assets/
 /.venv/
+/.venv-facenet/
 /project.local.json
 /project.*.local.json
 **/kaggle.json

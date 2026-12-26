@@ -8,6 +8,9 @@
 - `start.cmd` — repo-relative local application launcher; `--check` runs readiness checks.
 - `project.facenet.example.json` — version-2 optional native-128 FaceNet configuration with a separate artifact directory.
 - `docs/FACENET_SETUP.md` — FaceNet setup, provenance, approval/preflight boundaries and remaining real-inference blockers.
+- `docs/FACENET_ACTIVATION.md` — approved original-model acquisition, graph/native-128 evidence, isolated runtime and activation tests.
+- `requirements-facenet.txt`, `requirements-facenet-lock.txt` — optional direct dependencies and tested Windows/Python 3.13 environment snapshot.
+- `start-facenet.cmd` — explicit isolated-environment/config launcher; `--check` verifies readiness.
 - `python/embedding_backends.py`, `python/embedding_profile.py`, `python/facenet_embedding.py` — backend construction, versioned model compatibility and optional native-128 adapter.
 - `requirements-api.txt` — pinned minimal local FastAPI, multipart-upload and ASGI-server packages for Stage 7.
 
