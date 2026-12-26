@@ -2,6 +2,10 @@
 
 ## Current status
 
+### 2026-12-26 ? User-confirmed query pairs retained locally
+
+The user supplied same-person/non-match truth for the four reviewed top-five result lists. Saved only those reviewed pairs in ignored `local_assets/diagnostics/download_query_user_confirmation_20261226.json`, with the query fingerprint and explicit evaluation-only scope. Unreviewed gallery entries remain unknown; no Person IDs were generated and no labels/images/embeddings are committed. Joining the confirmed pairs to the already measured table probes shows that recovering exact neighbours does not by itself remove unrelated identities from a fixed top-r response. No runtime configuration, threshold, model or source behavior changed. This is one regression case, not sufficient independent calibration/test coverage for a global person-identification policy.
+
 ### 2026-12-26 ? Reported-query diagnostic PASS; retrieval/recognition issue OPEN
 
 Reproduced the user-supplied `download.jfif` against both current native-128 backends and actual C++ EXACT/LSH. Default K4/L1 searched 740 dlib candidates and retained 3/5 exact neighbours; FaceNet searched 391 and retained 0/5. Both exact modes ranked 005993.jpg then 024595.jpg; no identity judgment was made. Six freshly re-embedded exact-result photos matched stored vectors exactly; both galleries had 7,750 distinct vectors. K4/L4, L8 and L16 one-query probes recovered all five exact neighbours for both backends, with different candidate costs; this is not a global parameter selection. The high dlib cosine scores also occur in EXACT. Existing cosine tests passed six cases plus INDEX-05. No source/config/model/vector/threshold change was made. Saved a local visual comparison (query/images stay ignored); docs/QUERY_RETRIEVAL_AUDIT.md records findings. Functional/self-query tests were insufficient evidence of useful approximate matching quality. Next task needs validation before selecting a quality-oriented runtime default; verified identity examples/acceptance remain necessary for same-person-only results.
